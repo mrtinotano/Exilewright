@@ -85,7 +85,7 @@ function details(g, b, sum, geo, view) {
       s.rage > 0 && s.rageEffect > 0 && ['Increased Rage effect (Berserk)', s.rageEffect + '%'],
     ],
     SkillUsage: [
-      !(sub && s.triggered) && !shown(/^(AttackTime|CastTime|UseTime)$/) && (s.attack ? s.useTime && ['Attack time', fmt(s.useTime, 2) + ' s'] : ['Cast time', s.castTime ? fmt(s.castTime / 1000, 2) + ' s' : '—']),
+      !(sub && s.triggered) && !shown(/^(AttackTime|CastTime|UseTime)$/) && (s.attack ? (s.useTime || s.speed > 0) && ['Attack time', fmt(s.useTime || 1 / s.speed, 2) + ' s'] : ['Cast time', s.castTime ? fmt(s.useTime || (s.speed > 0 ? 1 / s.speed : s.castTime / 1000), 2) + ' s' : '—']),
       !(sub && s.triggered) && [s.attack ? 'Attacks per second' : 'Uses per second', s.speed ? fmt(s.speed, 2) : '—'],
       !shown('Cooldown') && s.cooldown && ['Cooldown time', fmt(s.cooldown / 1000, 2) + ' s'],
       !shown('CooldownCount') && s.uses > 1 && ['Cooldown uses', s.uses],

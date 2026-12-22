@@ -34,7 +34,7 @@ export function diff(a, z, max = MAX_SKILLS) {
     .filter(Boolean).sort((p, q) => Math.abs(q.d) - Math.abs(p.d)).slice(0, max);
   // the rest of each skill's window as it prints it, "4 seconds → 4.6 seconds" (a row it gains or loses: —)
   // the same change in several skills, one line ("Ancestral Cry, Infernal Cry: Ignite chance +0% → +30%")
-  const num = s => parseFloat(String(s ?? '').replace('−', '-').replace(/[^\d.,-]/g, '').replace(',', '.')) || 0, G = new Map();
+  const grp = fmt(11111).replace(/\d/g, ''), num = s => parseFloat(String(s ?? '').replace('−', '-').replaceAll(grp || ',', '').replace(/[^\d.,-]/g, '').replace(',', '.')) || 0, G = new Map();
   for (const k of Object.keys({ ...a.win, ...z.win })) { const x = a.win?.[k], y = z.win?.[k]; if (x?.[2] === y?.[2]) continue;
     const p = num(x?.[2]), q = num(y?.[2]), txt = `${x?.[2] ?? '—'} → ${y?.[2] ?? '—'}`, key = (x || y)[1] + '|' + txt;
     if (!G.has(key)) G.set(key, { names: [], lab: (x || y)[1], txt, d: (q - p || (y ? 1 : -1)) * (LESS.test(k) ? -1 : 1), pct: p ? Math.abs((q - p) / p) * 100 : Infinity });

@@ -357,7 +357,7 @@ export function itemParts(it, en = true) {
   const base = baseOf(it);
   if (!base) return null;
   // as an item words it (ITEM); what a radius jewel grants the passives in its radius as the tree words it
-  const say = en ? x => statLinesEn(x, ITEM) : x => statLines(x, undefined, ITEM), lines = (stats, vals, tree) => linesIn(tree ? en ? statLinesEn : statLines : say, stats, vals);
+  const say = en ? x => statLinesEn(x, ITEM) : x => statLines(x, undefined, ITEM), lines = (stats, vals, tree) => linesIn(tree ? en ? statLinesEn : statLines : say, stats, vals).filter(l => !/^[a-z0-9_%+\-]+: -?[\d.]+$/.test(l));
   const r = rarityOf(it), mods = (it.mods || []).filter(m => AFFIX[m.id]);
   const impl = base.implicits.filter(id => !radiusOnly(D.implicits[id])).flatMap((id, i) => lines(D.implicits[id], boost(it, D.implicit_tags?.[id], fixVals(D.implicits[id], it.implicits?.[i]))));
   const radius = base.implicits.map(id => D.implicits[id]).find(radiusOnly);
@@ -392,15 +392,21 @@ const skel = l => l.toLowerCase().replace(NUM, '#').replace(/\s+/g, ' ').trim();
 const nums = ls => ls.join(' ').match(NUM)?.map(Number) || [];
 // as an item words it (ITEM: "increased Global Physical Damage") and as the tree does, the app's older exports
 const SAY = [x => statLinesEn(x, ITEM), statLinesEn, ...lang === 'en' ? [] : [x => statLines(x, undefined, ITEM), statLines]];
+const SHOWN_AS = [1, -1, 1 / 60, -1 / 60, 1 / 100, -1 / 100, 1 / 10, 1 / 1000];
 function shapes(key, stats) {   // the mod as text at its top and bottom roll (the wording can change with the sign)
   const out = new Map();
   // a modifier with no roll may have a stat the game has no words for ("Upgrades Radius to Large" sets the radius too):
   // that line is not looked for
   const fixed = stats.every(([, lo, hi]) => lo === hi);
-  for (const say of SAY) for (const end of [2, 1]) {
-    const v = stats.map(s => s[end]), lines = linesIn(say, stats, v).filter(l => !fixed || !/^[a-z0-9_%+\-]+: -?[\d.]+$/.test(l)), shown = nums(lines);
-    out.set(lines.map(skel).join('\n'), { key, stats, lines: lines.map(skel), scale: v.map((x, k) => x && shown[k] ? shown[k] / x : 1) });
-  }
+  const write = (say, end) => { const v = stats.map(s => s[end]), lines = linesIn(say, stats, v).filter(l => !/^[a-z0-9_%+\-]+: -?[\d.]+$/.test(l)); return { v, lines: lines.map(skel), shown: nums(lines) }; };
+  for (const say of SAY) { const ends = [write(say, 2), write(say, 1)], [H, L] = ends, one = H.lines.join('\n') === L.lines.join('\n');
+    for (const E of ends) {
+      // which number of the text each stat is: a language can word a fixed number first ("1초마다 생명력 13.1 재생"): one that
+      // changes with the roll for a stat that rolls, one that does not for a fixed one; null: the text does not show it
+      const used = new Set(), at = E.v.map((x, k) => { const rolls = stats[k][1] !== stats[k][2];
+        for (const r of SHOWN_AS) { const j = E.shown.findIndex((n, j) => !used.has(j) && (n || !x) && (!one || rolls === (H.shown[j] !== L.shown[j])) && Math.abs(n - x * r) < .06 && (!one || Math.abs(H.shown[j] - H.v[k] * r) < .06 && Math.abs(L.shown[j] - L.v[k] * r) < .06)); if (j >= 0) { used.add(j); return { j, r }; } }
+        return null; });
+      out.set(E.lines.join('\n'), { key, stats, lines: E.lines, at, scale: at.map(a => a?.r ?? 1) }); } }
   return [...out.values()];
 }
 // apart: the lines of one modifier may have others between them (a waystone's text lists them by stat, not by modifier)
@@ -415,7 +421,7 @@ function matchLines(lines, cands, family = () => null, apart = false) {
       const end = apart ? lines.length : i + c.lines.length, at = [];
       for (const l of c.lines) at.push(sk.findIndex((x, j) => j >= i && j < end && x === l && !gone.has(j) && !at.includes(j)));
       if (at.includes(-1) || used.has(family(c.key) ?? c.key)) continue;
-      const n = nums(at.map(j => lines[j])), values = c.stats.map(([, lo, hi], k) => n[k] === undefined ? hi : Math.round(n[k] / c.scale[k]));
+      const n = nums(at.map(j => lines[j])), values = c.stats.map(([, lo, hi], k) => { const x = n[c.at[k]?.j]; return x === undefined ? hi : Math.round(x / c.at[k].r); });
       const off = c.stats.reduce((t, [, lo, hi], k) => t + Math.max(0, Math.min(lo, hi) - values[k], values[k] - Math.max(lo, hi)), 0);
       // rolls inside the modifier's range first (two plain modifiers also read as one two-line modifier of another
       // tier, with their numbers far off its range), then the one that takes more lines, then the nearest
@@ -488,11 +494,13 @@ const corruptLine = l => {
   return CORRUPT.some(w => { let n = 0; while (n < w.length && w[n] === l[n]) n++; return w.includes(l) || n >= 2 && n >= Math.min(w.length, l.length) - 2; });
 };
 console.assert(['Corrupted', 'Corrupto', 'Осквернено', 'コラプト', '已汙染', 'Verderbt'].every(corruptLine) && !['Corrupted Blood', 'Corona', 'Rarity: Rare'].some(corruptLine), 'corruptLine');
+const uniqNamed = head => { const L = Object.values(UNIQ).filter(u => Object.keys(u).some(k => k.startsWith('name') && u[k]?.toLowerCase() === head[0]?.toLowerCase())); return L.find(u => NAMED.get(head[1]?.toLowerCase()) === baseOf(u)) || L[0]; };
 const NAMED = new Map();   // every name the data has for a base (English, then the translations), in lower case
 for (const k of ['name', ...new Set(D.bases.flatMap(b => Object.keys(b).filter(k => k.startsWith('name_'))))])
   for (const b of [...D.bases, BASE[D.fists.name], BASE[D.fists.runeforged.name]]) if (b[k] && !NAMED.has(b[k].toLowerCase())) NAMED.set(b[k].toLowerCase(), b);
 // every modifier of one kind of item (base.domain) and every implicit, as matchLines candidates: made once
 const ANY = new Map(), once = (k, f) => ANY.get(k) || ANY.set(k, f()).get(k);
+const labelled = () => once('labelled', () => new Set(D.affixes.flatMap(a => shapes(a.id, a.stats)).flatMap(s => s.lines).filter(l => META.test(l))));
 const anyOf = domain => once(domain, () => D.affixes.filter(a => a.domain === domain && !a.radius).flatMap(a => shapes(a.id, a.stats)));
 const anyImplicit = () => once('implicit', () => Object.entries(D.implicits).flatMap(([id, st]) => shapes('implicit:' + id, st)));
 // a belt's own charm slots, which no table gives ("Has 3 Charm Slots"): as a stat, in the words of the game
@@ -518,7 +526,7 @@ export function parseItem(text) {
   const head = [];
   for (let i = ri + 1; i < raw.length && head.length < 2 && !META.test(raw[i]); i++) head.push(raw[i]);
   const strip = n => n.replace(/^Superior /, '').toLowerCase();
-  let u = head.map(n => UNIQ[n]).find(Boolean);
+  let u = head.map(n => UNIQ[n]).find(Boolean) || (head.length > 1 ? uniqNamed(head) : undefined);
   let base = u ? baseOf(u) : head.map(n => NAMED.get(strip(n))).find(Boolean)   // a magic item's name has the base's in it
     || [...NAMED].filter(([n]) => head.some(h => h.toLowerCase().includes(n))).sort((a, b) => b[0].length - a[0].length)[0]?.[1];
   if (!base) return null;
@@ -546,7 +554,7 @@ export function parseItem(text) {
     // implicits (the last such block first, as the game lists them last; what is not one of the base's is left out),
     // and a tagged line among plain ones is a modifier like any other (crafted, fractured...)
     const blocks = [[]];
-    for (const l of body) if (/^-{4,}$/.test(l)) blocks.push([]); else if (!META.test(l)) blocks.at(-1).push(l);
+    for (const l of body) if (/^-{4,}$/.test(l)) blocks.push([]); else if (!META.test(l) || labelled().has(skel(l.replace(TAG, '')))) blocks.at(-1).push(l);
     // right under the names is what the item is by itself, in sentences on a flask or a charm ("Recovers 1766 Life over
     // 3 Seconds", "Currently has 75 Charges"): no modifiers there
     blocks[/^-{4,}$/.test(body[0]) ? 1 : 0] = [];
@@ -707,7 +715,7 @@ export const drawnMods = name => { const u = UNIQ[name]; return u?.picks ? { pic
 const make = name => { const [n, variant] = name.split('#'), u = UNIQ[n], b = baseOf({ base: u ? u.base : n, variant });
   return b && { ...(u && { unique: u.name }), base: b.name, ...(b.variant && { variant: b.variant }), implicits: b.implicits.map(id => fixVals(D.implicits[id])), mods: u ? u.mods.map(m => ({ id: m.id, values: fixVals(m.stats) })) : [] }; };
 export const classOf = it => baseOf(it)?.class;
-const martial = it => !!baseOf(it)?.tags?.includes('weapon');   // keywords MartialWeapon: the weapons tagged so (no wands, staves, sceptres)
+export const martial = it => !!baseOf(it)?.tags?.includes('weapon');   // keywords MartialWeapon: the weapons tagged so (no wands, staves, sceptres)
 export const isMelee = it => martial(it) && !baseOf(it).tags.includes('ranged');
 export const TRADE_LABELS = D.trade_labels || {};   // a gem's and a waystone's property labels in each language, by the trade site's filter
 export const isCorrupted = text => text.replace(/\r/g, '').split('\n').some(corruptLine);
@@ -801,7 +809,7 @@ export const uniquesFor = slot => UNIQUES.filter(u => baseOf(u)?.slots.includes(
 export const slotClasses = (slot, giant) => [...new Set(D.bases.filter(b => b.slots.includes(slotType(slot)) || giant && slot === 'offhand' && GIANT_ONE_HAND.test(b.class)).map(b => b.class))];   // giant: Giant's Blood's two-handed ones in the off hand too
 // Which stat each number of a modifier's lines is: the one with that range, as shown (reduced: negated; per second:
 // stored per minute...). -> [{ hash, at: [{ k (index in stats), scale (shown / stored) } | null per number shown] }]
-const SHOWN_AS = [1, -1, 1 / 60, -1 / 60, 1 / 100, -1 / 100, 1 / 10, 1 / 1000], partsOf = new Map();
+const partsOf = new Map();
 function parts(id, stats) {
   if (partsOf.has(id)) return partsOf.get(id);
   const used = new Set(), near = (x, y) => Math.abs(x - y) < 0.06;
