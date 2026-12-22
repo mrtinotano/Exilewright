@@ -158,7 +158,7 @@ const AURA_GRANTS = { ...Object.fromEntries(['fire', 'cold', 'lightning', 'chaos
 // as the stats of yours they are; Alchemist's Boon's and Charge Regulation's stay theirs (SPEED_WHILE, skill(): their condition)
 const BUFF_GRANTS = { 'herald_of_ash_fire_damage_+%': 'fire_damage_+%', 'skill_grants_%_of_physical_hit_damage_you_deal_causes_additional_blood_loss': '%_of_physical_hit_damage_you_deal_causes_additional_blood_loss',
   'skill_grants_leech_%_blood_loss_of_target_on_kill': 'leech_%_blood_loss_of_target_on_kill', 'skill_grants_leech_life_equal_to_%_blood_loss_consumed': 'leech_life_equal_to_%_blood_loss_consumed', 'herald_of_ice_cold_damage_+%': 'cold_damage_+%', 'herald_of_thunder_lightning_damage_+%': 'lightning_damage_+%',   // Blood of the Arena
-  'herald_of_blood_global_physical_damage_granted_+%': 'physical_damage_+%', 'mana_remnants_global_mana_regeneration_rate_granted_+%': 'mana_regeneration_rate_+%',
+  'herald_of_blood_bleeding_effect_granted_+%': 'base_bleeding_effect_+%', 'mana_remnants_global_mana_regeneration_rate_granted_+%': 'mana_regeneration_rate_+%',
   'time_of_need_global_life_regeneration_rate_granted_+%': 'life_regeneration_rate_+%', 'magma_barrier_maximum_block_chance_granted_%': 'additional_maximum_block_%',
   'cast_on_crit_global_critical_hit_chance_granted_+%': 'critical_strike_chance_+%', 'cast_on_dodge_dodge_roll_distance_granted_+': 'dodge_roll_base_travel_distance',
   'sacrifice_minion_life_granted_+%': 'minion_maximum_life_+%', ...Object.fromEntries(['alchemists_boon_attack_speed_granted_+%_during_life_flask', 'alchemists_boon_cast_speed_granted_+%_during_mana_flask', 'charge_regulation_damage_per_charge_granted_+%', 'base_ward_cost_efficiency_+%'].map(k => [k, k])) };
@@ -1973,6 +1973,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   if (shield) out.offhand = true;   // a shield skill's Hits are off-hand ones (Eyes of the Runefather)
   // Kaltenhalt: for Parry, what modifies its Stun buildup (the gem's more, the tree's increases) goes to its Freeze buildup instead
   if (tags.includes('parry') && sum.parry_modifiers_to_stun_buildup_instead_apply_to_freeze) out.ail = { ...out.ail, freeze: out.ail.freeze * out.ail.stun, stun: 1 };
+  if (dual) out.ail.poisonStacks += v(st, 'number_of_additional_poison_stacks_while_dual_wielding') * (v(sum, 'double_number_of_poison_you_can_inflict') > 0 ? 2 : 1);   // Viper Strike
   if (attack && w?.noPoisonLimit) out.ail.poisonStacks = Infinity;   // any number of its Poisons at once (Splinter of Lorrata)
   if (attack && w?.alwaysHit) out.ail.alwaysHit = true;   // a weapon that Always Hits (Shyaba)
   if (attack && w?.stunX > 1) out.ail.stun *= w.stunX;   // a weapon that Causes Double Stun Buildup (Brynhand's Mark)
@@ -1998,7 +1999,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const spProj = spell && gt.includes('Projectile');   // Snakepit: Projectiles from Spells chain once more or cannot, Fork or cannot
   out.shape = { chains: (spProj && sum.projectiles_from_spells_cannot_chain ? 0 : 1) * (both('number_of_chains') + (spProj ? v(sum, 'number_of_additional_chains_for_spell_projectiles') : 0) + (attack ? v(sum, 'attacks_num_of_additional_chains') : 0) + (own.includes('lightning') ? v(sum, 'lightning_skill_additional_chains') : 0)) * (1 + (finals['support_dominus_grasp_chain_count_+%_final'] || 0) / 100),   // Dominus' Grasp: 100% more times
     ground: 1 + v(sum, 'ground_effect_duration_+%') / 100,   // Persistent / Lasting Ground
-    projectiles: st.base_number_of_projectiles ? st.base_number_of_projectiles + both('number_of_additional_projectiles') + (own.includes('grenade') ? v(sum, 'grenade_skill_number_of_additional_projectiles') : 0) : null,   // Cluster Bombs
+    projectiles: st.base_number_of_projectiles ? Math.round((st.base_number_of_projectiles + both('number_of_additional_projectiles') + (own.includes('grenade') ? v(sum, 'grenade_skill_number_of_additional_projectiles') : 0)) * (1 + (dual ? v(st, 'active_skill_projectile_count_+%_final_while_dual_wielding') : 0) / 100)) : null,   // Cluster Bombs
     shards: part.shard_projectiles ? part.shard_projectiles + both('number_of_additional_projectiles') : null,   // Ice Shot's shards: their own number, plus the added projectiles (PoB2: a stat set of their own)
     // the tree's chances for more projectiles: "Surpassing" (each full 100% one more, the rest a chance), with bow
     // attacks too; spells' chance for 2 more. Hand wraps: "Melee Attacks fire an additional Projectile" (a full 100% each)
@@ -2044,13 +2045,13 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // (read from the supports' own stats: PoB2 reads some as conditional mods, which leave them out of sum)
   const sup = k => sp.reduce((t, n) => t + (SK.skills[n]?.constant?.[k] || 0), 0), all2 = k => sup(k) + v(treeGear, k) + v(st, k) + v(st._mods, k);   // the supports', the tree's and gear's, the gem's own (its quality's too)
   out.onHit = { rage: sup('gain_x_rage_on_melee_hit'), ragePct: all2('support_medveds_felling_gain_x%_of_maximum_rage_on_melee_hit'),
-    breakEndurance: all2('chance_to_gain_endurance_charge_on_armour_break_%'), stunEndurance: all2('chance_to_gain_endurance_charge_on_heavy_stunning_non_unique_enemy_%'),
-    stunEnduranceUnique: all2('gain_x_endurance_charges_on_heavy_stunning_unique_enemy'), perfectEndurance: all2('chance_to_gain_endurance_charge_on_perfect_timing_hit_%'),
+    breakEndurance: all2('surpassing_chance_%_to_gain_endurance_charge_per_monster_power_on_full_armour_break'), stunEndurance: all2('surpassing_chance_x%_to_gain_endurance_charge_per_monster_power_on_heavy_stun'),   // per Power of the enemy
+    perfectEndurance: all2('chance_to_gain_endurance_charge_on_perfect_timing_hit_%'),
     loseRageOnCrit: all2('lose_%_of_maximum_rage_on_dealing_critical_strike') };
   out.onUse = { speed: all2('skill_consume_frenzy_charge_to_gain_skill_speed_+%_final'), crit: all2('skill_consume_power_charge_to_gain_critical_strike_chance_+%_final'),
     breakPct: all2('skill_consume_frenzy_charge_to_armour_break_for_%_of_physical_damage'), curse: all2('support_consume_power_charge_to_gain_curse_duration_+%_final'),
     lifePerEndurance: all2('consume_endurance_charges_on_use_to_recover_%_maximum_life_per_charge'), keep: all2('charge_skip_consume_chance_%'), keepPower: all2('base_power_charge_skip_consume_chance_%'),
-    double: all2('chance_%_to_double_effect_of_removing_charges'), lifePer5Rage: all2('lose_x%_of_life_per_5_rage_on_supported_skill_use'),
+    double: all2('chance_%_to_double_effect_of_removing_charges'), lifePer5Rage: all2('support_medveds_felling_lose_x%_of_life_per_5_rage_on_skill_use'),
     lifePerCooldown: all2('restore_%_life_on_skill_use_per_1000_ms_cooldown') };
   // buffs of damage gained as extra of an element for a while, and life on kill (Cannibalism)
   const buffOf = (name, pct, el, ms, on, attack) => sp.includes(name) && { name, pct: sup(pct), el, time: sup(ms) / 1000, on, attack };
@@ -2067,12 +2068,14 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const baseOf = c => ({ ...Object.fromEntries(Object.entries(c).flatMap(([k, x]) => { const m = k.match(/^spell_(minimum|maximum)_base_(\w+)_damage_as_%_of_intelligence$/); return m ? [[`spell_${m[1]}_base_${m[2]}_damage`, x * intel / 100]] : []; })),
     ...(c['support_mana_flare_%_of_current_mana_consumed'] || c['support_burning_runes_base_fire_damage_equal_to_%_maximum_mana'] ? unit('fire') : {}), ...(c['triggered_by_support_electrocute_lineage_%'] ? unit('lightning') : {}),
     ...(c['support_battershout_physical_damage_equal_to_%_of_broken_armour'] || c['support_haemocrystals_physical_damage_equal_to_%_of_remaining_bleed_damage'] || c['support_bone_shrapnel_physical_damage_equal_to_%_monster_life'] ? unit('physical') : {}),
-    ...(c['corpse_explosion_monster_life_%'] || c.corpse_explosion_monster_life_permillage_fire ? unit('fire') : {}), ...(c['base_physical_damage_equal_to_%_of_totem_life'] ? unit('physical') : {}), ...(c['support_frozen_spite_%_enemy_maximum_life_dealt_as_cold_damage'] ? unit('cold') : {}) });
+    ...(c['corpse_explosion_monster_life_%'] || c.corpse_explosion_monster_life_permillage_fire ? unit('fire') : {}), ...(c['base_physical_damage_equal_to_%_of_totem_life'] ? unit('physical') : {}), ...(c['ice_fragments_%_enemy_maximum_life_dealt_as_secondary_cold_damage'] ? unit('cold') : {}) });
   const TO = totem(g, treeGear); out.totemLife = TO?.life; out.totemRegen = TO?.regen; out.totemRes = TO?.res;   // Tawhoa's Tending's explosion; its regeneration
   // the parts an earthen object deals when it shatters (Earthshatter's spike, Forge Hammer's fissures) or a plant when it
   // bursts (Toxic Growth's Pustules), as the skill
   if (d.parts && !g.part) out.parts = Object.fromEntries(Object.keys(d.parts).map(p => [p, skill({ ...g, part: p }, b, treeGear)]));
-  out.trig = sp.flatMap(n => Object.keys(SK.skills[n]?.triggers || {}).filter(id => SK.skills[id]?.triggered_by)
+  // (one that comes in two versions, "Spell" or "Attack" in the name of the second: the one for this skill)
+  const forThis = (id, i, ids) => { const [, w] = id.match(/(Spell|Attack)(?=Player)/) || [], o = ids.find(x => x !== id && x.replace(/(Spell|Attack)(?=Player)/, '') === id.replace(/(Spell|Attack)(?=Player)/, '')); return !o || attack === (w ? w === 'Attack' : /Spell(?=Player)/.test(o)); };
+  out.trig = sp.flatMap(n => Object.keys(SK.skills[n]?.triggers || {}).filter(forThis).filter(id => SK.skills[id]?.triggered_by)
     .map(id => maimsBy(n, { ...skill({ name: id, level: g.level, supports: [], base: baseOf(SK.skills[id].constant || {}) }, b, treeGear), id, support: SK.skills[n].constant || {}, wardCost: SK.skills[id].levels?.[g.level]?._cost?.Ward || 0,
       parts: Object.fromEntries(Object.keys(SK.skills[id].parts || {}).map(p => [p, skill({ name: id, level: g.level, supports: [], part: p }, b, treeGear)])) })));   // Runeforged Blades: its cost in Runic Ward; its other parts (Catalysing Discharge per element)
   // the skills supports set off on a kill (Fiery Death, Bone Shrapnel, Frozen Spite): their own stats and the support's
@@ -2091,7 +2094,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const djinn = x => { const id = SK.minions[x?.name]?.[0]; return /Djinn$/.test(id || '') && enemy(id) || null; };   // by its monster (not Supporting Fire's artillery, the other undamageable Commanded minion)
   const host = !djinn(g) && GEM[g.name]?.types?.includes('CommandsMinions') && (b.gems || []).find(x => djinn(x)?.skills?.some(k => monSkill(k)?.name === g.name)) || null;
   const DJ = djinn(host || g), ckey = DJ && (host ? DJ.skills.find(k => monSkill(k)?.name === g.name) : DJ.skills[0]);
-  const mid = host ? DJ.id : (g.name === 'Soul Crystal: {0}' || g.name === 'Companion: {0}' ? enemy(g.spectre) : spectreOf(g.spectre))?.id || SK.minions[g.name]?.[0] || (G.types?.includes('CreatesMinion') ? ENEMIES.find(m => (m.en === g.name || m.en + 's' === g.name) && /PlayerSummoned_?$|\/Companions\//.test(m.id))?.id : null);   // by its monster's name (Verisium Manifestations: one Verisium Manifestation each)
+  const mid = host ? DJ.id : (g.name === 'Soul Crystal: {0}' || g.name === 'Companion: {0}' ? enemy(g.spectre) : spectreOf(g.spectre))?.id || SK.minions[g.name]?.[0] || (G.types?.includes('CreatesMinion') ? ENEMIES.find(m => [g.name, SK.skills[g.name]?.name].some(n => m.en === n || m.en + 's' === n) && /PlayerSummoned_?$|\/Companions\//.test(m.id))?.id : null);   // by its monster's name (Verisium Manifestations: one Verisium Manifestation each)
   // a Companion also takes the build's "Companions have..." stats, as their "Minions have..." twin (damage, life, attack
   // speed, area, resistances). note: their movement speed is not counted (minions move at their monster's speed here)
   const msum = mid && GEM[g.name]?.types?.includes('Companion') ? companion(sum) : sum;
@@ -2111,7 +2114,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // its first copy's. note: the copies' other numbers (their Rage, the shapeshift's time from its default stance, their
   // parts' own multipliers) are not counted
   if (g.name === 'Spirit Vessel' && mn) {
-    const held = (b?.gems || []).filter((x, i) => usedBy(b, i)?.name === g.name), M = 1 + st['spirit_vessel_damage_+%_final_per_skill_socketed_in_meta_gem'] * new Set(held.map(x => x.name)).size / 100, T = enemy(mid).attack_time;
+    const held = (b?.gems || []).filter((x, i) => usedBy(b, i)?.name === g.name), M = 1 + (st['damage_+%_final_per_skill_socketed_into_minion_gem'] || 0) * new Set(held.map(x => x.name)).size / 100, T = enemy(mid).attack_time;
     out.vessel = held.map(x => { const D = SK.skills[x.name], C = D?.constant || {}, k = ((D?.levels?.[x.level] || D?.levels?.[1])?._base_multiplier ?? 10000) / 10000 * M;
       return { name: x.name, hits: Object.fromEntries(Object.entries(mn.hits).map(([t, h]) => [t, h.map(v => Math.round(v * k))])), speed: mn.speed * T * (1 + (C['active_skill_attack_speed_+%_final'] || 0) / 100) / (T + (C['total_attack_time_+_ms'] || 0) / 1000) }; });
     Object.assign(mn, { hits: out.vessel[0]?.hits || {}, speed: out.vessel[0]?.speed || mn.speed });
@@ -2253,6 +2256,9 @@ export function skill(g, b, treeGear, foeOnly = false) {
     if (BW && out.dps != null) { const ix = x => st[`statset_index_for_${x}_animation_combo_index`] != null, len = ix('final') ? (ix('third') ? 4 : 3) : ix('third') ? 3 : ix('second') ? 2 : 1;
       const O = skill({ ...g, oh: true }, { ...b, items: { ...b.items, weapon: b.items.offhand } }, treeGear), steps = [...String(BW)].map(Number);
       out.both = { steps, len, perHit: O.perHit || 0 }; out.dps += steps.length / len * out.both.perHit * out.speed; }
+    // each use hits this many times more with a weapon in each hand (Bloodied Blade, Shadow Extraction, Charged Slash from Ready Stance)
+    const XH = attack && dual && v(st, 'display_hits_X_additional_times_while_dual_wielding');
+    if (XH) { out.moreHits = XH; if (out.dps != null) out.dps += XH * out.perHit * out.speed; }
   } else if (!out.reason && out.avg == null && !Object.keys(out.dot).length) out.reason = 'This skill does not deal direct damage';
   // a gem whose own skill deals no damage (a warcry, a buff) with a skill that does laid over its numbers (Ancestral Cry's
   // Volcanic Steps, Temper Weapon's Combust): that skill's hits as the gem's other tab
@@ -2442,7 +2448,7 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
   const own = keys.filter(k => (!(k in sum) || k in st || k in finals) && !notOwn(k));   // the skill's own stats, filtered once (more is asked often)
   const more = end => own.filter(k => typeof end === 'string' ? k.endsWith(end) : end.test(k)).reduce((m, k) => m * (1 + all(k) / 100), 1);
   const scale = (incs, end) => (1 + incs.reduce((t, k) => t + all(k), 0) / 100) * more(end);
-  const FA = 1 + all('damaging_ailments_deal_damage_+%_faster') / 100, FB = FA + all('faster_burn_%') / 100, FBl = FA + all('faster_bleed_%') / 100, FP = FA + all('faster_poison_%') / 100;   // Fast Acting Toxins (all three), Burnout, Searing Heat (ignites), the tree's faster Poison: damaging ailments deal their damage faster (more a second, over a shorter time)
+  const FA = 1 + all('damaging_ailments_deal_damage_+%_faster') / 100, FB = (FA + all('faster_burn_%') / 100) * (1 + all('active_skill_faster_burn_%_final') / 100), FBl = FA + all('faster_bleed_%') / 100, FP = FA + all('faster_poison_%') / 100;   // Fast Acting Toxins (all three), Burnout, Searing Heat (ignites), the tree's faster Poison: damaging ailments deal their damage faster (more a second, over a shorter time)
   // Tactician's Suppressing Fire: more Immobilisation buildup (freeze, electrocute, pin)
   const SF = 1 + all('ascendancy_tactician_suppressing_fire_hit_damage_immobilisation_multiplier_+%_final') / 100;
   // buildup of the skill's tags or weapon (melee_, projectile_, quarterstaff_, mace_, ballista_, hazard_, parry_...)
@@ -2545,7 +2551,7 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
     expo: { hit: all('all_exposure_on_hit_magnitude') || null, hitMs: all('all_exposure_on_hit_for_duration_ms') || null,
       skill: all('active_skill_all_elemental_exposure_magnitude') || all('skill_base_oil_exposure_-_to_total_elemental_resistance') || null,
       onIgnite: all('inflict_exposure_for_x_ms_on_ignite') || null, onShock: all('inflict_exposure_for_x_ms_on_shock') || null,
-      onColdCrit: all('inflict_exposure_for_x_ms_on_cold_crit') || null, effect: 1 + all('exposure_effect_+%') / 100 },
+      onFreeze: all('support_apply_exposure_for_X_ms_on_freeze') || null, effect: 1 + all('exposure_effect_+%') / 100 },
   };
 }
 // A mark on an enemy: more critical damage it takes (Sniper's Mark), more freeze / electrocute buildup against it
@@ -2841,3 +2847,12 @@ console.assert(attributes({ base_strength: 100, 'strength_and_dexterity_+%': 10 
   for (const name of ['Frost Bomb', 'Enfeeble', 'Spark']) { const g = { name, level: 10, supports: [] }; console.assert(J(skill(g, b, s)) === J(skill(g, b, s, true)), 'foeOnly', name); }
   const k = { base_strength: 200, base_maximum_energy_shield: 100, keystone_alternate_strength_bonus: 1, 'local_all_attributes_-_per_level': 1 }, x = character(b, k);
   console.assert(x.es === Math.round(100 * (1 + Math.floor(x.attrs.str / 2) / 100)), 'Greymake: before the attributes give anything', x.es, x.attrs.str); }
+// self-check: a weapon in each hand gives Bloodied Blade a second hit, Whirling Blades 35% more knives and Viper Strike one
+// more Poison; a support's triggered skill in two versions keeps the one for the skill it supports
+{
+  const at = (name, base, two, sup = []) => { const w = newItem(base); return skill({ name, level: 20, supports: sup, sockets: 5 }, { gems: [], items: { weapon: w, ...two && { offhand: structuredClone(w) } } }, {}); };
+  const [A, B, K1, K2, V1, V2] = [['Bloodied Blade', 'Messer'], ['Whirling Blades', 'Ornate Knife'], ['Viper Strike', 'Ornate Knife']].flatMap(([n, w]) => [at(n, w), at(n, w, true)]);
+  const T = n => (skill({ name: n, level: 20, supports: ['Static Shocks'], sockets: 5 }, { gems: [], items: { weapon: newItem('Crude Bow') } }, {}).trig || []).map(t => t.id).join();
+  console.assert(!A.moreHits && B.moreHits === 1 && Math.abs(B.dps - 2 * B.perHit * B.speed) < 1e-6 * B.dps && K1.shape.projectiles === 20 && K2.shape.projectiles === 27 && V2.ail.poisonStacks === V1.ail.poisonStacks + 1
+    && T('Spark') === 'TriggeredStaticShocksPlayer' && T('Lightning Arrow') === 'TriggeredStaticShocksAttackPlayer', 'dual wielding, triggered versions', B, K1.shape, K2.shape, V1.ail, V2.ail, T('Spark'), T('Lightning Arrow'));
+}

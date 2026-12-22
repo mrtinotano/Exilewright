@@ -937,7 +937,7 @@ export function initOpt(el, ctx) {
     const planned = T?.giant && ctx.sumOf(z).keystone_giants_blood;   // two two-handed weapons the tree took Giant's Blood for: their requirements met later
     const Aw = planned ? null : A; if (cls) await dress(z, 'weapon', tops(wearable('weapon', Aw).filter(x => x.class === cls)), f, Aw);
     if (z.items.weapon) await dress(z, 'offhand', offsFor(z.items.weapon, shields, A), f, A);
-    { const W = twinOf(z); if (W && (!W.giant || ctx.sumOf(z).keystone_giants_blood) && (planned || canWear(baseOf(z.items.weapon), A)) && above(F(W.z), F(z))) z.items = W.z.items; }   // the weapon in both hands when it raises the build
+    { const W = twinOf(z); if (W && (!W.giant || ctx.sumOf(z).keystone_giants_blood) && (planned || canWear(baseOf(z.items.weapon), A)) && (T || above(F(W.z), F(z)))) z.items = W.z.items; }   // the weapon in both hands when it raises the build, or the tree was made for it
     for (const s of ['body', 'helmet', 'gloves', 'boots']) { await dress(z, s, tops(wearable(s, A)), f, A); if (me.stop) return null; }
     for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await dress(z, s, wearable(s), f); if (me.stop) return null; }
     // flasks: the base of the highest level, magic with the prefix and the suffix that let it recover the most over a full
@@ -982,7 +982,9 @@ export function initOpt(el, ctx) {
     for (const h of D) { const x = skill(h, z, sz); for (const [a, [el]] of Object.entries(AIL_STATE)) if (x.hits?.[el]?.[1] > 0 && !x.ail?.never?.[a] && (!ailKeep || ailKeep.has(a))) { was.add(a); if ((share(h, a) ?? ailUptime(x, z, a)) >= .5) now.add(a); } }
     // two weapons not held yet that would raise the build (Giant's Blood taken for the test): the tree again, weighing them
     const W = !twinTried && classOf(z.items.offhand) !== classOf(z.items.weapon) && twinOf(z);
-    const twin = W && above(all(W.z, W.giant ? plusOf(ctx.sumOf(W.z), { keystone_giants_blood: 1 }) : ctx.sumOf(W.z)), F(z));
+    // each with its requirements and resistances made up, as the finished build's (a shield's own resistances won over a second dagger the gear had room to pay for)
+    const Z = W && !W.giant ? { ...z } : z; if (Z !== z) for (const y of [W.z, Z]) { await meetReqs(y); await meetRes(y); if (me.stop) return null; }
+    const twin = W && above(all(W.z, W.giant ? plusOf(ctx.sumOf(W.z), { keystone_giants_blood: 1 }) : ctx.sumOf(W.z)), F(Z));
     if (twin) { twinTried = true; b = { ...b, items: { ...b.items, weapon: z.items.weapon } }; const bw = { ...b, items: { ...b.items, offhand: structuredClone(z.items.weapon) } };
       T = { z: bw, giant: W.giant, base: ctx.sumOf(b), G: gearOf(z) }; T.add = minusOf(ctx.sumOf(bw), T.base); }
     if (pass > 1 || !twin && (pass || now.size === was.size && !seen?.walk)) break;

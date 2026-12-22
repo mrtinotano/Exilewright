@@ -1,6 +1,6 @@
 // Runs the app's own console.assert self-checks outside the browser: `node tools/selfcheck.mjs` from the repo's root.
 // The page's modules are imported as they are, their data read from disk; exits 1 if a module fails to load or an assert fails.
-import { readFile } from 'node:fs/promises';
+import { readFile, readdir, writeFile } from 'node:fs/promises';
 
 const root = new URL('../', import.meta.url);
 let failed = 0, ran = 0;
@@ -21,6 +21,20 @@ for (const m of ['calc.js', 'items.js', 'enemies.js', 'trade.js', 'filter.js', '
   try { await import(new URL('app/' + m, root)); }
   catch (e) { failed++; console.error('FAIL', m, e); }
 }
+// every stat id the app reads is one the game's data still has: a patch renames them, and a renamed one silently does nothing
+// (1.0 left dozens so). tools/gone_stats.txt: the known ones it reads and the data lacks (its own keys, stats of old items);
+// `node tools/selfcheck.mjs --gone` writes it again once the new ones are looked at
+ran++;
+const dir = new URL('poe2_data/available/', root), have = new Set(), gone = new Set();
+for (const f of await readdir(dir)) if (/^[a-z_]+\.json$/.test(f)) for (const [k] of (await readFile(new URL(f, dir), 'utf8')).matchAll(/[\w%+-]{8,}/g)) have.add(k);
+for (const f of await readdir(new URL('app/', root))) if (f.endsWith('.js')) {
+  const src = (await readFile(new URL('app/' + f, root), 'utf8')).replace(/(^|\s)\/\/.*$/gm, '');
+  for (const [, , k] of src.matchAll(/(['"])([a-z\d%][\w%+-]*_[\w%+-]*)\1/gi)) if (k.split('_').length > 2 && !have.has(k)) gone.add(k);
+}
+const list = new URL('tools/gone_stats.txt', root);
+if (process.argv.includes('--gone')) await writeFile(list, [...gone].sort().join('\n') + '\n');
+const known = new Set((await readFile(list, 'utf8')).split(/\r?\n/)), fresh = [...gone].filter(k => !known.has(k));
+if (fresh.length) { failed++; console.error('FAIL stat ids the data no longer has:', fresh.join(', ')); }
 console.log(failed ? `${failed} failed` : `${ran} self-checks passed`);
 if (!ran) failed = 1;   // none ran: the check itself is broken
 process.exit(failed ? 1 : 0);

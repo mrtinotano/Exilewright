@@ -395,7 +395,7 @@ export function initScene(el, api) {
     hudT = 0; keepDungeon(); return d;
   }
   // what an enemy carries from the fight: states, ailment bars, curse and mark, damage over time
-  const clean = d => { d.decay = 0; d.impales = []; d.spImp = []; d.engulf = 0; d.gdX = null; d.fester = []; d.burnX = null; d.slows = []; d.gm = d.riven = d.erod = d.spears = d.rfc = d.spectral = null; d.blood = 0; d.dazed = d.smelt = d.attr = d.vile = d.wasting = d.inc = d.halt = d.crushed = d.intim = 0; d.agony = d.destab = null; d.weak = []; d.shards = null; d.pustule = null; d.st = {}; d.burn = {}; d.dots = []; d.curse = d.mark = d.hexes = d.focusMax = d.mag2 = d.gaps = null; d.frz = d.brk = 0; d.flam = []; d.oil = 0; d.oilSlow = null; d.bar = {}; d.lock = {}; d.imm = {}; d.mag = {}; d.cut = 0; };
+  const clean = d => { d.decay = d.cb = 0; d.link = null; d.impales = []; d.spImp = []; d.engulf = 0; d.gdX = null; d.fester = []; d.burnX = null; d.slows = []; d.gm = d.riven = d.erod = d.spears = d.rfc = d.spectral = null; d.blood = 0; d.dazed = d.smelt = d.attr = d.vile = d.wasting = d.inc = d.halt = d.crushed = d.intim = 0; d.agony = d.destab = null; d.weak = []; d.shards = null; d.pustule = null; d.st = {}; d.burn = {}; d.dots = []; d.curse = d.mark = d.hexes = d.focusMax = d.mag2 = d.gaps = null; d.frz = d.brk = 0; d.flam = []; d.oil = 0; d.oilSlow = null; d.bar = {}; d.lock = {}; d.imm = {}; d.mag = {}; d.cut = 0; };
   const restore = d => {
     const f = d.fig; d.pos.set(d.home.x, 0, d.home.z); d.aggro = false; d.dead = false; d.life = d.max; d.es = d.maxEs; d.fall = d.corpse = d.back = d.lances = d.ignSec = 0; d.by = null; d.sig = ''; d.wind = null; d.wait = rnd(.6, 1.2);
     clean(d);
@@ -512,15 +512,16 @@ export function initScene(el, api) {
   // ---------- combat rules
   const maxC = c => sheet().charges?.[c] || 0;   // the build's maximum (calc.js character())
   // a charge a skill grants, with its supports' chance of one more (Charge Profusion: "when you gain a Charge")
+  const surpass = c => Math.floor(c / 100) + (Math.random() * 100 < c % 100 ? 1 : 0);   // a Surpassing chance: one for each full 100%, the rest a chance of one more
   function chargeBy(type, S) {
     if (S.sq) return sqGain(S.sq, type, S);
     gainCharge(type, S.label); const M = S.dmg?.more || {};
     if (Math.random() * 100 < (sheet().more1?.[type] || 0)) gainCharge(type, S.label);   // Thirst for Power / Endurance
     if (Math.random() * 100 < M.one) gainCharge(type, S.label);
     if (Math.random() * 100 < M.random) gainCharge(['frenzy', 'power', 'endurance'][Math.floor(Math.random() * 3)], S.label);
-    // Empowered Sparks: a power charge generated empowers your next attacks to trigger its Sparks (no expiry in the data)
-    const E = type === 'power' && S.dmg?.trig?.find(T => T.stats?.support_empower_X_attacks_with_spark_on_power_charge_gain), X = E && S.dmg.trig.find(T => T.support === E.support && T.hits?.lightning);
-    if (X) { const A = asTrig(S, X); empower = empower.filter(e => e.type !== 'spark'); empower.push({ type: 'spark', uses: E.stats.support_empower_X_attacks_with_spark_on_power_charge_gain, X: A, label: A.label, name: S.name, el: 'lightning' }); }
+    // Charged Sparks, Polar Sparks: a power charge generated has your next spells trigger its Sparks (no expiry in the data)
+    const X = type === 'power' && S.dmg?.trig?.find(T => /^TriggeredEmpoweredSpark/.test(T.id));
+    if (X) { const A = asTrig(S, X); empower = empower.filter(e => e.type !== 'spark'); empower.push({ type: 'spark', uses: X.support.support_on_power_charge_gain_next_X_spells_trigger_charged_spark_on_use || 0, X: A, label: A.label, name: S.name, el: A.el }); }
   }
   // Combo now: lost after the delay without gaining any, the longest among your skills that count it (Tempest Bell's own
   // 8 s, a support's 4 or 6 s, longer with Flow), whichever skill built it
@@ -556,6 +557,7 @@ export function initScene(el, api) {
     fx.glow({ x: pp.x, y: 1.5, z: pp.z }, 1.8, CHC[type], .45);
     say(t('+1 {0} charge ({1})', t(CHARGE[type]), by), CHC[type]);
   }
+  const CORRUPT = 'inflict_%_of_damage_as_corrupted_blood_on_hit', corrupt = (d, n) => { d.cb = Math.min(d.max / 2, (d.cb || 0) + n); };   // up to half the enemy's maximum life
   // n: damage in life points, already past the enemy's armour and resistances. Energy shield first, then life.
   // noEs: bleeding and poison, which bypass energy shield (keywords.json)
   function damage(d, n, S, quiet, noEs) {
@@ -565,7 +567,17 @@ export function initScene(el, api) {
     stats.dealt += got; B.n += got; B.x++; lastHit = d; record('hit', src, d.mon.name, got, css(S?.el || 'physical'));
     d.flash = .18; if (!quiet) d.wob = Math.min(1, d.wob + .25 + 2 * Math.min(1, n / (d.max + d.maxEs)));
     const e = noEs ? 0 : Math.min(d.es, n); d.es -= e; d.life -= n - e;
+    // Corrupted Blood (keywords.json): the life lost to damage takes as much of it and is lost again; not to a hit that inflicts it
+    const cb = d.cb > 0 && n > e && !S?.dmg?.stats?.[CORRUPT] ? Math.min(d.cb, n - e, Math.max(0, d.life)) : 0; if (cb) { d.cb -= cb; d.life -= cb; stats.dealt += cb; B.n += cb; }
     if (d.life <= 0) { ash(d, -d.life, S); const TO = S?.src !== 'trample' && sheet().uEv?.overkill; if (TO) for (const e of inside(d.pos, 2)) if (e !== d) damage(e, takes(e, 'physical', -d.life * TO / 100), { ...S, src: 'trample' }); kill(d, S, quiet); }   // Trampletoe: its share of the overkill as physical within 2 m
+  }
+  // Whispers of the Damned: the chaos damage one of the enemies it linked takes, the others lose a share of as life, less for
+  // each of them down to its least. note: its stats do not say if the one hit counts among them; the others only here
+  function linkShare(d, n) {
+    const L = d.link; if (!(n > 0) || !(L?.until > time)) return;
+    const st = L.S.dmg.stats, O = dummies.filter(e => e !== d && !e.dead && e.link === L);
+    const x = n * st['dark_whispers_cry_share_%_damage'] / 100 * (1 + Math.max(st['dark_whispers_cry_damage_shared_per_affected_target_+%_final_min'] || 0, (st['dark_whispers_cry_damage_shared_per_affected_target_+%_final'] || 0) * O.length) / 100);
+    for (const e of O) damage(e, x, L.S, true, true);
   }
   // Herald of Ash: an attack (not a herald's) that overkills an enemy by its share of its maximum life explodes there,
   // its area Igniting the other enemies in it as though dealing its share of the overkill as unscalable fire damage (1.0's
@@ -617,9 +629,10 @@ export function initScene(el, api) {
       later(S.dmg.stats.base_skill_detonation_time / 1000, () => { const q = d.dead ? c : { x: d.pos.x, z: d.pos.z }; boom(q, R, { ...S, pv: true }, { soft: true }); if (pz) pvCloud(q, R, pz.dps, S); });
       return true; }
     if (S.P?.merges && !o.merged) {
-      const V0 = S.vol || S; let M = merging.get(V0); if (!M) { merging.set(V0, M = new Map()); later(0, () => { merging.delete(V0); for (const [e, q] of M) hit(e, S, { ...q.o, mult: (q.o.mult ?? 1) * q.n, merged: true }); }); }
+      const V0 = S.vol || S; let M = merging.get(V0); if (!M) { merging.set(V0, M = new Map()); later(0, () => { merging.delete(V0); for (const [e, q] of M) hit(e, S, { ...q.o, mult: (q.o.mult ?? 1) * q.n, n: q.n, merged: true }); }); }
       const q = M.get(d); if (q) q.n++; else M.set(d, { n: 1, o }); return true;
     }
+    if (S.dmg?.moreHits && !o.again && !S.src) for (let k = 0; k < S.dmg.moreHits; k++) hit(d, S, { ...o, again: true });   // with a weapon in each hand (calc.js moreHits). ponytail: all at once, the game's a moment apart
     const FF = S.dmg?.stats?.[FROSTFLAME];   // Frostflame Nova: its wave touches only the Ignited, and deals them no damage (afflict)
     if (FF != null && !(d.st.ignite > 0)) return false;
     if (S.dmg?.stats?.['time_rip_damage_share_%']) ripVisage(d, S);
@@ -690,7 +703,7 @@ export function initScene(el, api) {
     if (real && !S.src && (S.name === 'Detonate Living' && !d.dead && underCull(d, S) ? detonate(d, S) : cull(d, S))) return true;
     const M = d.mark;
     fx.emit(5, { p: chest(d), v: 2.5, up: 1, life: .3, size: .12, c: S.el, c2: 'white', drag: 2 });
-    let total = 0, top = S.el, best = 0, crit = false;
+    let total = 0, chaosHit = 0, top = S.el, best = 0, crit = false;
     // Witchhunter: enemies have Focus, a share of their maximum life, your hits drain it; No Mercy: up to its more
     // damage by the share of Focus they miss
     const FO = !S.src && sheet().focus; if (FO && d.focusMax == null) d.focusMax = d.focus = d.max * FO.life / 100;
@@ -698,7 +711,7 @@ export function initScene(el, api) {
       if (bot && !S.src) { const u = stats.on[S.name] ||= { n: 0, un: 0 }, q = d.stat.rarity === 'unique' ? 'u' : ''; u[q + 'n']++; for (const a of ['shock', 'ignite', 'chill']) if (has(d, a)) u[q + a] = (u[q + a] || 0) + 1; }   // the build creator's test: the hits on enemies in each state
       // a mark adds to the critical damage bonus; the buff of a consumed Freezing / Voltaic Mark adds damage as extra cold / lightning
       const W = when(D, d, S);
-      const pc = (D.critRoll ?? D.crit ?? 0) * W.crit * regulate('power', 'charge_mastery_crit_chance_+%_final_with_power_charges') + overHit; const ct = weakOf(d) + pc * (!S.src && time < me.volPower?.until ? 1 + (sheet().volCrit || 0) * me.volPower.n / 100 : 1) * (o.pierced && sheet().critPierce ? 1 + sheet().critPierce * o.pierced / 100 : 1)   // Drillneck: more crit chance per pierce
+      const pc = (D.critRoll ?? D.crit ?? 0) * W.crit * (1 + (regulate('power', 'charge_mastery_crit_chance_+%_with_power_charges') - 1) * (D.critW || 1)) + overHit; const ct = weakOf(d) + pc * (!S.src && time < me.volPower?.until ? 1 + (sheet().volCrit || 0) * me.volPower.n / 100 : 1) * (o.pierced && sheet().critPierce ? 1 + sheet().critPierce * o.pierced / 100 : 1)   // Drillneck: more crit chance per pierce
         * (o.went > 3.5 && D.arrowCrit ? 1 + D.arrowCrit * Math.min(1, (o.went - 3.5) / 3.5) * (D.critW || 1) / 100 : 1);   // Sniper: an arrow's increased crit chance, none within 3.5 metres up to all of it at 7 (as Far Shot's)
       // Critical Hit chance is Lucky against Parried enemies (jewels): rolled twice, either counts. Tangletongue's Bifurcated
       // Critical Hits (calc.js critRoll): its attacks roll twice, either a critical hit, both a Twice-Critical Hit whose
@@ -868,7 +881,7 @@ export function initScene(el, api) {
       const VD = !S.src && SK.skills[S.name]?.parts?.VaultingImpactDazedPlayer?.constant, BS = VD?.broken_stance_hit_limit;   // Vaulting Impact's Dazed stat set
       if (BS && d.dazed > time && !(d.riven?.until > time)) { d.riven = { until: time + VD.base_skill_effect_duration / 1000, hits: BS + (D.stats.broken_stance_hit_limit || 0), mag: (raw.physical || 0) * VD['exploit_debuff_attack_damage_to_convert_to_magnitude_%'] / 100 }; d.dazed = 0; fx.text(over(d), t('Broken Stance'), css('gold'), .3); }
       const EI = !S.src && has(d, 'immobilised') ? 1 + (shrineOn()?.['tactician_artillery_ballista_aura_damage_+%_final_vs_immobilised_enemies'] || 0) / 100 : 1;   // Siege Ballista's Embankment
-      for (const el in raw) { const got = dealt[el] = FF != null ? 0 : takes(d, el, raw[el], true, TIA ? 100 : D?.stats?.['enemy_phys_reduction_%_penalty_vs_hit'], W.pen[el], INV, ZR) * EI; total += got; if (got > best) { best = got; top = el; } }
+      for (const el in raw) { const got = dealt[el] = FF != null ? 0 : takes(d, el, raw[el], true, TIA ? 100 : D?.stats?.['enemy_phys_reduction_%_penalty_vs_hit'], W.pen[el], INV, ZR) * EI; total += got; if (el === 'chaos') chaosHit = got; if (got > best) { best = got; top = el; } }
       // Lightning Conduit consumes the shock it hit: the first consumed, its additional bolts fall among the enemies in its area
       if (LC && !S.src) clear(d, 'shock');
       const LX = LC && !S.src && !S.conduit && S.dmg.stats.lightning_conduit_x_additional_strikes_if_consumed_a_shock;
@@ -893,6 +906,7 @@ export function initScene(el, api) {
       if (BL) { const left = BL.dps * d.st.bleed, n = Math.min(left, (dealt.physical || 0) * RU / 100), c = { x: d.pos.x, z: d.pos.z }, X = partOf({ ...S, dmg: S.chain0 || D }, 'HaemorrhageExplodePlayer');
         if (n > 0) { d.st.bleed *= 1 - n / left; later(.1, () => damage(d, n, S)); }
         if (X) later(0, () => { bloodBurst(c, X.A); area(c, X.A, { ...X, mult: S.mult }); }); }
+      if (D.stats?.[CORRUPT]) corrupt(d, total * D.stats[CORRUPT] / 100);   // Exsanguinate
       if (!/minion|totem/.test(S.src || '')) { leech(D, dealt, total, d); const BH = sheet().bloodHit; if (BH && dealt.physical) d.blood = (d.blood || 0) + dealt.physical * BH / 100; }   // Atziri's Acuity: its share of your hits' physical damage as Blood Loss
     } else total = (d.max + d.maxEs) / 8 * m * g * shocked(d);
     // a mark that grants a charge (Sniper's Mark) is consumed by your critical hit
@@ -937,7 +951,7 @@ export function initScene(el, api) {
     }
     const full = d.life >= d.max; d.by = S;
     if (full && own && D?.sum?.decimating_strike) { damage(d, d.max * rnd(.05, .3), S, true, true); fx.text(over(d), t('Decimating Strike'), css('physical'), .36); }   // Decimating Strike (KeywordPopups): a hit on a full life enemy removes 5-30% of its life before its damage
-    damage(d, total, S);
+    damage(d, total, S); linkShare(d, chaosHit);
     if (FO && d.focusMax > 0) { d.focus = Math.max(0, d.focus - total * FO.drain / 100); d.focusAt = time; }
     if (crit && own && S.name !== 'Midnight Zenith') zenith(d);
     if (crit && own && S.name !== 'Hollow Resonance') resonate();   // Hollow Resonance: your critical hits with other skills ring its bell
@@ -983,7 +997,7 @@ export function initScene(el, api) {
     if (!S.src) { thornHit(S, d); const H = real ? Object.keys(raw) : S.els; if (D?.attack ?? P.attack) glory(d, 'attack_hit'); if (H.some(e => ELEM.includes(e))) glory(d, 'elemental_hit'); if (H.includes('chaos')) glory(d, 'chaos_hit'); }
     if (d.dead) return true;
     const wasHeavy = d.st.stun > 0;
-    if (real) afflict(d, D === S.dmg ? S : { ...S, dmg: D }, raw, { crit, stunX, full }); else for (const a of S.ail) if (!A?.never?.[a]) inflict(d, a, S);
+    if (real) afflict(d, D === S.dmg ? S : { ...S, dmg: D }, raw, { crit, stunX, full, n: o.n }); else for (const a of S.ail) if (!A?.never?.[a]) inflict(d, a, S);
     if (real && S.dmg?.part?.burst_radius) pbaBurst(d, S, raw, crit);
     if (real && !S.src && !wasHeavy && d.st.stun > 0 && sheet().cullHeavy && cull(d, S, true)) return true;   // the tree's: a hit that Heavy Stuns has Culling Strike
     const OX = crit && !S.src && D?.sum?.daze_self_on_critical_hit_for_X_ms; if (OX) { if (!(time < me.dazed)) say(t('Daze'), 'gold'); me.dazed = time + OX / 1000; }   // Overextend: a critical hit Dazes you
@@ -1094,7 +1108,8 @@ export function initScene(el, api) {
   function deathBlast(d, frozen, S) {
     // the triggered skill as calc has it (a base of 100, through the build's modifiers), scaled to that share of life
     const p = { x: d.pos.x, z: d.pos.z }, blast = (q, key, from, once) => {
-      const T = from.dmg.trig.find(t => t.stats?.[key]), x = d.max * T.stats[key] / 1e4, X = asTrig(from, T, scale(T.hits, x));
+      const T = from.dmg.trig?.find(t => t.stats?.[key]); if (!T) return;   // a fragment's own kill: no more of them
+      const x = d.max * T.stats[key] / 1e4, X = asTrig(from, T, scale(T.hits, x));
       boom(q, X.A, { ...X, once });
     };
     for (const T of d.ignBy?.dmg?.onKill || []) if (T['corpse_explosion_monster_life_%'] && d.st.ignite > 0 && Math.random() * 100 < (T['chance_to_trigger_fiery_death_on_ignited_enemy_death_%'] ?? 100))
@@ -1102,11 +1117,11 @@ export function initScene(el, api) {
     for (const T of S?.dmg?.onKill || []) {
       if (T['support_bone_shrapnel_physical_damage_equal_to_%_monster_life'] && d.st.pin > 0)
         later(.05, () => blast(p, 'support_bone_shrapnel_physical_damage_equal_to_%_monster_life', S));
-      const cold = T['support_frozen_spite_%_enemy_maximum_life_dealt_as_cold_damage'];
+      const cold = T['ice_fragments_%_enemy_maximum_life_dealt_as_secondary_cold_damage'];
       const once = new Set();
       if (cold && frozen) for (let k = 0; k < (T.base_number_of_projectiles || 1); k++) {
         const a = Math.random() * Math.PI * 2, r = rnd(T.skill_fragment_min_firing_distance || 0, T.skill_fragment_max_firing_distance || 0) / 10, q = { x: p.x + Math.sin(a) * r, z: p.z + Math.cos(a) * r };
-        frag(q, (T.active_skill_base_area_of_effect_radius || 10) / 10, (T.base_skill_detonation_time || 0) / 1000, at => blast(at, 'support_frozen_spite_%_enemy_maximum_life_dealt_as_cold_damage', S, once));
+        frag(q, (T.active_skill_base_area_of_effect_radius || 10) / 10, (T.base_skill_detonation_time || 0) / 1000, at => blast(at, 'ice_fragments_%_enemy_maximum_life_dealt_as_secondary_cold_damage', S, once));
       }
     }
   }
@@ -1122,13 +1137,12 @@ export function initScene(el, api) {
   // current mana as fire damage around the enemy; Elemental Discharge: a hit consumes the enemy's ignite, freeze and
   // shock for damage of those elements only. Their base damage scaled from calc.js's (100 for a share, Int for Discharge).
   // Decaying Hex: each enemy a curse curses gets Profane Decay (chaos over time); Corrupting Cry: each enemy a warcry
-  // reaches gets that many Corrupted Blood debuffs (up to 10, keywords.json); Battershout: a warcry consumes the Fully
+  // reaches gets its amount of Corrupted Blood, less on a unique; Battershout: a warcry consumes the Fully
   // Broken Armour of each enemy it reaches for a burst of that share of the broken armour; Haemocrystals: a hit
   // consumes bleeding for crystals around the enemy (up to the most allowed) that burst after their duration, each that
   // share of the bleeding's remaining damage; Charged Mark: a mark that activates leaves Shocked Ground where it was.
   // Fan the Flames: a hit on an ignited enemy bursts on it and in a cone behind it (note: the cone's angle is not in the
   // data, the scene's own); II spreads that enemy's ignite to the others in it (note: as it burns on the first one).
-  // note: Corrupted Blood's debuffs share one duration, refreshed (the game times each one)
   const trigReady = {}, fields = { static: [], rift: [] }, crystals = [];
   // a triggered skill's cooldown and stored uses: false while none is left
   // one cooldown use back for each skill of the build ok(B) picks: the soonest of its uses still to come
@@ -1136,12 +1150,12 @@ export function initScene(el, api) {
   const spend = T => { if (!T.cooldown) return true; const r = trigReady[T.id] = (trigReady[T.id] || []).filter(at => at > time); return r.length < (T.uses || 1) && r.push(time + T.cooldown / 1000) > 0; };
   const KINDS = [['base_number_of_living_lightning_allowed', null], ['shocking_rift_number_of_pulses', 'rift'], ['grounding_shocks_pulse_delay_ms', 'static'],
     ['chance_to_trigger_volcanic_eruption', 'erupt'], ['number_of_chains', 'current'], ['triggered_by_support_electrocute_lineage_%', 'fulminate'],
-    ['support_mana_flare_%_of_current_mana_consumed', 'flare'], ['spell_minimum_base_cold_damage_as_%_of_intelligence', 'discharge'],
-    ['base_chaos_damage_to_deal_per_minute', 'decay'], ['add_buff_to_target_skill_number_of_corrupted_blood_debuffs_to_inflict', 'cry'],
+    ['support_mana_flare_%_of_current_mana_consumed', 'flare'],
+    ['base_chaos_damage_to_deal_per_minute', 'decay'],
     ['support_battershout_physical_damage_equal_to_%_of_broken_armour', 'batter'], ['support_haemocrystals_physical_damage_equal_to_%_of_remaining_bleed_damage', 'crystal'],
-    ['chance_to_trigger_shocked_ground_on_mark_activated_%', 'charged'], ['triggered_by_support_fan_the_flames_%', 'fan']];
+    ['chance_to_trigger_shocked_ground_on_mark_activated_%', 'charged']], KIND_ID = { ElementalDischarge: 'discharge', CorruptingCry: 'cry', FanTheFlames: 'fan', ArmourExplosion: 'burst', ArmourImplosion: 'implode', BoneSpire: 'spire', DecayingHex: 'rot' };   // and by the triggered skill's id
   const ON = { rift: 'shock', static: 'shock', current: 'shock', erupt: 'ignitedHit', fulminate: 'electrocuteKill', flare: 'crit', discharge: 'hit',
-    decay: 'curse', cry: 'warcry', batter: 'warcry', crystal: 'hit', charged: 'mark', fan: 'ignitedHit', impaling: 'hit', buried: 'hit' };
+    decay: 'curse', cry: 'warcry', batter: 'warcry', crystal: 'hit', charged: 'mark', fan: 'ignitedHit', impaling: 'hit', buried: 'hit', burst: 'break', implode: 'hit', spire: 'hit', rot: 'curse' };
   const DISCHARGE = { ignite: 'fire', freeze: 'cold', shock: 'lightning' };
   // Smash to Smithereens' look (its art, smash_to_smithereens: shockwave_slam_02/sunder_4.ao, Sunder's wave). Around the
   // enemy (midline4.pet) a ring of dark rock bursting up for 0.7 s (crystal_waveA), a pulse of dust for 1 s
@@ -1180,10 +1194,10 @@ export function initScene(el, api) {
     if (AW) weaken(d, AW, WEAK.time, 1 + (S.dmg.stats['critical_weakness_effect_+%'] || 0) / 100);
     if (on === 'mark' && S?.called && Math.random() * 100 < (SK.skills['Called Shots'].meta_support?.['your_marks_spread_to_a_nearby_enemies_on_consume_%_chance'] || 0)) later(.1, () => { const e = unmarked(d.pos, CALLED.spread)[0]; if (e) markOn(e, S); });
     for (const T of S?.dmg?.trig || []) {
-      const ts = T.stats || {}, U = T.support, kind = KINDS.find(([k]) => ts[k])?.[1] || (U?.['support_%_chance_to_trigger_forward_sword_on_attack_hit'] ? 'impaling' : U?.['support_trigger_buried_blade_on_hit_%'] ? 'buried' : null);
-      if (!kind || T.reason && kind !== 'charged' || ON[kind] !== on) continue;   // Charged Mark only leaves ground
+      const ts = T.stats || {}, U = T.support, kind = KINDS.find(([k]) => ts[k])?.[1] || KIND_ID[T.id.match(/^Triggered([A-Za-z]+?)(?:Spell|Attack)?(?:Two|Three)?Player/)?.[1]] || (U?.['support_%_chance_to_trigger_forward_sword_on_attack_hit'] ? 'impaling' : U?.['support_trigger_buried_blade_on_hit_%'] ? 'buried' : null);
+      if (!kind || T.reason && !['charged', 'cry', 'rot'].includes(kind) || ON[kind] !== on) continue;   // Charged Mark only leaves ground, Corrupting Cry only Corrupted Blood, Decaying Hex only Decay
       const gone = kind === 'discharge' && Object.keys(DISCHARGE).filter(a => has(d, a));
-      if (gone && !gone.length || kind === 'batter' && !has(d, 'armour') || kind === 'crystal' && !has(d, 'bleed')) continue;
+      if (gone && !gone.length || (kind === 'batter' || kind === 'implode') && !has(d, 'armour') || kind === 'spire' && !(d.st.pin > 0) || kind === 'crystal' && !has(d, 'bleed')) continue;
       const near4 = kind === 'rift' && dummies.filter(e => !e.dead && !e.inRift && has(e, 'shock') && inSight(d.pos, e.pos) && dist(e.pos, d.pos) <= U.try_consuming_shock_or_electrocute_to_trigger_shocking_rift_in_radius_on_hit / 10);
       if (near4 && near4.length < U.consume_shock_or_electrocute_of_X_enemies_to_trigger_shocking_rift) continue;
       // Impaling Blade, Blade Eruption: their chance on hit; Blade Eruption no more than once every its interval
@@ -1196,22 +1210,22 @@ export function initScene(el, api) {
       if (kind === 'fulminate') f = d.max * (ts.skill_specific_stat_description_mode || 0) / 1e4;
       if (kind === 'flare') { const used = me.mana * ts['support_mana_flare_%_of_current_mana_consumed'] / 100; me.mana -= used; f = used / 100; }
       if (kind === 'batter') { clear(d, 'armour'); f = d.stat.armour * ts['support_battershout_physical_damage_equal_to_%_of_broken_armour'] / 1e4; }
+      if (kind === 'spire') clear(d, 'pin');   // Darktongue's Reproach: Consumes the Pin
       if (kind === 'crystal') { f = (d.burn.bleed?.dps || 0) * d.st.bleed * ts['support_haemocrystals_physical_damage_equal_to_%_of_remaining_bleed_damage'] / 1e4; clear(d, 'bleed'); }
       if (gone) { for (const a of gone) clear(d, a); hits = Object.fromEntries(gone.map(a => DISCHARGE[a]).filter(e => T.hits[e]).map(e => [e, T.hits[e]])); }
       const X = asTrig(S, T, scale(hits, f));
-      const c = { x: d.pos.x, z: d.pos.z }, R = X.G.radius || (ts.active_skill_base_area_of_effect_radius || 0) / 10, dur = sh(X).duration || ts.base_skill_effect_duration / 1000;   // with the build's area
+      const c = { x: d.pos.x, z: d.pos.z }, R = X.G.radius || (ts.active_skill_base_area_of_effect_radius || 0) / 10, dur = sh(X).duration || (ts.base_skill_effect_duration ?? ts.base_skill_detonation_time) / 1000;   // with the build's area
       say(X.label, X.el);
       if (kind === 'fulminate') later((ts.explosion_delay_ms || 0) / 1000, () => boom(c, R, X));
-      else if (kind === 'flare' || kind === 'discharge' || kind === 'batter') boom(c, R, X);
-      else if (kind === 'decay' || kind === 'cry') {
-        const o = d.dots.find(o => o.name === T.id), n = kind === 'cry' ? Math.min(10, (o?.stacks || 0) + ts.add_buff_to_target_skill_number_of_corrupted_blood_debuffs_to_inflict) : 1;
-        dot(d, { ...X, mult: n, P: { ...X.P, dur } }).stacks = n;
-      } else if (kind === 'charged') ground('shocked', c, R, dur, X);
+      else if (['flare', 'discharge', 'batter', 'burst', 'implode', 'spire'].includes(kind)) boom(c, R, X);
+      else if (kind === 'rot') d.dots.push({ s: dur, name: T.id, label: X.label, S: X, el: 'chaos', dps: 0 });   // Decaying Hex: its Decay a second (decayRate), no damage
+      else if (kind === 'decay') dot(d, { ...X, mult: 1, P: { ...X.P, dur } }).stacks = 1;
+      else if (kind === 'cry') corrupt(d, ts.skill_corrupted_blood_amount_to_apply * (d.stat.rarity === 'unique' ? 1 + (ts['support_corrupting_cry_corrupted_blood_inflicted_on_uniques_+%_final'] || 0) / 100 : 1)); else if (kind === 'charged') ground('shocked', c, R, dur, X);
       else if (kind === 'buried') bbBlade(X, c);   // Blade Eruption: a Buried Blade where it hit
       else if (kind === 'impaling') { impalingLook(c, R); boom(c, R, X); }   // Impaling Blade: a gigantic sword erupts under the target
-      else if (kind === 'crystal') for (let k = 0; k < (U.consume_bleed_to_create_X_haemocrystals || 1) + (d.burn.bleed?.agg ? U.haemocrystals_X_additional_crystals_on_consuming_aggravated_bleed || 0 : 0); k++) {   // Haemocrystals: more for an aggravated one
-        if (crystals.length >= (U.support_haemocrystals_maximum_allowed_crystals || Infinity)) break;
-        const a = Math.random() * Math.PI * 2, r = Math.random() * ts.support_haemocrystals_crystal_creation_radius / 10, q = { x: c.x + Math.sin(a) * r, z: c.z + Math.cos(a) * r };
+      else if (kind === 'crystal') for (let k = 0; k < (ts.base_number_of_projectiles || 1) + (d.burn.bleed?.agg ? U.haemocrystals_X_additional_crystals_on_consuming_aggravated_bleed || 0 : 0); k++) {   // Haemocrystals: more for an aggravated one
+        if (crystals.length >= (ts.active_skill_global_maximum_fragments_limit || Infinity)) break;
+        const a = Math.random() * Math.PI * 2, r = rnd(ts.skill_fragment_min_firing_distance, ts.skill_fragment_max_firing_distance) / 10, q = { x: c.x + Math.sin(a) * r, z: c.z + Math.cos(a) * r };
         crystals.push(q); fx.ring(q, .1, .35, 'blood', .3);
         later(dur, () => { crystals.splice(crystals.indexOf(q), 1); boom(q, R, X); });
       }
@@ -1245,7 +1259,6 @@ export function initScene(el, api) {
   }
   const AGGRAVATED = 2;   // "100% extra damage" (keywords.json Aggravate)
   const DRAINED = ['ignite', 'chill', 'freeze', 'shock', 'electrocute', 'poison', 'bleed'];   // the ailments Drain Ailments can Consume
-  const DERANGE = 'support_shield_sacrifice_damage_over_time_+%_final_per_100_intelligence';
   const FROSTFLAME = 'active_skill_hit_damage_freeze_multiplier_+permyriad_final_per_1%_of_target_ailment_threshold_being_dealt_by_ignite_per_second';
   // the increased Slow Magnitude of the debuffs a skill inflicts (Hinder, Maim, its slowing zones): the tree's and its supports' (Slow Potency)
   // note: not chill, an ailment
@@ -1314,7 +1327,9 @@ export function initScene(el, api) {
     if (a === 'shock') trigger(S, 'shock', d);   // a shock over a shock is shocking the enemy too
     if (a === 'shock' && !o?.spread && !/minion/.test(S.src || '') && Math.random() * 100 < (sheet().shockSpread || 0)) for (const e of inside(d.pos, 1.5)) if (e !== d) inflict(e, 'shock', S, k, raw, { ...o, spread: true });   // the tree's shock on those within 1.5 m
     if (!fresh) return;
-    if (!S.src && EL_AIL.includes(a) && !(time < me.unbound?.until)) { const i = byName('Unbound Avatar'), UA = i >= 0 && base(i)?.dmg?.stats; if (UA) me.fury = Math.min(UA.ailment_bearer_required_stacks_to_use, (me.fury || 0) + 1); }   // Unbound Fury
+    { const E = a === 'freeze' && S.dmg?.ail?.expo; if (E?.onFreeze) expo(d, ELEM, EXPO.res * E.effect, E.onFreeze / 1000); }   // Cold Exposure
+    if (!S.src && IMMOB.includes(a)) remnantOn('stun', d);
+    if (!S.src && EL_AIL.includes(a) && !(time < me.unbound?.until)) { const i = byName('Unbound Avatar'), UA = i >= 0 && base(i)?.dmg?.stats; if (UA) me.fury = Math.min(UA.ailment_bearer_required_stacks_to_use, (me.fury || 0) + (a === 'freeze' || a === 'electrocute' ? 6 : 1)); }   // Unbound Fury (keywords.json: 6 for Freezing or Electrocuting)
     // Acolyte of Chayula's Inner Turmoil: Volatility on inflicting an elemental ailment (once every its interval, up to its most)
     const VG = !S.src && EL_AIL.includes(a) && sheet().volatility;
     if (VG && time - (me.volAt ?? -99) >= VOLATILITY.every) gainVol(VG);
@@ -1349,7 +1364,7 @@ export function initScene(el, api) {
     if (a === 'pin' && !S?.src) me.pinAt = time;   // "if you've Pinned an enemy Recently"
     if (a === 'freeze' && !S?.src && sheet().durFrozen) (me.froze ||= []).push(time);   // Blessing of the Moon: the enemies you have Frozen in the last 8 seconds
     if (a === 'freeze') { fx.text(over(d), t(STATE[a]), css('ice'), .36); fx.emit(22, { p, r: .3, v: 1.6, up: 1, life: .6, size: .16, c: 'ice', c2: 'white', g: 5 }); fx.ring(d.pos, .2, 1.1, 'ice', .35); }
-    else if (a === 'stun') { fx.text(over(d), t(STATE[a]), '#f2ead8', .36); fx.ring(d.pos, .2, 1.2, 'white', .3); d.wind = null; if (!S.src) remnantOn('stun', d); }
+    else if (a === 'stun') { fx.text(over(d), t(STATE[a]), '#f2ead8', .36); fx.ring(d.pos, .2, 1.2, 'white', .3); d.wind = null; }
     else if (a === 'armour') { fx.text(over(d), t(STATE[a]), css('dust'), .34); fx.emit(16, { p, v: 3, up: 2, life: .6, size: .1, c: 0xb0a898, g: 12, k: 1.2 }); }
     else if (a === 'electrocute' || a === 'pin' || a === 'maim') { fx.text(over(d), t(STATE[a]), css(PIP[a]), .36); fx.ring(d.pos, .2, 1.1, PIP[a], .3); if (a === 'electrocute') d.wind = d.erod = null; }
     else if (a === 'shock') fx.emit(8, { p, r: .3, v: 2.4, life: .2, size: .14, c: 'lightning', c2: 'white', k: 3 });
@@ -1439,14 +1454,14 @@ export function initScene(el, api) {
   // ponytail: a hit with no ailment table of its own inflicts none; seen once from a minion's hit (27/11), its source not found
   function afflict(d, S, raw, o = {}) { if (!S.dmg?.ail) return; critHit = o.crit ? S : null; try { afflict0(d, S, raw, o); } finally { critHit = null; } }
   function afflict0(d, S, raw, o = {}) {
-    const A = S.dmg.ail, N = A.never, AL = A.always, E = A.expo, thr = Math.max(1, d.stat.ail * awe(d, 'ailment')), x = e => raw[e] || 0, UB = !S.src && time < me.unbound?.until && me.unbound, roll = c => Math.random() * 100 < c, eroll = c => roll(c * (UB ? UB.chance : 1));
+    const A = S.dmg.ail, N = A.never, AL = A.always, E = A.expo, thr = Math.max(1, d.stat.ail * awe(d, 'ailment')), x = e => raw[e] || 0, UB = !S.src && time < me.unbound?.until && me.unbound, roll = c => Math.random() * 100 < c, eroll = roll;
     const ex = (els, ms) => ms && expo(d, els, EXPO.res * E.effect, ms / 1000);
     if (roll((S.dmg.stats?.['base_chance_to_daze_%'] || 0) + (S.dmg.sum?.['base_chance_to_daze_%'] || 0) + (S.P.projectile && dist(d.pos, pp) > 6 ? S.dmg.sum?.['projectile_daze_chance_%_vs_enemies_further_than_6m'] || 0 : 0))) daze(d, DAZE.time, S);   // Wind Blast, Siphoning Strike; the tree's projectiles from further than 6 m
     // the damage of the hit that counts for an ailment: its own type's, every type's with "all damage can <ailment>" (the
-    // build's; Pinnacle of Power's buff: every Elemental Ailment, BuffDefinitions elemental_power; all damage to bleeding /
+    // build's; Pinnacle of Power's buff, Unbound: every Elemental Ailment, BuffDefinitions elemental_power; all damage to bleeding /
     // poisoned enemies contributing to chill), and the types the build's "<type> damage can <ailment>" add (EXTRA)
     const SU = S.dmg.sum || {}, PN = !S.src && time < me.pinn?.until, allD = Object.values(raw).reduce((t, v) => t + v, 0);
-    const can = a => PN && a !== 'electrocute' || SU[`all_damage_can_${a}`] || S.P.attack && SU[`local_all_damage_can_${a}`] || a === 'ignite' && SU.you_and_allies_in_presence_all_damage_can_ignite
+    const can = a => (PN || UB) && a !== 'electrocute' || SU[`all_damage_can_${a}`] || S.P.attack && SU[`local_all_damage_can_${a}`] || a === 'ignite' && SU.you_and_allies_in_presence_all_damage_can_ignite
       || a === 'electrocute' && S.P.attack && SU.all_attack_damage_can_electrocute
       || a === 'chill' && (SU.all_damage_to_bleeding_enemies_contributes_to_chill && has(d, 'bleed') || SU.all_damage_to_poisoned_enemies_contributes_to_chill && has(d, 'poison'));
     const adds = a => [...Object.entries(EXTRA).flatMap(([k, [as, es]]) => SU[k] && as.includes(a) ? es : []), ...a === 'ignite' && S.dmg.blackflame ? ['chaos'] : [], ...!S.src && a === unravel(SU) ? ['chaos'] : []], TD = SU.unique_fire_damage_shocks && { ignite: 'cold', shock: 'fire', freeze: 'lightning', chill: '-' }, xa = (a, e) => can(a) ? allD : [...new Set([TD?.[a] ?? e, ...adds(a)])].reduce((t, k) => t + x(k), 0);
@@ -1467,11 +1482,11 @@ export function initScene(el, api) {
     if (o.burst) return poison(true, o.burst);
     const AR = (['rare', 'unique'].includes(d.stat.rarity) ? A.ailRare || 1 : 1) * (!S.src && meIs.ShapeshiftedRecently() ? A.ailShift || 1 : 1) * (d.st.expo > 0 ? A.ailExpo || 1 : 1), AC = (A.ailChance || 1) * AR;   // the tree's increased chance to inflict ailments (bleeding, poison; ignite and shock have it in theirs)
     if (xa('ignite', 'fire') && (S.els.includes('fire') || can('ignite') || adds('ignite').length) && !N.ignite && !(d.noIgn > time)) {   // flammability: each hit adds some for a while, the total is the chance to ignite
-      // Incendiary Shot: its ignite lasts longer for each of its pellets that hit this enemy
-      const PH = S.dmg.stats['ignite_duration_+%_per_shotgun_pellet_hit'], pellets = PH ? 1 + PH * (S.pellets ??= new Map()).set(d, (S.pellets.get(d) || 0) + 1).get(d) / 100 : 1;
+      // Incendiary Shot: its ignite lasts longer for each of its fragments in the hit (Merging)
+      const PH = S.dmg.stats['incendiary_shot_ignite_duration_+%_final_per_shotgun_pellet_hit'], pellets = PH ? 1 + PH * (o.n || 1) / 100 : 1;
       d.flam.push({ v: xa('ignite', 'fire') / thr * GC.IgniteChanceMultiplier * A.igniteChance * EAx * AR * (d.oil > time ? OIL_FLAM : 1), s: GC.BaseFlammabilityDuration });   // Covered in Oil: its more flammability
       // Frostfire: on a Frozen enemy its more ignite effect (more still on a unique), Consuming the Freeze
-      const FF = d.st.freeze > 0 && SU['ignite_effect_+%_final_against_frozen_enemies'] ? (1 + SU['ignite_effect_+%_final_against_frozen_enemies'] / 100) * (d.stat.rarity === 'unique' ? 1 + (SU['support_frostfire_ignite_effect_+%_final_vs_frozen_unique_enemies'] || 0) / 100 : 1) : 1;
+      const FF = d.st.freeze > 0 && SU['support_frostfire_ignite_effect_+%_final_per_freeze_consumption'] ? (1 + (SU['ignite_effect_+%_final_against_frozen_enemies'] || 0) / 100) * (1 + SU['support_frostfire_ignite_effect_+%_final_per_freeze_consumption'] / 100) : 1;
       if (AL.ignite || eroll(d.flam.reduce((t, f) => t + f.v, 0))) { if (FF > 1) clear(d, 'freeze'); inflict(d, 'ignite', S, 1, { ...raw, fire: xa('ignite', 'fire') }, { dur: DUR.ignite * A.igniteTime * pellets * VS('ignite', 'dur'), eff: FF * A.igniteEffect * VS('ignite', 'eff') * (S.heated ? 1 + (S.dmg.stats['ignite_effect_+%_final_if_heat_is_consumed'] || 0) / 100 : 1) }); ex(['fire'], E.onIgnite); if (SU.inflict_cold_exposure_on_ignite) expo(d, ['cold'], EXPO.res * E.effect); }   // Blessed Bonds: cold exposure on ignite   // Incendiary Shot's Heat
     }
     const W = d.wet?.until > time ? d.wet : null;   // Thunderstorm's drench
@@ -1486,12 +1501,11 @@ export function initScene(el, api) {
     if (xa('chill', 'cold') || xa('freeze', 'cold')) {
       const mag = Math.min(SU.elementalist_chill_maximum_magnitude_override || GC.ChillMaxEffect, GC.ChillEffectMultiplier * xa('chill', 'cold') * A.chillDamage / thr * A.chillEffect * VS('chill', 'eff'));
       if (mag >= CHILL_MIN && !N.chill) inflict(d, 'chill', S, 1, raw, { dur: DUR.chill * A.chillTime * VS('chill', 'dur'), mag });   // the most: Heavy Snows' override, else the game's
-      if (!N.freeze) AL.freeze || !S.src && S.P.attack && d.life >= d.max && sheet().freezeFull ? inflict(d, 'freeze', S, 1, null, { dur: DUR.freeze * A.freezeTime }) : build(d, 'freeze', xa('freeze', 'cold') * GC.FreezeDamageScale * A.freeze * IC * rimeOn(d) * FFm * EAx * (UB ? UB.build : 1) * (1 + (d.mark?.D?.freeze || 0) / 100) * (1 + (W?.freeze || 0) / 100) * (S.freezeEmp || 1), S, A);
-      if (o.crit) ex(['cold'], E.onColdCrit);
+      if (!N.freeze) AL.freeze || !S.src && S.P.attack && d.life >= d.max && sheet().freezeFull ? inflict(d, 'freeze', S, 1, null, { dur: DUR.freeze * A.freezeTime }) : build(d, 'freeze', xa('freeze', 'cold') * GC.FreezeDamageScale * A.freeze * IC * rimeOn(d) * FFm * EAx * (1 + (d.mark?.D?.freeze || 0) / 100) * (1 + (W?.freeze || 0) / 100) * (S.freezeEmp || 1), S, A);
     }
     if (o.crit && SU.inflict_lightning_exposure_on_crit) expo(d, ['lightning'], EXPO.res * E.effect);   // Blessed Bonds: lightning exposure on a critical hit
     const EZ = A.electrocute || ((d.enerv > time || d.erod?.until > time) && x('lightning') ? A.electrocuteIf : 0);   // Enervating Nova's, Voltaic Grenade's, an Electrocuting Rod's
-    if (EZ && !N.electrocute) build(d, 'electrocute', (A.electrocute ? xa('electrocute', 'lightning') : x('lightning')) * GC.ElectrocuteDamageScale * EZ * (A.immob || 1) * IC * (UB ? UB.build : 1) * (1 + (d.mark?.D?.electrocute || 0) / 100) * (d.st.shock > 0 ? A.elShock || 1 : 1), S, A);
+    if (EZ && !N.electrocute) build(d, 'electrocute', (A.electrocute ? xa('electrocute', 'lightning') : x('lightning')) * GC.ElectrocuteDamageScale * EZ * (A.immob || 1) * IC * (1 + (d.mark?.D?.electrocute || 0) / 100) * (d.st.shock > 0 ? A.elShock || 1 : 1), S, A);
     const wasPinned = d.st.pin > 0;
     // Lockdown: its most more Pin buildup on enemies within 2 m of you (its text). note: how it falls off past 2 m is not
     // in the data (nor in PoB2): none there
@@ -1509,7 +1523,7 @@ export function initScene(el, api) {
     const LS = Math.min(100, all * A.stunMelee * A.stun * STX * (o.stunX || 1) / Math.max(1, d.max) * 100);
     if (!N.stun && !SU.cannot_cause_stun_but_allow_stun_buildup && !(d.st.stun > 0) && LS >= GAME.light_stun_min && roll(LS)) {
       d.lstun = time + GAME.light_stun_ms / 1000; fx.ring(d.pos, .2, .8, 'white', .2, { a: .5 });
-      if (!S.src) { vanguard(S, false); remnantOn('stun', d); }
+      if (!S.src) vanguard(S, false);
     }
     // Incision: each stack on the enemy adds to the chance to bleed it; bleeding it removes them, and the support's bleeding
     // is more effective per Incision removed recently
@@ -1523,7 +1537,7 @@ export function initScene(el, api) {
     // Aggravate (keywords.json): the attack's chance on hit (Rake, Bleeding Concoction), Herald of Blood's explosion's
     // chance, Rusted Spikes' chance when the hit Pins aggravate the bleeding the enemy has, treated as moving for the rest
     // of it: its damage doubled (AGGRAVATED), as a moving enemy's is (tickDummy)
-    const st0 = S.dmg?.stats || {}, AG = (S.P.attack ? (st0['base_aggravate_bleeding_on_attack_hit_chance_%'] || 0) + (S.dmg?.sum?.['base_aggravate_bleeding_on_attack_hit_chance_%'] || 0) + (S.dmg?.wHit?.aggr || 0) : 0) + (S.aggX || 0)
+    const st0 = S.dmg?.stats || {}, AG = (S.P.attack ? (st0['base_aggravate_bleeding_on_attack_hit_chance_%'] || 0) + (S.dmg?.sum?.['base_aggravate_bleeding_on_attack_hit_chance_%'] || 0) + (S.dmg?.wHit?.aggr || 0) : 0)
       + (S.P.attack && sheet().aggOld && time - (d.bleedAt ?? time) > sheet().aggOld ? 100 : 0)   /* the tree's: bleeding older than its seconds (since it began) */
       + (!wasPinned && d.st.pin > 0 ? S.dmg?.sum?.['aggravate_bleeding_on_pin_chance_%'] || 0 : 0) + (d.curse && S.dmg?.sum?.aggravate_bleeding_when_inflicted_vs_cursed_enemy ? 100 : 0) + (d.st.pin > 0 && SU.aggravate_bleeding_when_inflicted_vs_pinned_enemy ? 100 : 0) + (A.bleedAgg ? 100 : 0) + (S.P.attack && o.crit ? S.dmg?.sum?.['aggravate_bleeding_on_attack_crit_chance_%'] || 0 : 0) + (S.empd ? S.dmg?.sum?.['aggravate_bleeding_on_exerted_attack_hit_chance_%'] || 0 : 0) + (d.jag > time ? S.dmg?.sum?.['aggravate_bleeding_when_inflicted_vs_enemies_on_jagged_ground_chance_%'] || 0 : 0);   // Blood Mage's Blood Barbs: on Cursed enemies; the tree's on attack critical hits
     if (AG && d.st.bleed > 0 && d.burn.bleed && !d.burn.bleed.agg && roll(AG)) { d.burn.bleed.agg = true; fx.text(over(d), t('Aggravated Bleeding'), css('blood'), .32);
@@ -1532,16 +1546,16 @@ export function initScene(el, api) {
     if (roll(A.maim + (d.st.poison > 0 ? A.maimPoisoned : 0) + (d.st.bleed > 0 ? A.maimBleeding : 0)) || o.crit && A.maimCrit) inflict(d, 'maim', S, 1, null, { dur: MAIM.time, mag: MAIM.move + (A.maimMore || 0) });
     if (A.maimAfterPin && d.st.pin > 0) d.unpin = { s: A.maimAfterPin, S };   // maimed for a while once this Pin ends
     if (E.hit) expo(d, ELEM, E.hit * E.effect, (E.hitMs || DUR.expo * 1000) / 1000);
-    const brk = N.armour ? 0 : (A.breakFlat + (S.breakAdd || 0) + x('physical') * (A.breakPct + (S.breakPct || 0) + (time < d.parried?.until ? S.dmg.sum?.['armour_break_physical_damage_%_dealt_as_armour_break_vs_parried_enemies'] || 0 : 0) + (d.st.freeze > 0 ? d.frozeBy?.dmg?.sum?.['freeze_applies_%_physical_damage_taken_as_armour_break'] || 0 : 0)) / 100 + x('chaos') * (S.dmg.sum?.['chaos_damage_%_dealt_as_armour_break'] || 0) / 100 + x('fire') * (S.dmg.stats?.['armour_break_fire_damage_%_dealt_as_armour_break'] || 0) / 100
+    const brk = N.armour ? 0 : (A.breakFlat + (S.breakAdd || 0) + (S.final ? S.chain0?.sum?.final_strike_apply_X_armour_break_on_hit || 0 : 0) + x('physical') * (A.breakPct + (S.breakPct || 0) + (time < d.parried?.until ? S.dmg.sum?.['armour_break_physical_damage_%_dealt_as_armour_break_vs_parried_enemies'] || 0 : 0) + (d.st.freeze > 0 ? d.frozeBy?.dmg?.sum?.['freeze_applies_%_physical_damage_taken_as_armour_break'] || 0 : 0)) / 100 + x('chaos') * (S.dmg.sum?.['chaos_damage_%_dealt_as_armour_break'] || 0) / 100 + x('fire') * (S.dmg.stats?.['armour_break_fire_damage_%_dealt_as_armour_break'] || 0) / 100
       + (d.crushed > time ? x('physical') * (S.dmg.sum?.['crushed_target_%_physical_damage_taken_as_armour_break'] || 0) / 100 : 0)
-      + x('physical') * (d.mark?.S?.dmg?.sum?.['marked_target_%_physical_damage_taken_as_armour_break'] || 0) / 100   // Mark for Death: hits on the enemy its Mark is on
       + (S.P.spell && o.crit ? x('physical') * (S.dmg.sum?.['armour_break_equal_to_%_physical_damage_dealt_on_critical_strike_with_spells'] || 0) / 100 : 0)
-      + ['physical', 'fire', 'cold', 'lightning', 'chaos'].reduce((t, e) => t + x(e), 0) * ((S.dmg.sum?.['armour_break_damage_%_dealt_as_armour_break'] || 0) + (S.final ? S.chain0?.sum?.['final_strike_attack_damage_%_dealt_as_armour_break'] || 0 : 0) + (S.P.attack ? S.dmg.sum?.['local_armour_break_damage_%_dealt_as_armour_break'] || 0 : 0)) / 100) * A.breakMore * (A.breakAil && [...EL_AIL, 'bleed', 'poison'].some(a => d.st[a] > 0) ? A.breakAil : 1) * (o.crit ? A.breakCrit || 1 : 1);   // Anvil's Weight: a share of all its damage; Tumult's consumed frenzy charge; Uul-Netol's Embrace's share of chaos, Smash to Smithereens' of fire; Styrn's Ferocity's share of physical against the Crushed
+      + ['physical', 'fire', 'cold', 'lightning', 'chaos'].reduce((t, e) => t + x(e), 0) * ((S.dmg.sum?.['armour_break_damage_%_dealt_as_armour_break'] || 0) + (S.P.attack ? S.dmg.sum?.['local_armour_break_damage_%_dealt_as_armour_break'] || 0 : 0)) / 100) * A.breakMore * (1 + (d.mark?.S?.dmg?.sum?.['marked_enemy_armour_break_taken_+%'] || 0) / 100) * (A.breakAil && [...EL_AIL, 'bleed', 'poison'].some(a => d.st[a] > 0) ? A.breakAil : 1) * (o.crit ? A.breakCrit || 1 : 1);   // Anvil's Weight: a share of all its damage; Tumult's consumed frenzy charge; Uul-Netol's Embrace's share of chaos, Smash to Smithereens' of fire; Styrn's Ferocity's share of physical against the Crushed
     // Warbringer's Imploding Impacts: Armour Break on a Fully Broken enemy takes its armour below 0, as far as its armour (KeywordPopups ArmourOverbreak)
     const rb = brk * (d.stat.rarity === 'normal' ? A.breakNormal : d.stat.rarity === 'magic' ? A.breakMagic : 1);
     if (brk > 0 && d.st.armour > 0 && sheet().overbreak) d.over = Math.min(d.stat.armour, (d.over || 0) + rb);
     if (brk > 0 && d.stat.armour > 0 && !(d.st.armour > 0) && !(d.riven?.until > time)) {
-      if ((!S.src || S.sq) && Math.random() * 100 < (S.dmg.onHit?.breakEndurance || 0)) chargeBy('endurance', S);   // Armour Break II, Break Endurance
+      if (!S.src) trigger(S, 'break', d);
+      if (!S.src || S.sq) for (let k = surpass((S.dmg.onHit?.breakEndurance || 0) * pow(d)); k > 0; k--) chargeBy('endurance', S);   // Armour Break, Break Endurance
       d.cut = (d.cut || 0) + rb;
       if (d.cut >= d.stat.armour) { if (S.name === 'Armour Piercing Rounds') aprShatter(d); d.cut = d.over = 0; d.brokenX = A.brokenEff || 1; inflict(d, 'armour', S, 1, raw, { dur: BROKEN.time * (A.brokenTime || 1) }); scavenge(d); daze(d, S.dmg.sum?.support_daze_break_duration_ms / 1000, S); if (A.maimOnBreak) inflict(d, 'maim', S, 1, null, { dur: MAIM.time }); }
     }
@@ -1574,13 +1588,12 @@ export function initScene(el, api) {
     if (IW) { const c = { x: d.pos.x, z: d.pos.z }; say(t('Aftershock of {0}', S.label), S.el); fx.explode(c, IW / 10, S.el, { soft: true }); for (const e of inside(c, IW / 10)) if (e !== d) hit(e, { ...S, shockwave: true }); }
     if (a === 'stun' && ['rare', 'unique'].includes(d.stat.rarity)) { if (!S.src) { gainPct('life', recOn('stunRare')); if (sheet().endOnStunRare) gainCharge('endurance', S.label); } }   // Cranial Impact
     const H = a === 'stun' && (!S.src || S.sq) && S.dmg?.onHit;   // Enduring Impact: endurance charges on heavy stunning
-    if (H) for (let k = d.stat.rarity === 'unique' ? H.stunEnduranceUnique : Math.random() * 100 < H.stunEndurance ? 1 : 0; k > 0; k--) chargeBy('endurance', S);
+    if (H) for (let k = surpass(H.stunEndurance * pow(d)); k > 0; k--) chargeBy('endurance', S);
     if (a === 'stun' && !S.src) vanguard(S, true);
   }
-  // Vanguard: stunning with a supported skill grants its Guard per 10 Strength for its duration, more on a heavy stun
+  // Vanguard: stunning with a supported skill grants its Guard for its duration, more on a heavy stun
   function vanguard(S, heavy) {
-    const U = S.dmg?.sum || {}, per = (U.gain_X_guard_on_stun_per_10_strength || 0) + (heavy ? U.gain_X_guard_on_heavy_stun_per_10_strength || 0 : 0);
-    const g = per * Math.floor((sheet().attrs?.str || 0) / 10);
+    const U = S.dmg?.sum || {}, g = (U.gain_X_guard_on_stun || 0) + (heavy ? U.gain_X_guard_on_heavy_stun || 0 : 0);
     guardFor(g, U.guard_on_stun_guard_duration_ms / 1000);
   }
   // damage over time of the skill itself (Contagion, Essence Drain...): its value per second from the game data, after resistances
@@ -1588,9 +1601,7 @@ export function initScene(el, api) {
     const list = S.dmg && !APPROX.has(S.src) ? Object.entries(S.dmg.dot) : [];
     if (!list.length) return { dps: (d.max + d.maxEs) * SIM.dot / 8, sim: true, el: S.el };
     let dps = 0, el = list[0][0], best = 0;
-    // Derange: its more damage over time per 100 Intelligence
-    const DR = 1 + (S.dmg.finals?.[DERANGE] || 0) * Math.floor((sheet().attrs?.int || 0) / 100) / 100;
-    for (const [e, v] of list) { const got = defence(d, e, v * S.mult * DR, false); dps += got; if (got > best) { best = got; el = e; } }
+    for (const [e, v] of list) { const got = defence(d, e, v * S.mult, false); dps += got; if (got > best) { best = got; el = e; } }
     return { dps, sim: Math.abs(S.mult - 1) > .001, el };
   }
   function dot(d, S) {
@@ -2885,7 +2896,6 @@ export function initScene(el, api) {
     const RP = !S?.src && S?.P?.melee && d.st.bleed > 0 && S.dmg?.sum?.['create_life_remnant_on_melee_kill_bleeding_enemy_%'];
     if (RP && Math.random() * 100 < RP) remnant({ ...S, name: 'Rip' }, around(d.pos, S.dmg.sum.rip_support_life_remnant_creation_radius / 10));
     if (Math.random() * 100 < (S?.dmg?.sum?.['create_verisium_remmant_on_kill_enemy_%'] || 0)) infRemnant('verisium', p, { dur: (S.dmg.sum.base_remnant_duration_ms || 0) / 1000 });   // Runic Extraction
-    hatch(p);
     clean(d); d.sig = ''; d.wind = null; d.life = d.es = 0;
     f.ice.visible = f.curse.visible = f.mark.visible = f.rune.visible = f.blood.visible = f.plate.visible = false; f.sack.emissive.setRGB(0, 0, 0);
     if (frozen) {   // frozen enemies shatter: no corpse
@@ -2979,7 +2989,7 @@ export function initScene(el, api) {
     // or Magic enemy's corpse (its text)
     const BL = b.dmg?.stats?.['skill_herald_bleeding_enemies_explode_for_%_blood_loss_as_unscalable_physical_damage'];
     if (BL) {
-      const X = { ...S, ail: [], aggX: b.dmg.stats['skill_herald_of_blood_explosion_aggravate_bleeding_chance_%'] };   // it cannot cause Bleeding (its flag): it only Aggravates
+      const X = { ...S, ail: [] };   // it cannot cause Bleeding (its flag)
       hobBurst(p, b.A); if (d && POWER[d.stat.rarity] < POWER.rare && d.corpse > 0) eat(d);
       if (Object.keys(b.dmg.hits || {}).length) area(p, b.A, X);
       return lifeBlast(p, b.A, X, 'physical', blood * BL / 100);
@@ -3361,20 +3371,20 @@ export function initScene(el, api) {
     fx.emit(Math.floor(rnd(30, 51)), { p: { x: c.x, y: .4, z: c.z }, r: R * .4, v: R * .4, up: .5, life: rnd(2.5, 3.5), size: R * .35, grow: 1.8, c: PCON.smoke, smoke: true, a: .45, drag: 1.2 });   // toxic smoke
     fx.ring(c, R * .4, R * 1.1, PCON.gas, 3, { a: .25, y: .2 });   // its ring of gas
   }
-  // Acidic Concoction: its flask Consumes the Poisons of each enemy it hits, which bursts there (its secondary radius,
-  // more area per Poison consumed): the enemies in the burst lose its % of the expected remaining damage of the
-  // strongest Poison consumed (its description: Life lost, not a hit). note: the tree's increased area is not on the burst
+  // Acidic Concoction: the regular Poisons of each Poisoned enemy its flask hits become Necrotic Poison, their duration
+  // refreshed (d.dots: not counted toward the Poison limit), and it leaves its Gas Cloud there, larger and more damaging
+  // per Poison turned, which a Detonator (fire) blows up. note: one cloud a flask, by the enemy with the most Poisons
   function acidBurst(S, c, R) {
-    const X = S.dmg.part || {}, pct = X['poison_concoction_poison_burst_physical_damage_equal_to_%_of_strongest_active_poison'];
-    if (!pct) return;
+    let most = 0;
     for (const d of dummies) {
       if (d.dead || dist(d.pos, c) > R + SIM.body || !inSight(c, d.pos) || !(d.st.poison > 0) || !d.burn.poison) continue;
-      const n = 1 + (d.burnX || []).filter(q => q.until > time).length, lose = d.burn.poison.dps * d.st.poison * pct / 100;
-      d.st.poison = 0; delete d.burn.poison; d.burnX = [];
-      const p = { x: d.pos.x, z: d.pos.z }, r = radOf(S) * Math.sqrt(1 + n * (X['poisonous_concoction_area_of_effect_+%_final_per_active_poison_consumed'] || 0) / 100);
-      fx.acidBurst(p, r);
-      for (const e of inside(p, r)) damage(e, lose, S, false, true);
+      const all = [d.burn.poison, ...(d.burnX || []).filter(q => q.until > time).map(q => q.v)]; most = Math.max(most, all.length);
+      clear(d, 'poison'); delete d.burn.poison; d.burnX = [];
+      for (const v of all) d.dots.push({ s: DUR.poison, name: 'Necrotic Poison', label: termOf('NecroticPoison'), S, el: 'chaos', dps: v.dps });
     }
+    const D = most && partOf(S, 'AcidicConcoctionCloudPlayer'); if (!D) return;
+    const st = D.dmg.stats, r = (st.active_skill_base_secondary_area_of_effect_radius || 10) / 10 * Math.sqrt(1 + most * (st['poisonous_concoction_area_of_effect_+%_final_per_active_poison_consumed'] || 0) / 100);
+    fx.acidBurst(c, r); poisonCloud({ ...S, gasMult: 1 + most * (st['poisonous_concoction_damage_+%_final_per_active_poison_consumed'] || 0) / 100 }, c, r, 'AcidicConcoctionCloudPlayer', 'AcidicConcoctionCloudExplosionPlayer');
   }
   function boom(c, R, S, o = {}) {
     fx.explode(c, R, S.el, o);
@@ -3436,7 +3446,7 @@ export function initScene(el, api) {
   // a Poison Cloud (Gas Arrow's, Gas Grenade's: DI its cloud part) for its duration, its area growing its % a second up
   // to its most, up to its number of clouds; fire that touches it sets off its explosion part (XI)
   function poisonCloud(S, c, R, DI, XI) {
-    const D = partOf(S, DI); if (!D) return;
+    const D = partOf(S, DI); if (!D) return; D.mult *= S.gasMult || 1;   // Acidic Concoction's, per Poison
     const ds = D.dmg.stats, mine = grounds.filter(g => !g.dead && g.type === 'gas' && g.S?.name === S.name);
     if (mine.length >= ds.number_of_poison_cloud_allowed) mine[0].dead = true;
     ground('gas', c, R, durOf(D), D, { per: ds['active_skill_ground_effect_radius_+%_final_per_second'], max: ds['active_skill_ground_effect_radius_+%_final_per_second_max'] }).boomX = partOf(S, XI);
@@ -3964,7 +3974,7 @@ export function initScene(el, api) {
     if (time - archonAt >= G.archonTime + G.archonDelay && Math.random() * 100 < G.archon) {
       archonAt = time; buffs.push({ label: t("Nature's Archon"), img: api.archonIcon, c: css('poison'), s: G.archonTime }); say(t('{0} active', t("Nature's Archon")), 'poison');
     }
-    const T = S.dmg.trig?.find(x => x.stats?.['triggered_by_support_explosive_growth_%']); if (!T || !spend(T)) return;
+    const T = S.dmg.trig?.find(x => /^TriggeredExplosiveGrowth/.test(x.id)); if (!T || !spend(T)) return;
     const X = asTrig(S, T); later(T.stats.support_explosive_growth_explosion_delay_X_ms / 1000, () => boom(o.c, X.A, X));
   }
   // as a plant is created: the passives' chance (certain under Nature's Archon), the item's if it is in your Presence;
@@ -4240,8 +4250,8 @@ export function initScene(el, api) {
     'Sanguine Revelry': { c: 'fire', orb: SREM.glow, sang: true, bleed: true, kill: s => s['sanguine_revelry_%_change_to_create_remnant_on_killing_bleeding_enemy'], every: s => s.create_furious_remnant_when_hitting_bleeding_enemies_once_every_x_ms,
       get: (s, k) => { gainRage(s.sanguine_revelry_rage_gain_per_pickup * k);   // the life by the Rage you have once it is granted
         me.life = gain(me.life, me.maxL, me.maxL * (s['sanguine_revelry_remnant_restore_%_permyriad_of_max_life_per_5_current_rage'] || 0) / 1e6 * k * Math.floor(me.rage / 5)); } },
-    'Remnants of Kalguur': { c: 'cold', orb: KREM.rune, kal: true, kill: s => s['ward_remnants_chance_to_spawn_orb_on_killing_enemy_%'], stun: s => s['ward_remnants_chance_to_spawn_remnant_on_stun_%'],
-      stunCd: s => s.ward_remnants_spawn_remnant_on_stun_cooldown_ms, get: (s, k) => { me.ward = overflow(me.ward, me.maxW, s.ward_remnants_gain_per_globe * k); } },
+    'Remnants of Kalguur': { c: 'cold', orb: KREM.rune, kal: true, kill: s => s['ward_remnants_chance_to_spawn_orb_on_killing_enemy_%'], stun: s => s['ward_remnants_chance_to_spawn_remnant_on_immobilise_%'],
+      stunCd: s => s.ward_remnants_spawn_remnant_on_immobilise_cooldown_ms, get: (s, k) => { me.ward = overflow(me.ward, me.maxW, s.ward_remnants_gain_per_globe * k); } },
     // Into the Breach, Wildwood's Gifts: while on, a Flame of Chayula / an Ancient Bloom appears within its spawn radius of
     // you every its interval, one of their kinds (keywords.json FlamesOfChayula, AncientBlooms): the Flames leech their %
     // of your maximum life or mana, or grant their % of damage as extra chaos, stacking; the Blooms grant their charges to
@@ -4334,7 +4344,7 @@ export function initScene(el, api) {
     later((s.remnant_delay_X_ms || 0) / 1000, () => { R.get(s, k, S); if (Math.random() * 100 < (sheet().remnantTwice || 0)) R.get(s, k, S); hudT = 0; if (R.life) lremYou(); else if (R.sang) srYou(); else if (R.mana) mremYou(); else if (R.kal) me.skin = { at: time, hex: KREM.rune, dur: .5 }; else fx.glow({ x: pp.x, y: 1.2, z: pp.z }, .9, RC, .35); });   // on you (Grim Feast: collect_flash)
   }
   // a hit of yours (each skill no more than once in its time; Mana Remnants on a critical hit on an enemy with an elemental
-  // ailment, Sanguine Revelry on a bleeding one), a kill (its chance, under the same condition), a heavy stun (Kalguur's
+  // ailment, Sanguine Revelry on a bleeding one), a kill (its chance, under the same condition), an Immobilisation (Kalguur's
   // chance, its cooldown)
   function remnantOn(type, d, crit) {
     for (const S of remnantSkills()) {
@@ -4618,7 +4628,7 @@ export function initScene(el, api) {
       tick(dt, e) { if (spike) return; m.userData.metal.emissiveIntensity = .35 + .85 * Math.max(0, 1 - e.s / 2); if (Math.random() < dt * 3) fx.emit(1, { p: { x: c.x, y: .2, z: c.z }, r: .3, v: .2, up: .6, life: rnd(1, 4), size: .05, c: FHM.ember, c2: 'white', k: 2.4, drag: 1 }); },
       // a warcry near it shatters it: the spike's explosion, or the hammer's Molten Fissures in a spiral (calc.js parts)
       shatter() {
-        e.dead = true; if (spike) e.gone = true; else fhExplode(c, 1.5); const X = partOf(S, spike ? 'EarthshatterSpikePlayer' : 'ForgeHammerFissurePlayer'); if (!X) return;
+        hatch(e); e.dead = true; if (spike) e.gone = true; else fhExplode(c, 1.5); const X = partOf(S, spike ? 'EarthshatterSpikePlayer' : 'ForgeHammerFissurePlayer'); if (!X) return;
         say(t('{0} shatters', S.label), X.el);
         if (spike) { esShatter(c, X.A); return area(c, X.A, X); }
         const n = S.dmg.stats.base_number_of_fissures || 1, a0 = rnd(TAU);
@@ -4801,7 +4811,7 @@ export function initScene(el, api) {
       end() { for (const { p, life } of segs) if (life !== -1) {   // crumbling
         fx.emit(12, { p: { x: p.x, y: .3, z: p.z }, r: .8, h: .8, v: .4, up: .3, life: rnd(2, 4), size: .5, grow: 2, c: SHW.soil, smoke: true, a: .35, drag: 1.2 });
         fx.shatter(p, { n: 8, c: SHW.stone, e: 0, life: [2, 4] }); } },
-      shatter(how) { say(t('{0} shatters', S.label), 'dust'); for (const q of segs) blow(q, how === 'slam' ? 1 + (st['shield_wall_damage_+%_final_when_slammed'] || 0) / 100 : 1); } });
+      shatter(how) { hatch(e); say(t('{0} shatters', S.label), 'dust'); for (const q of segs) blow(q, how === 'slam' ? 1 + (st['shield_wall_damage_+%_final_when_slammed'] || 0) / 100 : 1); } });
   }
   function shwRise(p, w) {
     const D = fx.decal(p, w * .6, 'cracks', SHW.crack, { dark: true, a: .7 }); later(5, () => D.remove());   // the ground shattered
@@ -4993,8 +5003,9 @@ export function initScene(el, api) {
   }
   // Ambushing (KeywordPopups Ambushing, Darkness): the attack expends all your Darkness (calc.js: its more damage per
   // Darkness); your Shades echo a melee one at an enemy in their reach (KeywordPopups Shade)
+  const darkNow = () => sheet().darkAll ? sheet().darkMax : Math.floor(me.dkn || 0);
   function ambush(S) {
-    const n = sheet().darkAll ? sheet().darkMax : Math.floor(me.dkn || 0); me.dkn = 0;
+    const n = darkNow(); me.dkn = 0;
     S.ambush = { dark: n }; if (n) (me.dknLog = (me.dknLog || []).filter(x => time - x.t <= 8)).push({ t: time, n });
     const VS = S.dmg?.stats?.viper_strike_on_first_hit_from_stealth_empower_the_next_X_melee_attacks_to_trigger_poison_nova; if (VS) me.viper = { n: VS, X: partOf(S, 'TriggeredViperStrikeNovaPlayer') };   // Viper Strike
     if (S.P.melee) for (const o of objs) if (o.shade && !o.dead) { const p = o.segs[0].p, d = near(p, SIM.meleeRange);
@@ -5599,18 +5610,14 @@ export function initScene(el, api) {
       },
       off() { G.dispose(); halo?.geometry.dispose(); } });
   }
-  // Skittering Stone: enough enemies killed within its radius of an earthen object of the supported skill shatter it,
-  // releasing its stones (calc.js minionOf: the game's monster), each for its duration, up to its most
-  function hatch(p) {
-    for (const o of objs) {
-      const T = !o.dead && o.earth && o.earth.dmg?.trig?.find(T => T.stats?.['triggered_by_support_hatching_elementals_%']), U = T?.support;
-      if (!T?.minion || o.near(p) > U.support_hatching_elementals_base_radius / 10 || (o.kills = (o.kills || 0) + 1) < U.support_hatching_elementals_hatch_after_X_deaths_in_radius) continue;
-      o.kills = 0; if (Math.random() * 100 >= (U['support_chance_to_trigger_hatching_elementals_%'] ?? 100)) continue;
-      o.dead = true; const at = o.a ? { x: (o.a.x + o.b.x) / 2, z: (o.a.z + o.b.z) / 2 } : { x: o.pos.x, z: o.pos.z }, X = asTrig(o.earth, T, T.minion.hits);
-      X.dmg = { ...X.dmg, ...T.minion }; X.P = { ...X.P, ranged: false }; pop(at, 1, 'dust'); say(t('{0} shatters', o.earth.label), 'dust');
-      const room = T.stats.maximum_hatching_elementals_allowed - objs.filter(x => x.kind === T.id && !x.dead).length;
-      for (let k = Math.min(T.stats.support_hatching_elementals_number_of_elementals_per_hatch, room); k > 0; k--) minion(X, around(at, 1), T.shape?.duration || T.stats.base_skill_effect_duration / 1000, { kind: T.id });
-    }
+  // Skittering Stone: an earthen object of the supported skill that shatters releases its stones (calc.js minionOf: the
+  // game's monster), each for its duration, up to its most
+  function hatch(o) {
+    const T = o.earth.dmg?.trig?.find(T => /^TriggeredSkitteringStone/.test(T.id)); if (!T?.minion) return;
+    const at = o.a ? { x: (o.a.x + o.b.x) / 2, z: (o.a.z + o.b.z) / 2 } : { x: o.pos.x, z: o.pos.z }, X = asTrig(o.earth, T, T.minion.hits);
+    X.dmg = { ...X.dmg, ...T.minion }; X.P = { ...X.P, ranged: false }; pop(at, 1, 'dust');
+    const room = T.stats.maximum_hatching_elementals_allowed - objs.filter(x => x.kind === T.id && !x.dead).length;
+    for (let k = Math.min(T.stats.support_hatching_elementals_number_of_elementals_per_hatch, room); k > 0; k--) minion(X, around(at, 1), T.shape?.duration || T.stats.base_skill_effect_duration / 1000, { kind: T.id });
   }
   // Artillery Ballista (its bolt: Rain, Area, ProjectileNoCollision; crossbow_ripwire_ballista): the totem looses its
   // salvo skyward with an orange flash, sparks and a puff of grey steam at its muzzle (muzzle_flash: cone 1 / 0.65 / 0.45,
@@ -6120,7 +6127,7 @@ export function initScene(el, api) {
   // Caltrops: a projectile of the supported skill that reaches the end of its flight leaves its caltrops within its
   // secondary radius, for its duration
   function caltrops(S, at) {
-    const T = !S.src && S.dmg?.trig?.find(T => T.stats?.['triggered_by_caltrops_support_%']), ts = T?.stats; if (!T) return;
+    const T = !S.src && S.dmg?.trig?.find(T => /^TriggeredCaltrops/.test(T.id)), ts = T?.stats; if (!T) return;
     const X = asTrig(S, T), dur = sh(X).duration || ts.base_skill_effect_duration / 1000;
     for (let k = 0; k < (sh(X).projectiles || ts.base_number_of_projectiles || 1); k++) calThrow(X, at, around(at, ts.active_skill_base_secondary_area_of_effect_radius / 10), dur);
   }
@@ -6345,10 +6352,10 @@ export function initScene(el, api) {
     quake(c, R, S); bbSlam(S, c, R);
     for (const o of objs) if (o.volcano && !o.dead && inSight(c, o.pos) && dist(o.pos, c) <= R + o.r) o.volcano();   // a Volcano slammed sprays again
     if (!S.src) for (const o of objs) if (o.onSlam && !o.dead && inSight(c, o.pos) && dist(o.pos, c) <= R + o.r) o.onSlam();   // a thrown weapon's slammed (Master at Arms)
-    const T = !S.src && S.dmg?.trig?.find(T => T.stats?.['triggered_by_briarpatch_support_on_slam_%']), ts = T?.stats; if (!T) return;
+    const T = !S.src && S.dmg?.trig?.find(T => /^TriggeredBrambleslam/.test(T.id)), ts = T?.stats; if (!T) return;
     if (!spend(T)) return;
     const X = asTrig(S, T), dur = sh(X).duration || ts.base_skill_effect_duration / 1000; say(X.label, X.el);
-    for (let k = 0; k < (T.support.create_X_briar_thorns_on_slam || 1); k++) hazardAt(X, around(c, R), dur, { arm: ts.briarpatches_arming_time_ms / 1000, early: ts['hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self'], c: 'poison' });
+    for (let k = 0; k < (ts.create_X_briar_thorns_on_slam || 1); k++) hazardAt(X, around(c, R), dur, { arm: ts.briarpatches_arming_time_ms / 1000, early: ts['hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self'], c: 'poison' });
   }
   // Blades of the Blackguard (its gem; Master at Arms' Blackguard Training). A Slam you use triggers a blade per its
   // square metres of the slam's area, up to its most (the passive's stats; 2.5 and 5), each within the gem's cooldown and
@@ -6789,7 +6796,7 @@ export function initScene(el, api) {
     fx.emit(14, { p: h, r: .3, v: .6, up: .4, life: rnd(.4, .8), size: .04, c: ICF.spark, c2: 'white', k: 2.4, drag: 1.5 });
   }
   function iceFrags(X, p, a0) {
-    const st = X.dmg.stats, n = st.base_number_of_projectiles, cone = st.ballistic_ice_chunk_cone_angle / 10 * Math.PI / 180, once = new Set();
+    const st = X.dmg.stats, n = st.base_number_of_projectiles, cone = (st.ballistic_ice_chunk_cone_angle ?? st.skill_fragment_firing_cone_angle) / 10 * Math.PI / 180, once = new Set();
     for (let k = 0; k < n; k++) {
       const a = a0 + (n > 1 ? k / (n - 1) - .5 : 0) * cone, r = rnd(st.skill_fragment_min_firing_distance, st.skill_fragment_max_firing_distance) / 10, to = { x: p.x + Math.sin(a) * r, z: p.z + Math.cos(a) * r };
       const T = Math.max(0, st.base_skill_detonation_time / 1000 - .3), m = icfCrystal();
@@ -8563,7 +8570,7 @@ export function initScene(el, api) {
     const L = S.dmg?.minionLife;
     // Spirit Walker's Sacred Unity: the Bear Spirit (Wild Protector) takes its share of your damage before you, as Loyalty, and regenerates its life
     const SU = S.dmg?.sum || {}, FN = S.dmg?.finals || {}, bear = S.name === 'Wild Protector';
-    if (L > 0 && !o.ghost) Object.assign(e, { decoy: true, recoupLoyal: SU['loyalty_%_of_redirected_damage_recouped_as_life_for_owner'] || 0, loyal: (SU['companion_takes_%_damage_before_you_from_support'] || 0) + (bear && SU['ascendancy_bear_companion_takes_%_damage_before_you'] || 0) + (e.companion && SU['companion_takes_%_damage_before_you'] || 0),   /* the tree's Trusted Partner */
+    if (L > 0 && !o.ghost) Object.assign(e, { decoy: true, recoupLoyal: SU['loyalty_%_of_redirected_damage_recouped_as_life_for_owner'] || 0, loyal: (SU['support_loyalty_parent_damage_takes_%_from_companion_life'] || 0) + (bear && SU['ascendancy_bear_companion_takes_%_damage_before_you'] || 0) + (e.companion && SU['companion_takes_%_damage_before_you'] || 0),   /* the tree's Trusted Partner */
       regen: (bear && SU['ascendancy_bear_companion_life_regeneration_rate_per_minute_%'] || 0) + (S.dmg?.minion?.regen || 0), rc: [], segs: [{ p: e.pos, r: .3, life: L, max: L, es: L * (S.dmg?.minion?.es || 0) / 100, esMax: L * (S.dmg?.minion?.es || 0) / 100, res: S.dmg?.minion?.res || S.dmg?.minionRes, hurt(n, by) { if (time < e.immune) return;   // a Skeleton a Skeletal Cleric Revived (its quality)
       if (time < e.rime?.until && by) { n *= 1 + e.rime.less / 100; if (e.rime.X) hit(by, e.rime.X); }   // Ice Armour: less damage from a hit, the enemy hit for its cold
       // Bone Offering: while its spike stands its shield takes its less damage from hits; a hit above its % of the minion's
@@ -9384,7 +9391,7 @@ export function initScene(el, api) {
         const EK = 'ice_crystals_damage_+%_final_for_first_500_ms_when_not_killed_by_self', EA = e.s < .5 ? 1 + (S.dmg?.stats?.[EK] ?? S.dmg?.stats?.['hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self'] ?? Object.values(S.dmg?.parts || {}).find(q => q.stats?.[EK])?.stats[EK] ?? 0) / 100 : 1;
         const VG = by.dmg?.sum?.['support_crystalshatter_buff_damage_%_gained_as_extra_cold_per_2000_crystal_life'];   // Verglas: the destroying skill's cold gain, per 2000 of the crystal's life
         if (VG) (me.verglas ||= {})[by.name] = { pct: VG * Math.floor(full / 2000), until: time + by.dmg.sum.support_crystalshatter_buff_duration / 1000 };
-        later(rnd(.04, .14), () => { if (by.src !== 'crystal') say(t('{0}: the ice crystals explode ({1})', S.label, by.label), 'ice'); const IC = S.dmg?.sum?.['ice_crystal_explosion_impale_chance_%'], BD = IC && B.dmg ? { ...B.dmg, ail: { ...B.dmg.ail, impale: { n: 1, mag: 1, ...B.dmg.ail?.impale, chance: (B.dmg.ail?.impale?.chance || 0) + IC } } } : B.dmg; const BS = { ...B, dmg: BD, mult: (B.mult || 1) * XM * EA, self: e, src: 'crystal' }; if (FW || FL || GP) { if (FW) fwBlast(p, B.A * XA); else if (GP) gpBlast(p, B.A * XA); else flBlast(p, B.A * XA, true); area(p, B.A * XA, BS); } else if (MZN) { mzBlast(p, B.A * XA); area(p, B.A * XA, BS); } else boom(p, B.A * XA, BS);   // Crystalline Shards: its chance to Impale
+        later(rnd(.04, .14), () => { if (by.src !== 'crystal') say(t('{0}: the ice crystals explode ({1})', S.label, by.label), 'ice'); const IC = 100 * (S.dmg?.sum?.ice_crystal_explosion_impales_X_times_on_hit || 0), BD = IC && B.dmg ? { ...B.dmg, ail: { ...B.dmg.ail, impale: { n: 1, mag: 1, ...B.dmg.ail?.impale, chance: (B.dmg.ail?.impale?.chance || 0) + IC } } } : B.dmg; const BS = { ...B, dmg: BD, mult: (B.mult || 1) * XM * EA, self: e, src: 'crystal' }; if (FW || FL || GP) { if (FW) fwBlast(p, B.A * XA); else if (GP) gpBlast(p, B.A * XA); else flBlast(p, B.A * XA, true); area(p, B.A * XA, BS); } else if (MZN) { mzBlast(p, B.A * XA); area(p, B.A * XA, BS); } else boom(p, B.A * XA, BS);   // Crystalline Shards: its chance to Impale
           const X = S.infs?.includes('lightning') && partOf(S, 'FrostWallInfusedPlayer');   // Frost Wall's Lightning Infusion: another explosion
           if (X) { fwVolt(p, radOf(X)); area(p, radOf(X), { ...X, self: e, src: 'crystal' }); } });
       },
@@ -11252,6 +11259,10 @@ export function initScene(el, api) {
       // Infernal Cry: its Empowered melee attacks gain its share of all their damage as fire
       else if (IC && uses) { empower = empower.filter(e => e.type !== 'fire'); empower.push({ type: 'fire', label: S.label, name: S.name, uses, s: durOf(S), pct: IC }); say(t('{0} gains {1} from {2}', t('Attack'), t('Fire'), S.label) + ` ×${uses}`, 'fire'); }
       else if (S.P.empowers && uses && !FG && !S.dmg?.stats?.ancestral_cry_triggers_shockwave_every_X_units_travelled && list.some(d => d.st.stun > 0)) {   /* Seismic Cry: once it Heavy Stuns an enemy or hits a Heavy Stunned one (its description); Ancestral Cry boosts through Kaom (below) */ empower = empower.filter(e => e.type !== 'echo'); empower.push({ type: 'echo', label: S.label, name: S.name, uses, s: 12, slam: ws.seismic_cry_slam_skill_additional_aftershocks || 0, slamX: 1 + (ws['seismic_cry_slam_skill_aftershock_damage_+%_final'] || 0) / 100 }); say(t('{0}: your next Slams perform an additional Aftershock', S.label) + ` ×${uses}`, 'gold'); }
+      // Whispers of the Damned: its Empowered attacks gain its share of all their damage as chaos
+      const WD = ws['dark_whispers_cry_gain_all_damage_%_as_chaos'];
+      if (WD) { const L = { until: time + durOf(S), S }; for (const d of list) d.link = L; }   // and links the enemies in its area
+      if (WD && uses) { empower = empower.filter(e => e.type !== 'whisper'); empower.push({ type: 'whisper', label: S.label, name: S.name, uses, s: durOf(S), pct: WD }); say(t('{0} gains {1} from {2}', t('Attack'), t('Chaos'), S.label) + ` ×${uses}`, 'chaos'); }
       // Intimidate: Intimidates the enemies in its area for its time; its Empowered melee attacks trigger its shockwave on
       // the first its number of enemies each hits (hit)
       const IM = ws.insulting_cry_max_triggered_shockwaves_per_action;
@@ -12627,12 +12638,15 @@ export function initScene(el, api) {
     fx.emit(20, { p: q, r: R * .3, v: R * 6, up: .5, life: rnd(.15, .3), size: .07, c: WHIRL.blade, c2: 'white', k: 1.8, drag: 3 });
     for (let i = 0; i < 14; i++) { const a = i * TAU / 14; fx.emit(1, { p: { x: c.x + Math.cos(a) * R, y: .3, z: c.z + Math.sin(a) * R }, dir: V(Math.cos(a) * 1.2, .3, Math.sin(a) * 1.2), life: rnd(2.5, 3), size: .9, grow: 1.6, c: WHIRL.dust, smoke: true, a: .3 }); }
   }
-  // Hexblast: detonates the curses of the enemies in its area that have run at least half their duration, up to its most
-  // explosions: each its hit in its secondary area around that enemy, the curse removed
+  // Hexblast: detonates a curse of each enemy in its area, up to its most explosions: each its hit in its secondary area
+  // around that enemy, larger and more damaging if the curse had run at least half its duration; the curse removed
   K.hexblast = S => {
     const st = S.dmg.stats, r = S.A * st.active_skill_base_secondary_area_of_effect_radius / st.active_skill_base_area_of_effect_radius;
     hxCast(S.at, S.A);
-    for (const d of inside(S.at, S.A).filter(hxReady).slice(0, st.hexblast_maximum_number_of_explosions)) { const m = 1 + (st['hexblast_damage_+%_final_per_second_remaining_curse_duration'] || 0) * Math.floor(d.curse.s) / 100; d.curse = d.hexes?.pop() || null; const c = { x: d.pos.x, z: d.pos.z }; hxBlast(c, r, d); area(c, r, { ...S, mult: S.mult * m }); }   // its quality's more per second the curse had left
+    for (const d of inside(S.at, S.A).filter(d => d.curse).slice(0, st.hexblast_maximum_number_of_explosions)) {
+      const half = hxReady(d), R = half ? r * Math.sqrt(1 + (st['hexblast_area_of_effect_+%_final_while_curse_is_50%_expired'] || 0) / 100) : r, m = half ? 1 + (st['hexblast_damage_+%_final_while_curse_is_50%_expired'] || 0) / 100 : 1, c = { x: d.pos.x, z: d.pos.z };
+      d.curse = d.hexes?.pop() || null; hxBlast(c, R, d); area(c, R, { ...S, mult: S.mult * m });
+    }
   };
   // Hexblast's look (chaos_hexblast; its tutorial video). Its cast (hexblast_cast.pet): a wave over its area and a blur
   // for 0.6 s (0.762 / 0.65 / 1). An enemy whose curse it can detonate shows a dark orb over its head while you have
@@ -12919,10 +12933,10 @@ export function initScene(el, api) {
   }
   function popBoils(d) {
     const n = d.boils, S = d.boilS; d.boils = 0; d.boilAt = null; if (!n) return;
-    const st = S.dmg.stats, p = { x: d.pos.x, z: d.pos.z }, dps = d.max * st['blood_boil_%_health_as_corrupted_blood_damage_per_minute'] / 6000;
+    const st = S.dmg.stats, p = { x: d.pos.x, z: d.pos.z }, cb = d.max * n * (st['blood_boil_%_health_as_corrupted_blood'] || 0) / 100, share = n * (st['blood_boil_phys_damage_per_minute_%_corrupted_blood'] || 0) / 100;
     later(st.blood_boil_explosion_delay_ms / 1000, () => {
       const R = S.A * Math.sqrt(1 + n * st['blood_boil_explosion_area_+%_final_per_boil'] / 100); boilPop(p, R);
-      for (const e of inside(p, R)) dot(e, { ...S, mult: 1, els: ['physical'], dmg: { ...S.dmg, dot: { physical: dps } }, P: { ...S.P, dur: durOf(S) } });
+      for (const e of inside(p, R)) { corrupt(e, cb); dot(e, { ...S, mult: 1, els: ['physical'], dmg: { ...S.dmg, dot: { physical: e.cb * share } }, P: { ...S.P, dur: 1 } }); }   // each boil: its share of the slain enemy's life as Corrupted Blood; then their share of it as physical over 1 s
     });
   }
   const LEY = { cyan: 0x6be0ff, blue: 0x125eff, drain: 0xa3c4ed, smoke: 0x919191, rock: 0x464542 };
@@ -14141,7 +14155,7 @@ export function initScene(el, api) {
     const l = dist(a, b); for (let n = 1; n < l; n++) { const q = { x: a.x + (b.x - a.x) * n / l, y: .1, z: a.z + (b.z - a.z) * n / l }; later(n * .03, () => fx.emit(2, { p: q, r: .2, v: .3, up: .6, life: rnd(.7, 1.5), size: .03, c: TVL.vein, c2: TVL.spore, k: 2, drag: 1 })); }
   }
   K.vines = S => {
-    const st = S.dmg?.stats || {}, c = { ...S.at }, L = S.A, G = radOf(S, 'tertiary'), r = radOf(S), every = useTime(S) * st['awakened_forest_spawn_vines_per_X%_cast_time'] / 100, cd = st.virtual_thrashing_vines_retarget_cooldown_ms / 1000;
+    const st = S.dmg?.stats || {}, c = { ...S.at }, L = S.A, G = radOf(S, 'tertiary'), r = radOf(S), every = useTime(S) * st['awakened_forest_spawn_vines_per_X%_cast_time'] / 100, cd = st.thrashing_vines_base_retarget_frequency_ms / 1000;
     fx.emit(6, { p: hand(), r: .1, v: .6, up: .4, life: rnd(.5, .65), size: .07, c: TVL.spore, c2: TVL.vein, k: 2, drag: 1 }); tvPath(pp, c);
     const was = objs.find(o => o.forest && o.name === S.name && !o.dead && dist(o.c, c) <= G); if (was) { was.s = 0; return; }   // sustained: the same area goes on
     limit(o => o.forest && o.name === S.name, st.base_number_of_awakened_forests_allowed, S);
@@ -16164,7 +16178,7 @@ export function initScene(el, api) {
     later(.5, () => pinAura(U));
   }
   K.pinnacle = S => {
-    const st = S.dmg.stats, n = S.spent, dur = n * st.elemental_power_buff_duration_per_power_charge_ms / 1000;
+    const st = S.dmg.stats, n = S.spent, dur = st.elemental_power_buff_base_duration_ms / 1000;
     me.pinn = { until: time + dur, more: n * st['elemental_power_elemental_damage_+%_final_per_power_charge'] }; setBuff({ label: S.label, name: S.name, c: css('gold'), s: dur });
     pinSiphon(n); const U = me.pinn.until; later(.55, () => pinAura(U));
   };
@@ -16483,9 +16497,9 @@ export function initScene(el, api) {
   // what a use costs: mana (a channel's for one tick, or `held` s), and life
   function costOf(S, held) {
     const OU = oilUse(S), AM = archmage(S), per = S.dmg?.costPerSecond && !OU ? held ?? (paced(S) ? useTime(S) : SIM.channelTick) : 1, LP = S.dmg?.lifePerRecent;
-    // mana cost efficiency during a mana flask (Uhtred's Rite; attacks': Lavianga's Brew) and on Low Mana (Mental Toughness);
+    // mana cost efficiency after a mana flask (Uhtred's Rite) or during it (attacks': Lavianga's Brew) and on Low Mana (Mental Toughness);
     // of skills from Corrupted gems during any flask (Zerphi's Genesis)
-    const CS = S.dmg?.sum || {}, UE = (me.drink[1] ? (CS['base_mana_cost_efficiency_+%_during_mana_flask'] || 0) + (S.P?.attack ? CS['attack_mana_cost_efficiency_+%_during_mana_flask'] || 0 : 0) : 0) + (lowMana() ? CS['base_mana_cost_efficiency_+%_while_on_low_mana'] || 0 : 0) + (S.g?.corrupted && (me.drink[0] || me.drink[1]) ? CS['corrupted_skills_have_+%_increased_skill_cost_efficiency_during_flask_effect'] || 0 : 0), ue = S.dmg?.manaEff || 1;
+    const CS = S.dmg?.sum || {}, UE = (time - (me.drankAt?.[1] ?? -99) <= 8 ? CS['base_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds'] || 0 : 0) + (me.drink[1] && S.P?.attack ? CS['attack_mana_cost_efficiency_+%_during_mana_flask'] || 0 : 0) + (lowMana() ? CS['base_mana_cost_efficiency_+%_while_on_low_mana'] || 0 : 0) + (S.g?.corrupted && (me.drink[0] || me.drink[1]) ? CS['corrupted_skills_have_+%_increased_skill_cost_efficiency_during_flask_effect'] || 0 : 0), ue = S.dmg?.manaEff || 1;
     const mana = (OU ? S.dmg.costUse : S.dmg?.cost || 0) * per * (S.costX || 1) * (1 + (sheet().uDef?.indigonCost || 0) * spent200() / 100) * (UE ? ue / (ue + UE / 100) : 1) * (1 + banner('toxic_domain_mana_cost_+%') / 100) + (AM ? me.maxM * AM.archmage_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost / 1e4 : 0);
     const toLife = me.drink[0] ? mana * Math.min(100, sheet().flaskLifeCost || 0) / 100 : 0;   // the tree's share of mana costs paid with life during a life flask
     return { cost: mana - toLife, life: (S.dmg?.lifeCost || 0) * per + toLife + (LP ? me.maxL * Math.min(LP.max, LP.pct * used.filter(u => u.name === S.name && time - u.t <= RECENT).length) / 100 : 0) };
@@ -16660,7 +16674,7 @@ export function initScene(el, api) {
       const noCry = flagOf(S.name, 'cannot_be_empowered_by_warcries');   // Resonating Shield
       for (let k = empower.length - 1; k >= 0; k--) {
         const E = empower[k];
-        if (noCry && ['break', 'cold', 'fire', 'echo', 'wave'].includes(E.type)) continue;   // those a warcry leaves (K.warcry)
+        if (noCry && ['break', 'cold', 'fire', 'whisper', 'echo', 'wave'].includes(E.type)) continue;   // those a warcry leaves (K.warcry)
         if (E.type === 'infuse' && P.attack && hits) {
           S.els = [...new Set([...S.els, E.el])]; S.el = E.el; S.ail = [...new Set([...S.ail, ...ailOf([E.el])])]; empower.splice(k, 1);
           say(t('{0} gains {1} from {2}', S.label, t(cap(E.el)), E.label), E.el);
@@ -16669,6 +16683,7 @@ export function initScene(el, api) {
           howlTrail(S);
           if (spendEmp(E)) empower.splice(k, 1);
         } else if (E.type === 'fire' && P.attack && P.melee && hits && S.dmg) { Object.assign(S, gainAs(S, 'fire', E.pct)); if (spendEmp(E)) empower.splice(k, 1); }
+        else if (E.type === 'whisper' && P.attack && hits && S.dmg) { Object.assign(S, gainAs(S, 'chaos', E.pct)); if (spendEmp(E)) empower.splice(k, 1); }
         else if (E.type === 'break' && P.attack && hits) { S.breakAdd = E.n; if (spendEmp(E)) empower.splice(k, 1); }
         else if (E.type === 'echo' && P.attack && P.slams && hits) { S.echo = E.label; S.echoN = E.slam; S.echoX = E.slamX; scProc(); if (spendEmp(E)) empower.splice(k, 1); }   // Seismic Cry: its Slams only
         else if (E.type === 'repeat' && P[E.flag]) { S.rep = E.n + (S.P.attack && sheet().lioneye && !inside(pp, sheet().overgrow.r).length ? sheet().lioneye : 0); S.repBy = E.label; S.repX = 1 - E.less / 100; S.barrage = E.name === 'Barrage'; empower.splice(k, 1); lengthen(E, S); }
@@ -16689,7 +16704,7 @@ export function initScene(el, api) {
           say(t('{0} gains {1} from {2}', S.label, t('Cold'), E.label), 'cold'); if (spendEmp(E)) empower.splice(k, 1);
         }
         else if (E.type === 'bounty' && S.kind === 'projectile') { S.addProj = E.add; S.bounty = true; S.G = { ...S.G, speed: (S.G?.speed || SIM.projSpeed) * (1 + E.speed / 100) }; empower.splice(k, 1); say(`${E.label}: ${S.label}`, 'gold'); }
-        else if (E.type === 'spark' && P.attack) { K.projectile({ ...E.X, from: S.from, dx: S.dx, dz: S.dz, P: { ...E.X.P, wander: true } }); if (spendEmp(E)) empower.splice(k, 1); }
+        else if (E.type === 'spark' && P.spell && hits) { K.projectile({ ...E.X, from: S.from, dx: S.dx, dz: S.dz, P: { ...E.X.P, wander: true } }); if (spendEmp(E)) empower.splice(k, 1); }
       }
       // Empowered (it took something waiting for it): Premeditation's more damage, Unerring Power's less cost and more Accuracy
       // Mountain's Teachings: an attack you use benefits from it and loses one
@@ -16812,8 +16827,8 @@ export function initScene(el, api) {
       const OH = S.dmg?.sum, WC = ((S.dmg?.stats?._cost?.Ward || 0) + me.maxW * (OH?.['base_ward_cost_+_%_of_maximum_ward'] || 0) / 100 + (cost + life) * (OH?.['base_skill_ward_cost_as_%_of_life_and_mana_cost'] || 0) / 100 + (S.kind === 'splinters' ? splinterCost(S) : 0)) / (1 + (OH?.['base_ward_cost_efficiency_+%'] || 0) / 100);   // Runic Ward cost efficiency (Explosive Transmutation's Gemling quality)
       if (WC > me.ward) { toast(t('Not enough Runic Ward for {0}', S.label)); return false; }
       if (WC) { spendWard(WC); S.wardPaid = WC; }
-      // Derange: an Energy Shield cost equal to your Intelligence
-      const DR = S.dmg?.finals?.[DERANGE] != null && (sheet().attrs?.int || 0);
+      // Derange: an Energy Shield cost equal to its Mana cost
+      const DR = cost * (OH?.['base_skill_gain_es_cost_%_of_mana_cost'] || 0) / 100;
       if (DR > me.es) { toast(t('Not enough Energy Shield for {0}', S.label) + ` (${Math.ceil(DR)})`); return false; }
       if (DR) me.es -= DR;
       // a thrown flask (the Concoctions): its charges from your Mana Flask
@@ -16832,7 +16847,7 @@ export function initScene(el, api) {
       // its stages: one every its interval channelled, up to its most, each its more damage; its cone's angle
       if (fuel) {
         if (!fueling(S.name)) me.fuelFrom = time;
-        me.fuel[S.name] = F - (o.held ?? SIM.channelTick); me.fuelAt[S.name] = time; S.cone = FS.incinerate_cone_angle;
+        me.fuel[S.name] = F - (o.held ?? SIM.channelTick); me.fuelAt[S.name] = time; S.cone = FS.active_skill_cone_angle;
         S.mult *= 1 + Math.min(FS.incinerate_maximum_stages, Math.floor((time - me.fuelFrom) * 1000 / FS.incinerate_gain_stage_every_x_ms)) * FS['incinerate_damage_+%_final_per_stage'] / 100;
       }
       // Charged Shots: every its number of uses, its share of the cost back and its share of damage as extra lightning
@@ -16894,7 +16909,7 @@ export function initScene(el, api) {
       if ((me.fury || 0) < UF) { toast(t('{0} needs {1} Unbound Fury', S.label, UF)); return false; }
       const st = S.dmg.stats; me.fury = 0;
       setBuff({ label: S.label, name: S.name, c: css('lightning'), s: durOf(S) }); unbAct();
-      me.unbound = { until: time + durOf(S), more: 1 + st['ailment_bearer_elemental_damage_+%_final'] / 100, chance: 1 + st['unbound_ailment_elemental_ailment_chance_+%_final'] / 100, build: 1 + st['unbound_ailment_hit_damage_elemental_immobilisation_multiplier_+%_final'] / 100 };
+      me.unbound = { until: time + durOf(S), more: 1 + st['ailment_bearer_elemental_damage_+%_final'] / 100 };
     }
     // Spell Totem: it consumes its number of Power and Endurance Charges in any combination, for its more damage per Power
     // Charge and its more totem duration per Endurance Charge
@@ -16971,7 +16986,10 @@ export function initScene(el, api) {
     // Crushing Earth: its boulder with its more damage and area per stage channelled
     const CE = S.stage != null && ceTop(S);
     if (CE) { const n = Math.round(S.stage * CE), st = S.dmg.stats; S.mult *= 1 + n * st['crushing_earth_damage_+%_final_per_stage'] / 100; S.A *= Math.sqrt(1 + n * st['crushing_earth_area_of_effect_+%_final_per_stage'] / 100); }
-    if (!(S.readied || S.name === 'Earthrend') || !readied(S, true)) run(S); whirl(S);
+    // Whirling Blades Ambushing: its additional knives per Darkness it expends (ambush, once it has run). note: without its more of them while dual wielding
+    const PD = !auto && me.stealth && darkNow() * (S.dmg?.stats?.num_additional_projectiles_per_darkness_consumed || 0);
+    if (PD) S.dmg = { ...S.dmg, shape: { ...S.dmg.shape, projectiles: (S.dmg.shape?.projectiles || 0) + PD } };
+    if (!(S.readied || S.name === 'Earthrend') || !readied(S, true)) run(S); whirl(S); if (move && !move.TC && api.info(S.g)?.gem?.types?.includes('Travel')) caltropsOn('travel');
     if (S.readied) { readied(S); smFire(S); }
     // Sand Scour: expending a Frenzy Charge also fires its Sand Disks. note: how far apart they fly is not in the data: 15° here
     const SD = !auto && S.spent > 0 && partOf(S, 'ChannelledSandScourSandSlashPlayer');
@@ -17584,6 +17602,12 @@ export function initScene(el, api) {
     shake = Math.max(shake, Math.min(.5, R * .09));
   }
   let powderStep = 0;
+  // Trail of Caltrops: its number of drops as you dodge or use a Travel Skill, the first at its share of the way and the
+  // others at its interval after it. note: a Travel Skill's shares are the dodge's (the data gives only its number)
+  function caltropsOn(by) {
+    const TC = onS('Trail of Caltrops'), st = TC?.dmg.stats; if (!TC || !move) return;
+    Object.assign(move, { TC, drops: Array.from({ length: st[by === 'dodge' ? 'skill_buff_grants_caltrops_on_dodge_X_triggers' : 'skill_buff_grants_caltrops_on_travel_skill_X_triggers'] || 0 }, (_, k) => (st['skill_buff_grants_caltrops_on_dodge_first_trigger_at_%_dodge'] + k * st['skill_buff_grants_caltrops_on_dodge_trigger_interval_%_dodge']) / 100) });
+  }
   function roll() {
     if (move || rollCd > 0 || stuck() || sheet().unwavering || time < me.reprieve?.until) return;   // Unwavering Stance: cannot Dodge Roll or Sprint; nor while Runic Reprieve's bubble is up
     const fx0 = cursor.x - pp.x, fz0 = cursor.z - pp.z, l = Math.hypot(fx0, fz0);
@@ -17617,9 +17641,7 @@ export function initScene(el, api) {
       empower.push({ type: 'bounty', label, name: 'Primal Bounty', el: 'gold', s: PB.owl_feather_buff_timer_ms / 1000, add: OWL.proj * n, speed: PB['multishot_empowered_projectile_speed_+%'] * n });
       say(t('{0} active', label) + (n > 1 ? ` ×${n}` : ''), 'gold'); pbyOwl();
     }
-    // Trail of Caltrops: its number of drops, the first at its share of the dodge and the others at its interval after it
-    const TC = onS('Trail of Caltrops'), st = TC?.dmg.stats;
-    if (TC) Object.assign(move, { TC, drops: Array.from({ length: st.caltrops_on_dodge_X_triggers }, (_, k) => (st['caltrops_on_dodge_first_trigger_at_%_dodge'] + k * st['caltrops_on_dodge_trigger_interval_%_dodge']) / 100) });
+    caltropsOn('dodge');
   }
   addEventListener('keyup', e => { keys[e.code] = false; unhold(e.code); if (e.key === 'Alt' && !el.hidden) e.preventDefault(); });
   addEventListener('blur', () => { for (const k in keys) keys[k] = false; orbit = walk = false; if (held) release(); });
@@ -17870,9 +17892,9 @@ export function initScene(el, api) {
     if (d.pustule) pustule(d, dt);
     if (d.spectral && time >= d.spectral.until) spectralBlow(d);
     if ((d.tick -= dt) <= 0) {   // damage over time: ignite, poison, bleeding and the skills' own, one number per tick
-      d.tick = .5; let n = 0, past = 0, sim = false, el = 'chaos', best = 0;
+      d.tick = .5; let n = 0, past = 0, chaos = 0, sim = false, el = 'chaos', best = 0;
       const VD = 1 + (sheet().volDot || 0) * (me.vol || 0) / 100;   // increased chaos damage over time per Volatility on you. note: as more here
-      const add = (v, noEs) => { const k = v.dps * (v.agg ? AGGRAVATED : 1) * tookInc(d) * (v.el === 'chaos' ? VD : 1); n += k; if (noEs) past += k; sim ||= v.sim; if (v.dps > best) { best = v.dps; el = v.el; } };
+      const add = (v, noEs) => { const k = v.dps * (v.agg ? AGGRAVATED : 1) * tookInc(d) * (v.el === 'chaos' ? VD : 1); n += k; if (v.el === 'chaos') chaos += k; if (noEs) past += k; sim ||= v.sim; if (v.dps > best) { best = v.dps; el = v.el; } };
       // bleeding deals its extra damage while the enemy moves, as aggravated (keywords.json Bleeding): moved since the last tick
       const mov = d.lastAt && dist(d.pos, d.lastAt) > .05; d.lastAt = { x: d.pos.x, z: d.pos.z };
       for (const a in AIL_DOT) if (st[a] > 0 && d.burn[a]) {
@@ -17886,7 +17908,7 @@ export function initScene(el, api) {
       d.blood = (d.blood || 0) + ((st.bleed > 0 && d.burn.bleed?.dps || 0) + d.dots.reduce((t, v) => t + (v.el === 'physical' ? v.dps : 0), 0)) * shocked(d) * .5;   // Blood Loss
       if (n > 0) {
         const fl = d.flash; floatN(d, n * .5, el, { sim, low: true });
-        damage(d, past * .5, d.by || NONE, true, true); if (!d.dead) damage(d, (n - past) * .5, d.by || NONE, true); d.flash = fl; if (d.dead) return;
+        damage(d, past * .5, d.by || NONE, true, true); if (!d.dead) damage(d, (n - past) * .5, d.by || NONE, true); d.flash = fl; linkShare(d, chaos * .5); if (d.dead) return;
       }
     }
     d.flash = Math.max(0, d.flash - dt); d.wob = Math.max(0, d.wob - dt * 2.2);
@@ -18159,7 +18181,7 @@ export function initScene(el, api) {
     fx.glow({ x: pp.x + (d.pos.x - pp.x) * .2, y: 1.2, z: pp.z + (d.pos.z - pp.z) * .2 }, 1, ARCTIC.glow, .25, 1.3);
     for (const s of [-1, 1]) { const o = V(-(d.pos.z - pp.z), 0, d.pos.x - pp.x).setLength(.25 * s); fx.bolt(V(pp.x + o.x, 1.2, pp.z + o.z), V(d.pos.x, 1, d.pos.z), ARCTIC.trail, .3, .025, .2); }
     fx.emit(10, { p: { x: d.pos.x, y: 1, z: d.pos.z }, r: .3, v: 2.5, up: 1, life: .5, size: .12, c: ARCTIC.shard, c2: 'white', k: 2, g: 6 });
-    hit(d, { ...S, dmg: { ...S.dmg, hits: { cold: [st.arctic_armour_minimum_added_cold_damage_per_stack * n, st.arctic_armour_maximum_added_cold_damage_per_stack * n] } } }, { noPay: true });
+    hit(d, S, { noPay: true });
   }
   // Virtuous Barrier: while on, a random Mote every its interval, of an attribute not at its most (calc.js moteMax); a
   // hit you take loses a random one
@@ -18361,16 +18383,14 @@ export function initScene(el, api) {
       }
       // Living Lightning: a hit dealing lightning creates one (up to its limit, for its duration, its cooldown and stored
       // uses), its own attack (calc.js minionOf), chaining, gone after its most attacks
-      const LL = T.stats?.['chance_to_trigger_living_lightning_on_lightning_damage_%'];
-      if (LL && T.minion && S.els.includes('lightning') && Math.random() * 100 < LL && objs.filter(x => x.kind === T.id && !x.dead).length < T.stats.base_number_of_living_lightning_allowed && spend(T)) {
+      if (/^TriggeredLivingLightning/.test(T.id) && T.minion && S.els.includes('lightning') && objs.filter(x => x.kind === T.id && !x.dead).length < T.stats.base_number_of_living_lightning_allowed && spend(T)) {
         const X = asTrig(S, T, T.minion.hits); X.dmg = { ...X.dmg, ...T.minion }; X.P = { ...X.P, ranged: false };
         minion(X, around(d.pos, 1.5), T.shape?.duration || T.stats.base_skill_effect_duration / 1000, { kind: T.id, attacks: T.stats.living_lightning_maximum_number_of_attacks, chains: T.shape?.chains ?? T.stats.number_of_chains });
       }
-      // Poison Spores: a hit attaches a Toxic Pustule to the enemy (its chance, cooldown), which detonates after its time
-      // (calc.js trig parts: the explosion); the poison on that enemy is stored in it (dot ticks in update)
-      const PS = T.stats?.['triggered_pustule_from_poison_spores_on_hit_chance_%'], PX = PS && T.parts?.TriggeredPoisonSporesExplosion;
-      if (PX && !d.pustule && Math.random() * 100 < PS && spend(T)) {
-        const st = PX.stats; d.pustule = { X: asTrig(S, { ...T, ...PX, id: T.id }, PX.hits), st, left: PX.shape?.detonate ?? st.base_skill_detonation_time / 1000, stored: 0 };
+      // Poison Spores: a hit attaches a Toxic Pustule to the enemy (its cooldown), which detonates after its time; the poison on that enemy is stored in it (dot ticks in update)
+      const PX = /^TriggeredPoisonSpores/.test(T.id);
+      if (PX && !d.pustule && spend(T)) {
+        const st = T.stats; d.pustule = { X: asTrig(S, T), st, left: T.shape?.detonate ?? st.base_skill_detonation_time / 1000, stored: 0 };
         say(d.pustule.X.label, 'poison');
       }
       // Fist of Kalguur: the boosted slam's first hit on an enemy leaves its rune there (up to its limit, the oldest goes),

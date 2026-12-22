@@ -3,7 +3,7 @@
 // what the calculation (calc.js) says is best, so they only see what the planner calculates: a passive or support
 // whose effect is conditional or not modelled counts as nothing.
 // No DOM here: optview.js is the screen, app.js owns the build.
-import { skill, ailDot, ailUptime, ailChanceOf, usedBy, curseLimit, character, recovery, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation } from './calc.js';
+import { skill, ailDot, ailUptime, ailChanceOf, usedBy, curseLimit, character, recovery, attributes, supportKnown, metaAdds, subDamage, subsOf, dotSum, typeSets, fitsGem, skillWindow, windowStats, offHand, reservation, perId } from './calc.js';
 import { typical, hitChanceExact, playerTakes, K, TYPES, enemyTakes, playerHitChance, MAP, leechRes } from './enemies.js';
 import { profile } from './skillfx.js';
 import { SK } from './skilldata.js';
@@ -88,15 +88,15 @@ const ELEM = ['fire', 'cold', 'lightning'], EXPO_RES = 30, NO_FOE = { res: { fir
 function lowered(b, sum) { const st = cursedFoe(NO_FOE, b, sum); return st === NO_FOE ? null : st; }
 // (only a gem that can: its data, a support's, or the stats of the build name it; one of the other weapon set or of
 // Summon Squire has stats of its own)
-const EXPOSES = ['all_exposure_on_hit_magnitude', 'active_skill_all_elemental_exposure_magnitude', 'skill_base_oil_exposure_-_to_total_elemental_resistance', 'inflict_exposure_for_x_ms_on_ignite', 'inflict_exposure_for_x_ms_on_shock', 'inflict_exposure_for_x_ms_on_cold_crit'];
-const exposer = new Map(), canExpose = n => { if (!exposer.has(n)) { const t = JSON.stringify([SK.skills[n], SK.supports?.[n]]); exposer.set(n, EXPOSES.some(k => t.includes(k))); } return exposer.get(n); };
+const EXPOSES = ['all_exposure_on_hit_magnitude', 'active_skill_all_elemental_exposure_magnitude', 'skill_base_oil_exposure_-_to_total_elemental_resistance', 'inflict_exposure_for_x_ms_on_ignite', 'inflict_exposure_for_x_ms_on_shock', 'support_apply_exposure_for_X_ms_on_freeze'];
+const canExpose = perId(n => { const t = JSON.stringify([SK.skills[n], SK.supports?.[n]]); return EXPOSES.some(k => t.includes(k)); });
 function cursedFoe(st, b, sum) {
   const C = b ? b.gems.filter(h => GEM[h.name]?.types?.includes('AppliesCurse')).map(h => skill(h, b, sum, true).curse).filter(c => c && !(c.maxLevel && st.level > c.maxLevel)).slice(0, curseLimit(sum)) : [];
   const on = k => !!b?.conds?.['enemy:' + k], X = {};
   const any = on('Exposed') && (EXPOSES.some(k => sum[k]) || b.gems.some(h => h.wset || h.name === 'Summon Squire'));
   if (on('Exposed')) for (const h of b.gems) { const E = (any || [h.name, ...h.supports || []].some(canExpose)) && skill(h, b, sum, true).ail?.expo; if (!E) continue;
     const put = (els, m) => { for (const e of els) X[e] = Math.max(X[e] || 0, Math.abs(m) * E.effect); };
-    if (E.hit) put(ELEM, E.hit); if (E.skill) put(ELEM, E.skill); if (E.onIgnite) put(['fire'], EXPO_RES); if (E.onShock) put(['lightning'], EXPO_RES); if (E.onColdCrit) put(['cold'], EXPO_RES); }
+    if (E.hit) put(ELEM, E.hit); if (E.skill) put(ELEM, E.skill); if (E.onIgnite) put(['fire'], EXPO_RES); if (E.onShock) put(['lightning'], EXPO_RES); if (E.onFreeze) put(ELEM, EXPO_RES); }
   const S = { fire: on('Ignited') ? sum?.['ignites_apply_fire_resistance_+'] || 0 : 0, cold: on('Frozen') ? sum?.['freeze_applies_cold_resistance_+'] || 0 : 0 };
   if (!C.length && !Object.keys(X).length && !S.fire && !S.cold) return st;
   const all = f => C.reduce((t, c) => t + (f(c) || 0) * (c.effect ?? 1) * (st.curseEffect ?? 1), 0), ex = sum?.['exposure_you_inflict_lowers_affected_resistance_by_extra_%'] || 0;
