@@ -897,18 +897,27 @@ export function initOpt(el, ctx) {
         z.items = top || keep; if (!top) return; await breath();
       }
     }
-    // the resistances (resShort) made up for by the gear one modifier at a time: of those that take close to the most of
-    // what is lacking, the one that lowers Balanced the least. ponytail: armour and jewellery only, not the jewels
-    async function meetRes(z) {
-      for (let i = 0; i < 24 && resLack(z) > 0; i++) {
-        const l0 = resLack(z), keep = z.items, C = [];
-        for (const slot of ['ring1', 'ring2', 'amulet', 'belt', 'boots', 'gloves', 'helmet', 'body']) for (const k of Object.keys(resShort(z)))
-          for (const it of withMod(keep[slot], bestMod(z, slot, () => character(z, ctx.sumOf(z)).res?.[k]?.capped || 0, 'res:' + k))) {
-            z.items = { ...keep, [slot]: it }; const d = l0 - resLack(z); if (d > 0) C.push([d, roomOf(z) >= 0 && lack(z) <= 0 ? F(z) : -Infinity, z.items]); }
+    // what `short` says z lacks made up for by the gear one modifier at a time (of `want`, [what it is, what a modifier gives
+    // of it]): of those that take close to the most of it, the one that lowers Balanced the least. ponytail: armour,
+    // jewellery and the weapon only, not the jewels
+    async function makeUp(z, slots, short, want, ok = () => true) {
+      for (let i = 0; i < 24 && short(z) > 1e-6; i++) {
+        const l0 = short(z), keep = z.items, C = [];
+        for (const slot of slots) for (const [k, of] of want(z))
+          for (const it of withMod(keep[slot], bestMod(z, slot, of, k))) {
+            z.items = { ...keep, [slot]: it }; const d = l0 - short(z); if (d > 1e-6 && ok(z)) C.push([d, roomOf(z) >= 0 && lack(z) <= 0 ? F(z) : -Infinity, z.items]); }
         z.items = keep; if (!C.length) return;
         const m = Math.max(...C.map(c => c[0])); z.items = C.filter(c => c[0] >= m * .75).sort((p, q) => q[1] - p[1])[0][2]; await breath();
       }
     }
+    const WORN = ['ring1', 'ring2', 'amulet', 'belt', 'boots', 'gloves', 'helmet', 'body'];
+    // the resistances (resShort)
+    const meetRes = z => makeUp(z, WORN, resLack, () => Object.keys(resShort(z)).map(k => ['res:' + k, () => character(z, ctx.sumOf(z)).res?.[k]?.capped || 0]));
+    // the mana (or life) a second the skills lack (Mana Leech on the rings and the gloves for Whirling Blades: 2 of them
+    // cover it for a tenth of Balanced), never at the cost of the requirements, the resistances, the Spirit or the
+    // movement speed
+    const meetMana = async z => { const gaps = (y, s = ctx.sumOf(y)) => D.map(h => gapOf(manaOf(y, s, h))), fast = y => ctx.sumOf(y)['base_movement_velocity_+%'] || 0, e0 = resLack(z), m0 = fast(z);
+      await makeUp(z, [...WORN, 'weapon'], y => gaps(y).reduce((t, v) => t + Math.max(0, v), 0), () => [['mana:' + D.map(h => h.name), () => -gaps(z).reduce((t, v) => t + v, 0)]], y => resLack(y) <= e0 && lack(y) <= 0 && roomOf(y) >= 0 && fast(y) >= m0); };
     // the attributes z's gear gives besides the weapons (the tree's guess at what it will give again)
     const gearOf = z => { const a = attributes(ctx.sumOf(z), z.asc), o = attributes(ctx.sumOf({ ...z, items: { weapon: z.items.weapon } }), z.asc);
       return Object.fromEntries(Object.keys(a).map(k => [k, (a[k] || 0) - (o[k] || 0)])); };
@@ -1091,12 +1100,11 @@ export function initOpt(el, ctx) {
     await meetRes(z); if (me.stop) return null;
     if (classOf(z.items.offhand) === classOf(z.items.weapon) && (heavy(z, 'weapon') || heavy(z, 'offhand'))) {
       z.items = { ...z.items }; delete z.items.offhand; if (ctx.sumOf(z).keystone_giants_blood) ctx.setNodes(z, z.nodes.filter(id => !ctx.N[id]?.stats?.keystone_giants_blood)); }
-    // the mana still short with no support adding to the cost: the armour and the jewellery made up again for it, piece by
-    // piece (several skills: what all of them lack, until none does)
+    // the mana still short with no support adding to the cost: made up for by the gear (several skills: what all of them lack)
     const fk = () => { const r = roomOf(z), l = lack(z), e = resLack(z); if (r < 0 || l > 0 || e > 0) return -1e12 + r - l - e;   // never at the cost of the Spirit the buffs taken hold or of the weapons' requirements
       const sum = ctx.sumOf(z), ks = D.map(h => kept(z, sum, h)), neg = ks.filter(v => v < 0); return neg.length ? neg.reduce((s, v) => s + v, 0) : geo(ks); }, short = () => fk() < 0;
     if (short()) uniqueIn(z, 'flask2', wearable('flask2'), fk);   // first a unique mana flask that keeps it up (Lavianga's Spirits): it costs the build no damage
-    for (const s of ['amulet', 'ring1', 'ring2', 'belt', 'helmet', 'gloves', 'boots', 'body']) { if (!short()) break; const Az = attrsOf(ctx.sumOf(z), z.asc); await dress(z, s, ['amulet', 'ring1', 'ring2', 'belt'].includes(s) ? wearable(s) : tops(wearable(s, Az)), fk, Az); if (me.stop) return null; }
+    await meetMana(z); if (me.stop) return null;
     // still short: the supports of the skills that lack it picked again for the mana (Efficiency, a cheaper one)
     for (const h of D) { if (!short()) break; if (kept(z, ctx.sumOf(z), h) < 0) { await supportsFor(z, h, me, x => kept(z, ctx.sumOf(z), x)); if (me.stop) return null; } }
     // a buff the gear made up again for the mana left without its Spirit counts nothing: out, the last added first
@@ -1144,6 +1152,9 @@ export function initOpt(el, ctx) {
     // the pass before had; they stop at 3, or at a pass that gains less than 1%. ponytail: 8 leaves a pass
     let split = null;
     const dryOf = y => { const s = ctx.sumOf(y); return D.filter(h => { const m = manaOf(y, s, h); return above(m.spend, m.regen + m.leech) || above(m.life.spend, m.life.regen + m.life.leech); }); };
+    // the passive points z has left, spent on what raises v the most
+    const spend = async v => { const r = await optimizeTree({ tree: ctx.tree, b: z, cls: ctx.clsOf(z.asc), base: ctx.sumOf(z), root: ctx.rootOf(z), extra: ctx.splitRoots(z), jewels: ctx.jewels(z), f: v, points: POINTS + pointsOf(z) - spentOf(z), pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80, tick: () => breath() });
+      if (!me.stop) { ctx.setNodes(z, [...z.nodes, ...r.nodes]); z.attrs = { ...z.attrs, ...r.attrs }; } };
     const tune = async () => { split = splitFor(z); why.passes = [0, F(z)];
     for (let pass = 1; pass <= 3 && !me.stop; pass++) {
       veil.say(t('Going over the build again: pass {0} (max. {1})…', pass, 3));
@@ -1159,17 +1170,16 @@ export function initOpt(el, ctx) {
         const had = z.nodes; for (const id of leaves) { z.nodes = had.filter(x => x !== id); const y = f(); if (v0 - y < lv) { lv = v0 - y; low = id; } } z.nodes = had;
         if (!low) break; ctx.setNodes(z, z.nodes.filter(x => x !== low));
       }
-      const r = await optimizeTree({ tree: ctx.tree, b: z, cls: ctx.clsOf(z.asc), base: ctx.sumOf(z), root, extra: ctx.splitRoots(z), jewels: ctx.jewels(z), f: x => all(z, x), points: POINTS + pointsOf(z) - spentOf(z), pref, stop: () => me.stop, top: 80, tick: () => breath() });
-      if (me.stop) return null;
-      ctx.setNodes(z, [...z.nodes, ...r.nodes]); z.attrs = { ...z.attrs, ...r.attrs };
+      await spend(x => all(z, x)); if (me.stop) return null;
       const Az = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc);
       for (const s of ['body', 'helmet', 'gloves', 'boots']) { await dress(z, s, tops(wearable(s, Az)), f, Az); if (me.stop) return null; }
       for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await dress(z, s, wearable(s), f); if (me.stop) return null; }
-      // a piece whose new one leaves the buffs without their Spirit or a skill without its mana: the one it had back
-      for (const s of ['amulet', 'body', 'helmet', 'gloves', 'boots', 'ring1', 'ring2', 'belt']) { if (roomOf(z) >= 0 && dryOf(z).length <= d0) break; z.items = { ...z.items, [s]: snapOf.items[s] }; }
+      // a piece whose new one leaves the buffs without their Spirit: the one it had back
+      for (const s of ['amulet', 'body', 'helmet', 'gloves', 'boots', 'ring1', 'ring2', 'belt']) { if (roomOf(z) >= 0) break; z.items = { ...z.items, [s]: snapOf.items[s] }; }
       for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }
       await meetReqs(z); if (me.stop) return null;
       await meetRes(z); if (me.stop) return null;
+      await meetMana(z); if (me.stop) return null;
       const v = f();
       if (!(roomOf(z) >= 0 && lack(z) <= 0 && resLack(z) <= e0 && dryOf(z).length <= d0 && above(v, v0))) { undo(); if (split) { split = null; pass--; continue; } break; }
       why.passes[0] = pass; if (split) why.split = split.saved; split = null;
@@ -1220,6 +1230,23 @@ export function initOpt(el, ctx) {
       return y; };
     let r0 = null; const swaps = [], free = [];
     if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = often(trialRun(), x => x); }
+    // the test ran out of mana with Mind Over Matter, which pays part of the damage taken with it and which Balanced counts as
+    // life (the Incendiary Shot Gemling: some 50 mana a second, 155 s with it and 84 without): the passive out with those that
+    // only led to it, the points spent again on the rest
+    { const M = r0?.dry && z.nodes.find(id => ctx.N[id].stats?.keystone_mana_shield);
+      if (M) { const was = { nodes: [...z.nodes], attrs: { ...z.attrs } }, links = id => { const h = new Set([...z.nodes, ...ctx.splitRoots(z)]); return ctx.N[id].links.map(String).filter(w => h.has(w)); };
+        for (let id = M; id;) { const [n, ...more] = links(id); ctx.setNodes(z, z.nodes.filter(x => x !== id));
+          id = n && !more.length && n !== ctx.rootOf(z) && !['notable', 'keystone', 'jewel'].includes(ctx.N[n].type) && links(n).length === 1 ? n : null; }
+        await spend(x => x.keystone_mana_shield ? 0 : all(z, x)); if (me.stop) return null;
+        const r = lack(z) > 0 || roomOf(z) < 0 ? null : often(trialRun(), x => better(x, r0));
+        if (better(r, r0)) { r0 = r; swaps.push([M, []]); } else { ctx.setNodes(z, was.nodes); z.attrs = was.attrs; } } }
+    // a second of the one-handed weapon against the shield: Balanced weighs all the shield blocks, the test how the packs
+    // and the boss die (poe.ninja, Blade of Night Assassins: 93 to 95% with two daggers; the shield's had 27% more Balanced
+    // for 40% less damage). ponytail: the tree is not made again for it
+    { const W = r0 && classOf(z.items.offhand) !== classOf(z.items.weapon) && twinOf(z);
+      if (W && !W.giant) { const was = z.items; await meetReqs(W.z); await meetRes(W.z); await meetMana(W.z); if (me.stop) return null;
+        z.items = W.z.items; const r = lack(z) > 0 || roomOf(z) < 0 ? null : often(trialRun(), x => better(x, r0));
+        if (better(r, r0)) { r0 = r; swaps.push([was.offhand?.base, was.weapon.base]); } else z.items = was; await breath(); } }
     // each listed skill's support that adds the least to Balanced, swapped for the one that clears the test fastest; dryOnly:
     // only for one that pays or lowers its cost, and the cheapest one in the place of each other support too (Lifetap for the
     // Lightning Arrow Deadeye's least, Concentrated Area, lost; for its Close Combat II it cleared the packs in 72 s, not 102)
@@ -1428,7 +1455,7 @@ export function initOpt(el, ctx) {
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
   function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, cry = null, slayer = null, dropped = [], gains = null, charms = [] }) {
-    const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n]);
+    const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n] || ctx.N[n] || baseOf({ base: n }));
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
     const P = [t('How it plays')], W = [t('Why it was made this way')], dot = s => '• ' + s;
@@ -1467,7 +1494,7 @@ export function initOpt(el, ctx) {
       if (dropped.length) P.push(t('Left out after that test (it clears as fast without, with fewer buttons): {0}.', list(dropped.map(name))));
       if (r.runs > 1) P.push(t('Its seconds: the mean of {0} tests on other random numbers.', r.runs));
       if (r.died) P.push(r.runs > 1 ? t('It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.', r.died * r.runs, r.runs) : t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.died));
-      if (swaps.length) P.push(t('Changed after that test (it clears faster or dies less): {0}.', list(swaps.map(([a, b]) => `${a ? name(a) + ' → ' : '+ '}${[b].flat().map(name).join(' + ')}`))));
+      if (swaps.length) P.push(t('Changed after that test (it clears faster or dies less): {0}.', list(swaps.map(([a, b]) => `${!b.length ? '− ' + name(a) : a ? name(a) + ' → ' : '+ '}${[b].flat().map(name).join(' + ')}`))));
       if (free.length) P.push(t('Taken as well, free and no slower in that test: {0}.', list(free.map(name)))); }
     P.push(t('Character: {0}.', list(['life', 'es', 'armour', 'evasion', 'res', 'move'].map(k => [k, score(k, z, sum)]).filter(([, v]) => v > 0).map(([k, v]) => `${t(OBJECTIVES[k].label)} ${fmt(v, 0)}${OBJECTIVES[k].unit || ''}`))));
     const il = stateTerms(held);

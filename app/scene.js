@@ -4239,7 +4239,7 @@ export function initScene(el, api) {
     fx.emit(24, { p: q, r: .1, v: 1.4, up: .3, life: rnd(.3, .825), size: .03, c: KREM.light, c2: 'white', k: 2.6, drag: 2 });
   }
   const REMNANT = {
-    'Blade of Night': { c: 'chaos', get: (s, k, S) => { me.dkn = Math.min(sheet().darkMax || 0, (me.dkn || 0) + GRASP.dark * k); me.dknAt = time; say(`${S.label}: +${GRASP.dark * k} ${termOf('Darkness')}`, 'chaos'); } },   // Grasp of Darkness's (gdBlow)
+    'Grasp of Darkness': { c: 'chaos', get: (s, k, S) => { me.dkn = Math.min(sheet().darkMax || 0, (me.dkn || 0) + GRASP.dark * k); me.dknAt = time; say(`${S.label}: +${GRASP.dark * k} ${termOf('Darkness')}`, 'chaos'); } },   // Grasp of Darkness's (gdBlow)
     'Scrap Collector': { c: 'dust', get: (s, k, S) => { me.scrap = (me.scrap || 0) + 1; if (me.scrap < s.x_scrap_parts_become_1_ordnance) return; me.scrap = 0;   // Scrap Collector's Scrap (scrap): its number of them an Ordnance
       me.ord = Math.min(ORDNANCE.max + (s['skill_buff_grants_maximum_ordnance_+'] || 0), (me.ord || 0) + 1); say(`${S.label}: +1 ${termOf('Ordnance')}`, 'dust'); } },
     'Lingering Illusion': { c: 'arcane', orb: 0x214aff, pow: true, get: (s, k, S) => gainCharge('power', S.label) },   // its copy's Remnant (liLoop, liPick)
@@ -5034,7 +5034,7 @@ export function initScene(el, api) {
   // note: nothing in the live game Consumes it, so its additional Consumes from Rare and Unique enemies are not here
   function gdBlow(d) {
     if (!(d.engulf > time) || !d.gdX) return; const X = d.gdX, c = { x: d.pos.x, z: d.pos.z }; d.engulf = 0; d.gdX = null;
-    later(0, () => { fx.glow(V(c.x, 1, c.z), X.A, SHD.glow, .35, 2); boom(c, X.A, X, { soft: true }); remnant(X, c); });
+    later(0, () => { fx.glow(V(c.x, 1, c.z), X.A, SHD.glow, .35, 2); boom(c, X.A, X, { soft: true }); remnant({ ...X, name: 'Grasp of Darkness' }, c); });
   }
   // an Impale extracted from a Poisoned enemy (KeywordPopups Impale): its Poison erupts, its share of the stored damage as
   // unscalable physical damage to it and the others within its radius, each of them gaining a Festering Wound (festK)
@@ -7228,7 +7228,7 @@ export function initScene(el, api) {
   // Permafrost Bolts: the same as Incendiary Shot, its bolts icy (crossbow_permafrost projectile.ao burst_01:
   // projectileBURST.pet, 22-32 shards of ice for 0.075-0.145 s at a time, snow for 3.75-6.25 s and 128 puffs of mist
   // for 2.5 s; impact_burst.pet: a flash, sparks, slices and snow); its cone the same reading of its angle (4°)
-  const BURST = new Set(['Incendiary Shot', 'Permafrost Bolts']);
+  const BURST = new Set(['Incendiary Shot', 'Permafrost Bolts']), projR = S => BURST.has(S.name) ? 8 /* its screenshots' range */ : S.G.speed ? S.G.range : SIM.projRange;   // how far a skill's projectiles fly
   const PFB = { ...INC, head: 0xbfd2ff, trail: 0x99bbff, ember: 0xdfecff, spark: 0x99bbff, cone: 0xd9e7ff, mist: 0xa1a3a9, emberLife: [3.75, 6.25], emberG: .3,
     muzzle: { flash: 0xb2d1ff, cone: 0xb3d1ff, ring: 0x99bbff, flame: 0xb3d1ff, steam: 0xa1a3a9, ember: 0xdfecff } };   // its muzzle (mflashBurst01_permafrost.pet: its flash, cone, sparks, steam and embers)
   function incFly(m, dx, dz, R = INC) {   // its shrapnel flies on with it, spreading (fieryShrapnel: 8+ at a time)
@@ -10953,6 +10953,9 @@ export function initScene(el, api) {
       const SPH = S.dmg?.stats?.spark_min_time_between_target_clearing_ms;
       if (SPH && !S.src && !S.thrown) { const ci = S.infs?.includes('cold'); if (ci) spkCold(); later((ci ? SPT.infused / SPT.ilen : SPT.contact / SPT.len) * useTime(S), () => K.projectile({ ...S, thrown: true, from: { x: pp.x, z: pp.z } })); return; }
       S.vol = {};   // its volley (Merging)
+      // Whirling Blades: you spin forward, up to its dash range and short of the target, and its knives leave all around you
+      // (its text). note: at once, how long its spiral takes is not in the data
+      if (S.name === 'Whirling Blades' && !S.src) { const l = Math.min(sh(S).dash || 0, Math.max(0, dist(S.at, pp) - 1.1)), q = { x: pp.x + S.dx * l, z: pp.z + S.dz * l }; if (inSight(pp, q)) { pp.x = q.x; pp.z = q.z; } S = { ...S, circle: true, from: { x: pp.x, z: pp.z } }; }
       const X = S.infs?.length && !(S.P.explodes || S.aoe) && infPart(S, S.infs[0]);   // Spark: many sparks in a circle (its part's number)
       if (X && X.dmg.stats.base_number_of_projectiles) S = { ...X, circle: true };
       if (SPH) S = { ...S, sparkHits: { set: new Set(), t0: time, every: SPH / 1000 } };
@@ -10970,7 +10973,7 @@ export function initScene(el, api) {
       if (S.name === 'Molten Blast') { if (!S.src) mbSurge(); for (let i = 0; i < n; i++) mbThrow(S, h, a0 + (i - (n - 1) / 2) * spread); return; }   // its rock a mortar (mbThrow)
       // Glacial Bolt: its bolt flies to where you aim (its projectile's UseTargetLocation), stopped by an enemy in its way, and
       // at the end of its flight its wall part's two walls of Ice Crystals rise in a V opening away from you (its video)
-      const R0 = BURST.has(S.name) ? 8 /* its screenshots' range */ : S.G.speed ? S.G.range : SIM.projRange, GW = partOf(S, 'GlacialBoltWallPlayer'), GO = GW ? { range: Math.max(1, Math.min(dist(S.from, S.at), R0)),
+      const R0 = projR(S), GW = partOf(S, 'GlacialBoltWallPlayer'), GO = GW ? { range: Math.max(1, Math.min(dist(S.from, S.at), R0)),
         land: p => K.wall({ ...GW, at: p, dx: Math.sin(a0), dz: Math.cos(a0), vee: true, P: { ...GW.P, crystal: true, dur: durOf(GW) } }) }
         : S.name === 'Glacial Lance' ? { wake: { every: S.A, at: p => glForm(S, p, GX, seen) } } : S.name === 'Spear Throw' && S.spent ? { land: p => stBlast(S, p) } : {}, GX = S.spent && !S.rk && partOf(S, 'GlacialLanceWallsPlayer'), seen = new Set();   // only the first projectile's fragments explode
       for (let i = 0; i < n; i++) {
@@ -17715,7 +17718,7 @@ export function initScene(el, api) {
       m.visible = true; m.position.set(pp.x, .07, pp.z); m.rotation.y = Math.atan2(-S.dz, S.dx); m.scale.set(r, 1, r); m.material.color.copy(col);
     };
     switch (S.kind) {
-      case 'projectile': strip(pp, S.dx, S.dz, S.G.speed ? S.G.range : SIM.projRange, Math.max(.3, (S.G.collision || 0) * 2)); break;
+      case 'projectile': strip(pp, S.dx, S.dz, projR(S), Math.max(.3, (S.G.collision || 0) * 2)); break;
       case 'chain': case 'mark': { const d = near(cursor, SIM.snap); if (d) circle(d.pos, .7); break; }
       case 'nova': case 'warcry': circle(astral(S) ? c : pp, S.kind === 'nova' ? stageR(S) : S.A); break;
       case 'aura': case 'herald': if (S.R) circle(pp, S.R); break;
@@ -19576,7 +19579,7 @@ export function initScene(el, api) {
         const wc = slots().find(k => base(k)?.kind === 'warcry' && ready(k));
         spot = wc != null && objs.filter(o => o.earth && o.shatter && !o.dead && !o.segs && dummies.some(x => !x.dead && o.near(x.pos) <= o.reach + SIM.body * x.sc)).sort((a, b) => a.near(pp) - b.near(pp))[0] || null; if (spot) j = wc; }
       idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + d : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
-      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : S.P.kind === 'parry' ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : S.P.wander ? SIM.castRange / 2 : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
+      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : S.P.kind === 'parry' ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity) : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
       // (Spark from half the range: its sparks fan out nearly all round and wander; from 14 m they cleared the packs in 119 s,
       // from 5 to 8 in 83 to 86)
       goal = dist(to, pp) > R || !shot(to) ? roundWalls(pp, { x: to.x, z: to.z }, SIM.body) : null; held = goal ? null : { i: j, key: null };
