@@ -227,7 +227,7 @@ const first = (...xs) => xs.find(x => x != null) ?? null;
 // other modifiers as a support's; a stat the skill has itself (Raise Zombie's number of zombies) stays its own
 const QG = new Set(SK.quality_generic || []);
 // a level past the table's last row: that row
-const levelRow = (L, n) => L?.[n] || L && Object.keys(L).length > 1 && L[Math.min(n, Math.max(...Object.keys(L)))];
+export const levelRow = (L, n) => L?.[n] || L && Object.keys(L).length > 1 && L[Math.min(n, Math.max(...Object.keys(L)))];
 export function gemStats(g, sum = {}, split = false) {
   const d = actData(g.name) || {}, tags = [...actGem(g.name)?.tags || d.tags || [], ...g.corrupted ? ['corrupted'] : []], end = '_skill_gem_level_+';
   const DW = g.pw && d.by_weapon?.[g.pw] || d;   // a Parry of a weapon (parryWeapon): its own constant and levels
