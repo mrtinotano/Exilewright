@@ -1300,13 +1300,22 @@ export function initOpt(el, ctx) {
     // charms in the belt's slots, as players carry them (poe.ninja, 12 Earthshatter Titans: every one, Thawing Charm with
     // most): the ones that make it immune to what cost it the most life in that test (scene.js trial ail: a damaging
     // ailment's damage, the hits taken frozen, stunned or electrocuted, a shock's extra damage), then the test again.
-    // ponytail: white charms of the highest level the character can use; the slots its belt has, none bought for them
+    // ponytail: white charms of the highest level the character can use; the slots its belt has. A build that
+    // dies with a belt without any: the best belt with a slot (its implicit) and its charm tried, as Balanced does not weigh
+    // ailments (the Whirling Blades Acolyte's Goregirdle doubled 335 armour, while a third of its damage came stunned or frozen)
     if (r0 && !me.stop) {
-      const G = gearStats(z.items), slots = (G.local_charm_slots || 0) + (G.local_additional_charm_slots || 0) + (G.num_charm_slots || 0);
+      const slotsOf = items => { const G = gearStats(items); return (G.local_charm_slots || 0) + (G.local_additional_charm_slots || 0) + (G.num_charm_slots || 0); };
       const of = x => { const a = x.charm?.buff?.match(/^utility_charm_(\w+)_immunity$/)?.[1]; return { bleeding: 'bleed', slow: 'maim' }[a] || a; };
-      const C = Object.entries(r0.ail || {}).filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1])
-        .map(([a]) => wearable('charm1').filter(x => of(x) === a).sort((p, q) => q.level - p.level)[0]).filter(Boolean).slice(0, slots);
-      if (C.length) { C.forEach((x, k) => z.items = { ...z.items, [`charm${k + 1}`]: newItem(x.name) }); why.charms = C.map(x => tn(x)); r0 = often(trialRun(), x => x); }
+      const charms = () => { const C = Object.entries(r0.ail || {}).filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1])
+        .map(([a]) => wearable('charm1').filter(x => of(x) === a).sort((p, q) => q.level - p.level)[0]).filter(Boolean).slice(0, slotsOf(z.items));
+        C.forEach((x, k) => z.items = { ...z.items, [`charm${k + 1}`]: newItem(x.name) }); return C.map(x => tn(x)); };
+      const C = charms(), was = z.items;
+      if (C.length) { why.charms = C; r0 = often(trialRun(), x => x); }
+      else if (r0.deaths >= .5 && !slotsOf(was)) {
+        await dress(z, 'belt', wearable('belt').filter(x => slotsOf({ belt: newItem(x.name) })), f); await meetReqs(z); await meetRes(z); await meetMana(z); if (me.stop) return null;
+        const N = charms(), r = N.length && lack(z) <= 0 && roomOf(z) >= 0 ? often(trialRun(), x => better(x, r0)) : null;
+        if (better(r, r0)) { r0 = r; why.charms = N; swaps.push([was.belt?.base, z.items.belt.base]); } else z.items = was; await breath();
+      }
     }
     // an ascendancy notable with a choice (Formative Years: Pit Fighter, Blackguard Training, Slumborn Cunning), which costs
     // no point and was left unpicked: each option tried in the test with the skill it grants (as app.js treeGems), the
