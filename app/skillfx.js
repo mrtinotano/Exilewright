@@ -90,6 +90,8 @@ const NAMED = {
   'Power Siphon': { kind: 'siphon', aoe: false },   // its bolt at an enemy in Culling range (scene.js K.siphon)
   'Volatile Dead': { kind: 'volatile' }, 'Bitter Dead': { kind: 'volatile' },
   'Temper Weapon': { kind: 'temper' },
+  'Rend': { spend: ['power'] },   // its text: consumes a Power Charge if possible (no type of its own says so)
+  'Shred': { kind: 'sweep' },   // its claws (its projectiles are its Ice Fragments)
   'Charged Slash': { kind: 'sweep' },   // a slash in front of you (its projectiles only from Ready Stance: scene.js readied)
   'Grim Pillars': { kind: 'pillars' }, 'Wave of Frost': { kind: 'wfrost' }, 'Whirling Assault': { kind: 'wassault' }, 'Hollow Form': { kind: 'hollow' }, 'Tempest Bell': { kind: 'tbell' }, 'Explosive Spear': { kind: 'espear' }, 'Stormblast Bolts': { kind: 'stormblast' }, 'Siege Cascade': { kind: 'cascade' }, 'Ice Shards': { kind: 'shards' }, 'Encase in Jade': { kind: 'jade' }, 'Wardbound Minions': { kind: 'wardbound', ranged: true }, 'Bonestorm': { kind: 'bonestorm', stages: true }, 'Frozen Locus': { kind: 'pillars' },
   'Earthquake': { aftershock: true },
@@ -170,7 +172,7 @@ export function profile(gem, d = {}) {
   const desc = gem?.description || '';
   const leaves = desc.match(/leav(?:es|ing) behind an? (?:\[(Cold|Fire|Lightning)\] \[ElementalInfusion|\[ElementalInfusion\|(Cold|Fire|Lightning) Infusion\])/)?.slice(1).find(Boolean)?.toLowerCase() || null;
   const infuses = /Consume\]? all three types of \[ElementalInfusion/.test(desc) ? ['fire', 'cold', 'lightning'] : [...desc.matchAll(/Consumes?\]? an? \[(?:(Cold|Fire|Lightning)\] \[ElementalInfusion|(Verisium)Infusion)/g)].map(m => (m[1] || m[2]).toLowerCase());
-  const spend = ['Frenzy', 'Power', 'Endurance'].filter(c => has(`SkillConsumes${c}ChargesOnUse`)).map(c => c.toLowerCase());
+  const spend = N.spend || ['Frenzy', 'Power', 'Endurance'].filter(c => has(`SkillConsumes${c}ChargesOnUse`)).map(c => c.toLowerCase());
   // the charges it grants: as its description names them (Crushing Fear, a Killing Palm of Horror's Flight, keeps the type but grants none)
   const gain = has('GeneratesCharges') ? desc.match(/\[Charges\|(Power|Frenzy|Endurance) Charges?\]/)?.[1].toLowerCase() || null : null;
 

@@ -2612,12 +2612,12 @@ export function initScene(el, api) {
   // the wrists of its folded wings, spreads them for Wing Blast, breathes from a lowered head and bites (Devour); it takes off for Flame Breath and lands when it ends.
   const BEAST = {
     wolf: { glb: fetch('models/werewolf.glb').then(r => r.arrayBuffer()), idle: 'idle', move: 'run', hit: ['attack', 'attack2'],
-      use: { 'Cross Slash': 'slash', 'Lunar Assault': 'assault', 'Pounce': 'pounce', 'Arctic Howl': 'howl', 'Lunar Blessing': 'howl' } },
+      use: { 'Cross Slash': 'slash', 'Lunar Assault': 'assault', 'Pounce': 'pounce', 'Arctic Howl': 'howl', 'Lunar Blessing': 'howl', 'Shred Final': 'slash' } },
     bear: { glb: fetch('models/bear.glb').then(r => r.arrayBuffer()), idle: 'idle', move: 'run', hit: ['attack', 'attack2'],
       use: { 'Furious Slam': 'slam', 'Fury of the Mountain': 'slam', 'Molten Crash': 'slam', 'Rampage': 'slam', 'Ferocious Roar': 'roar' } },
   };
   BEAST.wyvern = { glb: fetch('models/wyvern.glb').then(r => r.arrayBuffer()), idle: 'idle', move: 'run', hit: ['bite'],
-    use: { 'Wing Blast': 'blast', 'Oil Barrage': 'breath', 'Rolling Magma': 'breath', 'Devour': 'bite' },
+    use: { 'Wing Blast': 'blast', 'Oil Barrage': 'breath', 'Rolling Magma': 'breath', 'Devour': 'bite', 'Rend': ['swipe', 'swipe2'] },
     fly: { 'Flame Breath': 'flybreath' }, mouth: .65 };   // mouth: its snout, .65 m along the head bone (neck2 to nose, 0.73 m in tools/beasts.py)   // in the air while it is channelled (the game's flamebreath animations are flying ones)
   BEAST.bearking = { ...BEAST.bear, glb: fetch('models/bearking.glb').then(r => r.arrayBuffer()) };
   function beastLook(B) {
@@ -2630,7 +2630,7 @@ export function initScene(el, api) {
           m = g.scene; head = B.mouth && m.getObjectByName('head'); m.traverse(o => { if (o.isMesh) { o.castShadow = true; o.frustumCulled = false; } });
           f.group.add(m);
           mx = new THREE.AnimationMixer(m); acts = Object.fromEntries(g.animations.map(a => [a.name, mx.clipAction(a)]));
-          for (const h of [...B.hit, ...Object.values(B.use || {})]) { acts[h].setLoop(THREE.LoopOnce); acts[h].clampWhenFinished = true; } play(B.idle); if (wait) this.hit(...wait);   // a skill used while it was loading (the one that shifted you)
+          for (const h of [...B.hit, ...Object.values(B.use || {}).flat()]) { acts[h].setLoop(THREE.LoopOnce); acts[h].clampWhenFinished = true; } play(B.idle); if (wait) this.hit(...wait);   // a skill used while it was loading (the one that shifted you)
         }));
       },
       tick(dt) {
@@ -2642,8 +2642,9 @@ export function initScene(el, api) {
       hit(skill, T = .6) {   // the skill's own move if it has one, played in the time the skill takes
         if (!acts) { wait = [skill, T]; return; }
         if (B.fly?.[skill]) return play(B.fly[skill], .3);   // its take-off: each pulse of the channel keeps it up (tick)
-        const n = B.use?.[skill] || B.hit[turn++ % B.hit.length], a = acts[n]; wait = null;
+        const L = [B.use?.[skill] || B.hit].flat(), n = L[turn++ % L.length], a = acts[n]; wait = null;
         strike = time + Math.max(T, .3); play(n, .08, true); a.timeScale = a.getClip().duration / Math.max(T, .3); },
+      turns: () => turn + (wait ? 1 : 0),   // its swings so far
       mouth: v => head?.localToWorld(v.set(0, B.mouth, 0)),   // along its head bone (+Y), B.mouth from its root
       end() { gone = true; m?.removeFromParent(); } };
   }
@@ -6371,6 +6372,15 @@ export function initScene(el, api) {
       if ((t -= dt) <= 0) { t += every; for (const d of wcOn(L, r)) blood ? dot(d, { ...X, P: { ...X.P, dur: .3 } }) : hit(d, X); }
     } });
   }
+  // Blade Plunge's look (its tutorial video): sparks burst golden where the sword goes in; each blade's explosion a golden firework,
+  // its rays flung out all round to its edge, lit brightest at their tips. note: their number and size are the scene's
+  function bpBurst(p, R, n = 46) {
+    const o = V(p.x, .3, p.z); fx.glow(o, R * .8, ERS.glow, .25, 2.2); fx.flash(o, ERS.spark, 12, .2, 5);
+    for (let k = 0; k < n; k++) { const a = rnd(TAU), r = R * rnd(.8, 1.05), h = rnd(0, .9) * rnd(0, 1) * R; fx.streak(o, V(p.x + Math.cos(a) * r, .1 + h, p.z + Math.sin(a) * r), k % 3 ? ERS.spark : 'white', rnd(.16, .3), .022, R * .35, 2.8); }
+    later(.14, () => fx.ring(p, R * .75, R, ERS.spark, .22, { a: .7, k: 2.4 }));
+    fx.emit(Math.round(n * .8), { p: { x: p.x, y: .3, z: p.z }, r: .2, v: R * 2.2, up: 2, life: rnd(.4, .9), size: .035, c: ERS.spark, c2: 'white', k: 2.6, g: 7, drag: 1.2 });
+    fx.emit(6, { p: { x: p.x, y: .3, z: p.z }, r: R * .5, v: .6, up: .4, life: rnd(.8, 1.4), size: .5, grow: 1.6, c: 'dust', smoke: true, a: .25, drag: 1 });
+  }
   // Blade Plunge: the sword plunged into the ground hits those next to you and sends its fissures out all round you (its
   // tutorial video: evenly), each to an enemy in its share of the circle, else to its reach, a Buried Blade where it ends.
   // Held an attack time more the blades are primed; let go (or its longest channel over) they all explode: primed ones with
@@ -6381,12 +6391,12 @@ export function initScene(el, api) {
     if (objs.some(o => o.plunge && !o.dead)) return;
     const st = S.dmg.stats, c = { x: pp.x, z: pp.z }, B = bladeOf(S, 'TriggeredBladePillarPlayer'), X = partOf(S, 'BladePlungeFinalExplosionPlayer'), LB = partOf(S, 'BladePlungeLightningBeamsPlayer'), xs = X?.dmg.stats || {};
     const BG = S.readied === 'blood' && partOf(S, 'BladePlungeBloodGroundPlayer'), SD = S.readied === 'sand' && partOf(S, 'BladePlungeSandDisksPlayer'), every = BG ? .25 : (SD?.dmg?.stats.sand_disk_hit_frequency_ms || 150) / 1000;
-    const min = (st.plunging_blade_minimum_target_distance || 0) / 10, top = (st.active_skill_base_area_of_effect_radius || 0) / 10, T = useTime(S), a0 = Math.atan2(S.dx, S.dz), blades = [];
+    const min = (st.plunging_blade_minimum_target_distance || 0) / 10, top = (st.active_skill_base_area_of_effect_radius || 0) / 10, T = useTime(S), a0 = Math.atan2(S.dx, S.dz), blades = [], took = new Set();   // took: an enemy where two shares meet, once
     const N = Math.floor((st.base_number_of_fissures || 1) + moreFis(S.dmg.sum));
-    eqHit(c, S.A); area(c, S.A, S);
+    bpBurst({ x: c.x + S.dx * .5, z: c.z + S.dz * .5 }, S.A * .8, 18); area(c, S.A, S);
     for (let k = 0; k < N; k++) {
-      const a = a0 + k * TAU / N, d = nearest(c, 1, e => { const l = dist(e.pos, c); return l >= min && l <= top && Math.cos(Math.atan2(e.pos.x - c.x, e.pos.z - c.z) - a) >= Math.cos(Math.PI / N) - 1e-9; })[0];
-      const ang = d ? Math.atan2(d.pos.x - c.x, d.pos.z - c.z) : a, len = d ? dist(d.pos, c) : top, q = { x: c.x + Math.sin(ang) * len, z: c.z + Math.cos(ang) * len };
+      const a = a0 + k * TAU / N, d = nearest(c, 1, e => { const l = dist(e.pos, c); return !took.has(e) && l >= min && l <= top && Math.cos(Math.atan2(e.pos.x - c.x, e.pos.z - c.z) - a) >= Math.cos(Math.PI / N) - 1e-9; })[0];
+      took.add(d); const ang = d ? Math.atan2(d.pos.x - c.x, d.pos.z - c.z) : a, len = d ? dist(d.pos, c) : top, q = { x: c.x + Math.sin(ang) * len, z: c.z + Math.cos(ang) * len };
       fissure(S, c, ang, len, .8, 0, { step: erStep, extra: true });
       if (B) later(.06 * len, () => { if (inSight(c, q)) blades.push(bbBlade(B, q)); });
     }
@@ -6401,7 +6411,7 @@ export function initScene(el, api) {
         const p = { x: o.pos.x, z: o.pos.z }, ch = time < o.chUntil, R = X.A * (e.primed ? 1 + xs['plunging_blade_explosion_base_radius_+_at_max_charge'] / xs.active_skill_base_area_of_effect_radius : 1); o.dead = true;
         const Y = { ...X, mult: S.mult * (e.primed ? 1 + xs['plunging_blade_damage_+%_final_at_max_charge'] / 100 : 1) };
         if (ch && Y.dmg.hits.physical) { const H = Y.dmg.hits, k = xs['plunging_blade_physical_damage_%_to_convert_to_lightning_when_blade_is_charged'] / 100, L = H.lightning || [0, 0]; Y.dmg = { ...Y.dmg, hits: { ...H, physical: H.physical.map(x => x * (1 - k)), lightning: H.physical.map((x, i) => L[i] + x * k) } }; Y.els = [...new Set([...Y.els, 'lightning'])]; }
-        boom(p, R, Y); fx.glow(V(p.x, .8, p.z), R, ERS.glow, .35, 2.4); fx.emit(40, { p: { x: p.x, y: .4, z: p.z }, r: .3, v: R * 3, up: 3, life: rnd(.3, .7), size: .05, c: ERS.spark, c2: 'white', k: 2.6, g: 7, drag: 1 });
+        area(p, R, Y); bpBurst(p, R);
         if (ch && LB) for (const d of nearest(p, LB.dmg.stats.blade_pillar_number_of_beams_to_create || 0, d => dist(d.pos, p) <= LB.A)) { bbZap(V(p.x, 1, p.z), chest(d)); hit(d, LB); }
       }
     } });
@@ -10774,6 +10784,64 @@ export function initScene(el, api) {
       }
     });
   }
+  // Maul, Rend and Shred, the beasts' basic attacks (maul.atl, swipe.atl, frozen_claws.atl: their melee_data): each swing
+  // sweeps its shape in front of you from one side, the next from the other, between its key frames, each enemy in it hit
+  // as the sweep reaches it: Maul 210 degrees round to 205 units, Rend a cone of 98 to 284 (Lightning-Charged 140 to 420),
+  // Shred of 109 to 170, its Final Strike straight ahead 167 wide and 195 long, twice. It steps to the enemy you aim at if
+  // beyond that; Rend dashes to it, and Shred's first attack, once per its cooldown. Shred's first Frozen enemy hit
+  // Triggers its Ice Fragments. note: lengths in world units as Lunar Assault's, your added melee range and area on top;
+  // Maul's longer step on the move is not told apart
+  const CLAWS = { Maul: { len: 205, ang: 3.665, key: [.445, .634] }, Rend: { len: 284.4, ang: 1.71, key: [.413, .551] }, Shred: { len: 170.3, ang: 1.902 } };
+  const RENDC = { len: 420, ang: 2.443, key: [.413, .528] }, SHREDF = { len: 195.1, w: 166.7, key: [.547, .567], again: .004 };
+  const SHREDK = [[.709, .783], [.65, .756], [.488, .665], [.409, .591], [.295, .543]];   // key frames of its first five
+  const clawIn = (W, R, fw, lat) => W.w ? fw >= -SIM.body && fw <= R + SIM.body && Math.abs(lat) <= W.w / LUN_WU / 2 + SIM.body : Math.hypot(fw, lat) <= R + SIM.body && Math.abs(Math.atan2(lat, fw)) <= W.ang / 2;
+  console.assert(clawIn(SHREDF, 1.8, 1.5, .9) && !clawIn(SHREDF, 1.8, 1.5, 1.6) && clawIn(CLAWS.Maul, 1.9, -.3, 1.5) && !clawIn(CLAWS.Rend, 2.6, -.3, 1.5), 'the claws reach their shape');
+  function clawSwing(S) {
+    const n = me.seq?.[S.name]?.n || 1, st = S.dmg?.stats || {}, W = S.charged ? RENDC : S.final ? SHREDF : S.name === 'Shred' ? { ...CLAWS.Shred, key: SHREDK[n - 1] || SHREDK[0] } : CLAWS[S.name];
+    const T = useTime(base(S.i) || S), [k0, k1] = W.key, R = (W.len / LUN_WU + ((st['melee_range_+'] || 0) + (S.dmg?.sum?.['melee_range_+'] || 0)) / 10) * Math.sqrt(S.name === 'Shred' ? 1 : S.dmg?.aoe ?? 1);
+    const own = S.chain0 || S.dmg, cd1 = own?.stats?.frozen_claws_dash_cooldown_ms, leap = cd1 ? n === 1 && time - (me.shredAt ?? -99) >= cd1 / 1000 : true, go = Math.max(stepR(S), leap && (own?.stats?.base_melee_dash_range || 0) / 10);
+    const d = near(S.at, SIM.snap, e => dist(e.pos, pp) <= R + go + SIM.body && inSight(pp, e.pos)), l = d ? dist(d.pos, pp) || 1 : 1, dx = d ? (d.pos.x - pp.x) / l : S.dx, dz = d ? (d.pos.z - pp.z) / l : S.dz;
+    const past = d ? Math.min(go, l - Math.max(1.1, R * .8)) : 0, side = ((beastL?.turns() ?? 1) % 2 ? 1 : -1) * (S.name === 'Rend' ? 1 : -1);   // from the side of the claw its beast swings
+    facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S); if (S.final) beastL?.hit('Shred Final', T);
+    if (past > 0) { if (cd1 && past > stepR(S)) me.shredAt = time; move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x + dx * past, z: pp.z + dz * past }, k: 0, dur: Math.min(.2, T * k0), h: 0, seen: new Set() }; }
+    let iced = S.src || !own?.parts?.IceFragmentsPlayer;
+    const strike = noPay => {
+      const c = { x: pp.x, z: pp.z };
+      if (!noPay) clawArc(S, c, dx, dz, W.w ? 0 : W.ang / 2, R, side, T * (k1 - k0));
+      for (const e of dummies) {
+        if (e.dead || !inSight(c, e.pos)) continue;
+        const ox = e.pos.x - c.x, oz = e.pos.z - c.z, fw = ox * dx + oz * dz, lat = oz * dx - ox * dz; if (!clawIn(W, R, fw, lat)) continue;
+        later(W.w ? 0 : T * (k1 - k0) * (side * Math.atan2(lat, fw) / W.ang + .5), () => {
+          if (e.dead) return; const icy = e.st.freeze > 0, p = { x: e.pos.x, z: e.pos.z }; clawGash(S, e, dx, dz, side);
+          if (hit(e, S, { noPay }) && icy && !iced) { iced = true; const X = partOf({ ...S, dmg: own }, 'IceFragmentsPlayer'); if (X) { say(X.label, X.el); iceFrags({ ...X, mult: S.mult }, p, facing); } }
+        });
+      }
+    };
+    later(T * k0, strike); if (W.again) later(T * (k0 + W.again), () => strike(true));
+  }
+  // Their looks (their tutorial videos): Maul leaves one bright gash across the enemy, white-orange, breaking into red claw
+  // lines; Rend a golden star of sparks and its red gash, a faint warm trail behind the wing's tip, blue lightning on the
+  // wing while Lightning-Charged; Shred thin golden crescents and red gashes, its Final Strike five red claw lines thrown
+  // up out of the enemy in a red glow. note: colours read from the videos; the counts and sizes are the scene's
+  const CLW = { hot: 0xffd0a0, orange: 0xff8a45, red: 0xff3a28, gold: 0xffc56a, star: 0xfff0b8, blue: 0x4a5cff };
+  function clawGash(S, d, dx, dz, side) {
+    const p = chest(d), q = S.name === 'Maul' ? .95 : S.name === 'Rend' ? .7 : .5, L = V(-dz * side * q, q * .8, dx * side * q);
+    if (S.final) {
+      fx.glow(p, 1.5, CLW.red, .22, 2.4); fx.flash(p, CLW.red, 14, .2, 5);
+      for (let k = 0; k < 5; k++) { const o = (k - 2) * .16, a = V(p.x - dz * o, .5, p.z + dx * o); fx.streak(a, V(a.x - dz * o * .8, rnd(2.6, 3.6), a.z + dx * o * .8), k % 2 ? CLW.orange : CLW.red, rnd(.2, .32), .03, .9, 3.4); }
+      return void fx.emit(26, { p, r: .15, v: 3, up: 2.5, life: rnd(.3, .7), size: .035, c: CLW.orange, c2: 'white', k: 2.8, g: 7, drag: 1 });
+    }
+    fx.bolt(p.clone().add(L), p.clone().sub(L), CLW.hot, .07, S.name === 'Maul' ? .07 : .045, 0); fx.glow(p, q, CLW.orange, .1, 2);
+    later(.05, () => { for (let k = -1; k <= 1; k++) { const o = V(dx * k * .12, k * .1, dz * k * .12); fx.bolt(p.clone().add(o).addScaledVector(L, .8), p.clone().add(o).addScaledVector(L, -.8), CLW.red, .16, .022, .06); } });
+    if (S.name === 'Rend') for (let k = 0; k < 16; k++) { const a = rnd(TAU), u = rnd(-.5, .9), r = rnd(.5, 1.1); fx.streak(p, V(p.x + Math.cos(a) * r, p.y + u * r, p.z + Math.sin(a) * r), CLW.star, rnd(.12, .2), .02, .35, 3); }
+    fx.emit(10, { p, r: .1, v: 2.4, up: 1.2, life: rnd(.2, .5), size: .03, c: CLW.orange, c2: 'white', k: 2.6, g: 6, drag: 1.5 });
+  }
+  function clawArc(S, c, dx, dz, half, R, side, dur) {
+    if (S.charged) for (let k = 0; k < 7; k++) later(dur * k / 6, () => { const a = Math.atan2(dz, dx) + side * (k / 6 - .5) * half * 2, at = r => V(c.x + Math.cos(a) * r, rnd(.4, 1.3), c.z + Math.sin(a) * r); fx.bolt(at(R * .35), at(R), CLW.blue, rnd(.08, .18), .03, .4); });
+    if (!half || S.name === 'Maul') return;   // Maul and Shred's last draw no crescent
+    const a0 = Math.atan2(dz, dx), m = 12, at = k => { const a = a0 + side * (k / m - .5) * half * 2; return V(c.x + Math.cos(a) * R, 1 + .35 * Math.sin(k / m * Math.PI), c.z + Math.sin(a) * R); };
+    for (let k = 0; k < m; k++) later(dur * k / m, () => fx.bolt(at(k), at(k + 1), S.name === 'Rend' ? CLW.orange : CLW.gold, S.name === 'Rend' ? .1 : .14, S.name === 'Rend' ? .02 : .035, 0));
+  }
   // Its look (its tutorial video; werewolf_frozenclaws: lunarAssault_ChargeUp.ao, onACT_clawGlow, frozenclaw_01.ao and its
   // trails, slash_crystals_l / _r). Till the sweep your claws glow (clawGlow 0.59 / 0.95 / 1.25), light drawn in to them
   // (onAct_EnergyTrails 2 / 3.2 / 5); 96-128 snowflakes for 0.35-1.65 s (2.4 / 2.4 / 4); the sweep an arc of moonlight
@@ -11909,6 +11977,7 @@ export function initScene(el, api) {
       if (S.name === 'Resonating Shield') return rshDrum(S);
       if (S.name === 'Worldcutter') return worldcut(S);
       const half = coneHalf(S), R = S.R || meleeR(S), c = S.from, a0 = Math.atan2(S.dz, S.dx), ch = S.P.channel;
+      if (CLAWS[S.name] && !S.src) return clawSwing(S);
       if (S.name === 'Engage') return engage(S, R, half);
       if (!S.flick && S.dmg?.stats?.eviscerate_number_of_flickers_per_frenzy_charges_consumed) return evisFlicks(S);
       if (stepR(S) > 0 && !S.stepped && !S.src && !ch) return meleeStep(S, (dx, dz) => K.sweep({ ...S, stepped: true, from: { x: pp.x, z: pp.z }, dx, dz }));   // its step to an enemy past its reach (meleeStep: Haemorrhage, Boneshatter)
@@ -17135,11 +17204,17 @@ export function initScene(el, api) {
       if (was && S.kind !== 'warcry' && S.kind !== 'mark' && !/without breaking the stance/.test(gi?.description || '')) me.stance = null;
       if (gt.includes('EntersReadiedStance')) { me.stance = { type: was?.S.name === S.name ? was.type : 'ready', up: /Sand Stance/.test(gi.description) ? 'sand' : 'blood', S, at: time }; if (S.spent > 0) stanceUp(S); }
     }
-    // an attack chain (Ice Strike, Tempest Flurry, Primal Strikes): its uses in quick succession step through it, the last
+    // Rend: a Power Charge it consumed grants its buff for its duration; while it is on, its Lightning-Charged part (wider,
+    // slower) and your damage gains its share as lightning
+    if (!auto && S.name === 'Rend') {
+      if (S.spent) me.rend = { until: time + durOf(S), pct: S.dmg.stats['wyvern_devour_base_all_damage_%_to_gain_as_lightning'] };
+      const X = time < me.rend?.until && partOf(S, 'WyvernRendEmpoweredPlayer'); if (X) { Object.assign(S, { dmg: X.dmg, el: X.el, els: X.els, ail: X.ail, charged: true }); nextCdX *= 1 + (X.dmg.stats['supplementary_stat_container_attack_speed_+%_final'] || 0) / 100; }
+    }
+    // an attack chain (Ice Strike, Tempest Flurry, Primal Strikes, Shred): its uses in quick succession step through it, the last
     // being its Final Strike, Tempest Flurry's third striking three times
     // note: "quick succession" has no time in the data; SEQ_GAP s here
     if (!auto && S.dmg?.parts && S.dmg.stats?.statset_index_for_final_animation_combo_index != null) {
-      const len = S.dmg.stats.statset_index_for_third_animation_combo_index != null ? 4 : 3, q = (me.seq ||= {})[S.name], live = q && time - q.at < SEQ_GAP;
+      const len = 3 + ['third', 'fourth', 'fifth'].filter(x => S.dmg.stats[`statset_index_for_${x}_animation_combo_index`] != null).length, q = (me.seq ||= {})[S.name], live = q && time - q.at < SEQ_GAP;
       // Crescendo: the Final Strike can be used twice in succession; Crescendo III: it is Ancestrally Boosted
       const again = !!(live && q.n === len && !q.again && S.dmg.sum?.repeat_last_step_of_combo_attack), n = again || time < me.finality || S.readied ? len : live ? q.n % len + 1 : 1;   // (Finality, Ready Stance: straight to the Final Strike)
       me.seq[S.name] = { n, at: time, again }; S.chain0 = S.dmg;
@@ -17147,15 +17222,16 @@ export function initScene(el, api) {
       if (n === len && S.dmg.sum?.final_strike_is_ancestrally_boosted) S.addTargets = ANCESTRAL.strike;
       if (n === len && S.dmg.stats?.final_strike_number_of_spirit_strikes) S.addTargets = (S.addTargets || 0) + S.dmg.stats.final_strike_number_of_spirit_strikes;   // Tempest Flurry's quality: its Final Strike's more targets
       // its step's part (the Final Strike's: Final in its id, else its first; Tempest Flurry's third: Third), with its less attack speed
-      const ks = Object.keys(S.dmg.parts), pk = n === len ? ks.find(k => /Final/.test(k)) || ks.find(k => !/Explode/.test(k)) : len === 4 && n === 3 && ks.find(k => /Third/.test(k));
+      const ks = Object.keys(S.dmg.parts), pk = n === len ? ks.find(k => /Final/.test(k)) || ks.find(k => !/Explode/.test(k)) : n >= 3 && ks.find(k => /Third/.test(k));   // Shred's third to fifth, its fast ones
       S.final = n === len; const X = pk && partOf(S, pk); if (X) { Object.assign(S, { dmg: X.dmg, el: X.el, els: X.els, ail: X.ail, final: n === len }); nextCdX *= 1 + (X.dmg.stats['supplementary_stat_container_attack_speed_+%_final'] || 0) / 100; }
       // a Final Strike without damage of its own: its own rules (skills.json final), its reach and Rupture over the skill's
       const F = S.final && !X && SK.skills[S.name]?.final;
       if (F) { if (F['melee_range_+'] != null) S.reachAdd = (F['melee_range_+'] - (S.dmg.stats?.['melee_range_+'] || 0)) / 10; S.rupture = F['apply_ruptured_bleeding_as_%_of_physical_damage_dealt']; nextCdX *= 1 + (F['supplementary_stat_container_attack_speed_+%_final'] || 0) / 100; }
       if (n === len) { say(t('{0}: Final Strike', S.label), S.el);
         if (time < me.finality) S.critX = (S.critX || 1) * (1 + FINALITY * (X.dmg.critW ?? 1) / 100); }   // Finality's increased Critical Hit Chance, with the skill's own increased
-      else if (X) S.times = 3;
+      else if (X && S.name === 'Tempest Flurry') S.times = 3;
     }
+    if (time < me.rend?.until && S.dmg?.hits && !NOHIT.has(S.kind)) Object.assign(S, gainAs(S, 'lightning', me.rend.pct));   // Rend's buff
     // Volt: its Voltaic Charge from how far you moved since its last use (its gain a metre, up to its most), spent for
     // its share of damage as extra lightning per 10
     const su = S.dmg?.sum, VO = !auto && su?.support_static_charge_maximum_charge;

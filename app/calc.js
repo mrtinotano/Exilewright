@@ -2254,6 +2254,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   if (attack && w && !out.ail?.alwaysHit && !sum.global_always_hit) {
     const AC = accuracyOf(b, sum), acc = out.accuracy = AC.accuracy, ev = estMonster(b.level || 1, 'Evasion');
     const aoe = (1 + (inc(sum, 'area_of_effect_+%', tags) + inc(st, 'area_of_effect_+%', tags)) / 100) * Object.entries(finals).reduce((m, [k, x]) => k.endsWith('area_of_effect_+%_final') ? m * (1 + x / 100) : m, 1);
+    out.aoe = Math.max(0, aoe);
     out.hitAt = (out.shape?.reach ? [0, Math.floor((out.shape.reach * 10 + (CHAR.melee_strike_bonus_attack_distance || 0)) * Math.sqrt(Math.max(0, aoe)) + 1e-9) / 10] : [2, 5, 9]).map(m => [m, playerHitChance(Math.floor(acc * (1 - accLoss(m) * AC.falloff / 100)), ev)]);   // [metres, %]
   }
   if (out.avg != null) {
