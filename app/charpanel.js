@@ -14,7 +14,6 @@ function condList(b, sum) {
 
 const n = x => fmt(x == null ? x : Math.round(x));
 const f = (x, d = 2) => fmt(x, d);
-const sign = x => (x > 0 ? '+' : '') + x;
 const NO_BASE = 'The class base life/mana is missing: it comes from regenerating the data on Windows';
 
 // the game's panel icons (images.py: img/panel)

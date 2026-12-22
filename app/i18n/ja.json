@@ -267,7 +267,6 @@
  "Critical Hits": "クリティカルヒット",
  "Critical Damage Bonus": "クリティカルダメージボーナス",
  "Cost & Reservation": "コストとリザーブ",
- "Area & Duration": "範囲と持続時間",
  "Skill Stats": "スキルのステータス",
  "Supports": "サポート",
  "No supports socketed": "サポートが装着されていません",
@@ -275,7 +274,6 @@
  "Filter supports…": "サポートを絞り込む…",
  "Remove support": "サポートを外す",
  "No description in the game data yet": "ゲームデータにまだ説明がありません",
- "right click to remove": "右クリックで外す",
  "{0} reserved by your skills": "スキルが{0}をリザーブ中",
  "Share": "共有",
  "Paste a Path of Building code or a link (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)": "Path of Building のコードかリンクを貼り付け (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)",
@@ -629,7 +627,6 @@
  "Cooldown uses": "クールダウンの使用回数",
  "Attack time": "アタック時間",
  "Ailments": "状態異常",
- "Ignite damage per second": "秒間発火ダメージ",
  "Ignite duration": "発火の持続時間",
  "Desecrated": "冒涜",
  "Radius: {0}": "半径: {0}",
@@ -1246,5 +1243,8 @@
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "その{1}回のテストで{0}回死亡しました：最も難しいマップでは防御が持ちこたえません。",
  "Charms: {0}, against what cost it the most life in that test.": "チャーム：{0}。そのテストで最もライフを失った原因への対策です。",
  "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "{0}のライフが足りません：再生とリーチでライフコストをまかなえません。",
- "Taken as well, free and no slower in that test: {0}.": "あわせて採用（無料で、そのテストでも遅くならない）：{0}。"
+ "Taken as well, free and no slower in that test: {0}.": "あわせて採用（無料で、そのテストでも遅くならない）：{0}。",
+ "{0} spotted you": "{0}に発見されました",
+ "There is room for {0} dungeons: delete one first.": "保存できるダンジョンは{0}個までです。先に1つ削除してください。",
+ "Another build was opened meanwhile: the changes of the AI were not made.": "その間に別のビルドが開かれたため、AIの変更は行われませんでした。"
 }

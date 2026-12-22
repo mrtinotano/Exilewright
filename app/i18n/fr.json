@@ -267,7 +267,6 @@
  "Critical Hits": "Touches critiques",
  "Critical Damage Bonus": "Bonus de dégâts critiques",
  "Cost & Reservation": "Coût et réservation",
- "Area & Duration": "Zone et durée",
  "Skill Stats": "Statistiques de l'aptitude",
  "Supports": "Soutiens",
  "No supports socketed": "Aucun soutien serti",
@@ -275,7 +274,6 @@
  "Filter supports…": "Filtrer les soutiens…",
  "Remove support": "Retirer le soutien",
  "No description in the game data yet": "Pas encore de description dans les données du jeu",
- "right click to remove": "clic droit pour retirer",
  "{0} reserved by your skills": "{0} réservé par vos aptitudes",
  "Share": "Partager",
  "Paste a Path of Building code or a link (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)": "Collez un code Path of Building ou un lien (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)",
@@ -629,7 +627,6 @@
  "Cooldown uses": "Utilisations du temps de recharge",
  "Attack time": "Temps d'attaque",
  "Ailments": "Altérations",
- "Ignite damage per second": "Dégâts d'Embrasement par seconde",
  "Ignite duration": "Durée de l'Embrasement",
  "Desecrated": "Profané",
  "Radius: {0}": "Rayon : {0}",
@@ -1246,5 +1243,8 @@
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "Il est mort {0} fois dans ces {1} tests : ses défenses ne tiennent pas sur les cartes les plus difficiles.",
  "Charms: {0}, against what cost it the most life in that test.": "Charmes : {0}, contre ce qui lui a coûté le plus de vie lors de ce test.",
  "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "La vie ne suffit pas pour {0} : sa régénération et son vol ne couvrent pas le coût en vie.",
- "Taken as well, free and no slower in that test: {0}.": "Pris aussi, gratuit et pas plus lent dans ce test : {0}."
+ "Taken as well, free and no slower in that test: {0}.": "Pris aussi, gratuit et pas plus lent dans ce test : {0}.",
+ "{0} spotted you": "{0} vous a repéré",
+ "There is room for {0} dungeons: delete one first.": "Il y a de la place pour {0} donjons : supprimez-en d'abord un.",
+ "Another build was opened meanwhile: the changes of the AI were not made.": "Un autre build a été ouvert entre-temps : les changements de l'IA n'ont pas été faits."
 }

@@ -267,7 +267,6 @@
  "Critical Hits": "Kritische Treffer",
  "Critical Damage Bonus": "Bonus für kritische Treffer",
  "Cost & Reservation": "Kosten und Reservierung",
- "Area & Duration": "Fläche und Dauer",
  "Skill Stats": "Fertigkeitswerte",
  "Supports": "Unterstützungen",
  "No supports socketed": "Keine Unterstützungen eingesetzt",
@@ -275,7 +274,6 @@
  "Filter supports…": "Unterstützungen filtern…",
  "Remove support": "Unterstützung entfernen",
  "No description in the game data yet": "Noch keine Beschreibung in den Spieldaten",
- "right click to remove": "Rechtsklick zum Entfernen",
  "{0} reserved by your skills": "{0} durch deine Fertigkeiten reserviert",
  "Share": "Teilen",
  "Paste a Path of Building code or a link (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)": "Füge einen Path-of-Building-Code oder einen Link ein (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)",
@@ -629,7 +627,6 @@
  "Cooldown uses": "Nutzungen der Abklingzeit",
  "Attack time": "Angriffszeit",
  "Ailments": "Beeinträchtigungen",
- "Ignite damage per second": "Entzündungsschaden pro Sekunde",
  "Ignite duration": "Entzündungsdauer",
  "Desecrated": "Entweiht",
  "Radius: {0}": "Radius: {0}",
@@ -1246,5 +1243,8 @@
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "Sie starb {0}-mal in diesen {1} Tests: Ihre Verteidigung hält den schwersten Karten nicht stand.",
  "Charms: {0}, against what cost it the most life in that test.": "Phiolen: {0}, gegen das, was in diesem Test am meisten Leben gekostet hat.",
  "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "Das Leben reicht nicht für {0}: Regeneration und Raub decken die Lebenskosten nicht.",
- "Taken as well, free and no slower in that test: {0}.": "Ebenfalls genommen, kostenlos und in diesem Test nicht langsamer: {0}."
+ "Taken as well, free and no slower in that test: {0}.": "Ebenfalls genommen, kostenlos und in diesem Test nicht langsamer: {0}.",
+ "{0} spotted you": "{0} hat dich entdeckt",
+ "There is room for {0} dungeons: delete one first.": "Es ist Platz für {0} Verliese: Lösche zuerst eines.",
+ "Another build was opened meanwhile: the changes of the AI were not made.": "Inzwischen wurde ein anderer Build geöffnet: Die Änderungen der KI wurden nicht vorgenommen."
 }

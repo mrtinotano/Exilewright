@@ -267,7 +267,6 @@
  "Critical Hits": "ปะทะคริติคอล",
  "Critical Damage Bonus": "โบนัสความเสียหายคริติคอล",
  "Cost & Reservation": "ค่าใช้งานและการสำรอง",
- "Area & Duration": "พื้นที่และระยะเวลา",
  "Skill Stats": "ค่าสถานะของสกิล",
  "Supports": "หินเสริม",
  "No supports socketed": "ไม่มีหินเสริมที่ใส่ไว้",
@@ -275,7 +274,6 @@
  "Filter supports…": "กรองหินเสริม…",
  "Remove support": "นำหินเสริมออก",
  "No description in the game data yet": "ยังไม่มีคำอธิบายในข้อมูลเกม",
- "right click to remove": "คลิกขวาเพื่อถอด",
  "{0} reserved by your skills": "สกิลสำรองไว้ {0}",
  "Share": "แชร์",
  "Paste a Path of Building code or a link (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)": "วางโค้ด Path of Building หรือลิงก์ (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)",
@@ -629,7 +627,6 @@
  "Cooldown uses": "จำนวนครั้งต่อคูลดาวน์",
  "Attack time": "เวลาโจมตี",
  "Ailments": "สถานะเจ็บป่วย",
- "Ignite damage per second": "ความเสียหายลุกไหม้ต่อวินาที",
  "Ignite duration": "ระยะเวลาลุกไหม้",
  "Desecrated": "สามานย์",
  "Radius: {0}": "รัศมี: {0}",
@@ -1246,5 +1243,8 @@
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "ตาย {0} ครั้งในการทดสอบ {1} ครั้งนั้น: การป้องกันทนแผนที่ที่ยากที่สุดไม่ไหว",
  "Charms: {0}, against what cost it the most life in that test.": "ของขลัง: {0} ป้องกันสิ่งที่ทำให้เสียพลังชีวิตมากที่สุดในการทดสอบนั้น",
  "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "พลังชีวิตไม่พอสำหรับ {0}: การฟื้นฟูและการดูดไม่ครอบคลุมค่าใช้จ่ายพลังชีวิต",
- "Taken as well, free and no slower in that test: {0}.": "เลือกเพิ่มด้วย ไม่มีค่าใช้จ่ายและไม่ช้าลงในการทดสอบนั้น: {0}"
+ "Taken as well, free and no slower in that test: {0}.": "เลือกเพิ่มด้วย ไม่มีค่าใช้จ่ายและไม่ช้าลงในการทดสอบนั้น: {0}",
+ "{0} spotted you": "{0} พบเห็นคุณ",
+ "There is room for {0} dungeons: delete one first.": "เก็บดันเจียนได้ {0} แห่ง: ลบออกหนึ่งแห่งก่อน",
+ "Another build was opened meanwhile: the changes of the AI were not made.": "มีการเปิดบิลด์อื่นระหว่างนั้น: การเปลี่ยนแปลงของ AI จึงไม่ได้ทำ"
 }

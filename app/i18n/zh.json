@@ -267,7 +267,6 @@
  "Critical Hits": "暴擊",
  "Critical Damage Bonus": "暴擊傷害加成",
  "Cost & Reservation": "消耗與保留",
- "Area & Duration": "範圍與持續時間",
  "Skill Stats": "技能屬性",
  "Supports": "輔助",
  "No supports socketed": "未鑲嵌輔助寶石",
@@ -275,7 +274,6 @@
  "Filter supports…": "篩選輔助寶石…",
  "Remove support": "移除輔助",
  "No description in the game data yet": "遊戲資料中尚無說明",
- "right click to remove": "右鍵移除",
  "{0} reserved by your skills": "技能保留 {0}",
  "Share": "分享",
  "Paste a Path of Building code or a link (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)": "貼上 Path of Building 代碼或連結（pobb.in、poe.ninja、Maxroll、poe2db、pastebin、rentry）",
@@ -629,7 +627,6 @@
  "Cooldown uses": "冷卻使用次數",
  "Attack time": "攻擊時間",
  "Ailments": "異常狀態",
- "Ignite damage per second": "每秒點燃傷害",
  "Ignite duration": "點燃持續時間",
  "Desecrated": "褻瀆",
  "Radius: {0}": "半徑：{0}",
@@ -1246,5 +1243,8 @@
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "在這 {1} 次測試中死亡 {0} 次：防禦撐不住最困難的地圖。",
  "Charms: {0}, against what cost it the most life in that test.": "護符：{0}，對付該測試中使其損失最多生命的狀態。",
  "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "{0}的生命不夠：其再生與竊取無法支付生命消耗。",
- "Taken as well, free and no slower in that test: {0}.": "一併採用，免費且在該測試中不會更慢：{0}。"
+ "Taken as well, free and no slower in that test: {0}.": "一併採用，免費且在該測試中不會更慢：{0}。",
+ "{0} spotted you": "{0}發現了你",
+ "There is room for {0} dungeons: delete one first.": "最多可保存{0}個地城：請先刪除一個。",
+ "Another build was opened meanwhile: the changes of the AI were not made.": "期間開啟了另一個構築：AI 的變更未套用。"
 }

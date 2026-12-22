@@ -438,7 +438,7 @@ def ai_answer(name, model, system, messages, effort='', run=None):
         if effort:
             payload['output_config'] = {'effort': effort}
         headers = ai_auth(name)
-        if re.match(r'claude-(opus-5|fable-5|sonnet-5-5)', model):   # another model's answer when this one declines
+        if re.match(r'claude-(opus-5|fable-5|mythos-5-[12]|sonnet-5-[56])', model):   # another model's answer when this one declines
             payload['fallbacks'], headers['anthropic-beta'] = 'default', 'server-side-fallback-2026-07-01'
         r = ai_call(base + 'messages', payload, headers, run=run)
         text = ''.join(b.get('text', '') for b in r.get('content', []) if b.get('type') == 'text').strip()
@@ -935,7 +935,8 @@ class Handler(SimpleHTTPRequestHandler):
 
     def translate_path(self, path):   # the page is app/; the game's data (poe2_data/) and docs/ sit next to it, at the same address
         p = super().translate_path(path)
-        return os.path.join(HERE, os.path.relpath(p, APP)) if urlparse(path).path.split('/')[1] in ('poe2_data', 'docs') else p
+        rel = os.path.relpath(p, APP)   # told by the file it comes to, not by the address (/docs/..%2Fprofile is in no docs/)
+        return os.path.join(HERE, rel) if rel.split(os.sep)[0] in ('poe2_data', 'docs') else p
 
     def end_headers(self):
         self.send_header('Cache-Control', 'no-store')
@@ -1374,6 +1375,11 @@ def checks():
     assert not (asks('/backup', Origin='https://example.com') or asks('/backup', Sec_Fetch_Site='cross-site', Sec_Fetch_Dest='document')
                 or asks('/', Sec_Fetch_Site='cross-site', Sec_Fetch_Dest='iframe') or asks('/backup', Sec_Fetch_Site='same-site')
                 or asks('/backup', Host='example.com:8765')), 'mine: another site, a frame, another port or a name pointed at this computer is not'
+    h = Handler.__new__(Handler)
+    h.directory = APP
+    at = lambda path: os.path.relpath(h.translate_path(path), HERE).split(os.sep)[0]
+    assert at('/docs/x') == at('/docs/..%5Cprofile%5Cai.json') == 'docs' and at('/poe2_data/x.json') == 'poe2_data', 'translate_path: the data and docs are served'
+    assert all(at(p) == 'app' for p in ('/', '/docs/..%2Fprofile%2Fai.json', '/poe2_data/%2e%2e/.git/config', '/docs/../../x')), 'translate_path: nothing else of the folder is'
 
 
 checks()

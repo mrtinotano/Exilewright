@@ -267,7 +267,6 @@
  "Critical Hits": "Golpes críticos",
  "Critical Damage Bonus": "Bonificación de daño crítico",
  "Cost & Reservation": "Coste y reserva",
- "Area & Duration": "Área y duración",
  "Skill Stats": "Stats de la habilidad",
  "Supports": "Soportes",
  "No supports socketed": "No hay soportes engarzados",
@@ -275,7 +274,6 @@
  "Filter supports…": "Filtrar soportes…",
  "Remove support": "Quitar soporte",
  "No description in the game data yet": "Aún no hay descripción en los datos del juego",
- "right click to remove": "clic derecho para quitar",
  "{0} reserved by your skills": "{0} reservado por tus habilidades",
  "Share": "Compartir",
  "Paste a Path of Building code or a link (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)": "Pega un código de Path of Building o un enlace (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)",
@@ -629,7 +627,6 @@
  "Cooldown uses": "Usos del enfriamiento",
  "Attack time": "Tiempo de ataque",
  "Ailments": "Alteraciones",
- "Ignite damage per second": "Daño de ignición por segundo",
  "Ignite duration": "Duración de la ignición",
  "Desecrated": "Profanado",
  "Radius: {0}": "Radio: {0}",
@@ -1246,5 +1243,8 @@
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "Murió {0} veces en esas {1} pruebas: sus defensas no aguantan los mapas más duros.",
  "Charms: {0}, against what cost it the most life in that test.": "Viales: {0}, contra lo que más vida le costó en esa prueba.",
  "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "La vida no alcanza para {0}: su regeneración y su robo no cubren el coste en vida.",
- "Taken as well, free and no slower in that test: {0}.": "Añadido también, gratis y sin ir más lento en esa prueba: {0}."
+ "Taken as well, free and no slower in that test: {0}.": "Añadido también, gratis y sin ir más lento en esa prueba: {0}.",
+ "{0} spotted you": "{0} te ha visto",
+ "There is room for {0} dungeons: delete one first.": "Caben {0} mazmorras: borra una primero.",
+ "Another build was opened meanwhile: the changes of the AI were not made.": "Mientras tanto se abrió otro build: los cambios de la IA no se han hecho."
 }

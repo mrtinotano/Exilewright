@@ -50,7 +50,8 @@ export function filterText({ name, rules, rest }) {
 
 // a .filter file (one of yours, or a downloaded one) back into rules: what the creator has a field for; any other line
 // is left out and counted (skipped). A block that is neither Show nor Hide (Minimal…) is left out whole
-export function parseFilter(text) {
+// D: the game's classes and bases ({ classes, bases }): a name with no == is part of one in a .filter, so it is all that have it
+export function parseFilter(text, D) {
   const rules = [], hex = (r, g, b) => '#' + [r, g, b].map(x => Math.max(0, Math.min(255, +x || 0)).toString(16).padStart(2, '0')).join('');
   const words = s => [...s.matchAll(/"([^"]*)"|(\S+)/g)].map(m => m[1] ?? m[2]);
   let rest = true, skipped = 0, r = null, bare = false;
@@ -58,11 +59,11 @@ export function parseFilter(text) {
     const line = raw.replace(/#.*$/, '').trim(); if (!line) continue;
     const [k, ...a] = words(line);
     if (/^(Show|Hide)$/.test(k)) { r = { ...newRule(), show: k === 'Show' }; rules.push(r); bare = true; continue; }
-    if (!/^\s/.test(raw)) { r = null; skipped++; continue; }   // another kind of block (its heading is not indented)
+    if (k === 'Minimal' || k === 'Import') { r = null; skipped++; continue; }   // another kind of block (a file need not be indented)
     if (!r) { skipped++; continue; }
     bare = false;
     const op = /^(==|=|>=|>|<=|<|!=?)$/.test(a[0]) ? a.shift() : '=', v = a;
-    if ((k === 'Class' || k === 'BaseType') && (op === '=' || op === '==')) r[k === 'Class' ? 'classes' : 'bases'].push(...v);
+    if ((k === 'Class' || k === 'BaseType') && (op === '=' || op === '==')) { const to = k === 'Class' ? 'classes' : 'bases'; for (const w of v) { const all = op === '=' && D ? D[to].map(x => x.name).filter(n => n.includes(w)) : []; r[to].push(...(all.length ? all : [w]).filter(n => !r[to].includes(n))); } }
     else if (k === 'Rarity') {
       const i = RARITIES.indexOf(v[0]);
       r.rarity = op === '=' || op === '==' ? v.filter(x => RARITIES.includes(x)) : RARITIES.filter((_, j) => ({ '>=': j >= i, '>': j > i, '<=': j <= i, '<': j < i })[op] ?? true);
@@ -90,6 +91,8 @@ export function parseFilter(text) {
   const Q = parseFilter('Show\n\tRarity >= Rare\n\tItemLevel > 80\n\tAreaLevel < 65\n\tQuality == 20\n\tContinue\nMinimal\n\tClass == "Gems"\nShow');
   const R0 = Q.rules[0];
   console.assert(Q.rules.length === 1 && R0.rarity.join() === 'Rare,Unique' && R0.min.ItemLevel === 81 && R0.max.AreaLevel === 64 && R0.min.Quality === 20 && R0.max.Quality === 20 && Q.skipped === 3 && Q.rest === true, 'parseFilter: operators, an unknown line and block');
+  const W = parseFilter('Show\nClass "Flasks"\nBaseType == "Ring"\nHide', { classes: [{ name: 'Life Flasks' }, { name: 'Mana Flasks' }, { name: 'Rings' }], bases: [{ name: 'Gold Ring' }] }).rules[0];
+  console.assert(W.classes.join() === 'Life Flasks,Mana Flasks' && W.bases.join() === 'Ring', 'parseFilter: not indented, a part of a name', W);
 }
 
 export function initFilter(el) {
@@ -107,7 +110,6 @@ export function initFilter(el) {
     <input type="color" data-f="${k}" value="${r[k] || { text: '#ffffff', border: '#ffffff', bg: '#000000' }[k]}"${r[k] ? '' : ' disabled'}></label>`;
   const label = r => `<span class="flabel" style="color:${r.text || '#c8c8c8'};background:${r.bg || 'rgba(0,0,0,.7)'};border-color:${r.border || 'transparent'};font-size:${Math.round((+r.size || 32) / 2.2)}px">${esc(r.bases[0] ? baseName(r.bases[0]) : r.classes[0] ? clsName(r.classes[0]) : t('Item'))}</span>`;
   function card(r, i) {
-    const pick = r.classes.length ? D.bases.filter(b => r.classes.includes(b.class)) : D.bases;
     return `<section class="frule${r.on ? '' : ' off'}" data-r="${i}">
       <div class="optrow"><b>${i + 1}</b>
         <label><input type="checkbox" data-f="on"${r.on ? ' checked' : ''}> ${t('On')}</label>
@@ -119,9 +121,9 @@ export function initFilter(el) {
       <div class="optrow"><span class="fk">${t('Item class')}</span>${r.classes.map((c, j) => chip('classes', j, clsName(c))).join('')}
         <select data-add="classes"><option value="">${t('Add…')}</option>${D.classes.filter(c => !r.classes.includes(c.name)).map(c => opt(c.name, shown(c))).sort().join('')}</select></div>
       <div class="optrow"><span class="fk">${t('Base type')}</span>${r.bases.map((b, j) => chip('bases', j, baseName(b))).join('')}
-        <input data-add="bases" list="fb${i}" placeholder="${t('Type a name and press Enter')}"><datalist id="fb${i}">${pick.map(b => `<option value="${esc(shown(b))}">`).join('')}</datalist></div>
+        <input data-add="bases" list="fb${i}" placeholder="${t('Type a name and press Enter')}"><datalist id="fb${i}"></datalist></div>
       <div class="optrow"><span class="fk">${t('Rarity')}</span>${RARITIES.map(x => `<label><input type="checkbox" data-rar="${x}"${r.rarity.includes(x) ? ' checked' : ''}> ${t(x)}</label>`).join('')}</div>
-      <div class="optrow">${NUMS.map(([k, l]) => `<label>${t(l)} ≥ <input type="number" min="0" max="100" data-min="${k}" value="${r.min[k] ?? ''}"> ≤ <input type="number" min="0" max="100" data-max="${k}" value="${r.max[k] ?? ''}"></label>`).join('')}</div>
+      <div class="optrow">${NUMS.map(([k, l]) => [k, l, k === 'StackSize' ? '' : ' max="100"']).map(([k, l, max]) => `<label>${t(l)} ≥ <input type="number" min="0"${max} data-min="${k}" value="${r.min[k] ?? ''}"> ≤ <input type="number" min="0"${max} data-max="${k}" value="${r.max[k] ?? ''}"></label>`).join('')}</div>
       <div class="optrow"><span class="fk">${t('Look')}</span>${colour('text', r)}${colour('border', r)}${colour('bg', r)}
         <label>${t('Text size')} <input type="number" min="18" max="45" data-f="size" value="${r.size}" placeholder="32"></label></div>
       <div class="optrow"><span class="fk">${t('Drop')}</span>
@@ -185,9 +187,12 @@ export function initFilter(el) {
     }
     done();
   };
+  // the bases a rule can take, listed once its box is used: in every rule at once they were a million lines for a downloaded filter
+  el.addEventListener('focusin', e => { const x = e.target; if (x.dataset?.add !== 'bases' || x.list.children.length) return; const r = ruleOf(e);
+    x.list.innerHTML = D.bases.filter(b => !r.classes.length || r.classes.includes(b.class)).map(b => `<option value="${esc(shown(b))}">`).join(''); });
   el.onchange = e => {
     const x = e.target, ds = x.dataset, r = ruleOf(e);
-    if ('import' in ds) return importFile(x.files[0]);
+    if ('import' in ds) { const f = x.files[0]; x.value = ''; return importFile(f); }   // the same file can be picked again
     if (ds.s) { S[ds.s] = ds.s === 'rest' ? x.value === '1' : x.value.replace(/[<>:"/\\|?*]/g, '').trim() || 'Exilewright'; return done(); }
     if (!r) return;
     if ('own' in ds) return own(r, x.files[0]);
@@ -203,7 +208,7 @@ export function initFilter(el) {
   };
   async function importFile(file) {
     if (!file) return;
-    const P = parseFilter(await file.text());
+    const P = parseFilter(await file.text(), D);
     if (!P.rules.length) { msg = t('No rules found in {0}', file.name); err = true; return render(); }
     const how = S.rules.length ? await ask(t('{0} has {1} rules. Replace yours with them, or add them after yours?', file.name, P.rules.length), t('Replace'), t('Add')) : 0;
     if (how < 0) return;

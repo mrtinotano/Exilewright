@@ -267,7 +267,6 @@
  "Critical Hits": "Kritik Vuruşlar",
  "Critical Damage Bonus": "Kritik Hasar Bonusu",
  "Cost & Reservation": "Bedel ve Rezerve",
- "Area & Duration": "Alan ve Süre",
  "Skill Stats": "Yetenek Özellikleri",
  "Supports": "Destekler",
  "No supports socketed": "Yuvalanmış destek yok",
@@ -275,7 +274,6 @@
  "Filter supports…": "Destekleri filtrele…",
  "Remove support": "Desteği kaldır",
  "No description in the game data yet": "Oyun verilerinde henüz açıklama yok",
- "right click to remove": "kaldırmak için sağ tıkla",
  "{0} reserved by your skills": "Yeteneklerinin rezerve ettiği: {0}",
  "Share": "Paylaş",
  "Paste a Path of Building code or a link (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)": "Path of Building kodu ya da bağlantı yapıştır (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)",
@@ -629,7 +627,6 @@
  "Cooldown uses": "Bekleme süresi kullanımları",
  "Attack time": "Saldırı süresi",
  "Ailments": "Durum Etkileri",
- "Ignite damage per second": "Saniye başına tutuşma hasarı",
  "Ignite duration": "Tutuşma süresi",
  "Desecrated": "Kirletilmiş",
  "Radius: {0}": "Yarıçap: {0}",
@@ -1246,5 +1243,8 @@
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "Bu {1} testte {0} kez öldü: savunması en zor haritalarda dayanmıyor.",
  "Charms: {0}, against what cost it the most life in that test.": "Tılsım: {0}; o testte en çok cana mal olan şeye karşı.",
  "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "{0} için can yetmiyor: yenilenmesi ve emilimi can maliyetini karşılamıyor.",
- "Taken as well, free and no slower in that test: {0}.": "Ayrıca alındı, ücretsiz ve o testte daha yavaş değil: {0}."
+ "Taken as well, free and no slower in that test: {0}.": "Ayrıca alındı, ücretsiz ve o testte daha yavaş değil: {0}.",
+ "{0} spotted you": "{0} seni fark etti",
+ "There is room for {0} dungeons: delete one first.": "{0} zindana yer var: önce birini sil.",
+ "Another build was opened meanwhile: the changes of the AI were not made.": "Bu sırada başka bir yapılandırma açıldı: yapay zekânın değişiklikleri yapılmadı."
 }

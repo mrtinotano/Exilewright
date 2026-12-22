@@ -267,7 +267,6 @@
  "Critical Hits": "Критические удары",
  "Critical Damage Bonus": "Бонус к критическому урону",
  "Cost & Reservation": "Стоимость и удержание",
- "Area & Duration": "Область и длительность",
  "Skill Stats": "Характеристики умения",
  "Supports": "Поддержки",
  "No supports socketed": "Нет вставленных поддержек",
@@ -275,7 +274,6 @@
  "Filter supports…": "Фильтр поддержек…",
  "Remove support": "Убрать поддержку",
  "No description in the game data yet": "В данных игры пока нет описания",
- "right click to remove": "ПКМ — убрать",
  "{0} reserved by your skills": "{0} удерживается умениями",
  "Share": "Поделиться",
  "Paste a Path of Building code or a link (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)": "Вставьте код Path of Building или ссылку (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)",
@@ -629,7 +627,6 @@
  "Cooldown uses": "Применения с перезарядкой",
  "Attack time": "Время атаки",
  "Ailments": "Состояния",
- "Ignite damage per second": "Урон от поджога в секунду",
  "Ignite duration": "Длительность поджога",
  "Desecrated": "Очернённый",
  "Radius: {0}": "Радиус: {0}",
@@ -1246,5 +1243,8 @@
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "Погиб {0} раз за эти {1} теста: его защита не выдерживает самых сложных карт.",
  "Charms: {0}, against what cost it the most life in that test.": "Обереги: {0} — против того, что отняло больше всего здоровья в этом испытании.",
  "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "Здоровья не хватает для {0}: регенерация и похищение не покрывают стоимость в здоровье.",
- "Taken as well, free and no slower in that test: {0}.": "Также взято — бесплатно и не медленнее в этом тесте: {0}."
+ "Taken as well, free and no slower in that test: {0}.": "Также взято — бесплатно и не медленнее в этом тесте: {0}.",
+ "{0} spotted you": "{0} заметил вас",
+ "There is room for {0} dungeons: delete one first.": "Помещается подземелий: {0}. Сначала удалите одно.",
+ "Another build was opened meanwhile: the changes of the AI were not made.": "Тем временем был открыт другой билд: изменения ИИ не внесены."
 }

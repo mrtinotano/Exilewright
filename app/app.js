@@ -5,7 +5,7 @@ import { statLines, shownLines, NAMES } from './stats.js';
 import { renderChar, skillTip } from './charpanel.js';
 import { condKey, charConds, useSumOf, overSpirit, condsIn, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, spentOf, pointsOf, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, typeSets, fitsGem } from './calc.js';
 import { PLACED, enemy, search as findEnemies, enemyStats, attacksOf, attackOf, versusPlayer, versusEnemy, RARITIES, rarityOf, MON_MODS, MAP, setMap, mapPlayer } from './enemies.js';
-import { SLOTS, SQ_SLOTS, initItems, overAffixes, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseItem, newItem, wear, keep as stashItem, slotType, itemNames, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA, rollable, itemParts } from './items.js';
+import { SLOTS, SQ_SLOTS, initItems, overAffixes, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseItem, newItem, wear, keep as stashItem, slotType, itemNames, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA, rollable, itemParts, GIANT_ONE_HAND } from './items.js';
 import { initSkills, supportText, useExtra, tabName, supportTip } from './skills.js';
 import { initOpt } from './optview.js';
 import { initChat } from './chat.js';
@@ -40,8 +40,9 @@ const KEY = 'poe2builds';
 // the builds are also kept by the server in a file (serve.py do_backup), stamped with when they were saved: the
 // window's storage once went back a week (WebView2 lost what it wrote), so at start the newer of the two is taken
 const saved = await fetch('backup').then(r => r.ok ? r.json() : null).catch(() => null);
-if (saved?.builds && saved.at > (+localStorage.getItem(KEY + ':at') || 0)) { put(KEY, saved.builds); put(KEY + ':at', String(saved.at)); }
-let builds = stored(KEY);
+const newer = !!saved?.builds && saved.at > (+localStorage.getItem(KEY + ':at') || 0);
+if (newer && put(KEY, saved.builds)) put(KEY + ':at', String(saved.at));   // its date only with them: a full storage kept the old ones under the new date
+let builds = newer ? saved.builds : stored(KEY);
 if (!Object.keys(builds).length && (localStorage.getItem(KEY) || '{}') !== '{}') put(KEY + ':unread', localStorage.getItem(KEY));   // builds that cannot be read are kept aside, not written over by the first save
 let cur;
 // asc: the ascendancy, or the base class's name while none is chosen
@@ -143,20 +144,19 @@ const clsOf = asc => ascs.find(a => a.name === asc)?.class || (CLASSES.includes(
 function renderSide() {
   const b = B();
   seenItems.set(b, structuredClone({ items: b.items || {}, stash: b.stash }));
-  b.gems.forEach(g => { g.level ??= 20; });  // builds saved before gem levels existed
+  b.gems.forEach(g => { g.level ??= 20; g.sockets ??= 2; g.supports ??= []; });  // builds saved before these existed
   // builds of the same name (versions of one build) told apart by their level
   const names = Object.values(builds).map(x => x.name);
-  $('buildList').innerHTML = Object.entries(builds).map(([id, x]) => `<option value="${id}" ${id === cur ? 'selected' : ''}>${esc(x.name)}${names.indexOf(x.name) !== names.lastIndexOf(x.name) ? ' · ' + t('Level {0}', x.level) : ''}</option>`).join('');
+  $('buildList').innerHTML = Object.entries(builds).map(([id, x]) => `<option value="${id}" ${id === cur ? 'selected' : ''}>${esc(x.name)}${names.indexOf(x.name) !== names.lastIndexOf(x.name) ? ' · ' + esc(t('Level {0}', x.level)) : ''}</option>`).join('');
   $('pobAgain').hidden = !b.pob; if (b.pob) $('pobAgain').title = t('Import «{0}» again from Path of Building 2, with the changes made there', b.pob.split('#')[0].replace(/^character:/, ''));
   $('notes').value = b.notes;
   $('notesBtn').textContent = t('Notes') + (b.notes ? ' •' : '');
   renderStats();
   renderSceneSkills();
-  renderSkills?.();
+  if (!$('skills').hidden) renderSkills?.();
   if (!$('opt').hidden) renderOpt();   // its numbers are the build's
   if (!$('settings').hidden) renderLoot();   // the equipment comparison's skills are the build's
 }
-const statText = n => statLines(n.stats).join('\n') + (n.grants_skill ? '\n' + t('Grants: {0}', n.grants_skill) : '');
 
 // Attribute nodes: right click cycles Str/Dex/Int
 const ATTR = { str: ['strength', '#c44'], dex: ['dexterity', '#4a4'], int: ['intelligence', '#48c'] };
@@ -362,7 +362,7 @@ const gemInfo = g => { const d = actData(g.name), gem = actGem(g.name) || d?.tri
 // enemy of the 3D scene (not part of a build): the monster the clicks place, its level (0 = the level of the build) and its attack
 const SCENE_KEY = 'poe2scene';
 // and its map: { tier, mods: { id: [values] } } of a waystone's modifiers (enemies.js MAP), null when there is none
-const sceneCfg = (({ enemy = null, level = 0, attack = null, rarity = null, still = false, fight = false, areas = false, map = null, planner = false }) => ({ enemy, level, attack, rarity, still, fight, areas, planner: !!planner,
+const sceneCfg = (({ enemy = null, level = 0, attack = null, rarity = null, still = false, fight = false, areas = false, map = null, planner = false, mods = [] }) => ({ enemy, level, attack, rarity, still, fight, areas, planner: !!planner, mods: Array.isArray(mods) ? mods.filter(id => MON_MODS.some(m => m.id === id)) : [],
   map: MAP.tiers[map?.tier - 1] && map.mods && typeof map.mods === 'object' ? { tier: map.tier, mods: Object.fromEntries(Object.entries(map.mods).filter(([id, v]) => Array.isArray(v) && MAP.mods.some(m => m.id === id))) } : null }))(stored(SCENE_KEY));
 // the map's modifiers on players, added to the build's stats in the simulator alone (the monsters' are enemies.js's)
 let mapSelf;
@@ -471,7 +471,7 @@ function addGem(name, level = 20) {   // level: the one an item that grants it s
 const edit = fn => e => { fn(e, B()); save(); renderSide(); drawTree(); if (!$('items').hidden) renderItems(); };  // the Equipment view shows what each item changes
 $('buildList').onchange = e => select(e.target.value);
 $('newBuild').onclick = () => { const id = String(Date.now()); builds[id] = blank(); save(); select(id); };
-$('pobAgain').onclick = () => openShare(false, B().pob.split('#')[0] + '.xml');
+$('pobAgain').onclick = () => openShare(false, B().pob);
 $('dupBuild').onclick = () => { let id = Date.now(); while (builds[id]) id++; builds[id] = { ...structuredClone(B()), name: t('{0} (copy)', B().name) }; save(); select(String(id)); };
 $('delBuild').onclick = async () => {
   if (await ask(t('Delete the build «{0}»? This cannot be undone.', B().name), t('Delete')) !== 0) return;
@@ -482,7 +482,7 @@ $('delBuild').onclick = async () => {
 $('delMany').onclick = () => {
   const d = document.createElement('div');
   d.className = 'ask';
-  d.innerHTML = `<div class="pick"><button class="close" data-a="close">✕</button>${Object.entries(builds).map(([id, x]) => `<label><input type="checkbox" value="${id}"> ${esc(x.name)} <small>${esc(tn(ascs.find(a => a.name === x.asc)) || clsLabel(x.asc))} · ${t('Level {0}', x.level)} · ${new Date(+id).toLocaleDateString()}</small></label>`).join('')}
+  d.innerHTML = `<div class="pick"><button class="close" data-a="close">✕</button>${Object.entries(builds).map(([id, x]) => `<label><input type="checkbox" value="${id}"> ${esc(x.name)} <small>${esc(tn(ascs.find(a => a.name === x.asc)) || clsLabel(x.asc))} · ${esc(t('Level {0}', x.level))} · ${new Date(+id).toLocaleDateString()}</small></label>`).join('')}
     <button data-a="go" disabled></button></div>`;
   const go = d.querySelector('[data-a=go]'), ticked = () => [...d.querySelectorAll(':checked')].map(c => c.value);
   const count = () => { go.textContent = t('Delete the selected ({0})', ticked().length); go.disabled = !ticked().length; };
@@ -502,7 +502,7 @@ $('delMany').onclick = () => {
 // character panel: name, base class and ascendancy are edited in place
 $('charPanel').onchange = e => {
   const d = e.target.dataset;
-  if (d.act === 'vs') { vsId = e.target.value || null; renderStats(); if (!$('skills').hidden) renderSkills(); return; }
+  if (d.act === 'vs') { vsId = e.target.value || null; if (vsId) clean(builds[vsId]); renderStats(); if (!$('skills').hidden) renderSkills(); return; }
   if (d.act === 'name') edit((e, b) => b.name = e.target.value.trim() || t('New build'))(e);
   if (d.act === 'level') edit((e, b) => { const v = Math.round(+e.target.value); if (v >= 1) b.lvl = Math.min(100, v); else delete b.lvl; })(e);
   if (d.cond) edit((e, b) => { const C = b.conds ||= {}; if (e.target.checked) C[d.cond] = 1; else delete C[d.cond]; })(e);   // a condition of the character's (charpanel.js)
@@ -596,7 +596,7 @@ const shareCtx = () => ({ stats: b => character(b, treeSum()), N, gems, ascs, cl
 // what makes two builds the same one, whatever their name: an import of a build that is already here opens that one
 // instead of adding a copy (clicking Import again, or the same Path of Building file twice, used to pile them up)
 const canon = x => Array.isArray(x) ? '[' + x.map(canon).join() + ']' : x && typeof x === 'object' ? '{' + Object.keys(x).sort().map(k => k + ':' + canon(x[k])).join() + '}' : JSON.stringify(x ?? null);
-const sig = b => canon([b.asc, [...b.nodes].sort(), [...(b.ascNodes || [])].sort(), (b.gems || []).map(g => [g.name, +g.level || 0, (g.supports || []).filter(Boolean)]), b.items || {}, b.attrs || {}, b.lvl || 0, b.gameLvl || 0, b.quests || {}]);   // the level and the campaign's rewards too: a character imported again with only those changed is updated
+const sig = b => canon([b.asc, [...b.nodes].sort(), [...(b.ascNodes || [])].sort(), [...(b.set1 || [])].sort(), [...(b.set2 || [])].sort(), b.swap || {}, (b.gems || []).map(g => [g.name, +g.level || 0, +g.quality || 0, (g.supports || []).filter(Boolean)]), b.items || {}, b.attrs || {}, b.lvl || 0, b.gameLvl || 0, b.quests || {}]);   // the level and the campaign's rewards too: a character imported again with only those changed is updated
 // what an update brought, said in a line: level, passives taken and dropped, skills and supports, items
 function changes(a, b) {
   const out = [], gl = n => tn(gems.find(g => g.name === n)) || n, minus = (x, y) => x.filter(v => !y.includes(v));
@@ -612,8 +612,11 @@ function changes(a, b) {
   if (items) out.push(t('Items changed: {0}', items));
   return out.join(' · ');
 }
-const addBuild = b => {
-  const same = Object.keys(builds).find(id => sig(builds[id]) === sig(b));
+// a build from a JSON file is here already only when all of it is, but its name and what the app works out: a backup keeps
+// two that differ in their notes or saved items alone
+const whole = b => canon(JSON.parse(JSON.stringify({ ...b, name: 0, level: 0, data: 0 })));
+const addBuild = (b, by = sig) => {
+  const same = Object.keys(builds).find(id => by(builds[id]) === by(b));
   if (same) { select(same); return builds[same]; }
   let n = Date.now(); while (builds[n]) n++; const id = String(n), was = cur; builds[id] = b; save();
   // a build the page cannot show (a file from elsewhere: damaged, or made to break it) is not kept: being the last one
@@ -654,6 +657,7 @@ const openShare = async (exporting, again) => {
   if (pob) Promise.all([fetch('pob').then(r => r.ok ? r.json() : []).catch(() => []), fetch('pob?character').then(r => r.ok ? r.json() : null).catch(() => null)]).then(([names, j]) => {
     const c = j?.character;
     char = c && typeof c.name === 'string' && Array.isArray(c.equipment) ? j : null;
+    again &&= (names.includes(again + '.xml') ? again : again.replace(/#\d+$/, '')) + '.xml';   // a tree of a file with several: the file (put: name + '#' + i); a file's own name may end like that
     const mine = char && again === 'character:' + c.name + '.xml';   // a character's build again: that character, if it is still the last one imported
     if (again && !names.includes(again) && !mine) inmsg.textContent = t('«{0}» is not among the builds of Path of Building 2 on this computer.', again.replace(/^character:|\.xml$/gi, ''));
     if (!names.length && !char) return;
@@ -675,7 +679,7 @@ const openShare = async (exporting, again) => {
   };
   // a build from Path of Building's XML; one picked there goes by its file's name, the one it was saved under
   const importXML = (xml, name, order) => {   // xml: or a reader of the build, given the context (a character)
-    const ctx = shareCtx(), { build, warn, specs, active, granted } = typeof xml === 'function' ? xml(ctx) : fromXML(xml, ctx, blank);
+    const from = cur, ctx = shareCtx(), { build, warn, specs, active, granted } = typeof xml === 'function' ? xml(ctx) : fromXML(xml, ctx, blank);
     if (name) build.name = name.replace(/^character:/, '');   // a character keeps its own name, its key apart from the files'
     // one from a Path of Building file replaces the build that came from that file (the newest, if several; before builds
     // kept their file, the one of the same name), so changing it there and importing it again updates it; Undo brings it back
@@ -691,11 +695,14 @@ const openShare = async (exporting, again) => {
       o.gems = [...own, ...o.gems];
       if (!name) return addBuild(o);
       o.pob = key;
-      const id = Object.keys(builds).filter(k => builds[k].pob === key || !builds[k].pob && builds[k].name === o.name).sort((x, y) => y - x)[0];
+      const id = builds[from]?.pob === key ? from : Object.keys(builds).filter(k => builds[k].pob === key || !builds[k].pob && builds[k].name === o.name).sort((x, y) => y - x)[0];
       if (!id) return addBuild(o);
       if (sig(builds[id]) === sig(o)) { select(id); return builds[id]; }
       what = changes(builds[id], clean(structuredClone(o)));
-      select(id); builds[id] = o; save(); select(id); upd = true; return null;
+      const was = builds[id]; for (const k of ['stash', 'squire', 'conq', 'chakra']) if (was[k] && !o[k]) o[k] = structuredClone(was[k]);   // what only the app keeps
+      select(id); builds[id] = o; save();
+      try { select(id); } catch (err) { builds[id] = was; store(); select(id); throw err; }   // one the page cannot show: as addBuild
+      upd = true; return null;
     };
     // Path of Building's other trees (levelling stages, other versions): each a build of its own, the open one last (shown)
     specs.forEach((title, i) => { if (i === active) return; const o = fromXML(xml, ctx, blank, i).build; o.name = `${build.name} — ${title || t('Tree') + ' ' + (i + 1)}`; put(o, name + '#' + i); });
@@ -759,7 +766,9 @@ $('exportBtn').onclick = () => openShare(true);
 $('importFile').onchange = async e => {
   try {
     const x = JSON.parse(await e.target.files[0].text());   // one build, or a backup of all of them ({ builds: [...] }): added to the ones there are
-    for (const b of Array.isArray(x?.builds) ? x.builds : [x]) if (b && typeof b === 'object') addBuild({ ...blank(), ...b });   // one already here is not added again
+    let bad = null;   // one that cannot be shown does not keep the others out
+    for (const b of Array.isArray(x?.builds) ? x.builds : [x]) if (b && typeof b === 'object') try { addBuild({ ...blank(), ...b }, whole); } catch (err) { bad = err; }   // one already here is not added again
+    if (bad) throw bad;
     document.getElementById('sharePanel')?.remove();
   } catch (err) { const m = document.querySelector('#sharePanel [data-inmsg]'); if (m) m.textContent = t('Could not import: {0}', err.message); }
   e.target.value = '';
@@ -1100,7 +1109,7 @@ function aiAct(ops) {
   try { for (const o of ops.slice(0, 40)) { try { results.push(aiOp(b, o)); } catch (e) { results.push('failed: ' + e.message); } } }
   finally { mode = m; }
   const said = changes(was, b);
-  if (sig(was) !== sig(b) || canon(was.items) !== canon(b.items)) { save(); renderSide(); drawTree(); if (!$('items').hidden) renderItems(); }
+  if (canon(was) !== canon(b)) { save(); renderSide(); drawTree(); if (!$('items').hidden) renderItems(); }
   return { results, said };
 }
 function aiOp(b, o) {
@@ -1190,9 +1199,10 @@ function aiOp(b, o) {
     if (!SLOTS[slot] && !sock) return `equip: slot is one of ${Object.keys(SLOTS).join(', ')}${slot.startsWith('jewel:') ? '; a jewel goes in an allocated jewel socket of the tree, jewel:<its id> as the build lists them' : ''}`;
     const r = s(o.item) ? parseItem(s(o.item)) : null, it = r ? (r.name ? { ...r.item, name: r.name } : r.item) : s(o.name) && itemNames().find(n => fold(n) === fold(s(o.name))) && newItem(itemNames().find(n => fold(n) === fold(s(o.name))));
     if (!it) return `equip ${slot}: not an item the app knows (text as the game copies it, or a unique or base name from find)`;
-    if (!baseOf(it)?.slots?.includes(slotType(slot))) return `equip ${slot}: ${it.unique || it.base} does not go there`;
+    const sm = sumOf(b), giant = sm.keystone_giants_blood;
+    if (!baseOf(it)?.slots?.includes(slotType(slot)) && !(slot === 'offhand' && giant && GIANT_ONE_HAND.test(baseOf(it)?.class))) return `equip ${slot}: ${it.unique || it.base} does not go there`;
     const over = r ? overAffixes(r.item, r.rarity).map(([k, n, most]) => `${n} ${k}es, more than the ${most} the game lets it have: it cannot exist`) : [];
-    wear(b, slot, it); return `equipped ${it.unique || it.name || it.base} in ${slot}${r && !it.unique ? ` with ${it.mods.length} modifiers` : ''}${r?.missed.length ? `; lines not understood: ${r.missed.join(' | ')}` : ''}${over.length ? `; warning: ${over.join('; ')}` : ''}`;
+    wear(b, slot, it, giant, sm.can_equip_staff_with_focus); return `equipped ${it.unique || it.name || it.base} in ${slot}${r && !it.unique ? ` with ${it.mods.length} modifiers` : ''}${r?.missed.length ? `; lines not understood: ${r.missed.join(' | ')}` : ''}${over.length ? `; warning: ${over.join('; ')}` : ''}`;
   }
   if (what === 'unequip') { const slot = s(o.slot); if (!b.items?.[slot]) return `unequip ${slot}: nothing there`; stashItem(b, b.items[slot]); delete b.items[slot]; return `unequipped ${slot}`; }
   return `unknown action "${what}"`;
@@ -1340,7 +1350,10 @@ function drawNode(id, x, y, r, state, tint, pic2, alt) {   // state: on | path |
 
 // ---------- node search: highlights nodes whose name or description contains the text (case and accent insensitive)
 const SEARCH_TEXT = {};
-const searchText = id => { const c = clsOf(B().asc), n = N[id].classes?.[c] || N[id]; return SEARCH_TEXT[c + id] ??= fold([n.name, tn(n), n.grants_skill, ...statLines(nodeStats(id))].filter(Boolean).join('\n')); };
+let searchCq = [];   // what timeless jewels changed, worked out once per change of the build
+const searchText = id => { const b = B(), c = clsOf(b.asc), n = N[id].classes?.[c] || N[id], at = cur + ' ' + rev; if (searchCq[0] !== at) searchCq = [at, conquest(b)];
+  const cq = searchCq[1], text = () => fold([n.name, tn(n), n.grants_skill, ...statLines(nodeStats(id, b, cq))].filter(Boolean).join('\n'));
+  return cq.has(id) || b.attrs?.[id] ? text() : SEARCH_TEXT[c + id] ??= text(); };   // one this build changed: not kept
 let found = new Set(), foundAt = -1;
 // with a skill picked (one of a gem's own, calc.js subsOf: Ancestral Cry's Volcanic Steps), only the passives that change
 // it: its damage or a number of its window, or the one of them picked (the optimizer's objectives, optimize.js score),
@@ -1661,13 +1674,15 @@ cv.onpointermove = e => {
   cv.style.cursor = h ? 'pointer' : 'grab';
   showTip(h, e.offsetX, e.offsetY);
 };
+// one of two fingers lifted: the other goes on moving the tree from where it is
+const lift = e => { pts.delete(e.pointerId); if (pts.size === 1) { const [x, y] = [...pts.values()][0]; drag = { x, y, moved: true }; } };
 cv.onpointerup = e => {
-  pts.delete(e.pointerId);
+  lift(e);
   if (drag && !drag.moved && !pts.size) { const h = nodeAt(e.offsetX, e.offsetY), held = e.pointerType !== 'mouse' && Date.now() - drag.at > 500;
     if (h) { e.button === 2 || held ? (cycleAttr(h), tellConquest(h)) : clickNode(h); showTip(h, e.offsetX, e.offsetY); } }
   if (!pts.size) drag = null;
 };
-cv.onpointercancel = e => { pts.delete(e.pointerId); if (!pts.size) drag = null; };
+cv.onpointercancel = e => { lift(e); if (!pts.size) drag = null; };
 cv.oncontextmenu = e => e.preventDefault();
 cv.onpointerleave = e => { if (pts.size) return; drag = null; hover = null; $('tip').hidden = true; redraw(); };
 cv.onwheel = e => { e.preventDefault(); zoomAt(e.offsetX, e.offsetY, e.deltaY < 0 ? 1.15 : 1 / 1.15); };
@@ -1688,6 +1703,7 @@ document.querySelectorAll('nav button').forEach(btn => btn.onclick = () => {
   if (v === 'items') renderItems();     // what each item would change depends on the tree and skills as they are now
   if (v === 'opt') renderOpt();
   if (v === 'maker') renderOpt.maker();
+  if (v === 'skills') renderSkills();
   if (v === 'chat') renderChat();
   if (v === 'settings') { renderSettings(); renderLoot(); }
   if (v === 'filter') renderFilter();
@@ -1802,7 +1818,7 @@ const DGN_KEY = SCENE_KEY + ':dungeons', DGN_MAX = 50;
 const dungeons = () => { try { const v = JSON.parse(localStorage.getItem(DGN_KEY)); return Array.isArray(v) ? v.filter(x => x && typeof x.name === 'string' && x.d && typeof x.d === 'object').slice(0, DGN_MAX) : []; } catch { return []; } };
 function saveDungeon() {
   const L = dungeons(), name = ($('dgName')?.value || '').trim().slice(0, 40) || `${t('Dungeon')} ${L.length + 1}`, k = L.findIndex(x => x.name === name);
-  if (k < 0 && L.length >= DGN_MAX) return;
+  if (k < 0 && L.length >= DGN_MAX) return void ask(t('There is room for {0} dungeons: delete one first.', DGN_MAX));
   const x = { name, d: scene3d.dungeon() }; if (k >= 0) L[k] = x; else L.push(x);
   put(DGN_KEY, L); renderDungeon();
 }
@@ -1982,7 +1998,7 @@ const renderLoot = initLoot(lootEl, { build: B, id: () => cur, sumOf, snap,
 const renderSettings = initSettings($('settings'), lootEl);
 watchUpdates($('updNote'));
 const renderFilter = initFilter($('filter'));
-const renderChat = initChat($('chat'), { build: B, sumOf, N, ascs, act: aiAct, total: TOTAL, sockets: b => [...sockOn(b)].filter(isSock) });
+const renderChat = initChat($('chat'), { build: B, id: () => cur, sumOf, N, ascs, act: aiAct, total: TOTAL, sockets: b => [...sockOn(b)].filter(isSock) });
 select(builds[localStorage.getItem(KEY + ':last')] ? localStorage.getItem(KEY + ':last') : Object.keys(builds)[0]);
 $('boot')?.remove();   // the page is ready
 
@@ -1992,7 +2008,7 @@ $('boot')?.remove();   // the page is ready
 const ACT = '[data-sel], .cell[data-pick], li[data-base], [data-card], a[data-en]';
 const a11y = root => { for (const x of root.querySelectorAll?.('button[title]:not([aria-label])') || []) if (!/\p{L}/u.test(x.textContent)) x.setAttribute('aria-label', x.title);
   for (const x of root.querySelectorAll?.(ACT) || []) if (!x.hasAttribute('tabindex')) { x.tabIndex = 0; x.setAttribute('role', 'button'); } };
-new MutationObserver(ms => { for (const m of ms) for (const n of m.addedNodes) if (n.nodeType === 1) a11y(n.parentNode || n); }).observe(document.body, { childList: true, subtree: true });
+new MutationObserver(ms => { new Set(ms.flatMap(m => [...m.addedNodes].filter(n => n.nodeType === 1).map(n => n.parentNode || n))).forEach(a11y); }).observe(document.body, { childList: true, subtree: true });
 a11y(document.body);
 addEventListener('keydown', e => { if ((e.key !== 'Enter' && e.key !== ' ') || !e.target.matches?.(ACT)) return;
   const x = e.target, k = ['sel', 'pick', 'base', 'card', 'en'].find(k => k in x.dataset), at = `${x.localName}[data-${k}="${CSS.escape(x.dataset[k])}"]`;

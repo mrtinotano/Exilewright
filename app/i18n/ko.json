@@ -267,7 +267,6 @@
  "Critical Hits": "치명타 명중",
  "Critical Damage Bonus": "치명타 피해 보너스",
  "Cost & Reservation": "비용 및 점유",
- "Area & Duration": "범위 및 지속시간",
  "Skill Stats": "스킬 능력치",
  "Supports": "보조",
  "No supports socketed": "장착된 보조 젬 없음",
@@ -275,7 +274,6 @@
  "Filter supports…": "보조 젬 필터…",
  "Remove support": "보조 젬 제거",
  "No description in the game data yet": "게임 데이터에 아직 설명이 없습니다",
- "right click to remove": "우클릭으로 제거",
  "{0} reserved by your skills": "스킬이 {0} 점유 중",
  "Share": "공유",
  "Paste a Path of Building code or a link (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)": "Path of Building 코드나 링크를 붙여넣으세요 (pobb.in, poe.ninja, Maxroll, poe2db, pastebin, rentry)",
@@ -629,7 +627,6 @@
  "Cooldown uses": "재사용 대기시간 사용 횟수",
  "Attack time": "공격 시간",
  "Ailments": "상태 이상",
- "Ignite damage per second": "초당 점화 피해",
  "Ignite duration": "점화 지속시간",
  "Desecrated": "훼손됨",
  "Radius: {0}": "반경: {0}",
@@ -1246,5 +1243,8 @@
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "그 테스트 {1}회에서 {0}번 사망했습니다: 가장 어려운 지도에서는 방어가 버티지 못합니다.",
  "Charms: {0}, against what cost it the most life in that test.": "호신부: {0}. 그 테스트에서 생명력을 가장 많이 잃게 한 것에 대비합니다.",
  "The life does not last for {0}: its regeneration and leech do not cover its life cost.": "{0}의 생명력이 부족합니다: 재생과 흡수로 생명력 비용을 감당하지 못합니다.",
- "Taken as well, free and no slower in that test: {0}.": "함께 채택(무료이며 그 테스트에서 느려지지 않음): {0}."
+ "Taken as well, free and no slower in that test: {0}.": "함께 채택(무료이며 그 테스트에서 느려지지 않음): {0}.",
+ "{0} spotted you": "{0}에게 발각됨",
+ "There is room for {0} dungeons: delete one first.": "던전은 {0}개까지 저장할 수 있습니다. 먼저 하나를 삭제하세요.",
+ "Another build was opened meanwhile: the changes of the AI were not made.": "그사이 다른 빌드가 열려 AI의 변경 사항이 적용되지 않았습니다."
 }

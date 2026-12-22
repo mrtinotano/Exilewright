@@ -25,7 +25,8 @@ const S = (s => ({ ...DEFAULTS, ...s, keys: { ...SCENE_KEYS, ...s.keys } }))(sto
 if (S.fkeys) { if (S.priceKey === 'Ctrl+F2') S.priceKey = DEFAULTS.priceKey; if (S.wornKey === 'Alt+F2') S.wornKey = DEFAULTS.wornKey; delete S.fkeys; put(KEY, S); }
 export const slotKeys = () => SLOTS[S.input] || SLOTS.click;
 const taken = c => c === 'Escape' || slotKeys().includes(c) || S.input === 'wasd' && MOVE_KEYS.includes(c);
-const fix = () => { for (const k in S.keys) if (taken(S.keys[k])) S.keys[k] = SCENE_KEYS[k]; };   // a key the bar or movement takes goes back to its default
+const fix = () => { for (const k in S.keys) if (taken(S.keys[k])) S.keys[k] = SCENE_KEYS[k];
+  if (new Set(Object.values(S.keys)).size < Object.keys(S.keys).length) S.keys = { ...SCENE_KEYS }; };   // a key the bar or movement takes goes back to its default
 fix();
 export const settings = () => S;
 let wait = null;   // the shortcut being set ('price', 'worn' or a scene key)
@@ -95,7 +96,7 @@ export function watchUpdates(el) {
 export function initSettings(el, loot) {
   const opt = (v, text, on) => `<option value="${esc(v)}"${on ? ' selected' : ''}>${esc(text)}</option>`;
   let msg = '', upd = '', updErr = false, list = null, win = {};   // upd: what the updates button found; list: the leagues of the trade site; win: the app's window (serve.py /settings)
-  leagues().then(l => { list = l; render(); }, () => { list = []; render(); });
+  leagues().then(l => { list = l; if (l.length && S.league && !l.includes(S.league)) { S.league = ''; save(); } render(); }, () => { list = []; render(); });
   const winSet = body => fetch('settings', body && { method: 'POST', body: JSON.stringify(body) }).then(r => r.json()).then(v => { win = v; render(); }, () => {});
   winSet();
   const check = (k, text) => `<label><input type="checkbox" data-w="${k}"${win[k] ? ' checked' : ''}> ${t(text)}</label>`;

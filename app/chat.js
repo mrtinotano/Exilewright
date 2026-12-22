@@ -35,8 +35,8 @@ const ROUNDS = 12;   // the most answers with actions in a row before the player
 const PRICED = '2026-12-13';
 const PRICE = {
   'claude-fable-5-2': [8, .2, 40], 'claude-mythos-5-2': [8, .2, 40], 'claude-fable-5-1': [10, .25, 50], 'claude-mythos-5-1': [10, .25, 50], 'claude-fable-5': [10, 1, 50],
-  'claude-opus-5-5': [4, .2, 20], 'claude-opus-5': [5, .5, 25], 'claude-opus-4-8': [5, .5, 25], 'claude-opus-4-7': [5, .5, 25], 'claude-opus-4-6': [5, .5, 25],
-  'claude-sonnet-5-5': [2, .1, 10], 'claude-sonnet-5': [2, .2, 10], 'claude-sonnet-4-6': [3, .3, 15], 'claude-haiku-5-5': [.1, .01, .5], 'claude-haiku-4-5': [1, .1, 5],
+  'claude-opus-5-6': [4, .2, 20], 'claude-opus-5-5': [4, .2, 20], 'claude-opus-5': [5, .5, 25], 'claude-opus-4-8': [5, .5, 25], 'claude-opus-4-7': [5, .5, 25], 'claude-opus-4-6': [5, .5, 25],
+  'claude-sonnet-5-6': [2, .1, 10], 'claude-sonnet-5-5': [2, .1, 10], 'claude-sonnet-5': [2, .2, 10], 'claude-sonnet-4-6': [3, .3, 15], 'claude-haiku-5-5': [.1, .01, .5], 'claude-haiku-4-5': [1, .1, 5],
   'gpt-6.3-astra': [8, .4, 40], 'gpt-6.2-astra': [8, .4, 40], 'gpt-6-astra': [10, 1, 50], 'gpt-6.2-sol': [2, .1, 10], 'gpt-6.1-sol': [2, .1, 10], 'gpt-6-sol': [2, .2, 10],
   'gpt-6.1-terra': [1, .05, 5], 'gpt-6-luna': [.1, .01, .5], 'gpt-5.6-sol': [5, .5, 30], 'gpt-5.6-terra': [2, .2, 12], 'gpt-5.6-luna': [.2, .02, 1.2],
   'gpt-5.5': [5, .5, 30], 'gpt-5.5-pro': [30, 30, 180], 'gpt-5.4': [2.5, .25, 15], 'gpt-5.4-pro': [30, 30, 180], 'gpt-5.4-mini': [.75, .075, 4.5], 'gpt-5.4-nano': [.2, .02, 1.25],
@@ -129,13 +129,14 @@ export function initChat(el, ctx) {
   const keep = () => put(KEY, { way: S.way, model: S.model, effort: S.effort });
   let state = null, models = {}, first = {}, log = [], busy = false, note = '', draft = '';   // draft: the message being written
   let run = null, stop = null;   // the answer being made: its name (serve.py stops it by it) and what drops its request
-  let chats = (L => Array.isArray(L) ? L.filter(c => c && typeof c.id === 'string' && typeof c.at === 'number' && Array.isArray(c.log))
+  const kept = () => (L => Array.isArray(L) ? L.filter(c => c && typeof c.id === 'string' && typeof c.at === 'number' && Array.isArray(c.log))
     .map(c => ({ id: c.id, at: c.at, title: String(c.title || ''), log: c.log.filter(entry) })) : [])(stored(HIST).list);
+  let chats = kept();   // read again before each write: another window may have added its own
   let cur = null;   // the chat open in the history (null: a new one, kept once asked)
   function remember() {
     const q = log.find(x => x.role === 'user' && !x.auto); if (!q) return;
     cur ||= String(Date.now());
-    chats = [{ id: cur, at: Date.now(), title: q.content.slice(0, 120), log: [...log] }, ...chats.filter(c => c.id !== cur)].slice(0, HMAX);
+    chats = [{ id: cur, at: Date.now(), title: q.content.slice(0, 120), log: [...log] }, ...kept().filter(c => c.id !== cur)].slice(0, HMAX);
     while (!put(HIST, { list: chats }) && chats.length > 1) chats.pop();
   }
   const ask = (path, body) => fetch(path, body && { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
@@ -150,9 +151,9 @@ export function initChat(el, ctx) {
     }
     render();
   }
-  // the model picked, if the provider still has it; else the one it uses unless told, Claude Opus 5.5 by API, the first
+  // the model picked, if the provider still has it; else the one it uses unless told, Claude Opus 5.6 by API, the first
   const modelOf = w => { const ids = (models[w] || []).map(x => x[0]), m = S.model[w];
-    return [m, first[w], w === 'anthropic' && 'claude-opus-5-5'].find(x => x && ids.includes(x)) || ids[0] || ''; };
+    return [m, first[w], w === 'anthropic' && 'claude-opus-5-6'].find(x => x && ids.includes(x)) || ids[0] || ''; };
   // the efforts the model takes, as its provider lists them, and its own; the one picked for it ('': the model's own)
   const effortsOf = w => (models[w] || []).find(x => x[0] === modelOf(w)) || [];
   const effortOf = w => { const [id, , L = []] = effortsOf(w), e = S.effort[w + '|' + id]; return L.includes(e) ? e : ''; };
@@ -201,7 +202,7 @@ export function initChat(el, ctx) {
   }
   async function send() {
     const text = draft.trim(); if (!text || busy) return;
-    const w = S.way, n = log.length;
+    const w = S.way, n = log.length, on = ctx.id();
     log.push({ role: 'user', content: text, way: w }); busy = true; note = ''; draft = ''; render();
     try {
       for (let round = 0; ; round++) {   // the model's actions done, their results to it, until it answers without any
@@ -211,6 +212,7 @@ export function initChat(el, ctx) {
         log.push({ role: 'assistant', content: r.text || '—', shown: said || (ops ? '' : '—'), way: w, usage, cost: WAYS[w][0] === 'key' && usage ? costOf(String(r.model || modelOf(w)), usage) : null,
           quota: Array.isArray(r.quota) ? r.quota.filter(q => Array.isArray(q) && q.length === 3) : [] });
         if (!ops) break;
+        if (ctx.id() !== on) { note = t('Another build was opened meanwhile: the changes of the AI were not made.'); break; }
         const was = stats(ctx.build(), ctx.sumOf(ctx.build())), done = ops === 'bad' ? { results: ['the <actions> block is not a JSON list: nothing was done'], said: '' } : ctx.act(ops);
         log.push({ role: 'user', auto: true, ...done, content: `[Exilewright] What your actions did:\n${done.results.map(x => '- ' + x).join('\n')}\n${numbers(ctx.build(), ctx.sumOf(ctx.build()), was)} (before → after these actions). The whole build as it is now is at the top, in <build>.` });
         render(); remember();
@@ -226,7 +228,7 @@ export function initChat(el, ctx) {
     else if ('effort' in x.dataset) { S.effort[S.way + '|' + modelOf(S.way)] = x.value; keep(); }
   };
   el.oninput = e => { if ('msg' in e.target.dataset) draft = e.target.value; };
-  el.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && 'msg' in e.target.dataset) { e.preventDefault(); send(); } };   // Shift+Enter: a new line
+  el.onkeydown = e => { if (e.key === 'Enter' && !e.shiftKey && !e.isComposing && e.keyCode !== 229 && 'msg' in e.target.dataset) { e.preventDefault(); send(); } };   // Shift+Enter: a new line
   el.onclick = async e => {
     const btn = e.target.closest('[data-do]'); if (!btn || btn.disabled) return;
     const d = btn.dataset.do;
@@ -235,7 +237,7 @@ export function initChat(el, ctx) {
     if (d === 'clear') { log = []; cur = null; note = ''; draft = ''; render(); return el.querySelector('[data-msg]')?.focus(); }
     if (d === 'open') { const c = chats.find(c => c.id === btn.dataset.id); if (c) { log = [...c.log]; cur = c.id; note = ''; } return render(); }   // it goes on with the build open now
     if (d === 'del') {
-      chats = chats.filter(c => c.id !== btn.dataset.id); put(HIST, { list: chats });
+      chats = kept().filter(c => c.id !== btn.dataset.id); put(HIST, { list: chats });
       if (btn.dataset.id === cur) { log = []; cur = null; }
       return render();
     }

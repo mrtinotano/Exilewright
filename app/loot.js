@@ -10,7 +10,7 @@ import { t, esc, fmt, tn, lang, locale, cap } from './i18n.js';
 import { OBJECTIVES, score, whyNot } from './optimize.js';
 import { GEM } from './skills.js';
 import { gemName } from './calc.js';
-import { SLOTS, slotOpen, parseItem, itemView, gearStats, offhandFits, classOf, propText, modDiff, GIANT_ONE_HAND } from './items.js';
+import { SLOTS, slotOpen, parseItem, itemView, gearStats, offhandFits, classOf, propText, modDiff, GIANT_ONE_HAND, known } from './items.js';
 import { shownLines } from './stats.js';
 import { diff, impactText } from './impact.js';
 import { priceOf, priceUnid, priceBulk, exchangeOf, priceGem, priceWay, gemOf, wayOf, bulkOf, leagues, siteLink, TradeError } from './trade.js';
@@ -33,6 +33,7 @@ export function initLoot(el, ctx) {
   // what the character wears is the game's, one for every build (it used to be kept per build: the fullest one stays)
   if (S.worn) { S.on = Object.values(S.worn).reduce((a, g) => Object.keys(g).length > Object.keys(a).length ? g : a, S.on); delete S.worn; put(KEY, S); }
   if (S.key && !OBJECTIVES[S.key]) S.key = '';
+  for (const s of Object.keys(S.on)) if (!known(S.on[s])) delete S.on[s];   // what the game's data no longer has (a patch)
   const keep = () => put(KEY, S);
   let live = 'wait';             // the clipboard watch: 'wait' (connecting), 'on', 'none' (this server has no /clipboard)
   let over = false;              // serve.py has a window to show verdicts over the game
@@ -164,8 +165,9 @@ export function initLoot(el, ctx) {
     if (!(e instanceof TradeError)) throw e;
     show({ name, lines: [tradeSays(e)] });
   };
+  let checks = 0;   // the last price check asked: a late answer of one before is not shown over it
   async function priceCheck(text) {
-    const show = v => say({ kind: 'price', title: t('Price check'), open: t('Open on the trade site'), ...v });
+    const me = ++checks, show = v => me === checks && say({ kind: 'price', title: t('Price check'), open: t('Open on the trade site'), ...v });
     text = text.replace(/\r/g, '').trim();
     // a gem or a waystone of its own (rare, magic): by the site's filters of them; else what stacks: as currency is
     const G = gemOf(text), W = !G && wayOf(text), B = !G && !W && bulkOf(text);
