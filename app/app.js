@@ -418,7 +418,7 @@ function trialOf(b, i, max = 180, c = -1, alt = 0) {   // c: a skill for its pac
     const map = boss != null ? r.packs + boss : r.left ? r.t / Math.max(.01, 1 - r.left) : r.t;
     // its deaths the same, for the whole map (a run that cleared an eighth with half a death did not die less: Escape Shot for
     // the Gas Arrow Infiltrator's packs); died: those of the run
-    return { map, packs: r.packs ?? map, boss: r.packs == null ? map : map - r.packs, deaths: r.deaths * map / Math.max(r.t, 1e-9), died: r.deaths, cleared: !r.left, ail: r.ail, dry: r.dry, foes: { name: M.name, n: M.foes.length, level: L, tier } };
+    return { map, packs: r.packs ?? map, boss: r.packs == null ? map : map - r.packs, deaths: r.deaths * map / Math.max(r.t, 1e-9), died: r.deaths, cleared: !r.left, ail: r.ail, dry: r.dry, walk: r.walk / r.t, on: r.on, foes: { name: M.name, n: M.foes.length, level: L, tier } };
   } finally { Object.assign(b, set); if (set.swap === undefined) delete b.swap; if (set.wset === undefined) delete b.wset;   // the build as it came: its set in hand
     sceneCfg.fight = fight; trialB = null; trialSum = {}; useMap(was); scene3d.remap(); dmgCache.clear(); }   // remap: your enemies, back before, take your map again
 }

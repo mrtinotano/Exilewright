@@ -162,7 +162,7 @@ export function initScene(el, api) {
   const ME0 = JSON.stringify(me);   // you as you begin (the build creator's test starts each run from it: trial)
   const camS = { yaw: 0, pitch: .93, dist: 16 }, camT = V(), cursor = V(0, 0, 6);
   const keys = {}, mouse = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(V(0, 1, 0), 0);
-  const stats = { kills: 0, dealt: 0, taken: 0, deaths: 0, ail: {}, dry: 0 }, charges = { frenzy: 0, power: 0, endurance: 0 }, chargeAt = {}, tog = {};
+  const stats = { kills: 0, dealt: 0, taken: 0, deaths: 0, ail: {}, dry: 0, on: {} }, charges = { frenzy: 0, power: 0, endurance: 0 }, chargeAt = {}, tog = {};
   let sel = 0, time = 0, shake = 0, facing = 0, castAt = -9, cd = 0, rollCd = 0, orbit = false, placing = false, walk = false, goal = null;   // goal: where a click on the ground sends you
   const rains = {};   // Rain of Arrows: the latest rain of each skill
   let archonAt = -Infinity, dummies = [], objs = [], grounds = [], hazards = [], timers = [], empower = [], buffs = [], logs = [], fissures = [], clog = [], frags = [], byS = {}, hover = null, lastHit = null, topD = null, surges = [];
@@ -475,7 +475,7 @@ export function initScene(el, api) {
     timers = []; crystals.length = 0; empower = []; buffs = []; fissures = []; surges = []; archonAt = -Infinity; charge = held = move = null; for (const m of bst) fx.drop(m); bst = []; pp.y = 0; me.pup = []; me.uarch = me.uarchOff = -9; me.thrown = []; me.rbf = 0;
     for (const k in charges) charges[k] = 0;
     me.stealth = me.stalk = null; me.dkn = 0; me.dknLog = [];
-    stats.kills = stats.dealt = stats.taken = stats.deaths = stats.dry = 0; stats.ail = {}; clog = []; byS = {}; lastHit = null; dummies.forEach(restore); heal(); hudT = 0;
+    stats.kills = stats.dealt = stats.taken = stats.deaths = stats.dry = 0; stats.ail = {}; stats.on = {}; clog = []; byS = {}; lastHit = null; dummies.forEach(restore); heal(); hudT = 0;
   }
   const nearest = (p, n, ok) => dummies.filter(e => !e.dead && ok(e) && inSight(p, e.pos)).sort((a, b) => dist(a.pos, p) - dist(b.pos, p)).slice(0, n);   // the n living enemies nearest p
   function near(p, r, ok) {
@@ -653,7 +653,7 @@ export function initScene(el, api) {
     if (FH) { S.first.add(d); g *= 1 + FH / 100; }
     if (d.erod?.until > time) g *= 1 + d.erod.taken / 100;   // an Electrocuting Rod's increased damage taken
     const WB = !S.src && D?.stats?.['wind_blast_damage_+%_final_from_distance']; if (WB) g *= 1 + WB * Math.min(1, Math.max(0, (4 - dist(d.pos, pp)) / 2.5)) / 100;   // Wind Blast's quality: its more within 1.5 m, down to none at 4 m (its text)
-    const WM = d.mark?.wolf; if (WM) g *= 1 + Math.min(WM.cap, WM.per * [pp, ...objs.filter(o => o.minion && !o.dead).map(o => o.pos)].filter(p => dist(p, d.pos) <= 6).length) / 100;   // Predator's Mark: per its enemies within 6 m (you and your minions; its text), up to its cap
+    const WM = d.mark?.wolf; if (WM) g *= 1 + Math.min(WM.cap, WM.per * [pp, ...objs.filter(o => o.minion && !o.dead).map(o => o.pos)].filter(p => dist(p, d.pos) <= 6 && inSight(p, d.pos)).length) / 100;   // Predator's Mark: per its enemies within 6 m (you and your minions; its text), up to its cap
     const ESP = D?.stats?.['earthshatter_damage_+%_final_per_spike']; if (ESP) g *= 1 + ESP * objs.filter(o => o.earth && !o.dead && o.name === S.name).length / 100;   // Earthshatter's quality: more per spike of it
     if (real && D.attack && S.src !== 'minionHit') g *= rageX(D);
     if ((sheet().parrySpell ? P?.spell : D?.attack) && time < d.parried?.until) g *= 1 + d.parried.more / 100;   // Parried (Nocturne: more Spell damage taken instead)
@@ -695,6 +695,7 @@ export function initScene(el, api) {
     // damage by the share of Focus they miss
     const FO = !S.src && sheet().focus; if (FO && d.focusMax == null) d.focusMax = d.focus = d.max * FO.life / 100;
     if (real) {
+      if (bot && !S.src) { const u = stats.on[S.name] ||= { n: 0, un: 0 }, q = d.stat.rarity === 'unique' ? 'u' : ''; u[q + 'n']++; for (const a of ['shock', 'ignite', 'chill']) if (has(d, a)) u[q + a] = (u[q + a] || 0) + 1; }   // the build creator's test: the hits on enemies in each state
       // a mark adds to the critical damage bonus; the buff of a consumed Freezing / Voltaic Mark adds damage as extra cold / lightning
       const W = when(D, d, S);
       const pc = (D.critRoll ?? D.crit ?? 0) * W.crit * regulate('power', 'charge_mastery_crit_chance_+%_final_with_power_charges') + overHit; const ct = weakOf(d) + pc * (!S.src && time < me.volPower?.until ? 1 + (sheet().volCrit || 0) * me.volPower.n / 100 : 1) * (o.pierced && sheet().critPierce ? 1 + sheet().critPierce * o.pierced / 100 : 1)   // Drillneck: more crit chance per pierce
@@ -725,7 +726,7 @@ export function initScene(el, api) {
       // and the tree's chance for lightning damage to be Lucky
       const mine = !/minion/.test(S.src || ''), LK = mine && (Math.random() * 100 < (S.lucky || 0) || Math.random() * 100 < (D.sum?.['chance_for_extra_damage_roll_%'] || 0) || D.attack && (sheet().luckySurr || D.sum?.attack_damage_is_lucky_if_surrounded) && meIs.Surrounded() || sheet().luckyLow && d.life <= d.max * LOW || sheet().luckyHeavy && d.st.stun > 0), LL = mine && Math.random() * 100 < (D.sum?.['chance_for_extra_damage_roll_with_lightning_damage_%'] || 0), LS = mine && crit && S.P.spell && Math.random() * 100 < (D.sum?.['spell_critical_hit_chance_%_for_lucky_damage'] || 0);   // Seed of Cataclysm: spell damage with critical hits
       const MM = D.attack && D.sum?.local_damage_roll_always_min_or_max;   // Skysliver: the least or the most of each type
-      for (const el in D.hits) { const [lo, hi] = D.hits[el]; raw[el] = (lo + (MM ? Math.round(Math.random()) : LK || LS || LL && el === 'lightning' ? Math.max(Math.random(), Math.random()) : Math.random()) * (hi - lo)) * m * g * (el === 'physical' ? gp : 1) * cm * (W.dmg[el] ?? 1); }
+      for (const el in D.hits) { const [lo, hi] = D.hits[el]; raw[el] = (lo + (MM ? Math.round(Math.random()) : LK || LS || LL && el === 'lightning' || mine && el === 'physical' && D.sum?.physical_damage_is_lucky ? Math.max(Math.random(), Math.random()) : Math.random()) * (hi - lo)) * m * g * (el === 'physical' ? gp : 1) * cm * (W.dmg[el] ?? 1); }
       // gained as extra damage of another type against an enemy in a state: of the hit's damage after its modifiers, not
       // scaled again by the other type's (as Unholy Might below)
       for (const [from, to, p] of W.gain) if (raw[from]) raw[to] = (raw[to] || 0) + raw[from] * p / 100;
@@ -1535,7 +1536,7 @@ export function initScene(el, api) {
       + (d.crushed > time ? x('physical') * (S.dmg.sum?.['crushed_target_%_physical_damage_taken_as_armour_break'] || 0) / 100 : 0)
       + x('physical') * (d.mark?.S?.dmg?.sum?.['marked_target_%_physical_damage_taken_as_armour_break'] || 0) / 100   // Mark for Death: hits on the enemy its Mark is on
       + (S.P.spell && o.crit ? x('physical') * (S.dmg.sum?.['armour_break_equal_to_%_physical_damage_dealt_on_critical_strike_with_spells'] || 0) / 100 : 0)
-      + ['physical', 'fire', 'cold', 'lightning', 'chaos'].reduce((t, e) => t + x(e), 0) * ((S.dmg.sum?.['armour_break_damage_%_dealt_as_armour_break'] || 0) + (S.final ? S.chain0?.sum?.['final_strike_attack_damage_%_dealt_as_armour_break'] || 0 : 0) + (S.P.attack ? S.dmg.sum?.['local_armour_break_damage_%_dealt_as_armour_break'] || 0 : 0)) / 100) * A.breakMore * (A.breakAil && [...EL_AIL, 'bleed', 'poison'].some(a => d.st[a] > 0) ? A.breakAil : 1);   // Anvil's Weight: a share of all its damage; Tumult's consumed frenzy charge; Uul-Netol's Embrace's share of chaos, Smash to Smithereens' of fire; Styrn's Ferocity's share of physical against the Crushed
+      + ['physical', 'fire', 'cold', 'lightning', 'chaos'].reduce((t, e) => t + x(e), 0) * ((S.dmg.sum?.['armour_break_damage_%_dealt_as_armour_break'] || 0) + (S.final ? S.chain0?.sum?.['final_strike_attack_damage_%_dealt_as_armour_break'] || 0 : 0) + (S.P.attack ? S.dmg.sum?.['local_armour_break_damage_%_dealt_as_armour_break'] || 0 : 0)) / 100) * A.breakMore * (A.breakAil && [...EL_AIL, 'bleed', 'poison'].some(a => d.st[a] > 0) ? A.breakAil : 1) * (o.crit ? A.breakCrit || 1 : 1);   // Anvil's Weight: a share of all its damage; Tumult's consumed frenzy charge; Uul-Netol's Embrace's share of chaos, Smash to Smithereens' of fire; Styrn's Ferocity's share of physical against the Crushed
     // Warbringer's Imploding Impacts: Armour Break on a Fully Broken enemy takes its armour below 0, as far as its armour (KeywordPopups ArmourOverbreak)
     const rb = brk * (d.stat.rarity === 'normal' ? A.breakNormal : d.stat.rarity === 'magic' ? A.breakMagic : 1);
     if (brk > 0 && d.st.armour > 0 && sheet().overbreak) d.over = Math.min(d.stat.armour, (d.over || 0) + rb);
@@ -3255,7 +3256,7 @@ export function initScene(el, api) {
     const fire = S.els.includes('fire');
     if (!fire && !S.P.detonator) return;
     for (const g of grounds) {
-      if (g.dead || stays(g) || dist(g, c) > R + g.r) continue;
+      if (g.dead || stays(g) || dist(g, c) > R + g.r || !inSight(c, g)) continue;
       if (g.type === 'gas') gasBoom(g, S.label);
       else if (g.type === 'oil' && fire) {
         g.dead = true; say(t('{0}: the oil catches fire', S.label), 'fire');
@@ -3927,7 +3928,7 @@ export function initScene(el, api) {
   // (Eye of Winter's per type), so The Taming's "multiple" changes nothing
   function absorb(S, at, r) {
     const WE = sheet().windAs?.find(e => !S.els.includes(e)); if (WE) return withEl(S, WE);   // one a time, as a ground (its caller may gain its damage)
-    const g = grounds.find(g => !g.dead && !stays(g) && GROUND_EL[g.type] && !S.els.includes(GROUND_EL[g.type]) && dist(g, at) <= r + g.r * .6);
+    const g = grounds.find(g => !g.dead && !stays(g) && GROUND_EL[g.type] && !S.els.includes(GROUND_EL[g.type]) && dist(g, at) <= r + g.r * .6 && inSight(at, g));
     if (!g) return S;
     const e = GROUND_EL[g.type]; g.dead = true;
     say(t('{0} absorbs {1} and gains {2}', S.label, t(GROUND[g.type]), t(cap(e))), e);
@@ -5144,7 +5145,7 @@ export function initScene(el, api) {
     const at = k => djScale(s, k, ost);
     const R = s.const.active_skill_base_area_of_effect_radius / 10, dur = s.const.base_skill_effect_duration / 1000;
     const O = { ch: s.const.oasis_x_charges_for_life_and_mana_flasks_per_minute || 0, life: at('oasis_damage_recouped_as_life_%'), mana: at('oasis_damage_recouped_as_mana_%') };
-    for (const g of [...grounds]) if (!g.dead && g.type === 'chilled' && dist(g, e.pos) <= R + g.r) {
+    for (const g of [...grounds]) if (!g.dead && g.type === 'chilled' && dist(g, e.pos) <= R + g.r && inSight(e.pos, g)) {
       g.dead = true; const o = ground('oasis', g, g.r, dur, null); o.oasis = O;
       fx.ring(o, o.r * .6, o.r, OAS.drip, .5, { a: .6 }); fx.emit(Math.round(10 + o.r * 6), { p: { x: o.x, y: .1, z: o.z }, r: o.r, v: .3, up: 1, life: rnd(.5, 2), size: .06, c: OAS.spark, c2: 'white', k: 2, drag: 1 });
     }
@@ -6167,7 +6168,7 @@ export function initScene(el, api) {
     const st = X.dmg?.stats || {}, FS = st.freezing_trap_number_of_secondary_explosions && partOf(X, 'FreezingTrapSecondaryPlayer');
     if (FS) for (let k = 1; k <= st.freezing_trap_number_of_secondary_explosions; k++) later(k * st.freezing_trap_secondary_explosion_interval_ms / 1000, () => { const q = around(p, X.A); boom(q, FS.A, { ...FS, mult: X.mult }); });
     const CE = st['concussive_trap_gas_cloud_total_%_expansion'];
-    if (CE) for (const g of grounds) if (!g.dead && g.type === 'gas' && dist(g, p) <= X.A + g.r) g.exp = { k: Math.sqrt(1 + CE / 100), at: time, over: st.concussive_trap_gas_cloud_ms_to_total_expansion / 1000 };
+    if (CE) for (const g of grounds) if (!g.dead && g.type === 'gas' && dist(g, p) <= X.A + g.r && inSight(p, g)) g.exp = { k: Math.sqrt(1 + CE / 100), at: time, over: st.concussive_trap_gas_cloud_ms_to_total_expansion / 1000 };
   }
   // Scrap Collector, while on: a Trap or Grenade of yours detonating leaves Scrap (its Surpassing chance: over 100% one for
   // sure, the rest for one more); collecting its number of them grants an Ordnance, up to the Ordnance most
@@ -10234,7 +10235,7 @@ export function initScene(el, api) {
     if (!X) return;
     let wave = [at], hop = 0; const went = new Set();
     while (wave.length) {
-      const next = grounds.filter(g => !g.dead && !stays(g) && g.type === 'jagged' && !went.has(g) && wave.some(c => dist(g, c) <= R2 + g.r));
+      const next = grounds.filter(g => !g.dead && !stays(g) && g.type === 'jagged' && !went.has(g) && wave.some(c => dist(g, c) <= R2 + g.r && inSight(c, g)));
       next.forEach(g => went.add(g)); hop++;
       for (const g of next) later(hop * .08, () => { if (g.dead) return; g.dead = true; swtErupt(g, g.r); area(g, g.r, { ...X, A: g.r, mult: S.mult }); });   // note: the hops' delay is the scene's
       wave = next;
@@ -11409,7 +11410,7 @@ export function initScene(el, api) {
           else if (S.name === 'Shockwave Totem') {   // its Slam; the Jagged Ground it reaches erupts (its part) over the enemies on it
             swtSlam(e.pos, R); area(e.pos, R, TS, real ? {} : { mult: .6 });
             const X = real && partOf(F, 'ShockwaveTotemJaggedQuakePlayer');
-            if (X) for (const g of grounds) if (!g.dead && g.type === 'jagged' && dist(g, e.pos) <= R + g.r) { swtErupt(g, g.r); area(g, g.r, { ...X, mult: TS.mult, src: TS.src }); }
+            if (X) for (const g of grounds) if (!g.dead && g.type === 'jagged' && dist(g, e.pos) <= R + g.r && inSight(e.pos, g)) { swtErupt(g, g.r); area(g, g.r, { ...X, mult: TS.mult, src: TS.src }); }
           }
           else { fx.ring(e.pos, .3, R, S.el, .4); fx.disc(e.pos, R, S.el, .3, { a: .35 }); area(e.pos, R, TS, real ? {} : { mult: .6 }); }
           if (SPL && gen < SPL && ++acts >= su.support_splinter_totem_splinter_after_X_actions) { e.die(); for (let i = 0; i < 2; i++) K.totem({ ...S, at: around(e.pos, 1.2), gen: gen + 1 }); }
@@ -18861,6 +18862,7 @@ export function initScene(el, api) {
     ConsumedCorpseRecently: () => time - (me.corpseAt ?? -99) <= RECENT, HeavyStunnedRecently: () => time - (me.heavyAt ?? -99) <= RECENT, TriggeredRecently: () => time - (me.trigAt ?? -99) <= RECENT,
     NoLifeFlaskUses: () => !!flasks()[0] && flaskLeft(0) < flasks()[0].per,
     Shapeshifted: () => !!me.form || !!me.demon, ShapeshiftedRecently: () => time - (me.shiftAt ?? -99) <= RECENT, RevertedRecently: () => time - (me.revertAt ?? -99) <= RECENT,
+    ConsumedFrenzyPast8: () => time - (me.spentAt?.frenzy ?? -99) <= 8, ConsumedPowerPast8: () => time - (me.spentAt?.power ?? -99) <= 8, ConsumedEndurancePast8: () => time - (me.spentAt?.endurance ?? -99) <= 8,
     ConsumedFrenzyRecently: () => time - (me.spentAt?.frenzy ?? -99) <= RECENT, ConsumedPowerRecently: () => time - (me.spentAt?.power ?? -99) <= RECENT, ConsumedEnduranceRecently: () => time - (me.spentAt?.endurance ?? -99) <= RECENT,
     ...Object.fromEntries([['chill', 'Chilled'], ['ignite', 'Ignited'], ['shock', 'Shocked']].map(([a, n]) => [n + 'EnemyRecently', () => time - (me.inflAt?.[a] ?? -99) <= RECENT])),
     ...Object.fromEntries(['Ice', 'Ash', 'Thunder', 'Plague', 'Blood'].map(h => [`HeraldOf${h}`, () => !!tog[`Herald of ${h}`]])), MarkRecently: () => used.some(u => u.mark && time - u.t <= RECENT), AllyInPresence: () => inPresence(o => o.minion), ArcaneSurge: () => surge() > 0,
@@ -19304,7 +19306,7 @@ export function initScene(el, api) {
       if ((p.tick -= dt) > 0) continue;
       p.tick = .5;
       const D = sheet().ailments, a = GAIL[p.type];
-      if (me.safe > 0 || !me.known || !D?.ail || dist(p, pp) > p.r || Math.random() * 100 < (D.avoid[a] || 0)) continue;
+      if (me.safe > 0 || !me.known || !D?.ail || dist(p, pp) > p.r || !inSight(p, pp) || Math.random() * 100 < (D.avoid[a] || 0)) continue;
       if (a === 'ignite') { me.by = { mon: { name: t('Ignited Ground') } }; suffer(a, DUR.ignite * D.dur.ignite, { dot: { dps: p.v / 10 * D.eff.ignite, el: 'fire' } }); }   // what its damage is named after
       else if (a === 'shock') suffer(a, .6, { mag: GC.BaseShockMagnitude * D.eff.shock });
       else if (!frozen()) suffer(a, .6, { mag: Math.min(GC.ChillMaxEffect, p.v * D.eff.chill) });
@@ -19315,7 +19317,7 @@ export function initScene(el, api) {
       if (Math.random() < dt * 9) fx.emit(1, { p: { x: h.x + rnd(-h.r, h.r) * .65, y: .1, z: h.z + rnd(-h.r, h.r) * .65 }, v: .2, up: 1, life: .7, size: .26, c: h.el });
       if (h.tick > 0) continue;
       h.tick = .5;
-      if (me.safe > 0 || dist(h, pp) > h.r) continue;
+      if (me.safe > 0 || dist(h, pp) > h.r || !inSight(h, pp)) continue;
       const c = withCharms(sheet()); let n = 0, chaos = 0;
       for (const el in h.dot) { const got = playerTakes(c, el, h.dot[el], false) * .5; n += got; if (el === 'chaos') chaos += got; }
       const k = heart(); hurt(n * k, chaos * k, h.el, false, h.d, false, !!c.uDef?.doubt);
@@ -19509,7 +19511,7 @@ export function initScene(el, api) {
   // builds are told apart by what they do, not by luck. Each run starts the same: you as you begin (ME0), the clock at 0, no
   // cooldown, particle or buff left from the one before, its buffs on before its monsters are there (a player turns them on
   // before entering the map; a buff takes its use time to come on). ponytail: the skills that last kept up in the order of the build, no other weaving
-  function trial(i, max, map, low, c = -1, alt = 0) {   // alt: another set of its random numbers (optview.js twice)
+  function trial(i, max, map, low, c = -1, alt = 0) {   // alt: another set of its random numbers (optview.js often)
     fx.update(1e3);   // the particles left: those the run draws come from the same empty pool (its random numbers with them)
     const R0 = Math.random; let seed = 1, frame = 0; Math.random = () => ((seed = seed * 16807 % 2147483647) - 1) / 2147483646;   // Park-Miller
     // each frame its own seed (its number, hashed): what else draws from Math.random (three.js names each object it makes
@@ -19537,7 +19539,7 @@ export function initScene(el, api) {
     const lacks = (k, e) => (api.info(base(k).g).gem?.types || []).some(x => CONSUMES[x] && !has(e, CONSUMES[x]));
     const ready = k => { const B = base(k); return !B?.dmg?.cooldown || (cdReady[B.name] || []).filter(at => at > time).length < (B.dmg.uses || 1) || B.kind === 'warcry' && charges.endurance > 0; };
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
-    let t = 0, j = i, was = null, idle = 0, packs = null, near = 0, nearOff = 0, spot = null; const skip = new Map();   // spot: the earthen object a Warcry goes to shatter   // near: Parry's block distance from the target, to stand within (not till nearOff once that could not be done)   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round
+    let t = 0, walk = 0, j = i, was = null, idle = 0, packs = null, near = 0, nearOff = 0, spot = null; const skip = new Map();   // spot: the earthen object a Warcry goes to shatter   // near: Parry's block distance from the target, to stand within (not till nearOff once that could not be done)   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round
     for (; base(i) && t < max && dummies.some(e => !e.dead); t += d) {
       const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the nearest
       bot = e;
@@ -19562,11 +19564,11 @@ export function initScene(el, api) {
       else if (!goal && due && S.P.stages && S.P.channel) { charge = { i: j, s: 0 }; held = { i: j, key: null }; }   // as press(), which takes a skill with a slot only (fire() any)
       // its flasks drunk as a player does (poe.ninja: every character carries a life flask), once what it lacks is what one recovers
       flasks().forEach((f, n) => { if (f && !f.always && !f.noManual && !me.drink[n] && (n ? me.maxM - me.mana : me.maxL - me.life) >= f.amount) drink(n, true); });
-      tick(); if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
+      const x0 = pp.x, z0 = pp.z; tick(); if (goal && Math.hypot(pp.x - x0, pp.z - z0) > 1e-3) walk += d; if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
       if (packs == null && dummies.every(e => e.dead || e.rarity === 'unique')) packs = t + d;
     }
     const leftOf = D => D.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, D.length);   // the share of their life left
-    return { t, packs, left: leftOf(dummies), bossLeft: leftOf(dummies.filter(e => e.rarity === 'unique')), deaths: stats.deaths, ail: stats.ail, dry: stats.dry };   // dry: the uses the mana did not reach
+    return { t, packs, left: leftOf(dummies), bossLeft: leftOf(dummies.filter(e => e.rarity === 'unique')), deaths: stats.deaths, ail: stats.ail, dry: stats.dry, walk, on: stats.on };   // dry: the uses the mana did not reach
     } finally {
       goal = held = bot = charge = null;   // charge: one the run ended in
       wipe(); cache.clear(); shC.at = -99; fresh(); time = T0; safe(reset); pp.x = at.x; pp.z = at.z; loadDungeon(D); logs.length = 0; toastT = Math.min(toastT, .01); Math.random = R0;
