@@ -1315,12 +1315,13 @@ export const rampAt = (R, x) => { let n = x <= R[0][0] ? R[0][1] : R.at(-1)[1];
   return n; };
 // wset: the weapon set in hand, for the mods only there (Rigwald's Ferocity)
 export function withSupports(g, sum, wset) {
-  const all = { ...sum }, fin = {}, mods = [], finals = {}, twice = new Set(), own = {};
+  const all = { ...sum }, fin = {}, mods = [], finals = {}, twice = new Set(), own = {}; let lvl;
   for (const n of g.supports || []) {
     const p = n && SK.supports?.[n], d = n && SK.skills[n]; if (!p && !d) continue;
     const inSet = m => m[4].every(c => c.type === 'Condition' && c.var === 'WeaponSet' + (wset === 2 ? 2 : 1));
     if (p) mods.push(...(p.mods || []).filter(m => !m[4] || inSet(m)));
-    const lv = d?.levels?.[Object.keys(d?.levels || {})[0]] || {}, game = { ...(d?.constant || {}), ...lv };
+    // a support has no level of its own: the stats its table gives by level are the supported skill's (Combustion, Vanguard)
+    const LV = Object.keys(d?.levels || {}), lv = { ...d?.levels?.[LV[0]], ...(LV.length > 1 && g.name && levelRow(d.levels, lvl ??= gemStats(g, sum)._level)) }, game = { ...(d?.constant || {}), ...lv };
     // the game's stats, except those PoB2 reads as a mod used here (or only under a condition): Bleed II's bleed chance,
     // Fire Mastery's level, which PoB2 reads as mods the app has no use for or does not have. A condition of PoB2's
     // where the game's text has none ("Supported Skills deal 50% more Damage": Zerphi's Infamy) does not count
@@ -1344,6 +1345,7 @@ export function withSupports(g, sum, wset) {
 // true when the data says what this support does to the numbers the app calculates
 export const supportKnown = name => !!SK.supports?.[name] || !!SK.skills[name]?.levels;
 console.assert(totem({ name: 'Shockwave Totem', level: 15, supports: ["Tawhoa's Tending"] }).life === Math.round(totem({ name: 'Shockwave Totem', level: 15 }).life * 1.25)
+  && (L => L(20) > L(1))(level => withSupports({ name: 'Fireball', level, supports: ['Combustion'] }, {}).sum.support_fiery_demise_buff_grant_maximum_added_fire_damage)   // a support's stats by the supported skill's level
   && withSupports({ supports: ['Pin'] }, {}).sum.support_pin_physical_damage_can_pin === 1 && !('branching_fissure_damage_+%_final' in withSupports({ supports: ['Branching Fissures I'] }, {}).fin) && withSupports({ supports: ['Heavy Projectiles II'] }, {}).fin['support_deceleration_projectile_damage_+%_final'] === 15, 'a support\'s more totem life, PoB2-only flags, branch-only less, projectiles\' more');
 // support mods called one of <names> whose flags this use of the skill meets (has): product of the MORE ones, sum of the others
 function mod(mods, kind, names, has) {
@@ -2067,7 +2069,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const intel = attributes(treeGear, b.asc).int, unit = el => ({ [`spell_minimum_base_${el}_damage`]: 100, [`spell_maximum_base_${el}_damage`]: 100 });
   const baseOf = c => ({ ...Object.fromEntries(Object.entries(c).flatMap(([k, x]) => { const m = k.match(/^spell_(minimum|maximum)_base_(\w+)_damage_as_%_of_intelligence$/); return m ? [[`spell_${m[1]}_base_${m[2]}_damage`, x * intel / 100]] : []; })),
     ...(c['support_mana_flare_%_of_current_mana_consumed'] || c['support_burning_runes_base_fire_damage_equal_to_%_maximum_mana'] ? unit('fire') : {}), ...(c['triggered_by_support_electrocute_lineage_%'] ? unit('lightning') : {}),
-    ...(c['support_battershout_physical_damage_equal_to_%_of_broken_armour'] || c['support_haemocrystals_physical_damage_equal_to_%_of_remaining_bleed_damage'] || c['support_bone_shrapnel_physical_damage_equal_to_%_monster_life'] ? unit('physical') : {}),
+    ...(c['support_battershout_physical_damage_equal_to_%_of_broken_armour'] || c['support_haemocrystals_physical_damage_equal_to_%_of_remaining_bleed_damage'] || c['support_bone_shrapnel_physical_damage_equal_to_%_monster_life'] || c['support_blood_nova_%_of_current_life_consumed'] ? unit('physical') : {}),
     ...(c['corpse_explosion_monster_life_%'] || c.corpse_explosion_monster_life_permillage_fire ? unit('fire') : {}), ...(c['base_physical_damage_equal_to_%_of_totem_life'] ? unit('physical') : {}), ...(c['ice_fragments_%_enemy_maximum_life_dealt_as_secondary_cold_damage'] ? unit('cold') : {}) });
   const TO = totem(g, treeGear); out.totemLife = TO?.life; out.totemRegen = TO?.regen; out.totemRes = TO?.res;   // Tawhoa's Tending's explosion; its regeneration
   // the parts an earthen object deals when it shatters (Earthshatter's spike, Forge Hammer's fissures) or a plant when it
@@ -2075,8 +2077,12 @@ export function skill(g, b, treeGear, foeOnly = false) {
   if (d.parts && !g.part) out.parts = Object.fromEntries(Object.keys(d.parts).map(p => [p, skill({ ...g, part: p }, b, treeGear)]));
   // (one that comes in two versions, "Spell" or "Attack" in the name of the second: the one for this skill)
   const forThis = (id, i, ids) => { const [, w] = id.match(/(Spell|Attack)(?=Player)/) || [], o = ids.find(x => x !== id && x.replace(/(Spell|Attack)(?=Player)/, '') === id.replace(/(Spell|Attack)(?=Player)/, '')); return !o || attack === (w ? w === 'Attack' : /Spell(?=Player)/.test(o)); };
+  // zap: the Living Bolt of Living Lightning's bolts, a part of the support, the one matching the skill
+  const zapOf = (n, k = Object.keys(SK.skills[n].parts || {}).find(p => p.includes(attack ? 'ZapAttack' : 'ZapSpell'))) => k && skill({ name: n, level: g.level, supports: [], part: k }, b, treeGear);
+  // flat: its damage without the base that is scaled in the scene (an attack's added damage), which that does not scale
+  const flatOf = id => Object.keys(baseOf(SK.skills[id].constant || {})).length ? skill({ name: id, level: g.level, supports: [] }, b, treeGear).hits : null;
   out.trig = sp.flatMap(n => Object.keys(SK.skills[n]?.triggers || {}).filter(forThis).filter(id => SK.skills[id]?.triggered_by)
-    .map(id => maimsBy(n, { ...skill({ name: id, level: g.level, supports: [], base: baseOf(SK.skills[id].constant || {}) }, b, treeGear), id, support: SK.skills[n].constant || {}, wardCost: SK.skills[id].levels?.[g.level]?._cost?.Ward || 0,
+    .map(id => maimsBy(n, { ...skill({ name: id, level: g.level, supports: [], base: baseOf(SK.skills[id].constant || {}) }, b, treeGear), id, zap: zapOf(n), flat: flatOf(id), support: SK.skills[n].constant || {}, wardCost: SK.skills[id].levels?.[g.level]?._cost?.Ward || 0,
       parts: Object.fromEntries(Object.keys(SK.skills[id].parts || {}).map(p => [p, skill({ name: id, level: g.level, supports: [], part: p }, b, treeGear)])) })));   // Runeforged Blades: its cost in Runic Ward; its other parts (Catalysing Discharge per element)
   // the skills supports set off on a kill (Fiery Death, Bone Shrapnel, Frozen Spite): their own stats and the support's
   out.onKill = sp.flatMap(n => Object.values(SK.skills[n]?.triggers || {}).map(t => ({ ...SK.skills[n].constant, ...t })));

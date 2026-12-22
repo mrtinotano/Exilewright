@@ -452,9 +452,9 @@ function renderSceneSkills() {
 }
 // skill info window: anything with data-tip="<gem index>"; a support's: data-stip="<its name>"
 function gemTip(t) {
-  const tip = $('gtip'), g = t && B().gems[t.dataset.tip], S = t && GEM[t.dataset.stip];
+  const tip = $('gtip'), g = t && B().gems[t.dataset.tip ?? t.dataset.gi], S = t && GEM[t.dataset.stip];
   if (!g && !S) { tip.hidden = true; return; }
-  tip.innerHTML = S ? supportTip(S) : skillTip(GEM[g.name] || {}, g, B(), treeSum(), geo);
+  tip.innerHTML = S ? supportTip(S, g && skill(g, B(), treeSum()).stats._level) : skillTip(GEM[g.name] || {}, g, B(), treeSum(), geo);
   tip.hidden = false;
   const r = t.getBoundingClientRect(), w = tip.offsetWidth, h = tip.offsetHeight;
   tip.style.left = Math.max(4, r.right + 10 + w > innerWidth ? r.left - w - 10 : r.right + 10) + 'px';

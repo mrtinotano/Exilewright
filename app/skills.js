@@ -36,7 +36,7 @@ export const supportText = S => kwPlain(descOf(S)) || SK.supports?.[S.name]?.tex
 // a gem's tags, in the gem's order, as it shows them
 const tagsOf = G => (G.shown_tags || []).map(k => GTAGS[k]).filter(Boolean).map(x => kwHtml(x['name_' + lang] || x.name)).join(', ');
 // a support's info window (app.js gemTip: data-stip), as the game's support gem tooltip: name, tags, what it does, its stat lines
-export const supportTip = S => { const d = descOf(S), L = gemLines(S.name, 1), pob = !d && SK.supports?.[S.name]?.text;
+export const supportTip = (S, level = 1) => { const d = descOf(S), L = gemLines(S.name, level), pob = !d && SK.supports?.[S.name]?.text;
   return `<div class="th">${esc(tn(S))}<small>${tagsOf(S)}</small></div>${d || pob ? `<div class="gd">${d ? kwHtml(d) : esc(pob)}</div>` : ''}${L.length ? `<div class="tb">${L.map(esc).join('<br>')}</div>` : ''}`; };
 const DTYPE = { physical: 'Physical Damage', fire: 'Fire Damage', cold: 'Cold Damage', lightning: 'Lightning Damage', chaos: 'Chaos Damage' };
 
@@ -116,7 +116,7 @@ function details(g, b, sum, geo, view) {
     ${s.reason ? `<p class="note">${esc(t(s.reason))}</p>` : ''}
     <h4>${t('Skill Stats')}</h4>${lines.length ? `<div class="dlines">${lines.map(esc).join('<br>')}</div>` : `<p class="note">—</p>`}
     <h4>${t('Supports')}</h4>${sups.length ? sups.map(n => {
-      const S = GEM[n], sl = gemLines(n, 1);
+      const S = GEM[n], sl = gemLines(n, main.stats._level);   // a support's stats go by the level of the skill it is on
       return `<div class="dsup"><img src="${img(S.icon)}" alt=""><div><b>${esc(tn(S))} <button class="sockx" data-unsup="${b.gems.indexOf(g)}:${g.supports.indexOf(n)}" title="${t('Remove support')}">✕</button></b>${descOf(S) ? `<small>${kwHtml(descOf(S))}</small>` : ''}${sl.length ? `<div class="dlines">${sl.map(esc).join('<br>')}</div>` : ''}</div></div>`;
     }).join('') : `<p class="note">${t('No supports socketed')}</p>`}`;
 }
@@ -161,7 +161,7 @@ export function initSkills(el, side, getBuild, changed, getSum, addGem, geo, get
         const opts = SUPPORTS.filter(s => fitsGem(s, types) && !s.family.some(f => fams.has(f)))
           .sort((x, y) => tn(x).localeCompare(tn(y)));
         const item = s => {
-          const c = colour(s), what = supportText(s) || gemLines(s.name, 1).join(' · ');
+          const c = colour(s), what = supportText(s) || gemLines(s.name, d.stats._level).join(' · ');
           return `<button class="supopt${s.name === g.supports[open[1]] ? ' on' : ''}" data-sup="${esc(s.name)}" data-find="${esc((tn(s) + ' ' + s.name + ' ' + what).toLowerCase())}">
             <img src="${img(s.icon)}" alt=""><span><b style="color:${c ? ATTRS[c][2] : '#ccc'}">${esc(tn(s))}</b><small>${what ? esc(what) : `<i class="disc">${t('No description in the game data yet')}</i>`}</small>${gain(s.name)}</span></button>`;
         };
