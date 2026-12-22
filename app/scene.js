@@ -17075,7 +17075,8 @@ export function initScene(el, api) {
   const SEQ_GAP = 2, PARRY_WAIT = 1, GLORY_EVERY = .5, GLORY_IDLE = 15, GLORY_LOSS = 2;
   const trinity = () => onS('Trinity')?.dmg?.stats;
   const gst = S => ({ ...S?.dmg?.finals, ...S?.dmg?.sum, ...S?.dmg?.stats }), spendWard = n => { me.ward -= n; gloryPaid('ward', n); };
-  const gloryNeed = S => { const st = gst(S), n = st.active_skill_requires_X_glory; return n ? n * (1 + (st['support_glory_required_+%_final'] || 0) / 100) : 0; };
+  const gstOf = (S, k) => S?.dmg?.stats?.[k] ?? S?.dmg?.sum?.[k] ?? S?.dmg?.finals?.[k];   // one of gst's: every slot is asked on each frame
+  const gloryNeed = S => { const n = gstOf(S, 'active_skill_requires_X_glory'); return n ? n * (1 + (gstOf(S, 'support_glory_required_+%_final') || 0) / 100) : 0; };
   const gloryOf = () => slots().map(base).filter(S => S && gloryNeed(S));
   function gloryAdd(S, n) {
     if (!(n > 0) || (/Banner/.test(S.name) ? !tog[S.name] : objs.some(o => o.name === S.name && !o.dead))) return;   // a Banner builds it while its Spirit is reserved

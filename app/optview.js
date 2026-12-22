@@ -7,7 +7,7 @@ import { t, esc, tn, fmt, termOf } from './i18n.js';
 import { OBJECTIVES, score, leeched, PACK, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules, condKey, rageOf } from './calc.js';
+import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules, condKey, rageOf, perId } from './calc.js';
 import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery, SOCKETABLES, gearStats } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { stored, put, ask } from './settings.js';
@@ -77,9 +77,9 @@ export function initOpt(el, ctx) {
   const AIL_STATE = { shock: ['lightning', 'Shocked', 'ShockedEnemyRecently'], ignite: ['fire', 'Ignited', 'Burning', 'IgnitedEnemyRecently'], chill: ['cold', 'Chilled', 'ChilledEnemyRecently'] };
   // kept by what they come from: the gem and its supports, the weapons, and the passives' and gear's ailment chances and
   // damage gained or converted (ponytail: another stat that changes them, a tree keystone that stops Critical Hits, is missed)
-  const stateMemo = new Map();
+  const stateMemo = new Map(), ailStat = perId(k => /poison|bleed|convert|_as_|cannot_crit|never_/.test(k));
   const statesOf = (z, sum, g, all = false) => { if (!S.states && !all || !g) return [];
-    const key = JSON.stringify([g.of || g, z.items?.weapon, z.items?.offhand, Object.entries(sum).filter(([k, x]) => x && /poison|bleed|convert|_as_|cannot_crit|never_/.test(k))]);
+    const key = JSON.stringify([g.of || g, z.items?.weapon, z.items?.offhand, Object.entries(sum).filter(([k, x]) => x && ailStat(k))]);
     if (stateMemo.size > 5000) stateMemo.clear();
     if (!stateMemo.has(key)) stateMemo.set(key, heldBy(z, sum, g));
     return stateMemo.get(key); };
@@ -1228,9 +1228,10 @@ export function initOpt(el, ctx) {
         // its place ran dry and lost)
         const less = j => ({ ...h, supports: h.supports.filter((_, k) => k !== j) }), c0 = skill(h, z, sum).cost, J = [...h.supports.keys()], keep = J.filter(j => !(skill(less(j), z, sum).cost > c0));
         const spots = (keep.length ? keep : J).map(j => [j, balOf(z, sum, less(j))]).sort((p, q) => q[1] - p[1]), was = h.supports; let top = null;
+        const B = await bestSupports({ b: z, g: h, sum, rate: x => balOf(z, sum, x), sockets: 1, stop: () => me.stop, tick: breath });
+        if (me.stop) return; if (B.error) continue;
         for (const [i] of dryOnly ? spots : spots.slice(0, 1)) {
-          const rest = h.supports.filter((_, k) => k !== i), B = await bestSupports({ b: z, g: h, sum, rate: x => balOf(z, sum, x), sockets: 1, stop: () => me.stop, tick: breath });
-          if (me.stop) return; if (B.error) continue;
+          const rest = h.supports.filter((_, k) => k !== i);
           const fam = new Set(rest.flatMap(n => [n, ...GEM[n]?.family || []])), types = typeSets(h.name, metaAdds(z, h));
           const fits = now => now.every(n => fitsGem(GEM[n], types.map(ts => new Set([...ts, ...now.flatMap(m => m === n ? [] : GEM[m].adds || [])]))));
           const capOk = c => !B.cap || !c || B.cap[c] - rest.filter(n => colour(GEM[n]) === c).length >= 1, at = n => h.supports.map((x, k) => k === i ? n : x);

@@ -213,6 +213,8 @@ console.assert(actGem('Unleash').kind === 'active' && actData('Unleash').constan
 // the Cluster Grenade it uses (a skill gem of its own, as PoB2 counts it), at 2% life each
 console.assert(skillStats({ gems: [{ name: 'Virtuous Barrier' }, { name: 'Berserk' }, { name: 'Mortar Cannon' }, { name: 'Cluster Grenade' }] })['maximum_life_+%'] === 14 && skillStats({ gems: [{ name: 'Virtuous Barrier' }, { name: 'Ancestral Warrior Totem' }, { name: 'Orb of Storms' }] })['life_regeneration_rate_+%'] === 25 && !Object.keys(skillStats({ gems: [{ name: 'Berserk' }] })).length, 'Virtuous Barrier Motes');
 const CHAR = SK.character_stats || {};
+// what a test on a stat's id says, once per id: the calculation asks it of every stat of the build
+export const perId = f => { const M = new Map(); return k => { let r = M.get(k); if (r === undefined) M.set(k, r = f(k)); return r; }; };
 const v = (sum, ...ids) => { let t = 0; for (const id of ids) t += sum[id] || 0; return t; };   // a loop: it is asked very often
 const first = (...xs) => xs.find(x => x != null) ?? null;
 
@@ -226,15 +228,16 @@ const first = (...xs) => xs.find(x => x != null) ?? null;
 // base_mana_cost_-%, Thunderous Leap's slam_aftershock_chance_%) not in st but in st._mods, which skill() counts with its
 // other modifiers as a support's; a stat the skill has itself (Raise Zombie's number of zombies) stays its own
 const QG = new Set(SK.quality_generic || []);
+const levelOf = perId(k => k.endsWith('_skill_gem_level_+') ? k.slice(0, -18).split('_') : null);   // the words before it
 // a level past the table's last row: that row
 export const levelRow = (L, n) => L?.[n] || L && Object.keys(L).length > 1 && L[Math.min(n, Math.max(...Object.keys(L)))];
 export function gemStats(g, sum = {}, split = false) {
-  const d = actData(g.name) || {}, tags = [...actGem(g.name)?.tags || d.tags || [], ...g.corrupted ? ['corrupted'] : []], end = '_skill_gem_level_+';
+  const d = actData(g.name) || {}, tags = [...actGem(g.name)?.tags || d.tags || [], ...g.corrupted ? ['corrupted'] : []];
   const DW = g.pw && d.by_weapon?.[g.pw] || d;   // a Parry of a weapon (parryWeapon): its own constant and levels
   // (a support's "+1 to Level of Supported Fire Skills": supported_fire_skill_gem_level_+; supported_active_: any)
   const fits = w => w === 'all' || w === 'supported' || w === 'active' || tags.includes(w) || w === 'elemental' && ['fire', 'cold', 'lightning'].some(e => tags.includes(e));
   let level = g.level;
-  for (const [k, x] of Object.entries(sum)) if (k.endsWith(end) && k.slice(0, -end.length).split('_').every(fits)) level += x;
+  for (const k in sum) if (levelOf(k)?.every(fits)) level += sum[k];
   // Uhtred's: only with exactly no / one / two other supports modifying it
   level += v(sum, 'supported_active_skill_gem_level_+_if_' + ['no_other_supports', 'one_other_support', 'two_other_supports'][(g.supports || []).filter(Boolean).length - 1]);
   if (GEM[g.name]?.specific && GEM[g.name].specific === sum['unique_jewel_specific_skill_level_+_skill']) level += v(sum, 'unique_jewel_specific_skill_level_+_level');   // Prism of Belief
@@ -376,11 +379,29 @@ function takenAs(sum) {
 const NO_INHERENT = { str: ['keystone_iron_grip', 'keystone_iron_will'], dex: [], int: ['gain_no_inherent_bonus_from_intelligence'] };   // "Gain no inherent bonus from Strength" (Iron Grip, Iron Will: Irongrasp), "... from Intelligence"
 const KALGUUR = { str: ['keystone_alternate_strength_bonus', 'maximum_energy_shield_+%'], dex: ['keystone_alternate_dexterity_bonus', 'physical_damage_reduction_rating_+%'],
   int: ['keystone_alternate_intelligence_bonus', 'evasion_rating_+%'] };
+// your attributes, less what Greymake takes of each per level
+function attrsNow(b, sum) {
+  const at = attributes(sum, b.asc);
+  if (sum['local_all_attributes_-_per_level']) for (const k of ['str', 'dex', 'int']) at[k] = Math.max(0, (at[k] || 0) - (b.level || 1) * sum['local_all_attributes_-_per_level']);   // Greymake
+  return at;
+}
+// what your attributes give of a stat (life, mana, accuracy)
+const perAttrs = (sum, at) => k => ['Strength', 'Dexterity', 'Intelligence'].reduce((t, a, i) => t + (sum[KALGUUR[['str', 'dex', 'int'][i]][0]] || NO_INHERENT[['str', 'dex', 'int'][i]].some(s => sum[s]) ? 0 : (perAttr(a)[k] || 0) * at[['str', 'dex', 'int'][i]]), 0) * (sum.gemling_double_basic_attribute_bonuses ? 2 : 1);   // Gemling: doubled
+// your accuracy with the main hand, its increases, and what it loses with distance: character()'s, and all of it that skill()
+// needs for an attack's chance to hit
+function accuracyOf(b, sum, at = attrsNow(b, sum)) {
+  // accuracy: the increased with the main hand's kind of weapon (one_handed_melee_, bow_, spear_...) and while dual wielding
+  const mw = weaponStats(b.items), mwTags = mw ? [...weaponTags(mw), ...(mw.tags || []).includes('ranged') ? [] : ['melee']] : [];
+  const inc1 = 1 + (inc(sum, 'accuracy_rating_+%', mwTags) + (mw && weaponStats({ weapon: b.items?.offhand }) ? v(sum, 'accuracy_rating_while_dual_wielding_+%') : 0)) / 100;
+  let accuracy = Math.round(((CHAR.accuracy_rating_per_level || 0) * ((b.level || 1) - 1) + v(sum, 'accuracy_rating') + (mw?.accuracy || 0) + perAttrs(sum, at)('accuracy') + (sum.gain_accuracy_rating_equal_to_intelligence ? at.int : 0) + (sum.gain_accuracy_rating_equal_to_strength ? at.str : 0)) * inc1 * (sum.accuracy_rating_is_doubled ? 2 : 1));
+  if (sum.blind_from_sightless_conviction_unique) accuracy = Math.round(accuracy * (sum.effects_from_blinded_are_inverted ? 1.2 : .8));
+  if (sum.resolute_technique) accuracy *= 2;
+  return { accuracy, inc: inc1, mwTags, falloff: v(sum, 'accuracy_is_unaffected_by_distance', 'deadeye_accuracy_unaffected_by_range', 'main_hand_accuracy_is_unaffected_by_distance', 'base_main_hand_accuracy_is_unaffected_by_distance', 'local_weapon_accuracy_is_unaffected_by_distance') ? 0 : -(CHAR['accuracy_rating_+%_final_at_max_distance_scaled'] || 0) * (1 + v(sum, 'accuracy_range_penalty_+%', 'distance_scaled_accuracy_rating_penalty_+%') / 100) };
+}
 export function character(b, sum) {
-  const A = ascOf(b.asc), cb = A.class_base || {}, lvl = b.level || 1, at = attributes(sum, b.asc);
+  const A = ascOf(b.asc), cb = A.class_base || {}, lvl = b.level || 1, at = attrsNow(b, sum);
   for (const [a, [k, to]] of Object.entries(KALGUUR)) if (sum[k]) sum = { ...sum, [to]: (sum[to] || 0) + Math.floor((at[a] || 0) / 2) };
-  if (sum['local_all_attributes_-_per_level']) for (const k of ['str', 'dex', 'int']) at[k] = Math.max(0, (at[k] || 0) - lvl * sum['local_all_attributes_-_per_level']);   // Greymake
-  const fromAttr = k => ['Strength', 'Dexterity', 'Intelligence'].reduce((t, a, i) => t + (sum[KALGUUR[['str', 'dex', 'int'][i]][0]] || NO_INHERENT[['str', 'dex', 'int'][i]].some(s => sum[s]) ? 0 : (perAttr(a)[k] || 0) * at[['str', 'dex', 'int'][i]]), 0) * (sum.gemling_double_basic_attribute_bonuses ? 2 : 1);   // Gemling: doubled
+  const fromAttr = perAttrs(sum, at);
   // the class's own amount (Characters row: 16 life, 30 mana) plus character.ot's amount per level, the first included
   const base = (row, perLvl) => cb[row] == null || CHAR[perLvl] == null ? null : cb[row] + lvl * CHAR[perLvl];
   const lifeBase = base('BaseMaxLife', 'life_per_level'), manaBase = base('BaseMaxMana', 'mana_per_level');
@@ -442,9 +463,7 @@ export function character(b, sum) {
   const deflect = { arm: v(sum, 'base_deflection_rating_%_of_armour'), eva: v(sum, 'base_deflection_rating_%_of_evasion_rating'), inc: pct('deflection_rating_+%'),
     less: (CHAR['damage_%_deflected'] || 0) + v(sum, 'base_damage_%_deflected'), lessCrit: v(sum, 'base_damage_%_deflected_vs_crit') };   // and more of a deflected critical hit
   const esInc = pct('maximum_energy_shield_+%', defInc, 'maximum_life_mana_and_energy_shield_+%') + urS;
-  // accuracy: the increased with the main hand's kind of weapon (one_handed_melee_, bow_, spear_...) and while dual wielding
-  const mw = weaponStats(b.items), mwTags = mw ? [...weaponTags(mw), ...(mw.tags || []).includes('ranged') ? [] : ['melee']] : [];
-  const accInc = 1 + (inc(sum, 'accuracy_rating_+%', mwTags) + (mw && weaponStats({ weapon: b.items?.offhand }) ? v(sum, 'accuracy_rating_while_dual_wielding_+%') : 0)) / 100;
+  const AC = accuracyOf(b, sum, at), accInc = AC.inc, mwTags = AC.mwTags;
   const worn = armourItems((WI ||= wornItems(b, sum))), blockInc = 1 + (v(sum, 'block_chance_+%') + Math.floor(worn.armour / 100) * v(sum, 'block_chance_+X%_per_100_base_armour_on_armours')) / 100;
   const c = {
     level: lvl, attrs: at, armourEl, deflect,
@@ -499,13 +518,12 @@ export function character(b, sum) {
     critInc: v(sum, 'critical_strike_chance_+%'),
     critBonus: sum.no_critical_strike_multiplier ? 0 : sum.critical_strike_multiplier_is_250 ? 250 : 100 + v(sum, 'base_critical_strike_multiplier_+'),  // documented game rule: every character has +100% base critical damage bonus
     // character.ot: accuracy per level above the first
-    accuracy: Math.round(((CHAR.accuracy_rating_per_level || 0) * (lvl - 1) + v(sum, 'accuracy_rating') + (mw?.accuracy || 0) + fromAttr('accuracy') + (sum.gain_accuracy_rating_equal_to_intelligence ? at.int : 0) + (sum.gain_accuracy_rating_equal_to_strength ? at.str : 0)) * accInc * (sum.accuracy_rating_is_doubled ? 2 : 1)), accuracyInc: accInc,
+    accuracy: AC.accuracy, accuracyInc: accInc,
     // the tree's increased accuracy in a state, its accuracy against Bleeding enemies (the scene checks them on each attack)
     accWhen: ACC_WHEN.filter(([k]) => sum[k]).map(([k, cv, en]) => ({ cond: en ? { type: 'ActorCondition', actor: 'enemy', var: cv } : { type: 'Condition', var: cv }, val: sum[k] })), accBleed: v(sum, 'accuracy_rating_vs_bleeding_enemies') * accInc * (sum.accuracy_rating_is_doubled ? 2 : 1),
     accCrit: v(sum, 'accuracy_rating_+%_equal_to_%_attack_critical_strike_chance'),   /* Pinpoint Shot: increased accuracy, its share of the attack's critical hit chance */ lances: v(sum, 'spear_skills_inflict_bloodstone_lance_on_hit'),
     // the most accuracy your attacks lose with distance (character.ot: -90%; accLoss), unless something says they do not
-    accuracyFalloff: v(sum, 'accuracy_is_unaffected_by_distance', 'deadeye_accuracy_unaffected_by_range', 'main_hand_accuracy_is_unaffected_by_distance',
-      'base_main_hand_accuracy_is_unaffected_by_distance', 'local_weapon_accuracy_is_unaffected_by_distance') ? 0 : -(CHAR['accuracy_rating_+%_final_at_max_distance_scaled'] || 0) * pct('accuracy_range_penalty_+%', 'distance_scaled_accuracy_rating_penalty_+%'),
+    accuracyFalloff: AC.falloff,
     missingBase: lifeBase == null,
     // thorns (keywords.json: a Hit of yours, not an attack nor a spell, dealt back to an enemy whose melee attack hits you):
     // its base with its increases (thornsX, for thorns a buff adds), its crit, the build's ailments on hits
@@ -636,7 +654,7 @@ export function character(b, sum) {
     thorns: { hits: { physical: [v(sum, 'thorns_minimum_base_physical_damage'), v(sum, 'thorns_maximum_base_physical_damage')].map(x => Math.round((x + P('body', 'armour') * v(sum, 'base_body_armour_permyriad_to_gain_as_physical_thorns_damage') / 1e4) * thornsX)), fire: [v(sum, 'thorns_minimum_base_fire_damage'), v(sum, 'thorns_maximum_base_fire_damage')].map(x => Math.round(x * thornsX)), cold: [v(sum, 'thorns_minimum_base_cold_damage'), v(sum, 'thorns_maximum_base_cold_damage')].map(x => Math.round(x * thornsX)) },
       crit: v(sum, 'base_thorns_critical_strike_chance'), critBonus: 100 + v(sum, 'base_critical_strike_multiplier_+', 'base_thorns_critical_strike_multiplier_+'), ignoreArmour: v(sum, 'thorns_damage_has_%_chance_to_ignore_armour'), lifeShift: v(sum, 'gain_physical_thorns_damage_equal_to_x%_of_maximum_life_while_shapeshifted'),
       perRune: [v(sum, 'gain_min_physical_thorns_damage_equal_to_x_times_your_runic_tempering_stacks'), v(sum, 'gain_max_physical_thorns_damage_equal_to_x_times_your_runic_tempering_stacks')],   // Serle's Grit: per Runic Plate (the scene's)
-      ail: ailments({}, sum, {}, []), thornsX },
+      get ail() { const x = ailments({}, sum, {}, []); Object.defineProperty(this, 'ail', { value: x }); return x; }, thornsX },   // worked out when asked: only the scene does
   };
   // Blood Mage: more life, the body armour's own energy shield; Infernalist: mana, energy shield and Spirit per so much of
   // your maximum life; Invoker: Spirit per evasion and energy shield on the body armour. note: added to the totals, after
@@ -669,7 +687,7 @@ export function character(b, sum) {
   const HW = pct('hand_wraps_evasion_rating_and_energy_shield_+%_final'); if (HW !== 1) { c.evasion = Math.round(c.evasion * HW); c.evadePct = evadeChance(c.evasion, lvl); c.es = Math.round(c.es * HW); }
   // Decree of Acuity: you are Blind and its effect on you is reversed (keywords.json Blind: 20% less Accuracy Rating and
   // Evasion Rating)
-  if (sum.blind_from_sightless_conviction_unique) { const B = sum.effects_from_blinded_are_inverted ? 1.2 : .8; c.evasion = Math.round(c.evasion * B); c.evadePct = evadeChance(c.evasion, lvl); c.accuracy = Math.round(c.accuracy * B); }
+  if (sum.blind_from_sightless_conviction_unique) { const B = sum.effects_from_blinded_are_inverted ? 1.2 : .8; c.evasion = Math.round(c.evasion * B); c.evadePct = evadeChance(c.evasion, lvl); }
   // Queen of the Forest: its movement speed alone, 25% and 1% per so much evasion, up to 75% (its text's numbers)
   const QF = sum['movement_speed_is_only_base_+1%_per_x_evasion_rating']; if (QF) c.move = Math.min(75, 25 + Math.floor(c.evasion / QF));
   // Decree of Loyalty: 1% of maximum life to twice as much armour per 1% chaos resistance above 0%
@@ -708,7 +726,6 @@ export function character(b, sum) {
   if (sum.keystone_mana_shield) c.mom = true;   // Mind Over Matter: all damage taken from mana before life (optimize.js toughness)
   if (sum.keystone_iron_reflexes) { c.armour += c.evasion; c.evasion = 0; c.armourPct = armourReduction(c.armour, lvl); c.evadePct = 0; }
   if (sum.base_cannot_evade) c.evadePct = c.evadeMax = 0;   // Bramblejack: no chance to evade with whatever evasion (the hits roll against evadeMax; what is worked out from the evasion still counts it)
-  if (sum.resolute_technique) c.accuracy *= 2;
   if (sum.keystone_lord_of_the_wilds) c.spirit = Math.round(c.spirit / 2);
   c.reserved = (b.gems || []).reduce((t, g) => t + (isOn(g) ? reservation(g, sum, b, false, c.life || 0) : 0), 0);   // spirit reserved by the build's persistent skills (here: Prism Guardian's is by the maximum life)
   // Embrace the Night (keystone_darkness; KeywordPopups EmbraceTheNight): no Spirit, Nightguard 100 + 10 per level, damage taken
@@ -1226,6 +1243,8 @@ const WHILE = { while_surrounded: 'Surrounded', while_moving: 'Moving', while_in
   while_using_charm: 'UsingCharm', if_you_have_used_a_skill_from_readied_stance_recently: 'ReadiedRecently', for_4_seconds_on_crit: 'CritRecently', for_4_seconds_on_cast: 'CastRecently', if_minion_died_recently: 'MinionDiedRecently',   // 1.0's flask nodes: a fixed 8 s
   if_triggered_skill_recently: 'TriggeredRecently', while_shapeshifted: 'Shapeshifted', if_youve_shapeshifted_to_animal_recently: 'ShapeshiftedRecently', if_youve_reverted_recently: 'RevertedRecently',
   ...Object.fromEntries(['Ice', 'Ash', 'Thunder', 'Plague', 'Blood'].map(h => [`while_affected_by_herald_of_${h.toLowerCase()}`, `HeraldOf${h}`])) };
+const namesState = perId(k => [...Object.keys(VS_STATE), ...Object.keys(WHILE)].some(x => k.includes(x)));
+const typedOf = perId(k => k.match(/^(physical|fire|cold|lightning|chaos)_(\w+_damage_\+%)$/));
 // the tree's critical hit chance (crit) / damage bonus (critBonus) while you, or the enemy (e), are in a state
 const CRIT_WHILE = [['critical_strike_chance_+%_if_enemy_killed_recently', 'crit', 'KilledRecently'], ['critical_strike_chance_+%_if_have_not_crit_recently', 'crit', 'NotCritRecently'],
   ['critical_strike_chance_against_enemies_on_full_life_+%', 'crit', 'FullLife', 'e'], ['critical_strike_multiplier_+_if_have_not_dealt_critical_strike_recently', 'critBonus', 'NotCritRecently'],
@@ -1246,22 +1265,22 @@ export const DMG_NAME = { physical: '{0} physical', fire: '{0} fire', cold: '{0}
 // Sum of "<prefix>_<suffix>" stats that apply to a skill with these tags (generic ones always). The prefix may be
 // several words: every one has to fit (attack_area_damage_+%: attacks with an area; one_handed_melee_attack_speed_+%).
 // Damage types are added per type by the caller, and what is the minions' is not the character's.
-const REKEY = new Map();   // a stat's id as inc() reads it, worked out once: it is asked for every stat of the build at every sum
-function rekey(k) {
-  let r = REKEY.get(k);
+// A stat's id is read once per suffix (null: not one of its stats; else the words before it, none for a generic one): inc()
+// asks for every stat of the build at every sum
+const INC = new Map();
+function words(key, suffix) {
   // "damage_+%_with_two_handed_weapons" / "..._with_bow_skills": the qualifier is one more prefix word;
   // "damage_vs_enemies_on_low_life_+%", "attack_damage_vs_bleeding_enemies_+%": the same as "..._damage_+%_vs_..."
-  if (r === undefined) REKEY.set(k, r = k.replace(/^(.*)_with_([a-z_]+?)_(?:weapons|skills)$/, '$2_$1').replace(/^(.*damage)_(vs|against)_(\w+)_\+%$/, '$1_+%_$2_$3'));
-  return r;
+  const k = key.replace(/^(.*)_with_([a-z_]+?)_(?:weapons|skills)$/, '$2_$1').replace(/^(.*damage)_(vs|against)_(\w+)_\+%$/, '$1_+%_$2_$3');
+  if (!k.endsWith(suffix)) return null;
+  const pre = k.slice(0, -suffix.length).replace(/_skill_$|_$/, '').replace(/^base_(?=.)/, '').replace(/(one|two)_handed/, '$1hand').replace(/^channelled$/, 'channelling');
+  if (pre === '' || pre === 'base' || pre === 'global') return [];
+  const w = pre.split('_');
+  return w.some(x => DMG.includes(x) || x === 'minion' || x === 'companion') ? null : w;
 }
 export function inc(sum, suffix, tags) {
-  let t = 0;
-  for (const key in sum) {
-    const k = rekey(key);
-    if (!k.endsWith(suffix)) continue;
-    const pre = k.slice(0, -suffix.length).replace(/_skill_$|_$/, '').replace(/^base_(?=.)/, '').replace(/(one|two)_handed/, '$1hand').replace(/^channelled$/, 'channelling');
-    if (pre === '' || pre === 'base' || pre === 'global' || pre.split('_').every(w => tags.includes(w) && !DMG.includes(w) && w !== 'minion' && w !== 'companion')) t += sum[key];
-  }
+  let f = INC.get(suffix), t = 0; if (!f) INC.set(suffix, f = perId(k => words(k, suffix)));
+  for (const key in sum) { const w = f(key); if (w && w.every(x => tags.includes(x))) t += sum[key]; }
   return t;
 }
 console.assert(inc({ 'damage_+%_with_two_handed_weapons': 40, 'damage_+%_with_bow_skills': 5 }, 'damage_+%', ['attack', 'twohand']) === 40, 'inc: _with_ stats');
@@ -1467,13 +1486,15 @@ function squireLife(b, g, sum, finals) {
     squireRage: { max: (CHAR.base_maximum_rage || 0) + v(SQ.sum, 'maximum_rage'), loss: (CHAR.rage_loss_per_minute || 0) / 60, delay: (CHAR.rage_loss_delay_ms || 0) / 1000 },   // its Rage as a character's (a Reaver's)
     minionRes: minionRes([...Array(3).fill(+(SK.skills[g.name]?.flags || []).map(f => f.match(/^minion_elemental_resistance_(\d+)%$/)?.[1]).find(Boolean) || 0), 0], SQ.sum) };
 }
-export function skill(g, b, treeGear) {
-  if (g.name === 'Parry' && !g.pw) { const PW = parryWeapon(b); if (PW) return skill({ ...g, pw: PW[0] }, { ...b, items: { ...b.items, weapon: PW[1], offhand: undefined } }, treeGear); }
-  if (!b.squireOf && g.name !== 'Summon Squire') { const SQ = squireFor(b, g, treeGear); if (SQ) return skill(g, SQ.b, SQ.sum); }   // a skill socketed in Summon Squire: the Squire's
+// foeOnly: just what it does to the enemy's resistances (its curse and Exposure), for the damage of the others (optimize.js
+// cursedFoe asks every gem of the build, at every sum): not its times, its cost for the scene or the skills it sets off
+export function skill(g, b, treeGear, foeOnly = false) {
+  if (g.name === 'Parry' && !g.pw) { const PW = parryWeapon(b); if (PW) return skill({ ...g, pw: PW[0] }, { ...b, items: { ...b.items, weapon: PW[1], offhand: undefined } }, treeGear, foeOnly); }
+  if (!b.squireOf && g.name !== 'Summon Squire') { const SQ = squireFor(b, g, treeGear); if (SQ) return skill(g, SQ.b, SQ.sum, foeOnly); }   // a skill socketed in Summon Squire: the Squire's
   if (!onSet(b, g) && SUM_OF) {   // used only with the other weapon set: its weapons, passives and persistent skills
     const o = { ...b, items: { ...b.items }, swap: { ...b.swap } }; swapSet(o, g.wset);
     if (!OTHER_SUM.has(treeGear)) OTHER_SUM.set(treeGear, SUM_OF(o));
-    return skill(g, o, OTHER_SUM.get(treeGear));
+    return skill(g, o, OTHER_SUM.get(treeGear), foeOnly);
   }
   // a buff the scene has on (g.add: Nature's Archon's stats), added to what the tree and gear give
   // and Gemling Legionnaire: per red / green / blue (strength / dexterity / intelligence) support socketed in the skill,
@@ -1709,7 +1730,7 @@ export function skill(g, b, treeGear) {
   const dmgTags = byTotem ? [...tags.filter(x => x !== 'grenade'), 'totem'] : tags;
   // "<type>_<kind>_damage_+%" (the tree's Attack Cold Damage, Physical Damage with Bows): that type's damage with skills of that kind
   const typed = Object.fromEntries(DMG.map(t => [t, {}]));
-  for (const k in sum) { const m = k.match(/^(physical|fire|cold|lightning|chaos)_(\w+_damage_\+%)$/); if (m) typed[m[1]][m[2]] = sum[k]; }
+  for (const k in sum) { const m = typedOf(k); if (m) typed[m[1]][m[2]] = sum[k]; }
   // supports whose damage the game's window shows otherwise than their stats (and Path of Building 2) say: measured
   const measured = sp.reduce((x, n) => x * (MEASURED_MORE[n] || 1), 1);
   // "increased Spell Damage with Spells that cost Life": a spell with a life cost (Lifetap, Blood Magic)
@@ -1727,7 +1748,8 @@ export function skill(g, b, treeGear) {
     + (spell ? (inc(sum, 'cast_speed_+%', tags) + v(sum, 'attack_and_cast_speed_+%', 'skill_speed_+%')) * v(sum, 'cast_speed_additive_modifiers_also_apply_to_projectile_speed_at_%_value') / 100 : 0);
   // Projectile Acceleration III: increases and reductions to projectile speed also apply to damage
   const rath = spell && !own.includes('channelling') && (sum['spell_damage_+%_per_100_max_life_with_non_channelling_skills'] || sum['spell_critical_strike_chance_+%_per_100_max_life_with_non_channelling_skills']) ? Math.floor((character(b, sum).life || 0) / 100) : 0;   // Rathpith Globe: per 100 maximum Life, Non-Channelling Spells
-  const incOf = (t, dot = false) => inc(sum, 'damage_+%', dmgTags) + (spell && sum['spell_damage_+%_while_wielding_martial_weapon'] && b.items?.weapon && martial(b.items.weapon) ? sum['spell_damage_+%_while_wielding_martial_weapon'] : 0) + rath * v(sum, 'spell_damage_+%_per_100_max_life_with_non_channelling_skills') + (tags.includes('bow') && sum.arrow_speed_additive_modifiers_also_apply_to_bow_damage ? v(sum, 'base_projectile_speed_+%') : 0) + (tags.includes('projectile') && sum.projectile_speed_additive_modifiers_also_apply_to_projectile_damage ? projInc : 0) + compInc + borrowed + perTotem + perAttr + trigSpell + (spell && out.lifeCost > 0 ? v(sum, 'spell_damage_+%_with_spells_that_cost_life') : 0) + (attack && isShield(classOf(b.items?.offhand)) ? v(sum, 'attack_skills_damage_+%_while_holding_shield') : 0) + (dual ? v(sum, 'damage_while_dual_wielding_+%') : 0) + (spell && (weaponStats(b.items)?.tags || []).includes('weapon') && !weaponStats(b.items).tags.includes('ranged') ? v(sum, 'spell_damage_+%_while_wielding_melee_weapon') : 0) + v(sum, `${t}_damage_+%`) + inc(typed[t], 'damage_+%', dmgTags) + (t !== 'physical' && t !== 'chaos' ? v(sum, 'elemental_damage_+%') + (attack ? v(sum, 'elemental_damage_with_attack_skills_+%') : 0) : 0) + mod(mods, 'INC', dmgMods(t), has(dot));
+  const incAll = inc(sum, 'damage_+%', dmgTags);
+  const incOf = (t, dot = false) => incAll + (spell && sum['spell_damage_+%_while_wielding_martial_weapon'] && b.items?.weapon && martial(b.items.weapon) ? sum['spell_damage_+%_while_wielding_martial_weapon'] : 0) + rath * v(sum, 'spell_damage_+%_per_100_max_life_with_non_channelling_skills') + (tags.includes('bow') && sum.arrow_speed_additive_modifiers_also_apply_to_bow_damage ? v(sum, 'base_projectile_speed_+%') : 0) + (tags.includes('projectile') && sum.projectile_speed_additive_modifiers_also_apply_to_projectile_damage ? projInc : 0) + compInc + borrowed + perTotem + perAttr + trigSpell + (spell && out.lifeCost > 0 ? v(sum, 'spell_damage_+%_with_spells_that_cost_life') : 0) + (attack && isShield(classOf(b.items?.offhand)) ? v(sum, 'attack_skills_damage_+%_while_holding_shield') : 0) + (dual ? v(sum, 'damage_while_dual_wielding_+%') : 0) + (spell && (weaponStats(b.items)?.tags || []).includes('weapon') && !weaponStats(b.items).tags.includes('ranged') ? v(sum, 'spell_damage_+%_while_wielding_melee_weapon') : 0) + v(sum, `${t}_damage_+%`) + inc(typed[t], 'damage_+%', dmgTags) + (t !== 'physical' && t !== 'chaos' ? v(sum, 'elemental_damage_+%') + (attack ? v(sum, 'elemental_damage_with_attack_skills_+%') : 0) : 0) + mod(mods, 'INC', dmgMods(t), has(dot));
   const dual = w && weaponStats({ weapon: b.items?.offhand });   // a weapon in each hand
   const scale = (t, dot = false) => (1 + v(st, 'active_skill_damage_+%_final') / 100) * (1 + v(st, `active_skill_${t}_damage_+%_final`) / 100) * (1 + (dual ? v(st, 'active_skill_damage_+%_final_while_dual_wielding') : 0) / 100) * more(fin, 'damage_+%', tags, t, dot) * mod(mods, 'MORE', dmgMods(t), has(dot)) * metaDmg * measured * (1 + perX('str', 'unique_facebreaker_unarmed_attack_damage_+1%_final_per_X_strength') / 100) * (wild ? 1.5 : 1) * (1 + rage * (100 + rageEffect) / 1e4)
     * (1 + incOf(t, dot) / 100) * (dot ? more(fin, 'damage_over_time_+%', tags, t) : 1);
@@ -1864,11 +1886,14 @@ export function skill(g, b, treeGear) {
     if (ok && sum[k]) out.when.push({ stat: k, cond: [{ type: 'Multiplier', var: 'Rage', div }], val: sum[k], what: 'damage', w: ty ? Object.fromEntries(SRC[ty].map(t => [t, out.incW[t]])) : out.incW });
   // the tree's and gear's increased damage against an enemy in a state ("attack_damage_+%_vs_maimed_enemies",
   // "hit_damage_+%_vs_chilled_enemies"...), for the skills its prefix fits; the scene checks the state on each hit
-  for (const [s, cv] of Object.entries(VS_STATE)) for (const sep of ['vs', 'against', 'to']) {
-    const val = inc(sum, `damage_+%_${sep}_${s}`, [...dmgTags, 'hit']), cond = [{ type: 'ActorCondition', actor: 'enemy', var: cv }];
+  // (most builds have none of these stats: only those that name a state are looked at, and only the states they name)
+  const inState = {}; for (const k in sum) if (namesState(k)) inState[k] = sum[k];
+  const named = L => Object.entries(L).filter(([s]) => Object.keys(inState).some(k => k.includes(s)));
+  for (const [s, cv] of named(VS_STATE)) for (const sep of ['vs', 'against', 'to']) {
+    const val = inc(inState, `damage_+%_${sep}_${s}`, [...dmgTags, 'hit']), cond = [{ type: 'ActorCondition', actor: 'enemy', var: cv }];
     if (val) out.when.push({ stat: `damage_+%_${sep}_${s}`, cond, val, what: 'damage', w: out.incW });
     // and its critical hit chance / damage bonus ("critical_strike_chance_+%_vs_shocked_enemies")
-    const cc = inc(sum, `critical_strike_chance_+%_${sep}_${s}`, tags), cb = inc(sum, `critical_strike_multiplier_+_${sep}_${s}`, tags);
+    const cc = inc(inState, `critical_strike_chance_+%_${sep}_${s}`, tags), cb = inc(inState, `critical_strike_multiplier_+_${sep}_${s}`, tags);
     if (cc) out.when.push({ stat: `critical_strike_chance_+%_${sep}_${s}`, cond, val: cc, what: 'crit', w: critW });
     if (cb) out.when.push({ stat: `critical_strike_multiplier_+_${sep}_${s}`, cond, val: cb, what: 'critBonus', w: cbW });
   }
@@ -1901,8 +1926,8 @@ export function skill(g, b, treeGear) {
   by('damage_+%_per_recently_triggered_hazard_up_to_50%', 'HazardsTriggeredRecently', 50); by('charge_regulation_damage_per_charge_granted_+%', 'Charges'); by('damage_+%_per_warcry_used_recently', 'WarcriesRecently'); by('damage_+%_per_different_warcry_used_recently', 'DifferentWarcriesRecently'); by('gain_attack_damage_+%_for_each_your_minion_in_presence_capped', 'MinionPresenceCount', 80, attack);   // its text: up to 80%
   const GP = v(sum, 'damage_penetrates_x%_of_elemental_resistances_per_glory_skill_used_in_last_6_seconds');
   if (GP) for (const el of ['fire', 'cold', 'lightning']) out.when.push({ stat: 'damage_penetrates_x%_of_elemental_resistances_per_glory_skill_used_in_last_6_seconds', cond: [{ type: 'Multiplier', var: 'GlorySkillsUsedPast6' }], val: GP, what: 'pen', el });
-  for (const [s, cv] of Object.entries(WHILE)) {
-    const val = inc(sum, `damage_+%_${s}`, [...dmgTags, 'hit']), cond = [{ type: 'Condition', var: cv }];
+  for (const [s, cv] of named(WHILE)) {
+    const val = inc(inState, `damage_+%_${s}`, [...dmgTags, 'hit']), cond = [{ type: 'Condition', var: cv }];
     if (val) out.when.push({ stat: `damage_+%_${s}`, cond, val, what: 'damage', w: out.incW });
     // of a type ("fire_damage_+%_while_ignited", "elemental_damage_+%_if_enemy_chilled_recently"): that type's damage only
     for (const ty of [...DMG, 'elemental']) {
@@ -1960,6 +1985,7 @@ export function skill(g, b, treeGear) {
   if (/\[Maim/.test(MD) && !/final[^.]*\[Maim/.test(MD) && !own.includes('minion')) out.ail.maim = 100;
   const curse = gt.includes('AppliesCurse'), mark = gt.includes('Mark');
   out.curse = curse ? curseOf(st, sum, finals) : null;
+  if (foeOnly) return out;
   out.mark = mark ? markOf(st, 1 + (v(sum, 'mark_effect_+%') + (st['mark_effect_+%'] || 0)) / 100) : null;
   // what the 3D scene draws from the gem itself, with what supports and the tree add: chains, projectiles, the time a
   // grenade or bomb takes to go off, a curse's delay and length, a totem's life. Skill effect duration: the increased
@@ -2207,9 +2233,9 @@ export function skill(g, b, treeGear) {
   // Charged Slash with a Ritual Sword, 16 + 5 + 2: 2.3 m, with Concentrated Area 1.6 m): against an enemy of level
   // min(character, 82)'s evasion, as the character panel's estimates, with accuracy's loss at that distance (accLoss)
   if (attack && w && !out.ail?.alwaysHit && !sum.global_always_hit) {
-    const ch = character(b, sum), acc = out.accuracy = ch.accuracy, ev = estMonster(b.level || 1, 'Evasion');
+    const AC = accuracyOf(b, sum), acc = out.accuracy = AC.accuracy, ev = estMonster(b.level || 1, 'Evasion');
     const aoe = (1 + (inc(sum, 'area_of_effect_+%', tags) + inc(st, 'area_of_effect_+%', tags)) / 100) * Object.entries(finals).reduce((m, [k, x]) => k.endsWith('area_of_effect_+%_final') ? m * (1 + x / 100) : m, 1);
-    out.hitAt = (out.shape?.reach ? [0, Math.floor((out.shape.reach * 10 + (CHAR.melee_strike_bonus_attack_distance || 0)) * Math.sqrt(Math.max(0, aoe)) + 1e-9) / 10] : [2, 5, 9]).map(m => [m, playerHitChance(Math.floor(acc * (1 - accLoss(m) * ch.accuracyFalloff / 100)), ev)]);   // [metres, %]
+    out.hitAt = (out.shape?.reach ? [0, Math.floor((out.shape.reach * 10 + (CHAR.melee_strike_bonus_attack_distance || 0)) * Math.sqrt(Math.max(0, aoe)) + 1e-9) / 10] : [2, 5, 9]).map(m => [m, playerHitChance(Math.floor(acc * (1 - accLoss(m) * AC.falloff / 100)), ev)]);   // [metres, %]
   }
   if (out.avg != null) {
     const c = (out.crit || 0) / 100, cb = (out.critBonus || 0) / 100, IC = c > 0 && c < 1 && sum['oracle_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll'];
@@ -2389,6 +2415,9 @@ export const offHand = (g, b, sum, s = skill(g, b, sum)) => s.attack && weaponSt
 // electrocuted enemies...) are left out.
 // a support's triggered skill whose hits the support's description says Maim (Brambleslam's brambles)
 const maimsBy = (n, T) => { if (/\[Maim/.test(GEM[n]?.description || '') && T.ail) T.ail = { ...T.ail, maim: 100 }; return T; };
+const consumeOf = perId(k => k.match(/consume_enemy_(freeze|shock|ignite|fully_broken_armour)_to_gain_(damage|hit_damage_stun_multiplier)(?:_against_(unique|non_unique))?_\+%(?:_final)?$/));
+const againstOf = perId(k => k.match(/damage_\+%_final_(?:vs|against)_(\w+?)(_unique|_non_unique)?(?:_enemies)?$/));
+const notOwn = perId(k => /mark_|debuff|_from_ot|from_current_poise|_vs_|against_|_per_|_when_|_while_|_if_|consume/.test(k));
 function ailments(st, sum, finals, tags, flags = new Set()) {
   const all = k => (st[k] || 0) + (sum[k] || 0) + (finals[k] || 0), F = k => flags.has(k);
   const keys = [...new Set([...Object.keys(st), ...Object.keys(sum), ...Object.keys(finals)])];
@@ -2398,10 +2427,10 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
   const consume = {}, vs = [], STATE_OF = { fully_broken_armour: 'armour', heavy_stunned: 'stun', frozen: 'freeze', bleeding: 'bleed', poisoned: 'poison',
     ignited: 'ignite', burning: 'ignite' /* Ruzhan's Brand: the Burning are the Ignited here */, shocked: 'shock', chilled: 'chill', electrocuted: 'electrocute', pinned: 'pin', immobilised: 'immobilised', cursed: 'curse', marked: 'mark' };
   for (const k of keys) {
-    let m = k.match(/consume_enemy_(freeze|shock|ignite|fully_broken_armour)_to_gain_(damage|hit_damage_stun_multiplier)(?:_against_(unique|non_unique))?_\+%(?:_final)?$/);
+    let m = consumeOf(k);
     if (m) { const c = consume[STATE_OF[m[1]] || m[1]] ||= {}, key = m[2] === 'damage' ? m[3] || 'any' : 'stun'; c[key] = (c[key] || 0) + all(k); continue; }
     if (k === 'support_morrigans_refuge_damage_+%_final_vs_frozen_enemies') { (consume.freeze ||= {}).any = (consume.freeze.any || 0) + all(k); continue; }   // Morrigan's Insight: "Consume Freeze on enemies to deal more Damage"
-    m = k.match(/damage_\+%_final_(?:vs|against)_(\w+?)(_unique|_non_unique)?(?:_enemies)?$/);   // Leap Slam's vs_fully_broken_armour
+    m = againstOf(k);   // Leap Slam's vs_fully_broken_armour
     if (m && STATE_OF[m[1]]) vs.push([STATE_OF[m[1]], all(k), m[2] ? m[2] === '_unique' : null, /physical/.test(k)]);
   }
   for (const s of ['freeze', 'shock']) if (F(`base_consume_enemy_${s}_on_hit`)) consume[s] ||= {};
@@ -2410,8 +2439,7 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
     || (F('cannot_inflict_elemental_ailments') || all('cannot_inflict_elemental_ailments') > 0) && ['freeze', 'chill', 'shock', 'ignite', 'electrocute'].includes(a);   // Elemental Focus, Elemental Armament III; Plaguefinger: all five (KeywordPopups ElementalAilments)
   // the hit's damage that makes its Poison (physical and chaos; Plaguefinger's all of it, the tree's fire, cold or lightning too)
   const poisonFrom = all('all_damage_can_poison') > 0 ? ['physical', 'chaos', 'fire', 'cold', 'lightning'] : ['physical', 'chaos', ...['fire', 'cold', 'lightning'].filter(e => all(`base_${e}_damage_can_poison`) > 0)];
-  const skip = /mark_|debuff|_from_ot|from_current_poise|_vs_|against_|_per_|_when_|_while_|_if_|consume/;
-  const own = keys.filter(k => (!(k in sum) || k in st || k in finals) && !skip.test(k));   // the skill's own stats, filtered once (more is asked often)
+  const own = keys.filter(k => (!(k in sum) || k in st || k in finals) && !notOwn(k));   // the skill's own stats, filtered once (more is asked often)
   const more = end => own.filter(k => typeof end === 'string' ? k.endsWith(end) : end.test(k)).reduce((m, k) => m * (1 + all(k) / 100), 1);
   const scale = (incs, end) => (1 + incs.reduce((t, k) => t + all(k), 0) / 100) * more(end);
   const FA = 1 + all('damaging_ailments_deal_damage_+%_faster') / 100, FB = FA + all('faster_burn_%') / 100, FBl = FA + all('faster_bleed_%') / 100, FP = FA + all('faster_poison_%') / 100;   // Fast Acting Toxins (all three), Burnout, Searing Heat (ignites), the tree's faster Poison: damaging ailments deal their damage faster (more a second, over a shorter time)
@@ -2807,3 +2835,9 @@ console.assert(attributes({ base_strength: 100, 'strength_and_dexterity_+%': 10 
 { const g = { name: 'Fireball', level: 20, supports: [] }, b = { level: 90, gems: [g], items: {}, nodes: [], ascNodes: [] }, w = { ...b, items: { weapon: newItem('Wrapped Quarterstaff') } }, dmg = (y, s, L = 20) => skill({ ...g, level: L }, y, s).avg;
   const k = 'spell_damage_+%_while_wielding_martial_weapon', f = 'damage_+%_if_consumed_frenzy_charge_in_past_8_seconds';
   console.assert(Math.abs(windowStats(skill(g, b, { 'cast_speed_+%': 50 }), b, {})?.spell_cast_duration_ms - 800) < 1 && dmg(b, {}, 41) >= dmg(b, {}, 40) && dmg(w, { [k]: 40 }) > dmg(w, {}) && dmg(b, { [k]: 40 }) === dmg(b, {}) && dmg({ ...b, conds: { ConsumedFrenzyPast8: true } }, { [f]: 50 }) > dmg(b, { [f]: 50 }), 'skill window cast time, levels past the table, martial weapon spell damage, Frenzy Charge in the past 8 s'); }
+// self-check: the short calculation (foeOnly) says the same curse and Exposure as the whole one; Greymake's attributes, lost
+// before what they give (a keystone's energy shield per 2 Strength)
+{ const b = { gems: [], items: {}, level: 80, asc: 'Titan' }, s = { 'exposure_effect_+%': 20, 'curse_effect_+%': 10, all_exposure_on_hit_magnitude: -20 }, J = x => JSON.stringify([x.curse, x.ail?.expo]);
+  for (const name of ['Frost Bomb', 'Enfeeble', 'Spark']) { const g = { name, level: 10, supports: [] }; console.assert(J(skill(g, b, s)) === J(skill(g, b, s, true)), 'foeOnly', name); }
+  const k = { base_strength: 200, base_maximum_energy_shield: 100, keystone_alternate_strength_bonus: 1, 'local_all_attributes_-_per_level': 1 }, x = character(b, k);
+  console.assert(x.es === Math.round(100 * (1 + Math.floor(x.attrs.str / 2) / 100)), 'Greymake: before the attributes give anything', x.es, x.attrs.str); }

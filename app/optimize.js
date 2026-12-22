@@ -7,7 +7,7 @@ import { skill, ailDot, ailUptime, ailChanceOf, usedBy, curseLimit, character, r
 import { typical, hitChanceExact, playerTakes, K, TYPES, enemyTakes, playerHitChance, MAP, leechRes } from './enemies.js';
 import { profile } from './skillfx.js';
 import { SK } from './skilldata.js';
-import { newItem } from './items.js';
+import { newItem, sameItems } from './items.js';
 import { GEM, SUPPORTS, colour } from './skills.js';
 
 // ---------- objectives
@@ -86,10 +86,15 @@ console.assert(versus({ dps: 1000, hits: { lightning: [10, 30] }, pen: { lightni
 const ELEM = ['fire', 'cold', 'lightning'], EXPO_RES = 30, NO_FOE = { res: { fire: 0, cold: 0, lightning: 0, chaos: 0 }, armour: 0 };   // keywords.json Exposure: -30% by default, as scene.js EXPO
 // with no Simulator's enemy: the window's, of no resistances or armour, as the build's curses and Exposure leave it (null: untouched)
 function lowered(b, sum) { const st = cursedFoe(NO_FOE, b, sum); return st === NO_FOE ? null : st; }
+// (only a gem that can: its data, a support's, or the stats of the build name it; one of the other weapon set or of
+// Summon Squire has stats of its own)
+const EXPOSES = ['all_exposure_on_hit_magnitude', 'active_skill_all_elemental_exposure_magnitude', 'skill_base_oil_exposure_-_to_total_elemental_resistance', 'inflict_exposure_for_x_ms_on_ignite', 'inflict_exposure_for_x_ms_on_shock', 'inflict_exposure_for_x_ms_on_cold_crit'];
+const exposer = new Map(), canExpose = n => { if (!exposer.has(n)) { const t = JSON.stringify([SK.skills[n], SK.supports?.[n]]); exposer.set(n, EXPOSES.some(k => t.includes(k))); } return exposer.get(n); };
 function cursedFoe(st, b, sum) {
-  const C = b ? b.gems.filter(h => GEM[h.name]?.types?.includes('AppliesCurse')).map(h => skill(h, b, sum).curse).filter(c => c && !(c.maxLevel && st.level > c.maxLevel)).slice(0, curseLimit(sum)) : [];
+  const C = b ? b.gems.filter(h => GEM[h.name]?.types?.includes('AppliesCurse')).map(h => skill(h, b, sum, true).curse).filter(c => c && !(c.maxLevel && st.level > c.maxLevel)).slice(0, curseLimit(sum)) : [];
   const on = k => !!b?.conds?.['enemy:' + k], X = {};
-  if (on('Exposed')) for (const h of b.gems) { const E = skill(h, b, sum).ail?.expo; if (!E) continue;
+  const any = on('Exposed') && (EXPOSES.some(k => sum[k]) || b.gems.some(h => h.wset || h.name === 'Summon Squire'));
+  if (on('Exposed')) for (const h of b.gems) { const E = (any || [h.name, ...h.supports || []].some(canExpose)) && skill(h, b, sum, true).ail?.expo; if (!E) continue;
     const put = (els, m) => { for (const e of els) X[e] = Math.max(X[e] || 0, Math.abs(m) * E.effect); };
     if (E.hit) put(ELEM, E.hit); if (E.skill) put(ELEM, E.skill); if (E.onIgnite) put(['fire'], EXPO_RES); if (E.onShock) put(['lightning'], EXPO_RES); if (E.onColdCrit) put(['cold'], EXPO_RES); }
   const S = { fire: on('Ignited') ? sum?.['ignites_apply_fire_resistance_+'] || 0 : 0, cold: on('Frozen') ? sum?.['freeze_applies_cold_resistance_+'] || 0 : 0 };
@@ -246,7 +251,8 @@ export const useGeo = f => { geoOf = f; };
 const partOf = (g, s) => g?.sub && subsOf(g.of || g, s).find(y => y.key === g.sub)?.s || s;
 // box: shared by the calls for one build and sum with g or one of its skills (several objectives at once): the skill and
 // the character are worked out once (skill() does not look at g.sub)
-export function score(key, b, sum, g, box = {}) {
+export const score = (key, b, sum, g, box) => sameItems(() => scoreOf(key, b, sum, g, box));
+function scoreOf(key, b, sum, g, box = {}) {
   const sk = () => box.s ||= skill(g, b, sum);
   if (key === 'dps') return damage(sk(), g, b, sum);
   if (key.startsWith('w:')) { const n = winRows(g, b, sum, sk()).find(r => r[2] === key.slice(2))?.[3]; return !n ? null : OBJECTIVES[key]?.inv ? 1 / n : n; }
@@ -395,12 +401,12 @@ export async function optimizeTree({ tree, b, cls, base, root, extra = [], jewel
     }
     // candidates: the way to each useful passive, then growing over useful passives next to it, best first
     let pick = null;
-    const tried = new Set();
+    const tried = new Map();   // the stats a group gives -> the fewest points tried for them (many passives are alike)
     const rate = ids => {
-      const key = ids.length < 2 ? ids[0] : [...ids].sort().join();
-      if (tried.has(key)) return; tried.add(key);
-      const s = { ...sum }; for (const id of ids) plus(s, statsOf(id, attr));
-      const g = f(s) - cur, r = g / ids.length;
+      const d = {}; for (const id of ids) plus(d, statsOf(id, attr));
+      const key = JSON.stringify(Object.entries(d).sort((p, q) => p[0] < q[0] ? -1 : 1));
+      if (tried.get(key) <= ids.length) return; tried.set(key, ids.length);
+      const g = gain(d), r = g / ids.length;
       if (g > eps && (!pick || r > pick.r + eps || Math.abs(r - pick.r) <= eps && g > pick.g)) pick = { ids: [...ids], g, r };
     };
     const walk = top < own.size ? [...own].sort((p, q) => q[1] / dist.get(q[0]) - p[1] / dist.get(p[0])).slice(0, top).map(x => x[0]) : own.keys();

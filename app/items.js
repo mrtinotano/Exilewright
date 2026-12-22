@@ -138,7 +138,11 @@ const PER_SOCKET = { 'local_all_attributes_+%_per_rune_or_soul_core': 'all_attri
 // worked out once per item as it is (its text as key: an item is edited in place), a copy each time (callers add to it).
 // The build creator asks for the same pieces thousands of times
 const ROLLED = new Map();
-function rolled(item) { const k = JSON.stringify(item); let r = ROLLED.get(k); if (!r) { if (ROLLED.size > 4000) ROLLED.clear(); ROLLED.set(k, r = rolledNow(item)); } return { ...r }; }
+// that text is read once per item while f runs (no edit can happen in it: the score of one build, which asks for each a dozen times)
+let TEXT = null;
+export function sameItems(f) { if (TEXT) return f(); TEXT = new WeakMap(); try { return f(); } finally { TEXT = null; } }
+const textOf = it => { let k = TEXT?.get(it); if (!k) { k = JSON.stringify(it); TEXT?.set(it, k); } return k; };
+function rolled(item) { const k = textOf(item); let r = ROLLED.get(k); if (!r) { if (ROLLED.size > 4000) ROLLED.clear(); ROLLED.set(k, r = rolledNow(item)); } return { ...r }; }
 function rolledNow(item) {   // [{stat: value}] of every mod on the item, with the chosen values
   const base = baseOf(item), out = {};
   const add = (stats, vals) => stats.forEach(([id], k) => { out[id] = (out[id] || 0) + (vals?.[k] ?? 0); });
@@ -206,7 +210,7 @@ const radLines = (a, lines, code = lang) => !a.radius ? lines : lines.map(l => (
 // item's own numbers after its local mods: (base + flat) × (1 + increased%) × (1 + quality%), quality on its own as
 // Path of Building 2 has it (Item.lua: armour, evasion, energy shield and a weapon's physical damage)
 const LOCAL = new Map();   // as ROLLED: once per item as it is, a copy each time
-function local(item) { const k = JSON.stringify(item); let r = LOCAL.get(k); if (!r) { if (LOCAL.size > 4000) LOCAL.clear(); LOCAL.set(k, r = localNow(item)); } return { ...r }; }
+function local(item) { const k = textOf(item); let r = LOCAL.get(k); if (!r) { if (LOCAL.size > 4000) LOCAL.clear(); LOCAL.set(k, r = localNow(item)); } return { ...r }; }
 function localNow(item) {
   const base = baseOf(item), s = rolled(item), r = {}, F = item.fists, q = F ? 1 : 1 + (item.quality || 0) / 100;
   // Fists of Stone: evasion and energy shield per 2 character levels (1.0; per level before), of its implicits and what its modifiers add to them
