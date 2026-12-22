@@ -162,7 +162,10 @@ export function createFx(scene) {
     scene.add(obj); const e = { obj, t: 0, dur, upd, own, end: null };
     fxs.push(e); return e;
   }
-  const drop = o => { o.parent?.remove(o); o.traverse(m => { if (m.material) m.material.dispose(); if (m.userData.own) m.geometry.dispose(); }); };
+  // its geometry too, but the effects' own shapes. One the scene shares among its looks is sent to the card again when next
+  // drawn: harmless, and one made for a look alone leaked if it had to say so
+  const KEEP = new Set([PLANE, QUAD, BALL, TUBE, SPIKE, CHUNK, SHAFT, FLASK, BAND]);
+  const drop = o => { o.parent?.remove(o); o.traverse(m => { if (m.material) m.material.dispose(); if (m.geometry && !KEEP.has(m.geometry)) m.geometry.dispose(); }); };
   const flat = (map, mat, p, r, y = .04) => { const m = new THREE.Mesh(PLANE, mat); mat.map = map; m.position.set(p.x, y, p.z); m.scale.set(r, 1, r); m.renderOrder = 2; return m; };
 
   const lights = Array.from({ length: 5 }, () => { const l = new THREE.PointLight(0xffffff, 0, 14, 2); l.userData = { t: 1, dur: 1, i: 0 }; scene.add(l); return l; });
@@ -241,7 +244,7 @@ export function createFx(scene) {
         pts.push(new THREE.Vector3(a.x + (b.x - a.x) * k + rnd(-j, j), a.y + (b.y - a.y) * k + rnd(-j, j), a.z + (b.z - a.z) * k + rnd(-j, j)));
       }
       const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', jitter ? .05 : .5), n * 3, w, 5, false);
-      const m = new THREE.Mesh(g, glowMat(c, 3.2, 1)); m.userData.own = true;
+      const m = new THREE.Mesh(g, glowMat(c, 3.2, 1));
       const seg = g.index.count / (n * 3);
       const up = t => { if (o.grow) g.setDrawRange(0, Math.max(seg, Math.round(keys(o.grow, t) * n * 3) * seg)); m.material.opacity = (o.alpha ? keys(o.alpha, t) : 1 - t) * (o.flick != null && t > o.flick ? +(Math.random() < .5) : jitter ? rnd(.55, 1) : 1); };
       up(0); return add(m, dur, up, true);
@@ -636,7 +639,7 @@ export function makeMinion(fx, c) {
   shadow(g);
   const eyes = fx.orb(c, .035); eyes.position.set(0, 1.38, .12); g.add(eyes);
   const P = lifePlate(g, 1.75, 1.6);
-  return { group: g, arm, eyes, draw: P.draw, dispose() { g.parent?.remove(g); eyes.traverse(m => m.material?.dispose()); P.dispose(); } };
+  return { group: g, arm, eyes, draw: P.draw, dispose() { g.parent?.remove(g); g.traverse(m => m.geometry?.dispose()); eyes.traverse(m => m.material?.dispose()); P.dispose(); } };
 }
 
 // Dark Effigy's totem (DarkEffigyTotem.sm, 2 m tall): a spear stuck in rocks, sticks tied across it, a skull with antlers on
@@ -652,7 +655,7 @@ export function makeEffigy(fx, c) {
   shadow(g);
   const eyes = [-1, 1].map(s => { const o = fx.orb(c, .03); o.position.set(s * .06, 1.79, .19); g.add(o); return o; });
   const P = lifePlate(g, 2.45, 1.8);
-  return { group: g, draw: P.draw, dispose() { g.parent?.remove(g); eyes.forEach(o => o.traverse(m => m.material?.dispose())); P.dispose(); } };
+  return { group: g, draw: P.draw, dispose() { g.parent?.remove(g); g.traverse(m => m.geometry?.dispose()); eyes.forEach(o => o.traverse(m => m.material?.dispose())); P.dispose(); } };
 }
 
 // Spell Totem's (Metadata/Monsters/Totems/DruidicTotem: a trunk, DruidicTotemTrunk, its carved stone, DruidicTotemStone, on
@@ -721,7 +724,7 @@ export function makeBanner(fx, L) {
   if (L.cut) { const f = L.cut.flag, sd = L.cut.side, k = L.cut.w / (f[2] - f[0]), ws = k * (sd[2] - sd[0]); piece(f, L.cut.w, 0); for (const s of [-1, 1]) piece(sd, ws, s * (L.cut.w + ws) / 2).position.z = -.01; }
   else { const flag = new THREE.Mesh(new THREE.PlaneGeometry(.74, 1.48), cloth); flag.position.y = -.74; hang.add(flag); }
   g.add(pole, bar, hang); shadow(g); g.scale.y = L.tall || 1;
-  return { group: g, hang, dispose() { g.parent?.remove(g); if (!L.img) map.dispose(); cloth.dispose(); hang.children.forEach(m => m.geometry.dispose()); } };
+  return { group: g, hang, dispose() { g.parent?.remove(g); if (!L.img) map.dispose(); cloth.dispose(); wood.dispose(); g.traverse(m => m.geometry?.dispose()); } };
 }
 
 // cannon: Mortar Cannon's (BallistaCannon.sm; its tutorial video): a squat barrel raised towards the sky in a frame on a
@@ -753,5 +756,5 @@ export function makeTotem(fx, c, ballista, up, cannon) {   // up: an upward ball
   shadow(g);
   const eye = fx.orb(c, ballista ? .05 : .08); eye.position.set(0, ballista ? 1.15 : 1.3, ballista ? .5 : .32); if (!cannon) g.add(eye);
   const P = lifePlate(g, ballista ? 1.6 : 2.55, 1.8);
-  return { group: g, draw: P.draw, muzzle, dispose() { g.parent?.remove(g); eye.traverse(m => m.material?.dispose()); P.dispose(); } };
+  return { group: g, draw: P.draw, muzzle, dispose() { g.parent?.remove(g); g.traverse(m => m.geometry?.dispose()); eye.traverse(m => m.material?.dispose()); P.dispose(); } };
 }

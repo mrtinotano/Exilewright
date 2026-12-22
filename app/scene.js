@@ -472,7 +472,7 @@ export function initScene(el, api) {
     hazards.forEach(h => h.decal.remove()); hazards = [];
     divine.forEach(f => f.dec.remove()); divine = [];
     frags.forEach(f => f.dec && f.dec.remove()); frags = [];
-    timers = []; empower = []; buffs = []; fissures = []; surges = []; archonAt = -Infinity; charge = held = move = null; for (const m of bst) fx.drop(m); bst = []; pp.y = 0; me.pup = []; me.uarch = me.uarchOff = -9; me.thrown = []; me.rbf = 0;
+    timers = []; crystals.length = 0; empower = []; buffs = []; fissures = []; surges = []; archonAt = -Infinity; charge = held = move = null; for (const m of bst) fx.drop(m); bst = []; pp.y = 0; me.pup = []; me.uarch = me.uarchOff = -9; me.thrown = []; me.rbf = 0;
     for (const k in charges) charges[k] = 0;
     me.stealth = me.stalk = null; me.dkn = 0; me.dknLog = [];
     stats.kills = stats.dealt = stats.taken = stats.deaths = stats.dry = 0; stats.ail = {}; clog = []; byS = {}; lastHit = null; dummies.forEach(restore); heal(); hudT = 0;
@@ -480,7 +480,7 @@ export function initScene(el, api) {
   const nearest = (p, n, ok) => dummies.filter(e => !e.dead && ok(e) && inSight(p, e.pos)).sort((a, b) => dist(a.pos, p) - dist(b.pos, p)).slice(0, n);   // the n living enemies nearest p
   function near(p, r, ok) {
     let best = null, bd = r;
-    for (const d of dummies) if (!d.dead && (!ok || ok(d)) && inSight(p, d.pos)) { const k = dist(d.pos, p); if (k <= bd) { bd = k; best = d; } }   // none behind your walls
+    for (const d of dummies) if (!d.dead && (!ok || ok(d))) { const k = dist(d.pos, p); if (k <= bd && inSight(p, d.pos)) { bd = k; best = d; } }   // none behind your walls
     return best;
   }
   // the enemies an area reaches: none behind one of your walls, though the area is drawn over it (the user's word from the
@@ -1011,7 +1011,7 @@ export function initScene(el, api) {
       Shocked: st('shock'), Chilled: st('chill'), Electrocuted: st('electrocute'), Pinned: st('pin'), Maimed: st('maim'), Blinded: st('blind'), Immobilised: st('immobilised'), HeavyStunned: st('stun'),
       Ailing: ['ignite', 'chill', 'freeze', 'shock', 'electrocute', 'poison', 'bleed'].some(st), ArmourFullyBroken: st('armour'), Dazed: d.dazed > time,
       OpeningBlow: openBlow(d), Stunned: st('stun') || d.lstun > time, Unique: d.stat.rarity === 'unique', RareOrUnique: ['rare', 'unique'].includes(d.stat.rarity), Hindered: hind,
-      Further6m: dist(pp, d.pos) > 6, Within2m: dist(pp, d.pos) <= 2, Marked: !!d.mark, Exposed: d.st.expo > 0, Cursed: !!d.curse, Slowed: st('chill') || st('maim') || hind, Beast: d.mon?.category === 'Beast', Construct: d.mon?.category === 'Construct', Demon: d.mon?.category === 'Demon', Undead: d.mon?.category === 'Undead', ExitedPresenceRecently: time - (d.leftAt ?? -99) <= RECENT, EnteredPresenceRecently: time - (d.enterAt ?? -99) <= RECENT, InPresence: dist(pp, d.pos) <= sheet().overgrow.r, Humanoid: d.mon?.category === 'Humanoid' }
+      Further6m: dist(pp, d.pos) > 6, Within2m: dist(pp, d.pos) <= 2, Marked: !!d.mark, Exposed: d.st.expo > 0, Cursed: !!d.curse, Slowed: st('chill') || st('maim') || hind, Beast: d.mon?.category === 'Beast', Construct: d.mon?.category === 'Construct', Demon: d.mon?.category === 'Demon', Undead: d.mon?.category === 'Undead', ExitedPresenceRecently: time - (d.leftAt ?? -99) <= RECENT, EnteredPresenceRecently: time - (d.enterAt ?? -99) <= RECENT, InPresence: dist(pp, d.pos) <= sheet().overgrow.r && inSight(pp, d.pos), Humanoid: d.mon?.category === 'Humanoid' }
       : { FullMana: me.mana >= me.maxM * .9,   // Zenith: "above 90% of your Maximum Mana"; the rest of your states: meIs
         FullEnergyShield: me.maxE > 0 && me.es >= me.maxE, HaveMaximumRage: rageMax() > 0 && me.rage >= rageMax(), Moved2m: (S.moved || 0) >= 2,
         Stationary: (S.still || 0) > 0, Channelling: !!charge, EnemyHigherLifePercent: lifeK(d) > me.life / Math.max(1, me.maxL),
@@ -2650,7 +2650,7 @@ export function initScene(el, api) {
     let k = 0;
     thing(new THREE.Group(), D, { tick(dt, e) {
       for (; k * SCF.tick <= e.s; k++) for (const d of dummies) {
-        if (d.dead) continue;
+        if (d.dead || !inSight(c, d.pos)) continue;
         const ox = d.pos.x - c.x, oz = d.pos.z - c.z;
         if (Math.abs(ox * ux + oz * uz) <= L / 2 + SIM.body && Math.abs(oz * ux - ox * uz) <= W / 2 + SIM.body) hit(d, H);
       }
@@ -2768,8 +2768,8 @@ export function initScene(el, api) {
     const v = place(d.pos.x + rnd(-1, 1), d.pos.z + rnd(-1, 1), d.mon, d.level); if (!v) return;
     Object.assign(v, { visage: d, share: st['time_rip_damage_share_%'], until: time + DUR[a] * (a === 'freeze' ? S.dmg.ail.freezeTime : 1) });
     d.ripped = v.until;
-    v.gm = new THREE.MeshStandardMaterial({ color: MOV.image, emissive: MOV.glow, emissiveIntensity: .9, transparent: true, opacity: .6, depthWrite: false });   // the whole figure the image's glowing blue
-    v.fig.group.traverse(o => { if (o.isMesh && !o.material.transparent) o.material = v.gm; }); v.fig.plate.visible = false;
+    v.vMat = new THREE.MeshStandardMaterial({ color: MOV.image, emissive: MOV.glow, emissiveIntensity: .9, transparent: true, opacity: .6, depthWrite: false });   // the whole figure the image's glowing blue
+    v.fig.group.traverse(o => { if (o.isMesh && !o.material.transparent) o.material = v.vMat; }); v.fig.plate.visible = false;
     mvWisps(v, 14, MOV.glow, rnd(.2, .4), .14);
   }
   const onsl = () => time < me.wildUntil || time < me.onsUntil || !!sheet().onsAlways || me.cu.some(u => u?.c.ons);   // Onslaught (Savage Fury's frenzy, the tree's on kill)
@@ -3367,7 +3367,7 @@ export function initScene(el, api) {
     const X = S.dmg.part || {}, pct = X['poison_concoction_poison_burst_physical_damage_equal_to_%_of_strongest_active_poison'];
     if (!pct) return;
     for (const d of dummies) {
-      if (d.dead || dist(d.pos, c) > R + SIM.body || !(d.st.poison > 0) || !d.burn.poison) continue;
+      if (d.dead || dist(d.pos, c) > R + SIM.body || !inSight(c, d.pos) || !(d.st.poison > 0) || !d.burn.poison) continue;
       const n = 1 + (d.burnX || []).filter(q => q.until > time).length, lose = d.burn.poison.dps * d.st.poison * pct / 100;
       d.st.poison = 0; delete d.burn.poison; d.burnX = [];
       const p = { x: d.pos.x, z: d.pos.z }, r = radOf(S) * Math.sqrt(1 + n * (X['poisonous_concoction_area_of_effect_+%_final_per_active_poison_consumed'] || 0) / 100);
@@ -5974,7 +5974,7 @@ export function initScene(el, api) {
     for (let i = 0; i < n; i++) em.push({ a: rnd(TAU), w: rnd(4.2, 5.2), y: rnd(.1, .7), life: rnd(1.5, 4), age: rnd(4) });
     const geo = new THREE.BufferGeometry(); geo.setAttribute('position', new THREE.BufferAttribute(pos, 3)); geo.setAttribute('color', new THREE.BufferAttribute(col, 3));
     const pts = new THREE.Points(geo, new THREE.PointsMaterial({ size: .09, vertexColors: true, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
-    pts.userData.own = true; g.add(pts);
+    g.add(pts);
     return { arcs, em, pos, col, geo, R, L, c: fx.color(L.core, 2) };
   }
   function stormArc(A, R) { const r = R * rnd(.7, 1); A.m.position.y = rnd(.15, .6); A.m.scale.set(r, rnd(.8, 1.6), r); A.m.rotation.y = rnd(TAU); }
@@ -6147,7 +6147,7 @@ export function initScene(el, api) {
   function trapThrow(S) {
     const sum = S.dmg?.sum || {}, from = S.from || pp, to = { x: S.at.x, z: S.at.z };
     const dur = GC.TrapBaseExpirationDurationMs / 1000 || (sum.support_delayed_reaction_base_hazard_duration_override || 0) / 1000 || Infinity;
-    const box = () => { const m = new THREE.Mesh(new THREE.BoxGeometry(.3, .14, .3), new THREE.MeshStandardMaterial({ color: 0x4a3c2e, roughness: .7 })); m.position.y = .07; m.userData.own = true; return m; };
+    const box = () => { const m = new THREE.Mesh(new THREE.BoxGeometry(.3, .14, .3), new THREE.MeshStandardMaterial({ color: 0x4a3c2e, roughness: .7 })); m.position.y = .07; return m; };
     lob(box(), V(from.x, .8, from.z), V(to.x, .07, to.z), .5, .8, () => {
       limit(o => o.trap, GC.TrapBaseLimit + (sum.base_number_of_traps_allowed || 0), S);
       hazardAt(S, to, dur, { trap: true, arm: GC.TrapBaseArmingTimeMs / 1000, reach: GC.TrapBaseDetectionRadius / 10, mesh: box(), tex: 'rune', c: S.el, look: { a: .5 } });
@@ -7416,7 +7416,7 @@ export function initScene(el, api) {
   }
   function frbModel() {
     const g = new THREE.Group(), m = new THREE.Mesh(new THREE.OctahedronGeometry(1, 0), new THREE.MeshStandardMaterial({ color: FBM.frost, emissive: 0x6f9fe0, emissiveIntensity: 1.6, roughness: .15, metalness: .2, flatShading: true, transparent: true, opacity: .9 }));
-    m.scale.set(.22, .4, .22); m.position.y = .4; m.userData.own = true; g.add(m);
+    m.scale.set(.22, .4, .22); m.position.y = .4; g.add(m);
     const s = new THREE.Sprite(new THREE.SpriteMaterial({ map: fx.T.glow, color: 0xffffff, blending: THREE.AdditiveBlending, depthWrite: false, transparent: true })); s.position.y = .4; s.scale.setScalar(.8); g.add(s);
     g.userData.glow = s; return g;
   }
@@ -7897,7 +7897,7 @@ export function initScene(el, api) {
           // Fragmentation Rounds' bolts burst those they reach and fly on
           for (const w of objs) if (w.ice && !w.dead && (FR || !o.back) && inSight(m.position, w.pos) && dist(w.pos, m.position) <= cr + w.r) { w.touch(cur); if (!FR) { end(null); break; } }
           if (q.dead) break;
-          for (const d of dummies) if (!EW && UL !== 3 && !d.dead && !seen.has(d) && inSight(m.position, d.pos) && dist(d.pos, m.position) <= cr + SIM.body && (!SPK || spkFree(S.sparkHits, d))) {
+          for (const d of dummies) if (!EW && UL !== 3 && !d.dead && !seen.has(d) && dist(d.pos, m.position) <= cr + SIM.body && inSight(m.position, d.pos) && (!SPK || spkFree(S.sparkHits, d))) {
             seen.add(d); shrapnel(cur, d); if (ROUND) ROUND.hit(m.position, pierced < pierceN, cur, d); if (INS && !(pierced < pierceN)) incCone(cur, d, dx, dz, ROUND); if (CO) coilHit(m.position, CO); if (cur.icetip) iceFrags(cur.icetip, { x: d.pos.x, z: d.pos.z }, a0);
             // Split: its first hit splits it toward that many other enemies around; the split ones split no more
             const N = !o.split && (D.split || 0) + (empowered(S)?.dmg.stats.mana_tempest_empowered_spells_split_to_X_additional_targets || 0);   // Mana Tempest
@@ -8529,7 +8529,8 @@ export function initScene(el, api) {
         // one with its own place (look.spot) speeds up, slows as it nears it and is there within 0.15 m; others go flat out
         if (k > stop + (spot ? .15 : 1e-6)) { const top = 5.5 * (o.speed || 1) * (1 + ((sheet().minionMove || 0) + (e.companion ? sheet().companionMove || 0 : 0) + (ON ? ONSLAUGHT.move : 0) + PUPPET.move * pup()) / 100);   /* the tree's increased minion / companion movement speed */
           if (spot) e.spd = (e.spd || 0) + Math.max(-10 * dt, Math.min(8 * dt, Math.min(top, (k - stop) * 2) - (e.spd || 0)));
-          const v = Math.min(k - stop, (spot ? e.spd : top) * dt); e.pos.x += (goal.x - e.pos.x) / k * v; e.pos.z += (goal.z - e.pos.z) / k * v; e.pos.y = Math.abs(Math.sin(e.s * 9)) * .05; }
+          const G = walls.length ? roundWalls(e.pos, goal, .3) : goal, l = G === goal ? k : dist(G, e.pos) || 1;   // round your walls, as the enemies
+          const v = Math.min(G === goal ? k - stop : l, (spot ? e.spd : top) * dt); e.pos.x += (G.x - e.pos.x) / l * v; e.pos.z += (G.z - e.pos.z) / l * v; if (walls.length) unwall(e.pos, .3); e.pos.y = Math.abs(Math.sin(e.s * 9)) * .05; }
         else if (d && wait <= 0 && !S.dmg?.cmd) {   // (a djinn acts only on Command: djinnCast)
           // Muster: more per different kind of persistent minion you have; Upwelling's increased damage while you are not on full mana (as more here); Crazed Minions: more if it Revived Recently
           const MU = S.dmg?.sum?.['support_undead_minion_damage_+%_final_per_different_persistent_undead_minion'], UW = me.mana < me.maxM ? sheet().upwell || 0 : 0;
@@ -10471,14 +10472,14 @@ export function initScene(el, api) {
   function rpSweep(R, a0, span, dur) {
     const g = new THREE.Group(), y = .9, M = () => new THREE.MeshBasicMaterial({ color: RP.blade, transparent: true, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
     const blade = new THREE.Mesh(RP_BLADE, M()); blade.scale.setScalar(R); g.add(blade);
-    const shaft = new THREE.Mesh(new THREE.BoxGeometry(.05, .05, R * .8).translate(0, 0, R * .4), M()); shaft.userData.own = true; g.add(shaft);   // the staff it is
+    const shaft = new THREE.Mesh(new THREE.BoxGeometry(.05, .05, R * .8).translate(0, 0, R * .4), M()); g.add(shaft);   // the staff it is
     const at = a => V(pp.x + Math.sin(a) * R, y, pp.z + Math.cos(a) * R);
     for (let k = 0; k < 4; k++) { const a = a0 + rnd(span); fx.streak(V(pp.x, y, pp.z), at(a).setY(y + rnd(-.2, .3)), RP.blood, rnd(.45, .55), .04, .8); }
     let last = a0;
     thing(g, dur, { tick(dt, e) {
       const a = a0 + span * Math.min(1, e.s / dur); g.position.set(pp.x, y, pp.z); g.rotation.y = a;
       if (a < last) for (const [r0, r1] of [[.8, 1], [.45, .6]]) {   // its double trail
-        const m = new THREE.Mesh(new THREE.RingGeometry(R * r0, R * r1, 3, 1, a - Math.PI / 2, last - a).rotateX(-Math.PI / 2), M()); m.position.set(pp.x, y, pp.z); m.userData.own = true;
+        const m = new THREE.Mesh(new THREE.RingGeometry(R * r0, R * r1, 3, 1, a - Math.PI / 2, last - a).rotateX(-Math.PI / 2), M()); m.position.set(pp.x, y, pp.z);
         thing(m, .25, { tick(dt, f) { m.material.opacity = 1 - f.s / .25; } });
       }
       fx.emit(Math.round(128 * Math.min(1, dt / dur)), { p: at(a), r: R * .3, v: .5, up: .4, life: rnd(.8, 2), size: .04, c: RP.ember, k: 2.4, drag: 1.5 });
@@ -10588,7 +10589,7 @@ export function initScene(el, api) {
     later(T * k0, () => {
       const c = { x: pp.x + dx * LUN_OFF, z: pp.z + dz * LUN_OFF }; lunSwing(c, dx, dz, side, T * (k1 - k0));
       for (const e of dummies) {   // each one as the sweep reaches it: ahead of its centre and within it, its width stretched
-        if (e.dead) continue;
+        if (e.dead || !inSight(pp, e.pos)) continue;
         const ox = e.pos.x - c.x, oz = e.pos.z - c.z, fw = ox * dx + oz * dz, lat = (oz * dx - ox * dz) / LUN_X, px = e.pos.x - pp.x, pz = e.pos.z - pp.z, a = Math.atan2(pz * dx - px * dz, px * dx + pz * dz);
         if (Math.hypot(fw, lat) > LUN_R + SIM.body || Math.abs(a) > LUN_HALF) continue;   // its angle about you (note: about the centre, an enemy at your feet was behind it)
         later(T * (k1 - k0) * (side * a + LUN_HALF) / (2 * LUN_HALF), () => { if (!e.dead) { hit(e, S); fx.emit(6, { p: chest(e), r: .2, v: 2, up: .5, life: rnd(.3, .6), size: .04, c: LUN.ember, c2: 'white', k: 2.6, drag: 2 }); } });
@@ -11140,6 +11141,7 @@ export function initScene(el, api) {
       const pts = ring ? Array.from({ length: 25 }, (_, i) => ({ x: c.x + Math.sin(i / 24 * TAU) * R, z: c.z + Math.cos(i / 24 * TAU) * R })) : S.vee ? [arm(Math.PI / 4), c, arm(-Math.PI / 4)] : fis || [a, b];
       const at = k => { const f = k * (pts.length - 1), i = Math.min(pts.length - 2, Math.floor(f)); return along(pts[i], pts[i + 1], f - i); };
       const near = q => pts.slice(1).reduce((m, v, i) => Math.min(m, segDist(q, pts[i], v)), Infinity);
+      const inIt = d => !d.dead && near(d.pos) <= .7 + SIM.body && (!walls.length || Array.from({ length: 41 }, (_, i) => at(i / 40)).some(q => dist(q, d.pos) <= 1.5 && inSight(q, d.pos)));   // an enemy in it, none of your walls between
       const strips = (w, col, o) => pts.slice(1).map((v, i) => fx.strip(pts[i], v, w, col, dur, o));
       if (P.crystal) {
         // Creeping Chill: the cast consumes its power charges if it can for Chilled Ground around each crystal, its area
@@ -11152,7 +11154,7 @@ export function initScene(el, api) {
         const n = Math.max(2, Math.round(S.vee ? L * 2 / .34 : L / .4));
         const ex = (S.dmg?.stats?.wall_expand_delay_ms ?? 200) / 1000;   // note: wall_expand_delay read as the time it takes to reach its ends from its middle (else the scene's 0.2 s)
         for (let i = 0; i < n; i++) { const p = at(ring ? i / n : i / (n - 1)); later(ring ? i * .04 : Math.abs(i / (n - 1) - .5) * 2 * ex, () => { crystal(S, p, dur); if (X) ground('chilled', p, X.A, 0, X, { per: X.dmg.stats['active_skill_ground_effect_radius_+%_final_per_second'], max: X.dmg.stats['active_skill_ground_effect_radius_+%_final_per_second_max'] }); }); }
-        for (const d of dummies) if (!d.dead && near(d.pos) <= .7 + SIM.body) hit(d, S);
+        for (const d of dummies) if (inIt(d)) hit(d, S);
         return;
       }
       const fire = S.els.includes('fire'); let tk = 0;
@@ -11170,7 +11172,7 @@ export function initScene(el, api) {
         tick(dt, e) {
           if (fire) fwTick(at, L * 2, dt, lit); else if (VS) { if (e.s > .22) vbWall(a, b, dt); } else for (let i = Math.ceil(dt * 100 * (ring ? 2 : 1)); i > 0; i--) { const q = at(rnd()); fx.emit(1, { p: { x: q.x, y: .05, z: q.z }, v: .3, up: 2.2, life: .6, size: .5, grow: .2, c: S.el, c2: 'white', drag: .5 }); }
           if ((tk -= dt) > 0) return; tk = burns ? .2 : VS ? VS / 1000 : .5;
-          for (const d of dummies) if (!d.dead && near(d.pos) <= .7 + SIM.body) { if (VS) vbImpact(chest(d)); burns ? dot(d, { ...S, P: { ...S.P, dur: .3 } }) : hit(d, { ...S, self: e }, { mult: VS ? 1 : .3, noPay: true }); }
+          for (const d of dummies) if (inIt(d)) { if (VS) vbImpact(chest(d)); burns ? dot(d, { ...S, P: { ...S.P, dur: .3 } }) : hit(d, { ...S, self: e }, { mult: VS ? 1 : .3, noPay: true }); }
         }, off: () => { for (const s of strip) s.dur = Math.min(s.dur, s.t); if (pyl) for (const o of pyl) o.dead = true; } });   // a wall over the limit goes
     },
     curse(S) {
@@ -15085,7 +15087,7 @@ export function initScene(el, api) {
   function wsfSerpent(c, b, k) {
     const dx = b.x - c.x, dz = b.z - c.z, L = Math.hypot(dx, dz), px = -dz / L, pz = dx / L, s = k % 2 ? 1 : -1, h = rnd(1, 1.6), pts = [];
     for (let i = 0; i <= 16; i++) { const f = i / 16, o = s * Math.sin(f * TAU) * 1.2 * Math.sin(f * Math.PI); pts.push(V(c.x + dx * f + px * o, .8 + Math.sin(f * Math.PI) * h, c.z + dz * f + pz * o)); }   // weaving side to side
-    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, .05, 5), m = new THREE.Mesh(g, fx.glowMat(WSF.snake, 1.4, 0)), n = g.index.count; m.userData.own = true;
+    const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts), 80, .05, 5), m = new THREE.Mesh(g, fx.glowMat(WSF.snake, 1.4, 0)), n = g.index.count;
     fx.add(m, 1.5, u => { const t = u * 1.5; g.setDrawRange(0, Math.ceil(n * Math.min(1, t / .4) / 6) * 6); m.material.opacity = .6 * (t < .4 ? t / .4 : t < .9 ? 1 : Math.max(0, 1 - (t - .9) / .6)); });
   }
   function wsfHit(p) {
@@ -15149,7 +15151,7 @@ export function initScene(el, api) {
     for (let i = 0; i < 5; i++) {
       const s = rnd(-.35, .35), pts = [];
       for (let j = 0; j <= 4; j++) { const f = j / 4 - .5, side = s + rnd(-.18, .18); pts.push(V(dx * f * 1.2 - dz * side, rnd(.02, .12) + Math.sin(f * Math.PI + .5) * .06, dz * f * 1.2 + dx * side)); }
-      const t = new THREE.Mesh(vineTube(pts, rnd(.025, .05)), m); t.userData.own = true; g.add(t);
+      const t = new THREE.Mesh(vineTube(pts, rnd(.025, .05)), m); g.add(t);
     }
     g.scale.setScalar(.01);
     fx.add(g, dur, (k, e) => { const t = e.t; g.scale.setScalar(Math.max(.01, Math.min(1, t / .3))); g.position.y = -.15 * Math.max(0, (t - dur + .5) / .5); m.emissiveIntensity = .45 + .25 * Math.sin(t * 3 + p.x); if (k >= 1) fx.drop(g); });   // drop: its tubes' geometry with it
@@ -17827,7 +17829,7 @@ export function initScene(el, api) {
   function tickDummy(d, dt) {
     const f = d.fig, st = d.st; if (walls.length && !d.dead) unwall(d.pos, SIM.body * d.sc);   // your walls: whatever moved it (its walk, a knockback, a pull)
     if (d.visage) {
-      if (time > d.until || d.visage.dead) { mvWisps(d, 12, MOV.fade, rnd(.725, 1.25), .14); mvWisps(d, 16, MOV.mote, rnd(.3, 3), .035); d.visage.ripped = 0; d.gm.dispose(); f.dispose(); dummies.splice(dummies.indexOf(d), 1); }   // fading
+      if (time > d.until || d.visage.dead) { mvWisps(d, 12, MOV.fade, rnd(.725, 1.25), .14); mvWisps(d, 16, MOV.mote, rnd(.3, 3), .035); d.visage.ripped = 0; d.vMat.dispose(); f.dispose(); dummies.splice(dummies.indexOf(d), 1); }   // fading
       else if (Math.random() < dt * 6) mvWisps(d, 1, MOV.glow, rnd(.5, 1), .1);
       return;
     }
@@ -18956,7 +18958,8 @@ export function initScene(el, api) {
         let s = Math.min(left, (a.projSpeed || 15) * dt); left -= s;
         while (s > 0 && !q.dead) {
           const k = Math.min(.3, s); s -= k; m.position.x += dx * k; m.position.z += dz * k;
-          if (a.hasHit && !shot.hit && dist(m.position, pp) <= .55) { shot.hit = true; struck(d); land(); }
+          if (wallAt(m.position, .1)) { if (a.area) land(); q.dead = true; }   // your walls stop it
+          else if (a.hasHit && !shot.hit && dist(m.position, pp) <= .55) { shot.hit = true; struck(d); land(); }
         }
         if (q.dead) return;
         fx.emit(1, { p: m.position, v: .3, life: .3, size: .15, c, c2: 'white', drag: 1 });
@@ -18973,23 +18976,23 @@ export function initScene(el, api) {
       d.wind = { s: Math.min(.35, a.interval * .4), land() {
         const dx = pp.x - d.pos.x, dz = pp.z - d.pos.z, l = Math.hypot(dx, dz) || 1;
         fx.sector(d.pos, dx / l, dz / l, R, .7, c, .22, { a: .5 });
-        if (l <= R + .3) { struck(d); hazard(d, pp); }
+        if (l <= R + .3 && inSight(d.pos, pp)) { struck(d); hazard(d, pp); }
       } };
     } else if (a.shape === 'slam' || a.shape === 'area') {   // telegraphed on the ground where you stand: walk out of it
       const slam = a.shape === 'slam', p = { x: pp.x, z: pp.z }, R = a.radius || (slam ? 1.8 * sc : 2.5), w = slam ? clamp(a.interval * .45, .4, .7) : .8;
       fx.telegraph(p, R, c, w);
       d.wind = { s: w, land() {
-        if (a.hasHit) { fx.explode(p, R, c, { soft: true }); if (slam) shake = Math.min(.45, shake + .1); if (dist(p, pp) <= R) struck(d); }
+        if (a.hasHit) { fx.explode(p, R, c, { soft: true }); if (slam) shake = Math.min(.45, shake + .1); if (dist(p, pp) <= R && inSight(p, pp)) struck(d); }
         hazard(d, p);
       } };
     } else if (a.shape === 'projectile') d.wind = { s: .2, land() { volley(d); } };
     else {   // bolt: a spell that strikes you directly
       fx.emit(10, { p: chest(d), r: .3, v: .6, up: 1, life: .5, size: .2, c, c2: 'white' });
-      d.wind = { s: .5, land() { const to = V(pp.x, 1.1, pp.z); fx.bolt(chest(d), to, c, .18, .05, .3); fx.glow(to, 1.2, c, .25); struck(d); hazard(d, pp); } };
+      d.wind = { s: .5, land() { if (!inSight(d.pos, pp)) return; const to = V(pp.x, 1.1, pp.z); fx.bolt(chest(d), to, c, .18, .05, .3); fx.glow(to, 1.2, c, .25); struck(d); hazard(d, pp); } };
     }
   }
   function think(d, dt) {
-    if (d.dead) return;
+    if (d.dead || d.visage) return;   // a visage stands still
     // a modifier's life regeneration (per minute); the tree's: none while Bleeding or Fully Broken, its +% in your Presence or Cursed
     const FR = sheet().foeRegen, RG = FR && (FR.bleed && d.st.bleed > 0 || FR.broken && d.st.armour > 0) ? 0 : d.stat.regen * (1 + ((inSight(pp, d.pos) && dist(d.pos, pp) <= sheet().overgrow.r ? FR?.pres || 0 : 0) + (d.curse ? FR?.cursed || 0 : 0)) / 100);
     if (RG > 0 && d.life < d.max) d.life = Math.min(d.max, d.life + d.max * RG / 6000 * dt * (d.wasting > time ? 1 - WASTING.regen / 100 : 1));   // Abyssal Wasting
@@ -19020,15 +19023,16 @@ export function initScene(el, api) {
       return;
     }
     if (me.stealth) return;   // it has lost track of you
-    if (d.aggro && v > 0 && far > R * .8 && !(d.st.pin > 0) && !api.still?.()) {
-      const T = walls.length ? roundWalls(d.pos, pp, SIM.body * d.sc) : pp, l = dist(d.pos, T) || 1, k = T === pp ? Math.min(far - R * .7, v * dt) / far : Math.min(l, v * dt) / l; d.pos.x += (T.x - d.pos.x) * k; d.pos.z += (T.z - d.pos.z) * k;   // round your walls
+    const hid = !inSight(d.pos, pp);   // a wall between: it goes round it
+    if (d.aggro && v > 0 && (far > R * .8 || hid) && !(d.st.pin > 0) && !api.still?.()) {
+      const T = walls.length ? roundWalls(d.pos, pp, SIM.body * d.sc) : pp, l = dist(d.pos, T) || 1, k = T === pp ? Math.max(0, Math.min(far - R * .7, v * dt)) / far : Math.min(l, v * dt) / l; d.pos.x += (T.x - d.pos.x) * k; d.pos.z += (T.z - d.pos.z) * k;   // round your walls
       for (const o of dummies) {   // they do not walk into each other
         if (o === d || o.dead) continue;
         const dx = d.pos.x - o.pos.x, dz = d.pos.z - o.pos.z, l = Math.hypot(dx, dz), min = SIM.body * 2 * Math.max(d.sc, o.sc);
         if (l < min && l > 1e-3) { d.pos.x += dx / l * (min - l); d.pos.z += dz / l * (min - l); }
       }
     }
-    if (d.wait > 0 || dist(d.pos, pp) > R || !api.fight?.()) return;   // they attack only when asked (Enemies attack)
+    if (d.wait > 0 || dist(d.pos, pp) > R || !inSight(d.pos, pp) || !api.fight?.()) return;   // they attack only when asked (Enemies attack)
     // with stored uses it strikes at its own speed while one is left; each used one recharges over the cooldown
     const A = d.atk, used = (d.ready = (d.ready || []).filter(at => at > time)).length; const SG = grounds.find(g => !g.dead && dist(g, d.pos) <= g.r && g.S?.dmg?.finals?.['ground_effects_apply_cooldown_speed_+%_final'])?.S.dmg.finals['ground_effects_apply_cooldown_speed_+%_final'] || 0;   // Persistent Ground III's Suppressive Ground: its less cooldown recovery rate for an enemy on it
     d.ready.push(time + A.cooldown / Math.max(.01, 1 + (inSight(pp, d.pos) && dist(d.pos, pp) <= sheet().overgrow.r ? sheet().presCd : 0) / 100) / Math.max(.01, 1 + SG / 100));   // the tree's on enemies in your Presence

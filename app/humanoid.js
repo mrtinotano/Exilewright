@@ -8,6 +8,8 @@
 import * as THREE from 'three';
 import { KIND } from './skillfx.js';
 
+THREE.Cache.enabled = true;   // the figures' files kept once read: each figure (every skeleton, image of you) reads its own
+
 const D = Math.PI / 180, TAU = Math.PI * 2, WHITE = new THREE.Color(1, 1, 1), clamp = (v, a, b) => Math.max(a, Math.min(b, v));
 const rnd = (a, b) => a + Math.random() * (b - a);
 const smooth = k => { k = clamp(k, 0, 1); return k * k * (3 - 2 * k); };
@@ -312,6 +314,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
   const BONE = { hips: 'hips', spine: 'spine001', chest: 'spine003', head: 'head' }, NEXT = { sh: 'forearm', el: 'hand', ha: 'f_middle01', hip: 'shin', kn: 'foot' };
   for (const S of 'LR') for (const [j, b] of [['sh', 'upper_arm'], ['el', 'forearm'], ['ha', 'hand'], ['hip', 'thigh'], ['kn', 'shin'], ['ft', 'foot']]) BONE[j + S] = b + S;
   import('three/addons/loaders/GLTFLoader.js').then(({ GLTFLoader }) => new GLTFLoader().load(file, ({ scene: model, animations }) => {
+    if (gone) return;   // it left before its body came
     root.add(model); root.updateWorldMatrix(true, true);
     const inv = root.matrixWorld.clone().invert(), bones = [], B = n => model.getObjectByName('DEF-' + n), P = n => B(n).getWorldPosition(new THREE.Vector3()).applyMatrix4(inv), d = (a, b) => P(b).sub(P(a));
     model.traverse(o => {
@@ -504,6 +507,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     sh.quaternion.slerp(q1, k); el.rotation.x += (-bend - el.rotation.x) * k;
   }
 
+  let gone = false;
   let landing = null;   // after a leap: { m, t, t0 (where it landed), end, slam }
   let lie = false, time = 0, phase = 0, runW = 0, fullW = 0, rollT = null, act = null, flinch = 0, down = 0, wasLeap = false, energy = 0, holdW = 0, turn = 0;
   const w1 = new THREE.Vector3();
@@ -523,7 +527,7 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     healed(k) { HEAL.value = k; },   // a Cleric's Heal on it, k from 0 to 1 over its 1 s (0: none)
     surge(dur) { surgeT = 0; surgeD = dur; surgeC ??= trail.material.color.clone(); trail.material.color.copy(fx.color(0xb3ffd1, .5)); },   // a Cleric's Heal from its sceptre: its light and its trail (heal_surge_trail.trl) for dur s, in its colour (heal_trail.mat's Color Look Up at its brightest: .7 / 1 / .82)
     leave(t, slain) { if (slain) LIT.value = 1 - smooth(t / .46); FADE.value = smooth(slain ? t - DEAD : t); },
-    dispose() { root.parent?.remove(root); trail.parent?.remove(trail); trail.geometry.dispose(); trail.material.dispose(); },
+    dispose() { gone = true; root.parent?.remove(root); trail.parent?.remove(trail); trail.geometry.dispose(); trail.material.dispose(); root.traverse(m => { m.geometry?.dispose(); m.skeleton?.dispose(); }); },   // its materials' programs are kept for the next one
     hand(v) { return tip.getWorldPosition(v); },
     shield(v) { return shieldM ? shieldM.getWorldPosition(v) : null; },   // the shield's middle, if one is worn
     showWeapon(v) { if (held) held.visible = v; },   // a thrown weapon gone from the hand (Spear Throw)
