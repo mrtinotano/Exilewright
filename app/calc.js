@@ -53,17 +53,18 @@ console.assert(QUESTS.length && QUESTS.every(q => q.options.every(o => !o.missed
 // The sheet counts every Mote it can hold; the simulator those you have (one a while, a hit takes one away)
 export const ATTRS = ['strength', 'dexterity', 'intelligence'];
 // same evaluation as the game's support type expressions (RPN): any true value left on the stack = match
-function matches(expr, types) {
+// (minion: its minion's types count too, "minion:Attack" in gems.json)
+function matches(expr, types, minion) {
   const st = [];
   for (const t of expr) {
     if (t === 'OR') { const o = st.pop(); st[st.length - 1] = st.at(-1) || o; }
     else if (t === 'AND') { const o = st.pop(); st[st.length - 1] = st.at(-1) && o; }
     else if (t === 'NOT') st[st.length - 1] = !st.at(-1);
-    else st.push(types.has(t));
+    else st.push(types.has(t) || !!minion && types.has('minion:' + t));
   }
   return st.some(Boolean);
 }
-export const canSupport = (s, types) => !(s.exclude.length && matches(s.exclude, types)) && (!s.require.length || matches(s.require, types));
+export const canSupport = (s, types) => !(s.exclude.length && matches(s.exclude, types)) && (!s.require.length || matches(s.require, types, s.kind === 'support' && !s.ignore_minion_types));
 const isMeta = g => !!GEM[g?.name]?.tags?.includes('meta');
 // the build's meta gems skill g can go in: those whose sockets take its types (gems.json `holds`: Mortar Cannon takes
 // grenades; Ancestral Warrior Totem, attacks a totem can use)
@@ -258,6 +259,12 @@ export function gemStats(g, sum = {}, split = false) {
   if (P) Object.assign(st, P.constant, PL);
   return st;
 }
+// how many minions of a gem are up: of those each with its own Spirit (the game's type MultipleReservation: the skeletons,
+// Spectres) as many as the player chooses (g.count; none chosen: the ones without Spirit, Skeletal Warrior's two, or one),
+// a pack its size, any other gem one. note: one that keeps summoning (Raging Spirits, Unearth) counts as one: how many
+// are up depends on the fight
+export const manyOf = g => !!GEM[g?.name]?.types?.includes('MultipleReservation');
+export const minionCount = (g, st = gemStats(g)) => manyOf(g) ? Math.max(1, Math.floor(+g.count) || st.first_X_minions_have_0_base_spirit_reservation || 1) : st.skill_wolf_pack_size || st.skill_hyena_cackle_size || 1;
 // Spirit a gem reserves: its amount over (100% + reservation efficiency), the gem's own (quality) plus what passives
 // and gear give every skill or those of one of its tags (reservation_efficiency_+%_of_herald_skills).
 // Blasphemy's: its amount per curse socketed in it (the build b's gems in it). note: rounded to the nearest, as Path of Building 2 does
@@ -269,24 +276,29 @@ export function reservation(g, sum = {}, b, life = false, maxLife) {
   // Prism Guardian: Buff skills' own per 100 maximum life (maxLife: character() gives it, which asks for this itself)
   const PG = sum['buff_skills_spirit_reservation_efficiency_+%_per_100_maximum_life'], perLife = PG && b && GEM[g.name]?.tags?.includes('buff') ? PG * Math.floor((maxLife ?? character(b, sum).life ?? 0) / 100) : 0;
   const eff = perLife + v(st, id, 'base_reservation_efficiency_+%') + v(sum, id, 'base_reservation_efficiency_+%', ...(GEM[g.name]?.tags || []).map(t => `reservation_efficiency_+%_of_${t}_skills`));
-  // Skeletal Warrior: its first minions reserve no Spirit. note: the planner has no number of minions per gem; those first ones
-  const own = (st.first_X_minions_have_0_base_spirit_reservation ? 0 : spectreSpirit(g.spectre, st._spirit || 0)) + (st.blasphemy_base_spirit_reservation_per_socketed_curse || 0) * (b?.gems || []).filter(x => x.meta === g.name).length
+  // each of its minions its own (minionCount), Skeletal Warrior's first ones none
+  const n = manyOf(g) ? Math.max(0, minionCount(g, st) - v(st, 'first_X_minions_have_0_base_spirit_reservation')) : 1;
+  const own = (spectreSpirit(g.spectre, st._spirit || 0) + (st.blasphemy_base_spirit_reservation_per_socketed_curse || 0) * (b?.gems || []).filter(x => x.meta === g.name).length
     + (sum.keystone_ancestral_bond ? 75 * (totem(g, sum)?.limit || 0) : 0)   // Ancestral Bond: 75 Spirit per totem, every one it can have placed
-    + (g.supports || []).reduce((t, n) => t + (SK.skills[n]?.constant?._spirit || 0), 0);   // the Spirit its supports cost on top (Vitality II: 40, Clarity II: 20)
+    + (g.supports || []).reduce((t, n) => t + (SK.skills[n]?.constant?._spirit || 0), 0))   // the Spirit its supports cost on top (Vitality II: 40, Clarity II: 20)
+    * Math.floor((g.supports || []).reduce((x, n) => x * (SK.skills[n]?.constant?._reservation_multiplier ?? 100) / 100, 1) * 1e4) / 1e4;   // and those that make it reserve more (Hulking Minions: 130%)
   const AC = (g.supports || []).includes("Atziri's Communion") && SK.skills["Atziri's Communion"].constant.skill_reserves_X_life_permyriad_per_spirit_instead_of_spirit;
-  if (life || AC) return life && AC ? own * AC / 100 : 0;
+  if (life || AC) return life && AC ? n * own * AC / 100 : 0;
   if (sum.infilitrator_stolen_kalguuran_skill_no_reservation && STOLEN.has(g.name)) return 0;
   // Lord of the Wilds: non-minion skills 50% less efficiency; Trusted Kinship: companions 30% more, the rest 20% less
   const T = GEM[g.name]?.tags || [], more = (sum.keystone_lord_of_the_wilds && !T.includes('minion') ? .5 : 1) * (sum.keystone_2_companions ? T.includes('companion') ? 1.3 : .8 : 1);
   const solid = T.includes('persistent') && T.includes('buff') ? 1 + v(sum, 'tactician_spirit_reservation_+%_final_for_permanent_buffs') / 100 : 1;   // A Solid Plan: Persistent Buffs' less Reservation
-  return Math.round(own * 100 / (100 + eff) / more * (sum.unique_spirit_reservations_are_halved ? .5 : 1) * solid);   // Matsya: 50% less
+  return n * Math.round(own * 100 / (100 + eff) / more * (sum.unique_spirit_reservations_are_halved ? .5 : 1) * solid);   // Matsya: 50% less
 }
 // self-check: Eternal Rage (100 spirit, 0.75% efficiency per quality as its second effect) with 6% quality and +2 levels
 { const g = { name: 'Eternal Rage', level: 15 }, sum = { 'all_skill_gem_quality_+': 6, ascendancy_gemling_enable_thaumaturgy_quality_stats: 1, 'strength_skill_gem_level_+': 2, 'spell_skill_gem_level_+': 3 };
   console.assert(reservation(g) === 100 && reservation(g, sum) === 96 && gemStats(g, sum)._level === 17 && reservation({ ...g, quality: 20 }) === 100, 'gem level and quality');
   const P = { 'tactician_spirit_reservation_+%_final_for_permanent_buffs': -50 }, h = { name: 'Herald of Ash', level: 15 }, z = { name: 'Skeletal Sniper', level: 15 };   // A Solid Plan: a Persistent Buff's half, not a minion's
   console.assert(reservation(h, P) === Math.round(reservation(h) / 2) && reservation(z, P) === reservation(z), 'A Solid Plan');
-  console.assert(reservation({ ...g, supports: ['Vitality II', 'Clarity II'] }) === 160, 'supports\' Spirit'); }
+  console.assert(reservation({ ...g, supports: ['Vitality II', 'Clarity II'] }) === 160, 'supports\' Spirit');
+  const w = n => reservation({ name: 'Skeletal Warrior', level: 20, count: n });
+  console.assert(!SK.skills['Skeletal Warrior'] || w() === 0 && w(2) === 0 && w(5) === 60 && reservation({ ...z, count: 3 }) === 3 * reservation(z) && reservation({ ...h, count: 3 }) === reservation(h), 'Spirit of each minion', w(5));
+  console.assert(reservation({ ...z, supports: ['Hulking Minions'] }) === Math.round(reservation(z) * 1.3), 'a support that makes it reserve more'); }
 
 // monster of a given level (DefaultMonsterStats): the character panel rates armour / evasion against it
 const MON = SK.monster_stats || [];
@@ -1304,6 +1316,7 @@ const weaponTags = w => (w.tags || []).map(x => x === 'warstaff' ? 'quarterstaff
 // ..._randomise_higher_damage; ..._detonation_damage) is left out: it is not a plain multiplier of the skill.
 const PLAIN = new Set(['support', 'damage', 'attack', 'cast', 'speed', 'spell', 'projectile', 'melee', 'area', 'of', 'effect', 'and', 'minion', 'skill', 'hit', 'ailment', 'elemental', '+%', 'final', ...DMG]);
 // the PoB2 mod names calc.js reads (mod(), dmgMods, DealNo..., NeverCrit)
+const HEFT = 'support_heft_maximum_physical_damage_+%_final';   // the maximum only: a minion's in minionOf
 const USED = /^(?:(?:Physical|Fire|Cold|Lightning|Chaos|Elemental)?Damage|Speed|CooldownRecovery|CritChance|CritMultiplier|DamageGainAs\w+|Max\w+Damage|DealNo\w+|NeverCrit)$/;
 // or one the game's own text says is that and nothing else: "Supported Skills deal 35% less Damage" (Tremors'
 // support_unstable_earth_damage_+%_final), "Supported Grenade Skills deal...", "Hazards created by Supported Skills deal..."
@@ -1321,7 +1334,7 @@ export const rampAt = (R, x) => { let n = x <= R[0][0] ? R[0][1] : R.at(-1)[1];
   return n; };
 // wset: the weapon set in hand, for the mods only there (Rigwald's Ferocity)
 export function withSupports(g, sum, wset) {
-  const all = { ...sum }, fin = {}, mods = [], finals = {}, twice = new Set(), own = {}; let lvl;
+  const all = { ...sum }, fin = {}, mods = [], finals = {}, twice = new Set(), own = {}, raw = {}; let lvl;
   for (const n of g.supports || []) {
     const p = n && SK.supports?.[n], d = n && SK.skills[n]; if (!p && !d) continue;
     const inSet = m => m[4].every(c => c.type === 'Condition' && c.var === 'WeaponSet' + (wset === 2 ? 2 : 1));
@@ -1332,6 +1345,9 @@ export function withSupports(g, sum, wset) {
     // Fire Mastery's level, which PoB2 reads as mods the app has no use for or does not have. A condition of PoB2's
     // where the game's text has none ("Supported Skills deal 50% more Damage": Zerphi's Infamy) does not count
     const read = new Set((p?.mods || []).filter(m => m[4] ? !plainText(m[5]) : USED.test(m[0])).map(m => m[5]));
+    // raw: what they give a minion skill's minion, the game's stats as they are (minionOf reads no mods of PoB2's), but those under a condition
+    const when = new Set((p?.mods || []).filter(m => m[4] && !plainText(m[5])).map(m => m[5]));
+    for (const [k, val] of Object.entries(game)) if (!k.startsWith('_') && typeof val === 'number' && !when.has(k) && !k.startsWith('branching_fissure_') && (!k.endsWith('_final') || k === HEFT || plainMore(k, n) || plainText(k) || (p?.mods || []).some(m => m[5] === k && !m[4] && m[1] === 'MORE' && /^(?!Max).*Damage$|^Speed$/.test(m[0])))) raw[k] = (raw[k] || 0) + val;
     for (const [k, val] of Object.entries({ ...game, ...(p?.stats || {}) })) {
       if (read.has(k) || k.startsWith('_') || typeof val !== 'number') continue;
       if (!k.endsWith('_final')) { all[k] = (all[k] || 0) + val; if (k.includes('_final')) twice.add(k); }
@@ -1346,7 +1362,7 @@ export function withSupports(g, sum, wset) {
     for (const [k, val] of Object.entries({ ...(d?.constant || {}), ...lv })) if (typeof val === 'number') {
       own[k] = (own[k] || 0) + val; if (k.includes('_final')) finals[k] = (finals[k] || 0) + val; }
   }
-  return { sum: all, fin, mods, finals, twice, own };
+  return { sum: all, fin, mods, finals, twice, own, raw };
 }
 // true when the data says what this support does to the numbers the app calculates
 export const supportKnown = name => !!SK.supports?.[name] || !!SK.skills[name]?.levels;
@@ -1367,7 +1383,7 @@ function more(fin, suffix, tags, type, dot = false) {
     if (!k.endsWith(suffix + '_final')) continue;
     const words = k.slice(0, -(suffix + '_final').length).split('_');
     if (words.includes('empowered') || dot && words.includes('hit')) continue;   // only on an Empowered use (Premeditation): the scene applies it then; a "less Hit damage" (Fortress) leaves its damage over time as it is
-    if (DMG.some(d => words.includes(d) && d !== type) || words.includes('elemental') && !['fire', 'cold', 'lightning'].includes(type) || words.includes('minion') && !tags.includes('minion')) continue;
+    if (!words.includes(type) && DMG.some(d => words.includes(d)) || words.includes('elemental') && !['fire', 'cold', 'lightning'].includes(type) || words.includes('minion') && !tags.includes('minion')) continue;
     if (['spell', 'attack', 'projectile', 'melee', 'area'].some(x => words.includes(x) && !tags.includes(x))) continue;
     m *= 1 + val / 100;
   }
@@ -1524,7 +1540,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // supports add, not its own (Nova Projectiles' own mark does not let it support Volcanic Eruption, which has a cooldown)
   const T = [...PT ? PT.types || [] : [...G.types || [], ...!g.asHit && d.hit?.types || []], ...own.includes('meta') ? [] : metaAdds(b, g)];
   const sp = (g.supports || []).filter((n, i, a) => !T.length || GEM[n] && canSupport(GEM[n], new Set([...T, ...a.flatMap((m, j) => j === i ? [] : GEM[m]?.adds || [])])));   // those that apply to it
-  const { sum, fin, mods, finals, twice = new Set(), own: supOwn = {} } = withSupports({ ...g, supports: sp }, treeGear, b?.wset);
+  const { sum, fin, mods, finals, twice = new Set(), own: supOwn = {}, raw = {} } = withSupports({ ...g, supports: sp }, treeGear, b?.wset);
   if (b.squireOf) {   // the Squire's more damage per different skill used and its supports' (as its, the minion's: squireFor)
     fin['squire_damage_+%_final'] = b.squireMore;
     for (const [k, x] of Object.entries(b.squireFin)) fin['squire_' + k.replace('minion_', '')] = x;
@@ -1876,6 +1892,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
     const secs = +k.match(/past_(\d+)_seconds/)?.[1] || undefined, gem = sp.find(n => k in { ...SK.skills[n]?.constant, ...Object.values(SK.skills[n]?.levels || {})[0] });
     out.when.push({ stat: k, gem, cond: cond.map(c => ({ ...c, secs })), val: fixed ? SK[fixed] || 0 : x, ...ty === 'speed' ? { what: 'speed', w: 1 / (1 + spInc / 100) } : { what: 'damage', w: Object.fromEntries((ty === 'all' ? DMG : ty).map(t => [t, 1])) } });
   }
+  const given = out.when.length;   // those of the gem and its supports; what follows is the character's
   // Mysticism: "15% more Spell Damage" (the buff's text, skills.json) while you are on full energy shield; one buff however
   // many skills grant it, Mysticism II's more effect of it
   if (spell && sum.mysticism_lingers_ms) {
@@ -1962,8 +1979,9 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // the build's penetration of the enemy's elemental resistances, by its hits (the supports', the tree's); the attacks' own.
   // and the weapon's own ("Attacks with this Weapon Penetrate X% Fire Resistance"). note: not counted "while Shapeshifted"
   // (the scene has none)
-  out.pen = Object.fromEntries(['fire', 'cold', 'lightning'].map(e => [e, v(sum, `base_reduce_enemy_${e}_resistance_%`, 'reduce_enemy_elemental_resistance_%', 'base_penetrate_elemental_resistances_%')
+  const penOf = sum => Object.fromEntries(['fire', 'cold', 'lightning'].map(e => [e, v(sum, `base_reduce_enemy_${e}_resistance_%`, 'reduce_enemy_elemental_resistance_%', 'base_penetrate_elemental_resistances_%')
     + (attack ? v(sum, 'base_attack_damage_penetrates_elemental_resist_%') + (w?.pen?.[e] || 0) : 0)]));
+  out.pen = penOf(sum);
   if (attack && b.items?.weapon && sum['reduce_enemy_chaos_resistance_with_weapons_%']) out.pen.chaos = sum['reduce_enemy_chaos_resistance_with_weapons_%'];   // "Damage with Weapons Penetrates Chaos Resistance" (a Fists of Stone modifier)
   if (d.totem && d.cast_time_ms) out.placeTime = d.cast_time_ms / 1000 / (1 + v(sum, 'summon_totem_cast_speed_+%') / 100);   // placing the totem: the gem's cast time, faster with totem placement speed
   out.projSpeed = (1 + projInc / 100) * (1 + v(st, 'active_skill_projectile_speed_+%_final') / 100) * (1 + v(finals, 'support_faster_projectiles_projectile_speed_+%_final') / 100) * (1 + v(finals, 'support_slower_projectiles_projectile_speed_+%_final') / 100);   // Projectile Acceleration, Deceleration: more, less
@@ -1979,7 +1997,8 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const flags = new Set([...(g.part && d.parts?.[g.part]?.flags || d.flags || []), ...sp.flatMap(n => (SK.skills[n]?.flags || []).filter(f => !(n === 'Bursting Plague' && f === 'cannot_poison')))]);
   const part = out.part = { ...(d.part || {}), ...(d.part_levels?.[st._level] || {}) };   // the skill's other part's stats (Supercharged Slam's Aftershocks)
   // (a 0 the main part carries for a stat of the other part does not hide it: Falling Thunder's damage per power charge)
-  out.ail = ailments({ ...part, ...Object.fromEntries(Object.entries(st).filter(([k, x]) => x || !(k in part))) }, sum, Object.fromEntries(Object.entries(finals).filter(([k]) => !twice.has(k))), tags, flags);   // a stat with _final inside its name (…_final_vs_frozen_enemies) once, already in sum
+  const ailOf = sum => ailments({ ...part, ...Object.fromEntries(Object.entries(st).filter(([k, x]) => x || !(k in part))) }, sum, Object.fromEntries(Object.entries(finals).filter(([k]) => !twice.has(k))), tags, flags);
+  out.ail = ailOf(sum);   // a stat with _final inside its name (…_final_vs_frozen_enemies) once, already in sum
   if (shield) out.offhand = true;   // a shield skill's Hits are off-hand ones (Eyes of the Runefather)
   // Kaltenhalt: for Parry, what modifies its Stun buildup (the gem's more, the tree's increases) goes to its Freeze buildup instead
   if (tags.includes('parry') && sum.parry_modifiers_to_stun_buildup_instead_apply_to_freeze) out.ail = { ...out.ail, freeze: out.ail.freeze * out.ail.stun, stun: 1 };
@@ -2116,7 +2135,13 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // Tactician's aura the same for every Ally in your Presence
   const cw = (msum !== sum && v(sum, 'weapon_damage_%_granted_to_companions')) + v(sum, 'aura_grant_%_base_main_hand_attack_damage_to_nearby_allies'), W = cw && weaponStats(b.items);
   const wAdd = W ? Object.fromEntries(DMG.filter(t => W[t]).map(t => [t, W[t].map(x => x * cw / 100)])) : null;
-  const gsum = mid && (flags.has('minions_are_gigantic') || flags.has('companions_are_gigantic')) ? { ...msum, minions_are_gigantic: 1 } : msum;   // Hulking Minions, Tangmazu's Thurible
+  const gsum = mid ? { ...msum } : msum;
+  if (mid && (flags.has('minions_are_gigantic') || flags.has('companions_are_gigantic'))) gsum.minions_are_gigantic = 1;   // Hulking Minions, Tangmazu's Thurible
+  // what its supports give the skills they support is its minion's as well (Rapid Attacks on Wolf Pack, Elemental
+  // Penetration on Skeletal Storm Mage: they support it by its minion's types); "minions have..." goes by minionStats
+  if (mid) for (const [k, x] of Object.entries(raw)) { if (k.endsWith('_final') && k !== HEFT) fin[k] = x; else if (!SK.minion_stats?.[k] && !MS_ALSO[k] && !/minion|allies/.test(k)) gsum['minion:' + k] = (gsum['minion:' + k] || 0) + x; }
+  // Muster: more damage per different persistent undead minion
+  if (mid && finals[MUSTER]) fin[MUSTER.split('_per_')[0]] = finals[MUSTER] * new Set((b?.gems || []).filter(x => x.enabled !== false && ['Persistent', 'CreatesUndeadMinion'].every(t => GEM[x.name]?.types?.includes(t))).map(x => x.name)).size;
   const mst = host ? skill(host, b, treeGear).stats : st, djPart = (key, si) => attacksOf(DJ).some(a => a.key === key) && monSkill(key).sets[si]?.label !== 'Hidden' ? minionOf(mst, gsum, fin, mid, attributes(sum, b?.asc), wAdd, key, si) : null;
   const mn = out.minion = DJ ? djPart(ckey, 0) : mid ? minionOf(st, gsum, { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] }, mid, attributes(sum, b?.asc), wAdd, g.name === 'Spirit Vessel' ? 'basic' : null) : null;   // Spirit Vessel's: its monster's own attack, scaled by the skills it copies
   // Spiraling Conspiracy: its flock's damage over time (Winged Entropy) as the gem's, and the Mad Flight its Command sends
@@ -2196,7 +2221,15 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // verisium_octopus minions; not in Path of Building 2's minionList), at the gem's level, as Pounce's wolf; its Slam apart
   const SID = g.name === 'Skyfall' && 'Metadata/Monsters/LeagueExpeditionNew/PlayerSummoned/OctopusParasitePlayerSummoned', SA = SID && attributes(sum, b?.asc), sm = SID && minionOf(st, sum, fin, SID, SA);
   if (sm) out.spawn = { minion: sm, hits: sm.hits, speed: sm.speed, crit: sm.crit, critBonus: sm.critBonus, minionLife: minionLife(st, sum, SID, finals), stats: st, sum, finals, ail: out.ail, slam: minionOf(st, sum, fin, SID, SA, null, 'GAExpedition2OctopusSlam')?.hits };
-  if (mn) out.ail = { ...out.ail, stun: out.ail.stun * (1 + mn.stun / 100), breakPct: out.ail.breakPct + mn.breakPct, poison: (out.ail.poison || 0) + (mn.ail?.['base_chance_to_poison_on_hit_%'] || 0), bleed: (out.ail.bleed || 0) + (mn.ail?.['local_chance_to_bleed_on_hit_%'] || 0) };   // the tree's Minions' Stun buildup and Armour Break
+  if (mid) out.count = minionCount(g, st);
+  // a minion's hits have its own bonuses, not yours: what the gem and its supports give, and what the build gives minions
+  // (your damage against Frozen enemies, your penetration and your ailments' chance and magnitude are not theirs)
+  if (mn) {
+    out.when.length = given;
+    const its = minionStats(st, gsum, { ...SK.minion_intrinsic });
+    out.pen = penOf(its); out.ail = { ...ailOf(its), maim: 0, maimPoisoned: 0, maimBleeding: 0 };
+  }
+  if (mn) out.ail = { ...out.ail, poison: (out.ail.poison || 0) + (mn.ail?.['base_chance_to_poison_on_hit_%'] || 0), bleed: (out.ail.bleed || 0) + (mn.ail?.['local_chance_to_bleed_on_hit_%'] || 0) };   // and its monster's own
   out.minionUndead = !!mid && enemy(mid)?.category === 'Undead';   // monsters.json category (Kulemak's Sovereignty)
   if (mn && msum !== sum && sum['companion_chance_to_poison_on_hit_%']) out.ail = { ...out.ail, poison: (out.ail.poison || 0) + sum['companion_chance_to_poison_on_hit_%'] };   // the tree's Companions' chance to Poison
   if (mn) {
@@ -2599,6 +2632,7 @@ const OWN = { 'companion_%_damage_as_chaos': 'minion:non_skill_base_all_damage_%
   'companion_elemental_resistance_%': 'minion:base_resist_all_elements_%', 'companion_chaos_resistance_%': 'minion:base_chaos_damage_resistance_%', 'companions_in_presence_base_resist_all_elements_%': 'minion:base_resist_all_elements_%', 'companions_in_presence_base_chaos_damage_resistance_%': 'minion:base_chaos_damage_resistance_%' };
 const companion = sum => { const out = { ...sum }; for (const [k, x] of Object.entries(sum)) if (k.startsWith('companion_') || OWN[k]) { const m = OWN[k] || 'minion_' + k.slice(10); out[m] = (out[m] || 0) + x; } return out; };
 // the tree's minion stats the game's table does not list, as their minion_area_of_effect_+% twin
+const MUSTER = 'support_undead_minion_damage_+%_final_per_different_persistent_undead_minion';
 const MS_ALSO = { 'minion_skill_area_of_effect_+%': 'base_skill_area_of_effect_+%', ...Object.fromEntries(['fire', 'cold', 'lightning'].map(e => [`minion_${e}_damage_resistance_%`, `base_${e}_damage_resistance_%`])) };
 // the build's and the gem's stats that are the minion's (SK.minion_stats: "minion_x" -> its "x"), added to `ms`
 function minionStats(st, sum, ms) {
@@ -2643,10 +2677,10 @@ function minionOf(st, sum, fin, id, at = {}, wAdd = null, key0 = null, si = 0) {
     * (1 + v(ms, 'damage_+%_final_for_minion') / 100) * (1 + v(st, 'active_skill_minion_damage_+%_final') / 100) * more(fin, 'damage_+%', tags, t)
     * (1 + (fin['support_minion_damage_with_non_command_skills_+%_final'] || 0) / 100) * (ms.is_gigantic ? 1 + GIGANTIC / 100 : 1);   // Commandment: none with its own attacks
   const hits = {};
-  for (const t of DMG) if (base[t][1]) hits[t] = base[t].map(x => Math.round(x * scale(t)));
+  for (const t of DMG) if (base[t][1]) hits[t] = base[t].map((x, i) => Math.round(x * scale(t) * (i && t === 'physical' ? 1 + v(ms, HEFT) / 100 : 1)));
   const dot = Object.fromEntries(Object.entries(a.dot).map(([t, x]) => [t, x * scale(t, v(ms, 'damage_over_time_+%'))]));   // its skill's damage over time a second (Spiraling Conspiracy's flock)
   const both = v(sum, 'minion_attack_and_cast_speed_+%') + v(ms, 'skill_speed_+%');
-  const speed = a.attack ? (1 + (inc(ms, 'attack_speed_+%', tags) + both) / 100) * (1 + v(ms, 'attack_speed_+%_final_for_minions') / 100) * (1 + v(st, 'active_skill_minion_attack_speed_+%_final') / 100) : 1 + (inc(ms, 'cast_speed_+%', tags) + both) / 100;
+  const speed = a.attack ? (1 + (inc(ms, 'attack_speed_+%', tags) + both) / 100) * (1 + v(ms, 'attack_speed_+%_final_for_minions') / 100) * (1 + v(st, 'active_skill_minion_attack_speed_+%_final') / 100) * more(fin, 'attack_speed_+%', tags) : (1 + (inc(ms, 'cast_speed_+%', tags) + both) / 100) * more(fin, 'cast_speed_+%', tags);
   const period = st.living_lightning_beam_attack_time_ms ? st.living_lightning_beam_attack_time_ms / 1000 : a.period;   // Living Lightning: its beam's attack time
   // its resistances: the monster's own (up to the monsters' maximum, more with its maximum) and what the build gives minions
   const res = minionRes(m.res, ms);
@@ -2672,6 +2706,13 @@ if (SK.minions['Raise Zombie']) {
   const g = W({ minions_are_gigantic: 1, 'minion_additional_physical_damage_reduction_%': 12, 'minion_life_regeneration_rate_per_minute_%': 180, 'minion_life_recovery_rate_+%': -10, 'minion_damage_taken_%_recouped_as_their_life': 15 }), h = W(0, ['Hulking Minions']);
   const zh = skill({ name: 'Raise Zombie', level: 20, supports: ['Hulking Minions'] }, { gems: [], items: {} }, {});
   console.assert([g, h].every(x => x.minion.gigantic && Math.abs(x.dps - sw.dps * 1.2) < sw.dps * .01 && Math.abs(x.minionLife - sw.minionLife * 1.2) <= 1) && g.minion.res.physical === 12 && g.minion.regen === 162 && g.minion.recoup === 13.5 && !sw.minion.gigantic && !zh.minion.gigantic && zh.dps === z.dps, 'gigantic minions', g.minion, h.minion, zh.minion);
+  // your own bonuses are not a minion's: more damage against Frozen enemies, penetration and Freeze buildup change nothing of it
+  const Y = s => skill({ name: 'Skeletal Warrior', level: 20, supports: [] }, { gems: [], items: {}, conds: { 'enemy:Frozen': true } }, s), y0 = Y({}), y1 = Y({ 'damage_+%': -55, 'damage_+%_vs_frozen_enemies': 50, 'base_penetrate_elemental_resistances_%': 20, 'hit_damage_freeze_multiplier_+%': 50 });
+  console.assert(y0.dps > 0 && y1.dps === y0.dps && y1.pen.cold === y0.pen.cold && y1.ail.freeze === y0.ail.freeze, 'minions without your bonuses', y0.dps, y1.dps);
+  // a support goes on a minion skill by what its minion does, and gives it to the minion: Rapid Attacks for attacks, not on the Storm Mage's spell; Muster by how many kinds
+  const X = (name, sup, ...more) => skill({ name, level: 20, supports: sup }, { gems: [{ name, supports: sup }, ...more.map(n => ({ name: n }))], items: {} }, {}), near = (x, y) => Math.abs(x - y) < .01, wp = X('Wolf Pack', []), sm = X('Skeletal Storm Mage', []);
+  console.assert(near(X('Wolf Pack', ['Rapid Attacks II']).speed / wp.speed, 1.2) && X('Skeletal Storm Mage', ['Rapid Attacks II']).dps === sm.dps && X('Skeletal Storm Mage', ['Elemental Penetration']).pen.lightning === sm.pen.lightning + 30
+    && X('Skeletal Brute', ['Heft']).hits.physical.join() === '342,827' && near(X('Skeletal Brute', ['Muster'], 'Skeletal Reaver').dps / X('Skeletal Brute', []).dps, 1.14) && !fitsGem(GEM['Rapid Attacks II'], typeSets('Skeletal Storm Mage')), 'supports on the minions', wp, sm);
   // life: a level 2 zombie (gem level 1) has floor(83 x 0.7) = 58, as PoB2's (RaisedZombie life 0.7); 50% increased: 87
   const l = n => skill({ name: 'Raise Zombie', level: 1, supports: [] }, { gems: [], items: {} }, n ? { 'minion_maximum_life_+%': n } : {}).minionLife;
   console.assert(l() === 58 && l(50) === 87, 'minion life', l(), l(50));
@@ -2782,7 +2823,7 @@ export function snapshot(b, sum, geo) {   // geo: app.js geo(g), the skill's are
       for (const g of b.gems || []) { const s = skill(g, b, sum), n = tn(GEM[g.name]) || g.name;
         const c = costText(s);   // as its panel's Cost
         if (c) win[`${n}|Cost`] = [n, t('Cost'), c];
-        const G = geo?.(g) || {}; dps.push([n, s.dps]); rows(n, skillWindow(windowStats(s, b, G, { spirit: reservation(g, sum, b) }), SK.skills[g.name]?.csd), s, G);
+        const G = geo?.(g) || {}; dps.push([n, s.dps && s.dps * (s.count || 1)]); rows(n, skillWindow(windowStats(s, b, G, { spirit: reservation(g, sum, b) }), SK.skills[g.name]?.csd), s, G);
         for (const y of subsOf(g, s)) { const m = `${n} · ${y.tab?.['label_' + lang] || y.tab?.label || y.key}`;
           const H = geo?.({ ...g, part: y.key }) || {}; dps.push([m, y.s.dps ?? y.s.perHit, y.s.dps == null]); rows(m, skillWindow(windowStats(y.s, b, H), y.tab?.csd), y.s, H, true); }
         // what its hits do that the window has no row for, in the game's keywords: ailments' chance, magnitude,

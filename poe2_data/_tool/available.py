@@ -213,10 +213,12 @@ for i, g in enumerate(skill_gems):
         # the newer lineage supports have no SupportGems.Icon (Her Declaration, Medved's Felling): their gem's own art
         gems[-1].update(icon=sr['Icon'] or art, family=[support_family[f]['Id'] for f in sr['Family']], lineage=sr['IsLineage'],
                         require=types(ge['AllowedActiveSkillTypes']), exclude=types(ge['ExcludedActiveSkillTypes']),
-                        adds=types(ge['AddedActiveSkillTypes']), gems_only=ge['SupportsGemsOnly'])
+                        adds=types(ge['AddedActiveSkillTypes']), gems_only=ge['SupportsGemsOnly'],
+                        **({'ignore_minion_types': True} if ge['IgnoreMinionTypes'] else {}))
     elif ge and ge['ActiveSkill'] is not None:
         a = active_skills[ge['ActiveSkill']]
-        gems[-1].update(icon=a['Icon_DDSFile'], types=types(a['ActiveSkillTypes']), cannot_be_supported=ge['CannotBeSupported'], buff_icon=buff_icon(a),
+        # a minion skill has its minion's types too, for what a support asks for (Rapid Attacks on Wolf Pack), not for what it excludes
+        gems[-1].update(icon=a['Icon_DDSFile'], types=types(a['ActiveSkillTypes']) + ['minion:' + x for x in types(a['MinionActiveSkillTypes'])], cannot_be_supported=ge['CannotBeSupported'], buff_icon=buff_icon(a),
                         # text for the skill's info window (ActiveSkills.Description, per language), keyword markup kept
                         description=a.get('Description'), **tr(active_skills_tr, ge['ActiveSkill'], 'Description', 'description', True))
         # a meta gem (Mortar Cannon, Ancestral Warrior Totem...): the skills its sockets take are those its own support
@@ -521,6 +523,8 @@ def stat_levels(effects, sets):
                     st[key] = r[col]
             if x['IsSupport'] and r['CostMultiplier'] not in (0, 100):   # a support's cost multiplier (Path of Building 2: SupportManaMultiplier)
                 st['_cost_multiplier'] = r['CostMultiplier']
+            if x['IsSupport'] and r['ReservationMultiplier'] not in (0, 100):   # and of what the skill reserves (Hulking Minions: 130)
+                st['_reservation_multiplier'] = r['ReservationMultiplier']
             if any(r['CostAmounts']):   # channelled skills cost per minute: written per second (ManaPerSecond)
                 st['_cost'] = {c['Id'].replace('PerMinute', 'PerSecond'): round(v / c['Divisor'], 1) if c['PerMinute'] else v
                                for c, v in zip((cost_types[t] for t in x['CostTypes']), r['CostAmounts'])}

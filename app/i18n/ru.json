@@ -1143,6 +1143,8 @@
  "Delete from the history": "Удалить из истории",
  "How it plays": "Как играть",
  "Why it was made this way": "Почему он собран так",
+ "{0} of {1}: as many as your Spirit holds.": "{1}, {0} шт.: столько, сколько позволяет ваш Дух.",
+ "Beside them, the build clears the test map faster: {0}.": "Вместе с ними билд быстрее зачищает тестовую карту: {0}.",
  "Kept on by your Spirit: {0}.": "Активны за счёт Духа: {0}.",
  "{0}: {1} damage per second": "{0}: {1} урона в секунду",
  "Character: {0}.": "Персонаж: {0}.",

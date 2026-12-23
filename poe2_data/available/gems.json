@@ -1383,7 +1383,12 @@
    "ConsumesCharges",
    "Limit",
    "SkillConsumesPowerChargesOnUse",
-   "CreatesUndeadMinion"
+   "CreatesUndeadMinion",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Area"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -1451,7 +1456,12 @@
    "Triggerable",
    "Triggered",
    "InbuiltTrigger",
-   "CreatesUndeadMinion"
+   "CreatesUndeadMinion",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Area"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -2363,7 +2373,24 @@
    "HasReservation",
    "Persistent",
    "MultipleReservation",
-   "AttackInPlace"
+   "AttackInPlace",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Spell",
+   "minion:Area",
+   "minion:Projectile",
+   "minion:Chains",
+   "minion:Duration",
+   "minion:SummonsTotem",
+   "minion:DamageOverTime",
+   "minion:Channel",
+   "minion:RangedAttack",
+   "minion:ProjectilesFromUser",
+   "minion:Cooldown",
+   "minion:Barrageable",
+   "minion:Cascadable"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -4877,7 +4904,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Elemental Army",
@@ -5686,7 +5714,11 @@
    "UsableWhileMoving",
    "CreatesMinion",
    "Limit",
-   "Bone"
+   "Bone",
+   "minion:Spell",
+   "minion:Physical",
+   "minion:Hit",
+   "minion:Area"
   ],
   "cannot_be_supported": false,
   "buff_icon": "Art/2DArt/SkillIcons/BoneOffering.dds",
@@ -6140,7 +6172,8 @@
   "adds": [
    "Duration"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Ice Bite II",
@@ -6207,7 +6240,8 @@
   "adds": [
    "Duration"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Bhatair's Vengeance",
@@ -6276,7 +6310,8 @@
   "adds": [
    "Duration"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Freeze",
@@ -7321,7 +7356,13 @@
    "Physical",
    "Chaos",
    "Fire",
-   "CommandableMinion"
+   "CommandableMinion",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Projectile",
+   "minion:Duration",
+   "minion:Area",
+   "minion:CreatesGroundEffect"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -7385,7 +7426,12 @@
    "Persistent",
    "MultipleReservation",
    "Physical",
-   "CommandableMinion"
+   "CommandableMinion",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Area"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -7454,7 +7500,15 @@
    "Persistent",
    "MultipleReservation",
    "Physical",
-   "CommandableMinion"
+   "CommandableMinion",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Area",
+   "minion:Duration",
+   "minion:Cold",
+   "minion:Warcry"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -7525,7 +7579,13 @@
    "Physical",
    "Chaos",
    "Fire",
-   "CommandableMinion"
+   "CommandableMinion",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Projectile",
+   "minion:Duration",
+   "minion:Area",
+   "minion:CreatesGroundEffect"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -7590,7 +7650,15 @@
    "Persistent",
    "MultipleReservation",
    "Cold",
-   "CommandableMinion"
+   "CommandableMinion",
+   "minion:Spell",
+   "minion:Projectile",
+   "minion:Hit",
+   "minion:Area",
+   "minion:Cascadable",
+   "minion:Cooldown",
+   "minion:Buff",
+   "minion:Duration"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -7655,7 +7723,14 @@
    "Persistent",
    "MultipleReservation",
    "Lightning",
-   "CommandableMinion"
+   "CommandableMinion",
+   "minion:Spell",
+   "minion:Hit",
+   "minion:Area",
+   "minion:AreaSpell",
+   "minion:Chains",
+   "minion:CreatesGroundEffect",
+   "minion:Duration"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -7723,7 +7798,11 @@
    "MultipleReservation",
    "Fire",
    "CommandableMinion",
-   "Detonator"
+   "Detonator",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Projectile",
+   "minion:Area"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -7784,7 +7863,9 @@
    "CreatesSkeletonMinion",
    "HasReservation",
    "Persistent",
-   "MultipleReservation"
+   "MultipleReservation",
+   "minion:Spell",
+   "minion:Cooldown"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -7846,7 +7927,15 @@
    "Physical",
    "Companion",
    "CreatesCompanion",
-   "CommandableMinion"
+   "CommandableMinion",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Projectile",
+   "minion:Duration",
+   "minion:Area",
+   "minion:CreatesGroundEffect",
+   "minion:Melee",
+   "minion:Strike"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -7912,7 +8001,13 @@
    "Companion",
    "MinionsAreUndamagable",
    "CreatesCompanion",
-   "GeneratesCharges"
+   "GeneratesCharges",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Projectile",
+   "minion:Duration",
+   "minion:Area",
+   "minion:Melee"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -7980,7 +8075,20 @@
    "Physical",
    "Chaos",
    "Duration",
-   "Area"
+   "Area",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:RangedAttack",
+   "minion:Rain",
+   "minion:Area",
+   "minion:Projectile",
+   "minion:ProjectilesNumberModifiersNotApplied",
+   "minion:Cooldown",
+   "minion:CannotChain",
+   "minion:GroundTargetedProjectile",
+   "minion:ProjectileNoCollision",
+   "minion:Physical",
+   "minion:Chaos"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -8824,7 +8932,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Arcane Surge",
@@ -8887,7 +8996,8 @@
   "adds": [
    "Duration"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Vulnerability",
@@ -9158,7 +9268,8 @@
    "HasSeals",
    "SupportedByExpand"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Unleash",
@@ -9229,7 +9340,8 @@
    "HasSeals",
    "SupportedByUnleash"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Zarokh's Revolt",
@@ -9301,7 +9413,8 @@
    "SupportedByUnleash",
    "Cooldown"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Close Combat I",
@@ -9357,7 +9470,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Close Combat II",
@@ -9413,7 +9527,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Rage I",
@@ -10313,7 +10428,8 @@
    "Meta"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Second Wind II",
@@ -10370,7 +10486,8 @@
    "Meta"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Second Wind III",
@@ -10427,7 +10544,8 @@
    "Meta"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Seismic Cry",
@@ -10825,7 +10943,8 @@
    "Aura"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Hexblast",
@@ -11308,7 +11427,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Execute I",
@@ -13174,7 +13294,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Avowed Inexorable Critical",
@@ -13230,7 +13351,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Ruthless",
@@ -13454,7 +13576,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Fist of War II",
@@ -13516,7 +13639,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Fist of War III",
@@ -13578,7 +13702,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Unbreakable",
@@ -14658,7 +14783,12 @@
    "CreatesCompanion",
    "CreatesMinion",
    "AttackInPlace",
-   "CreatesPackCompanion"
+   "CreatesPackCompanion",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Area"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -14723,7 +14853,12 @@
    "CreatesCompanion",
    "CreatesMinion",
    "AttackInPlace",
-   "CreatesPackCompanion"
+   "CreatesPackCompanion",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Area"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -16282,7 +16417,8 @@
    "MinionsAreUndamagable"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Furious Slam",
@@ -17752,7 +17888,8 @@
    "CreatesMinion",
    "Limit",
    "Area",
-   "Triggerable"
+   "Triggerable",
+   "minion:Aura"
   ],
   "cannot_be_supported": false,
   "buff_icon": "Art/2DArt/SkillIcons/WitchPainOffering.dds",
@@ -18824,7 +18961,12 @@
    "Necrotic",
    "Totemable",
    "CreatesUndeadMinion",
-   "Bone"
+   "Bone",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Area"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -20538,7 +20680,12 @@
    "Buff",
    "Companion",
    "CreatesCompanion",
-   "AttackInPlace"
+   "AttackInPlace",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Area"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -20616,7 +20763,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Decompose",
@@ -21245,7 +21393,13 @@
    "Duration",
    "Persistent",
    "Limit",
-   "AttackInPlace"
+   "AttackInPlace",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Area",
+   "minion:Fire"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -21582,7 +21736,8 @@
    "SkillConsumesShock",
    "SupportedByElementalDischarge"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Hourglass",
@@ -21647,7 +21802,8 @@
    "Cooldown",
    "SupportedByHourglass"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Fiery Death",
@@ -21768,7 +21924,8 @@
   "adds": [
    "Duration"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Twister",
@@ -22180,7 +22337,8 @@
    "SkillGrantedBySupport"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Lockdown",
@@ -23175,7 +23333,12 @@
    "HasReservation",
    "Persistent",
    "MultipleReservation",
-   "Physical"
+   "Physical",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Area"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -23710,7 +23873,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Minion Pact II",
@@ -23769,7 +23933,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Last Gasp",
@@ -24130,7 +24295,8 @@
   "adds": [
    "Duration"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Cast on Minion Death",
@@ -26729,7 +26895,8 @@
   "adds": [
    "ConsumesRage"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Rageforged II",
@@ -26787,7 +26954,8 @@
   "adds": [
    "ConsumesRage"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Punch",
@@ -28700,7 +28868,12 @@
    "CreatesDemonMinion",
    "MinionsCanExplode",
    "HasReservation",
-   "AttackInPlace"
+   "AttackInPlace",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Area"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -28764,7 +28937,15 @@
    "HasReservation",
    "MinionsAreUndamagable",
    "CommandableMinion",
-   "ReserveInAllSets"
+   "ReserveInAllSets",
+   "minion:Spell",
+   "minion:Hit",
+   "minion:Cold",
+   "minion:Area",
+   "minion:Cooldown",
+   "minion:Duration",
+   "minion:Buff",
+   "minion:CreatesGroundEffect"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -28920,7 +29101,21 @@
    "HasReservation",
    "MinionsAreUndamagable",
    "CommandableMinion",
-   "ReserveInAllSets"
+   "ReserveInAllSets",
+   "minion:Spell",
+   "minion:Hit",
+   "minion:Fire",
+   "minion:Area",
+   "minion:Projectile",
+   "minion:Duration",
+   "minion:Hazard",
+   "minion:Cooldown",
+   "minion:Strike",
+   "minion:Melee",
+   "minion:Cascadable",
+   "minion:DetonatesAfterTime",
+   "minion:Limit",
+   "minion:Attack"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -29133,7 +29328,15 @@
    "HasReservation",
    "MinionsAreUndamagable",
    "CommandableMinion",
-   "ReserveInAllSets"
+   "ReserveInAllSets",
+   "minion:Spell",
+   "minion:Hit",
+   "minion:Area",
+   "minion:Physical",
+   "minion:Projectile",
+   "minion:Channel",
+   "minion:Cooldown",
+   "minion:GainsStages"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -29298,7 +29501,11 @@
    "TargetsDestructibleCorpses",
    "TargetsDestructibleRareCorpses",
    "AttackInPlace",
-   "Duration"
+   "Duration",
+   "minion:Spell",
+   "minion:Physical",
+   "minion:Area",
+   "minion:Hit"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -29960,7 +30167,19 @@
    "InbuiltTrigger",
    "CreatesMinion",
    "Triggered",
-   "AttackInPlace"
+   "AttackInPlace",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Spell",
+   "minion:Area",
+   "minion:Projectile",
+   "minion:Chains",
+   "minion:Duration",
+   "minion:DamageOverTime",
+   "minion:RangedAttack",
+   "minion:ProjectilesFromUser"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -30216,7 +30435,16 @@
    "Persistent",
    "CreatesCompanion",
    "AttackInPlace",
-   "Physical"
+   "Physical",
+   "minion:Area",
+   "minion:Warcry",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Slam",
+   "minion:Cooldown",
+   "minion:Duration",
+   "minion:Melee",
+   "minion:Strike"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -30808,7 +31036,12 @@
    "HasReservation",
    "Companion",
    "MinionsAreUndamagable",
-   "CreatesCompanion"
+   "CreatesCompanion",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Area"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -30932,7 +31165,18 @@
    "HasReservation",
    "Persistent",
    "CommandableMinion",
-   "MinionsAreUndamagable"
+   "MinionsAreUndamagable",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:RangedAttack",
+   "minion:Rain",
+   "minion:Area",
+   "minion:Projectile",
+   "minion:ProjectilesNumberModifiersNotApplied",
+   "minion:Cooldown",
+   "minion:CannotChain",
+   "minion:GroundTargetedProjectile",
+   "minion:ProjectileNoCollision"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -31899,7 +32143,8 @@
    "DamageOverTime",
    "Duration"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Corrupting Cry II",
@@ -31961,7 +32206,8 @@
    "DamageOverTime",
    "Duration"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Paquate's Pact",
@@ -32025,7 +32271,8 @@
    "DamageOverTime",
    "Duration"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Window of Opportunity I",
@@ -33108,7 +33355,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Hinder",
@@ -33168,7 +33416,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Combo Finisher I",
@@ -33242,7 +33491,8 @@
    "SupportedByComboFinisher",
    "HasUsageCondition"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Combo Finisher II",
@@ -33316,7 +33566,8 @@
    "SupportedByComboFinisher",
    "HasUsageCondition"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Ailith's Chimes",
@@ -33372,7 +33623,8 @@
   "adds": [
    "GeneratesCharges"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Slow Potency",
@@ -34526,7 +34778,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Longshot II",
@@ -34582,7 +34835,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Daze",
@@ -35024,7 +35278,8 @@
   "adds": [
    "CanGainGlory"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Meginord's Pride",
@@ -35095,7 +35350,8 @@
    "CanGainGlory",
    "SupportedByMeginordLineage"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Helbrym's Hide",
@@ -35374,7 +35630,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Cooldown Recovery II",
@@ -35427,7 +35684,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Elemental Expression",
@@ -36554,7 +36812,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Aftershock II",
@@ -36616,7 +36875,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Tectonic Slams",
@@ -36679,7 +36939,8 @@
    "CreatesFissure"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Cluster Grenade",
@@ -38926,7 +39187,12 @@
    "Chaos",
    "AttackInPlace",
    "AffectedByCooldownRate",
-   "ReserveInAllSets"
+   "ReserveInAllSets",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Area",
+   "minion:Chaos"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -40270,7 +40536,8 @@
    "HasReservation"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Wildshards I",
@@ -40452,7 +40719,8 @@
    "ProjectilesNumberModifiersNotApplied"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Icicle",
@@ -40662,7 +40930,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Extraction",
@@ -40724,7 +40993,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Astral Projection",
@@ -40961,7 +41231,8 @@
    "SupportedByComboMastery",
    "HasUsageCondition"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Culmination II",
@@ -41032,7 +41303,8 @@
    "SupportedByComboMastery",
    "HasUsageCondition"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Potential",
@@ -41096,7 +41368,8 @@
    "SupportedByPotential",
    "SkillConsumesPowerChargesOnUse"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Expanse",
@@ -41164,7 +41437,8 @@
    "SupportedByExpanse",
    "Cooldown"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Excise",
@@ -41228,7 +41502,8 @@
    "SupportedByExcise",
    "Cooldown"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Execrate",
@@ -41292,7 +41567,8 @@
    "SupportedByExecrate",
    "Cooldown"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Energy Retention",
@@ -41410,7 +41686,8 @@
    "SupportedByFerocity",
    "SkillConsumesFrenzyChargesOnUse"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Sacrificial Offering",
@@ -42001,7 +42278,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Zenith II",
@@ -42058,7 +42336,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Bidding I",
@@ -42507,7 +42786,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Retaliate II",
@@ -42569,7 +42849,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Tremors",
@@ -42631,7 +42912,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Salvo",
@@ -42703,7 +42985,8 @@
    "HasSeals",
    "SupportedBySalvo"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Cadence",
@@ -42762,7 +43045,8 @@
    "NoAttackOrCastTime"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Volt",
@@ -42828,7 +43112,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Bone Shrapnel",
@@ -43137,7 +43422,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Charged Shots I",
@@ -43197,7 +43483,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Charged Shots II",
@@ -43257,7 +43544,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Profanity",
@@ -43314,7 +43602,8 @@
    "Triggered"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Pervasive Profanity",
@@ -43371,7 +43660,8 @@
    "Triggered"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Burgeon I",
@@ -43429,7 +43719,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Burgeon II",
@@ -43487,7 +43778,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Steadfast I",
@@ -43545,7 +43837,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Steadfast II",
@@ -43603,7 +43896,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Innocence's Ambition",
@@ -43849,7 +44143,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Embitter",
@@ -43976,7 +44271,8 @@
    "ConsumesFullyBrokenArmour",
    "SupportedByBattershout"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Abiding Hex",
@@ -44043,7 +44339,8 @@
    "SkillConsumesPowerChargesOnUse",
    "SupportedByAbidingHex"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Rusted Spikes",
@@ -44288,7 +44585,8 @@
    "Jumping"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Rally",
@@ -44356,7 +44654,8 @@
    "SkillConsumesEnduranceChargesOnUse",
    "SupportedByRally"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Deathmarch",
@@ -44469,7 +44768,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Concoct I",
@@ -44525,7 +44825,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Concoct II",
@@ -44581,7 +44882,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Ambrosia I",
@@ -44637,7 +44939,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Ambrosia II",
@@ -44693,7 +44996,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Persistent Ground I",
@@ -45367,7 +45671,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Unyielding",
@@ -45427,7 +45732,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Desperation",
@@ -45487,7 +45793,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Overextend",
@@ -45547,7 +45854,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Excoriate",
@@ -45663,7 +45971,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Retreat I",
@@ -46112,7 +46421,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Blindside",
@@ -46236,7 +46546,8 @@
    "HasUsageCondition",
    "SupportedByMobileAssault"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Crackling Barrier",
@@ -46295,7 +46606,8 @@
    "UsedByTotem"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Defy I",
@@ -46355,7 +46667,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Defy II",
@@ -46413,7 +46726,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Volatility",
@@ -46473,7 +46787,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Muster",
@@ -46725,7 +47040,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Spar",
@@ -46849,7 +47165,8 @@
    "HasUsageCondition",
    "SupportedByUnmoving"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Magnetic Remnants",
@@ -46969,7 +47286,8 @@
    "AND"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Ancestral Call II",
@@ -47037,7 +47355,8 @@
    "AND"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Quill Burst",
@@ -47104,7 +47423,8 @@
    "SkillGrantedBySupport"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Unsteady Tempo",
@@ -47165,7 +47485,8 @@
    "Channel"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Ancestral Aid",
@@ -47238,7 +47559,8 @@
    "HasUsageCondition",
    "SupportedByAncestralAid"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Shocking Leap",
@@ -47360,7 +47682,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Barbs II",
@@ -47418,7 +47741,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Barbs III",
@@ -47476,7 +47800,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Rime",
@@ -48333,7 +48658,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Refraction I",
@@ -48572,7 +48898,8 @@
    "UnlimitedTotems"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Splinter Totem I",
@@ -48629,7 +48956,8 @@
    "UnlimitedTotems"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Splinter Totem II",
@@ -48686,7 +49014,8 @@
    "UnlimitedTotems"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Unabating",
@@ -48745,7 +49074,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Punch Through",
@@ -48873,7 +49203,8 @@
    "GeneratesRemnants",
    "Duration"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Tear",
@@ -48936,7 +49267,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Brink I",
@@ -49106,7 +49438,8 @@
    "IndeterminateEmpowermentAmount"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Volcanic Eruption",
@@ -49177,7 +49510,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "First Blood",
@@ -49302,7 +49636,8 @@
    "SupportedByFrenziedRiposte",
    "GeneratesCharges"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Hobble",
@@ -49408,7 +49743,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Incision",
@@ -49530,7 +49866,8 @@
    "HasUsageCondition",
    "SupportedByCleanse"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Delayed Gratification",
@@ -49919,7 +50256,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Gambleshot",
@@ -50033,7 +50371,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Impale",
@@ -50415,7 +50754,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Mark for Death I",
@@ -50593,7 +50933,8 @@
    "SkillConsumesFrenzyChargesOnUse",
    "ConsumesCharges"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Admixture",
@@ -50710,7 +51051,8 @@
    "Spell"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Stoicism II",
@@ -50769,7 +51111,8 @@
    "Spell"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Brambleslam",
@@ -50842,7 +51185,8 @@
    "UsedByTotem"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Charge Inhibitor",
@@ -50905,7 +51249,8 @@
   "adds": [
    "CannotConsumeCharges"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Infusion Inhibitor",
@@ -50960,7 +51305,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Fire Inhibitor",
@@ -51017,7 +51363,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Cold Inhibitor",
@@ -51074,7 +51421,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Lightning Inhibitor",
@@ -51131,7 +51479,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Static Shocks",
@@ -51203,7 +51552,8 @@
    "SkillGrantedBySupport"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Grounding Rod",
@@ -51267,7 +51617,8 @@
    "SkillGrantedBySupport"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Ember Fusillade",
@@ -53016,7 +53367,24 @@
    "Persistent",
    "Companion",
    "CreatesCompanion",
-   "AttackInPlace"
+   "AttackInPlace",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Spell",
+   "minion:Area",
+   "minion:Projectile",
+   "minion:Chains",
+   "minion:Duration",
+   "minion:SummonsTotem",
+   "minion:DamageOverTime",
+   "minion:Channel",
+   "minion:RangedAttack",
+   "minion:ProjectilesFromUser",
+   "minion:Cooldown",
+   "minion:Barrageable",
+   "minion:Cascadable"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -54965,7 +55333,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Living Lightning II",
@@ -55032,7 +55401,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Frozen Spite",
@@ -55098,7 +55468,8 @@
    "UsedByTotem"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Electromagnetism",
@@ -55519,7 +55890,8 @@
    "Triggered"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Vanguard I",
@@ -55740,7 +56112,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Skittering Stone II",
@@ -55801,7 +56174,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Dialla's Desire",
@@ -55959,7 +56333,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Xoph's Pyre",
@@ -56304,7 +56679,8 @@
    "Instant"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Uhtred's Exodus",
@@ -56582,7 +56958,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Atziri's Communion",
@@ -56700,7 +57077,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Tacati's Ire",
@@ -56828,7 +57206,8 @@
    "Cooldown",
    "SupportedByZarokh"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Garukhan's Resolve",
@@ -56902,7 +57281,8 @@
    "SupportedByComboFinisher",
    "HasUsageCondition"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Kurgal's Leash",
@@ -57124,7 +57504,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Arbiter's Ignition",
@@ -57184,7 +57565,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Arakaali's Lust",
@@ -58007,7 +58389,12 @@
    "HasReservation",
    "AttackInPlace",
    "Duration",
-   "Limit"
+   "Limit",
+   "minion:Spell",
+   "minion:Physical",
+   "minion:Area",
+   "minion:Projectile",
+   "minion:Hit"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -58857,7 +59244,24 @@
    "Companion",
    "CreatesCompanion",
    "AttackInPlace",
-   "CreatesUndeadMinion"
+   "CreatesUndeadMinion",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Spell",
+   "minion:Area",
+   "minion:Projectile",
+   "minion:Chains",
+   "minion:Duration",
+   "minion:SummonsTotem",
+   "minion:DamageOverTime",
+   "minion:Channel",
+   "minion:RangedAttack",
+   "minion:ProjectilesFromUser",
+   "minion:Cooldown",
+   "minion:Barrageable",
+   "minion:Cascadable"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -59526,7 +59930,8 @@
   "adds": [
    "Duration"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Thrill of the Kill II",
@@ -59588,7 +59993,8 @@
   "adds": [
    "Duration"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Exposing Cry",
@@ -60381,7 +60787,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Advancing Storm",
@@ -61088,7 +61495,8 @@
   "adds": [
    "Duration"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Concussive Spells",
@@ -62086,7 +62494,15 @@
    "Cold",
    "Lightning",
    "Physical",
-   "AttackInPlace"
+   "AttackInPlace",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Area",
+   "minion:Fire",
+   "minion:Cold",
+   "minion:Lightning",
+   "minion:Strike"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -62352,7 +62768,12 @@
    "CreatesCompanion",
    "AttackInPlace",
    "Meta",
-   "Persistent"
+   "Persistent",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Strike",
+   "minion:Area"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -62500,7 +62921,8 @@
    "Channel"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Seraph's Heart",
@@ -62687,7 +63109,8 @@
    "Instant"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Arbiter's Reach",
@@ -63572,7 +63995,8 @@
    "Cooldown",
    "SupportedByBreachlordsAmalgam"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Vruun's Aftermath",
@@ -63698,7 +64122,8 @@
    "SupportedByVruunsInevitablity",
    "HasUsageCondition"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Uhtred's Constellation",
@@ -63819,7 +64244,8 @@
    "Persistent"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Vorana's Siege",
@@ -64197,7 +64623,8 @@
    "HasSeals",
    "SupportedByTulsAvalanche"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Virtuous Barrier",
@@ -64699,7 +65126,8 @@
    "HasNoCost"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Runeforged Blades",
@@ -64773,7 +65201,8 @@
    "ConsumesFullyBrokenArmour",
    "SupportedByRuneforgedBlades"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Powered by Verisium",
@@ -65147,7 +65576,12 @@
    "CreatesMinion",
    "Duration",
    "CanGainGlory",
-   "ConsumesInfusion"
+   "ConsumesInfusion",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Melee",
+   "minion:Area",
+   "minion:Cold"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -65516,7 +65950,10 @@
    "Minion",
    "CreatesMinion",
    "Duration",
-   "UnlimitedTotems"
+   "UnlimitedTotems",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Projectile"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -65695,7 +66132,11 @@
    "Triggerable",
    "UsableWhileMoving",
    "Minion",
-   "Cold"
+   "Cold",
+   "minion:Spell",
+   "minion:Hit",
+   "minion:Area",
+   "minion:Cold"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,
@@ -66751,7 +67192,8 @@
    "HasNoCost"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Smash to Smithereens",
@@ -67794,7 +68236,8 @@
   "adds": [
    "Duration"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Blade Conduit",
@@ -68851,7 +69294,8 @@
    "Aura"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Impaling Blade I",
@@ -69047,7 +69491,8 @@
    "Jumping"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Spectral Staggershot",
@@ -69118,7 +69563,8 @@
    "Jumping"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Durability II",
@@ -69170,7 +69616,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Decay",
@@ -70462,7 +70909,8 @@
    "SkillGrantedBySupport"
   ],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Dreamer's Path",
@@ -70876,7 +71324,8 @@
   ],
   "exclude": [],
   "adds": [],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Quench",
@@ -75632,7 +76081,8 @@
    "SkillConsumesIgnite",
    "SupportedBySoleraisSpite"
   ],
-  "gems_only": false
+  "gems_only": false,
+  "ignore_minion_types": true
  },
  {
   "name": "Stunforged",
@@ -77682,7 +78132,12 @@
    "InbuiltTrigger",
    "Duration",
    "AttackInPlace",
-   "Cooldown"
+   "Cooldown",
+   "minion:Attack",
+   "minion:Hit",
+   "minion:Area",
+   "minion:Physical",
+   "minion:Strike"
   ],
   "cannot_be_supported": false,
   "buff_icon": null,

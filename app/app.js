@@ -102,7 +102,7 @@ function clean(b) {
   strip(b); b.name = String(name ?? ''); b.notes = String(notes ?? '');
   for (const k of ['nodes', 'ascNodes', 'set1', 'set2']) b[k] = Array.isArray(b[k]) ? b[k].filter(id => N[id]) : [];
   b.gems = Array.isArray(b.gems) ? b.gems.filter(g => g && typeof g === 'object' && (g.name = gemNow(g.name))) : [];
-  for (const g of b.gems) g.supports = Array.isArray(g.supports) ? g.supports.map(gemNow) : [];
+  for (const g of b.gems) { g.supports = Array.isArray(g.supports) ? g.supports.map(gemNow) : []; if ('count' in g && !(Number.isInteger(g.count) && g.count > 0 && g.count < 100)) delete g.count; }
   for (const k of ['items', 'swap']) if (b[k] && typeof b[k] === 'object') { for (const s of Object.keys(b[k])) if (!known(b[k][s])) delete b[k][s]; } else delete b[k];
   if (b.stash) b.stash = Array.isArray(b.stash) ? b.stash.filter(known) : [];
   // the Squire's gear (items.js SQ_SLOTS): only its own slots, only items the planner knows
@@ -111,7 +111,7 @@ function clean(b) {
   return b;
 }
 { const g = gems[0].name, n = Object.keys(N)[0];
-  const b = clean({ name: 'a<"b', asc: '"><img>', gems: [{ name: g, level: '1"><img onerror=x>', supports: [g, 'gone'] }, { name: 'gone' }, 5], nodes: [n, 'gone'], ascNodes: 3, '<k': 1,
+  const b = clean({ name: 'a<"b', asc: '"><img>', gems: [{ name: g, level: '1"><img onerror=x>', count: '9<', supports: [g, 'gone'] }, { name: 'gone' }, 5], nodes: [n, 'gone'], ascNodes: 3, '<k': 1,
     items: { 'he"lm': {}, body: { base: '<b>' } }, stash: [{ base: 'gone' }], swap: 5, squire: { items: { ring1: {}, body: { base: 'gone' } }, x: 1 } });
   console.assert(b.name === 'a<"b' && b.notes === '' && b.asc === ascs[0].class && JSON.stringify(b.gems) === JSON.stringify([{ name: g, level: '1>img onerror=x>', supports: [g, null] }])
     && b.nodes + '' === n && !b.ascNodes.length && !('<k' in b) && JSON.stringify(b.items) === '{}' && !b.stash.length && !('swap' in b) && JSON.stringify(b.squire) === '{"items":{}}' && clean({ squire: 5 }).squire === undefined, 'clean');
@@ -456,7 +456,7 @@ function renderSceneSkills() {
     return `<div class="sk-card el-${P.el || 'none'}${i === on ? ' on' : ''}" data-card="${i}">
       <div class="sk-head"><span class="sk-ico">${inf.icon ? `<img src="${inf.icon}" alt="" data-may-miss>` : ''}${key(i) ? `<i>${key(i)}</i>` : ''}</span>
         <span class="sk-name"><span data-tip="${i}">${esc(inf.label)}</span><small>${t('Level')} ${g.level}</small></span>
-        ${s.dps != null ? `<b class="sdps" data-dps="${i}">${fmt(s.dps)} <small>DPS</small></b>` : ''}</div>
+        ${s.dps != null ? `<b class="sdps" data-dps="${i}">${fmt(s.dps * (s.count || 1))} <small>DPS</small></b>` : ''}</div>
       <div class="chips">${chips(P).map(([text, cls, arg]) => `<span class="chip ${cls}">${esc(t(text, arg ? t(arg) : undefined))}</span>`).join('')}</div>
       ${facts ? `<div class="sk-facts">${facts}</div>` : ''}
       ${sub ? `<div class="sk-sub">${sub}</div>` : ''}
@@ -613,7 +613,7 @@ const shareCtx = () => ({ stats: b => character(b, treeSum()), N, gems, ascs, cl
 // what makes two builds the same one, whatever their name: an import of a build that is already here opens that one
 // instead of adding a copy (clicking Import again, or the same Path of Building file twice, used to pile them up)
 const canon = x => Array.isArray(x) ? '[' + x.map(canon).join() + ']' : x && typeof x === 'object' ? '{' + Object.keys(x).sort().map(k => k + ':' + canon(x[k])).join() + '}' : JSON.stringify(x ?? null);
-const sig = b => canon([b.asc, [...b.nodes].sort(), [...(b.ascNodes || [])].sort(), [...(b.set1 || [])].sort(), [...(b.set2 || [])].sort(), b.swap || {}, (b.gems || []).map(g => [g.name, +g.level || 0, +g.quality || 0, (g.supports || []).filter(Boolean)]), b.items || {}, b.attrs || {}, b.lvl || 0, b.gameLvl || 0, b.quests || {}]);   // the level and the campaign's rewards too: a character imported again with only those changed is updated
+const sig = b => canon([b.asc, [...b.nodes].sort(), [...(b.ascNodes || [])].sort(), [...(b.set1 || [])].sort(), [...(b.set2 || [])].sort(), b.swap || {}, (b.gems || []).map(g => [g.name, +g.level || 0, +g.quality || 0, g.count || 0, (g.supports || []).filter(Boolean)]), b.items || {}, b.attrs || {}, b.lvl || 0, b.gameLvl || 0, b.quests || {}]);   // the level and the campaign's rewards too: a character imported again with only those changed is updated
 // what an update brought, said in a line: level, passives taken and dropped, skills and supports, items
 function changes(a, b) {
   const out = [], gl = n => tn(gems.find(g => g.name === n)) || n, minus = (x, y) => x.filter(v => !y.includes(v));
@@ -1924,7 +1924,7 @@ function onLive(L) {
   if (html !== liveHtml) $('simChar').innerHTML = liveHtml = html;
   B().gems.forEach((g, i) => {   // the cards' damage per second, as it is now
     const el = document.querySelector(`#sceneList [data-dps="${i}"]`), s = skillDmg(g); if (!el || s.dps == null) return;
-    const k = L.dps(i), v = `${fmt(s.dps * k)} <small>DPS</small>`;
+    const k = L.dps(i), v = `${fmt(s.dps * (s.count || 1) * k)} <small>DPS</small>`;
     if (el.dataset.v !== v) { el.dataset.v = v; el.innerHTML = v; el.className = 'sdps' + (k > 1.001 ? ' up' : k < .999 ? ' down' : ''); }
   });
 }

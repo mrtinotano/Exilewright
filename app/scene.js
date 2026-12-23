@@ -2538,7 +2538,7 @@ export function initScene(el, api) {
     // the enemy it bites at that same angle, its nose on it. Its place by you trails you, each at its own pace: a loose bunch
     // behind you as you go, round you once you stop (the game's videos: a cackle loose round you, not moving with you)
     const slot = wolfSlots.set(P, (wolfSlots.get(P) ?? -1) + 1).get(P) % 12, ang = slot * 2.39996, ring = len * .55 + .45 * Math.sqrt(slot), reach = len * .45 + .4;
-    const pace = .9 + (slot * 7 % 5) * .2; let at = null, lastT = time;
+    const pace = .9 + (slot * 7 % 5) * .2; let at = null, lastT = time, on = null;
     const play = n => { if (!acts || cur === n) return; acts[n].reset().fadeIn(.15).play(); acts[cur]?.fadeOut(.15); cur = n; };
     return {
       start(f, p) {
@@ -2564,7 +2564,11 @@ export function initScene(el, api) {
       spot(e, d) {   // where it stands: its nose on the enemy it bites (45% of its length ahead of its middle), else its place by you
         const q = Math.min(1, Math.min(.1, time - lastT) * pace); lastT = time;
         if (!at) at = { x: pp.x, z: pp.z }; else { at.x += (pp.x - at.x) * q; at.z += (pp.z - at.z) * q; }
-        const c = d ? d.pos : at, r = d ? reach : ring, x = c.x + Math.sin(ang) * r, z = c.z + Math.cos(ang) * r; return { x, z, face: d ? Math.atan2(c.x - x, c.z - z) : ang }; } };
+        const c = d ? d.pos : at, r = d ? reach : ring, x = c.x + Math.sin(ang) * r, z = c.z + Math.cos(ang) * r;
+        // once at the enemy it bites from where it is while that is in reach: giving ground to keep its place, the enemy after it, the two walked off together and it never bit
+        const gap = d ? dist(d.pos, e.pos) : 0, off = Math.hypot(x - e.pos.x, z - e.pos.z);
+        on = d && gap <= reach + .15 && (on === d || off <= .15 || gap < reach - .05 && off <= reach) ? d : null;
+        return on ? { x: e.pos.x, z: e.pos.z, face: Math.atan2(c.x - e.pos.x, c.z - e.pos.z) } : { x, z, face: d ? Math.atan2(c.x - x, c.z - z) : ang }; } };
   }
   // Summon Wolf's and Wolf Pack's wolf (WolfCompanionPlayerSummoned: WolfCompanion.ao, WolfCompanion.sm, WolfCompanionc.mat):
   // its fur's colour (the middle of its texture 79 / 68 / 62, its lightest 5% 149 / 144 / 143), 2.42 m long and 1.13 m high (its mesh is
@@ -8723,9 +8727,9 @@ export function initScene(el, api) {
           const G = walls.length ? roundWalls(e.pos, goal, .3) : goal, l = G === goal ? k : dist(G, e.pos) || 1;   // round your walls, as the enemies
           const v = Math.min(G === goal ? k - stop : l, (spot ? e.spd : top) * dt); e.pos.x += (G.x - e.pos.x) / l * v; e.pos.z += (G.z - e.pos.z) / l * v; if (walls.length) unwall(e.pos, .3); e.pos.y = Math.abs(Math.sin(e.s * 9)) * .05; }
         else if (d && wait <= 0 && !S.dmg?.cmd) {   // (a djinn acts only on Command: djinnCast)
-          // Muster: more per different kind of persistent minion you have; Upwelling's increased damage while you are not on full mana (as more here); Crazed Minions: more if it Revived Recently
-          const MU = S.dmg?.sum?.['support_undead_minion_damage_+%_final_per_different_persistent_undead_minion'], UW = (me.mana < me.maxM ? sheet().upwell || 0 : 0) + (sheet().twoOffers && ['pain', 'soul', 'bone'].filter(k => objs.some(o => o[k] && !o.dead)).length > 1 ? sheet().twoOffers : 0);   // and Lust for Sacrifice's with two kinds of Offering out
-          const PO = painOn(e), NC = (1 + (S.dmg?.finals?.['support_minion_damage_with_non_command_skills_+%_final'] || 0) / 100) * (time - (e.revAt ?? -99) <= RECENT ? 1 + (S.dmg?.finals?.['support_crazed_minions_minion_damage_+%_final_if_revived_recently'] || 0) / 100 : 1) * (MU ? 1 + MU * new Set(objs.filter(x => x.minion && x.keep && !x.dead).map(x => x.ofS)).size / 100 : 1) * (1 + UW / 100) * (1 + ((sheet().minionRage?.dmg || 0) * me.rage + (meIs.HitRecently() ? sheet().minionRage?.hit || 0 : 0)) / 100), MX = PO || NC !== 1 ? { ...MS, mult: MS.mult * (PO ? 1 + PO['pain_offering_damage_+%'] * PO._x / 100 : 1) * NC } : MS;   // Commandment: no damage with its own attacks
+          // Upwelling's increased damage while you are not on full mana (as more here); Crazed Minions: more if it Revived Recently
+          const UW = (me.mana < me.maxM ? sheet().upwell || 0 : 0) + (sheet().twoOffers && ['pain', 'soul', 'bone'].filter(k => objs.some(o => o[k] && !o.dead)).length > 1 ? sheet().twoOffers : 0);   // and Lust for Sacrifice's with two kinds of Offering out
+          const PO = painOn(e), NC = (1 + (S.dmg?.finals?.['support_minion_damage_with_non_command_skills_+%_final'] || 0) / 100) * (time - (e.revAt ?? -99) <= RECENT ? 1 + (S.dmg?.finals?.['support_crazed_minions_minion_damage_+%_final_if_revived_recently'] || 0) / 100 : 1) * (1 + UW / 100) * (1 + ((sheet().minionRage?.dmg || 0) * me.rage + (meIs.HitRecently() ? sheet().minionRage?.hit || 0 : 0)) / 100), MX = PO || NC !== 1 ? { ...MS, mult: MS.mult * (PO ? 1 + PO['pain_offering_damage_+%'] * PO._x / 100 : 1) * NC } : MS;   // Commandment: no damage with its own attacks
           wait = (real && S.dmg.speed ? 1 / S.dmg.speed : ranged ? 1.5 : 1.1) / (1 + (PO?.['pain_offering_attack_and_cast_speed_+%'] || 0) * (PO?._x || 1) / 100) / (ON ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + PUPPET.speed * pup() / 100) / (1 + (e.lg || 0) / 100) / (1 + (sheet().minionRage?.speed5 || 0) * Math.floor(me.rage / 5) / 100) / (1 + (e.rage || 0) * (S.dmg.reaver?.aspd || 0) / 100); sw = 1;   // a Skeletal Reaver's attack speed per Rage   // Tecrod's Revenge: faster while undying
           const hitAt = SG && SKEL_CONTACT[S.name], at = f => hitAt ? later(hitAt * wait, () => { if (!e.dead && !d.dead) f(); }) : f();   // its blow or spell at its animation's contact, not as the move starts
           SG?.G.act(SG.move, hitAt ? wait : Math.min(wait, 1), hitAt);   // a skeleton's move with its weapon (skelBody)
@@ -11566,7 +11570,7 @@ export function initScene(el, api) {
       if (tog[k] && k === 'Spiralling Conspiracy') return scFlight(S);   // Spiraling Conspiracy: used again, its Command (scFlight)
       if (tog[k] && k === 'Savage Fury' && me.wild > 0) return frenzy(S);   // Savage Fury: used with Fury, its frenzy
       if (tog[k]) { untoggle(k); say(t('{0} off', S.label), 'dust'); return; }
-      const T = tog[k] = { name: k, kind: S.kind, P: S.P, g: S.g, label: S.label, el: S.el, energy: 0, need: 0, E: {}, N: {}, last: -9, R: 0, objs: [] };
+      const T = tog[k] = { name: k, kind: S.kind, P: S.P, g: S.g, count: S.g?.count, label: S.label, el: S.el, energy: 0, need: 0, E: {}, N: {}, last: -9, R: 0, objs: [] };
       if (S.kind === 'meta') {
         invOrb(T); T.wants = metaWants(S.P); T.need = T.wants[0] === 'hit' ? SIM.energy * 3 : SIM.energy;
         const st = gst(S), su = S.dmg?.sum || {}, per = Object.fromEntries(Object.entries(st).flatMap(([k, v]) => { const m = k.match(/_gain_X_centienergy(?:_per_monster_power)?_on_(\w+)$/); return m ? [[m[1], v]] : []; }));
@@ -11580,7 +11584,7 @@ export function initScene(el, api) {
         if (per.hit && st.cast_lightning_spell_on_hit_gain_X_centienergy_per_monster_power_on_hit) { per.melee_hit = per.hit; delete per.hit; }   // Thundergod's Wrath: on Melee Hit (its text)
         if (T.per) gainEnergy(T, 0);   // its maximum from the start (the buff shows its Energy as a % of it)
       }
-      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count', 'tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (k === 'Rhoa Mount' || k === 'Spectre: {0}' || k === 'Soul Crystal: {0}' || k === 'Companion: {0}' || S.dmg.cmd ? 1 : S.dmg.stats?.skill_wolf_pack_size || S.dmg.stats?.skill_hyena_cackle_size || S.dmg.stats?.skill_desired_amount_override || 2); i++) {
+      else if (S.kind === 'minion' && !['skill_raging_spirits_max_per_action', 'max_azmerian_swarms', 'maximum_corpse_beetles_allowed', 'base_number_of_verisium_runes_allowed', 'ravenous_swarm_maximum_swarm_count', 'tangmazu_raven_added_to_your_flock_every_x_power_of_enemies_killed'].some(k => S.dmg?.stats?.[k])) for (let i = 0; i < (S.dmg?.count || 1); i++) {
         const add = () => T.objs.push(minion(S, { x: pp.x + rnd(-1.5, 1.5), z: pp.z + rnd(-1.5, 1.5) }, Infinity, minionOpts(S))), gap = (S.dmg.stats?.skill_minion_summon_delay_interval_ms || 0) / 1000;
         if (gap) later(i * gap, () => tog[k] === T && add()); else add();   // Wolf Pack's, Cackling Companions' pack: one every its interval
       }
@@ -18056,6 +18060,7 @@ export function initScene(el, api) {
     gems.forEach((g, i) => {
       if (!always(g)) return;
       if (g.enabled === false || !onSet(api.build(), g)) { untoggle(g.name); return; }   // turned off in the Skills tab, or of the other weapon set
+      if (tog[g.name] && tog[g.name].count !== g.count) { cache.delete(i); untoggle(g.name); }   // another number of minions chosen: out again
       const r = api.reserve(g, sum ||= api.sum()), fits = r <= free;
       if (fits) { free -= r; unpaid.delete(g.name); if (!tog[g.name]) { const S = mk(i); if (S?.dmg?.noUse) { if (!unpaid.has(g.name + '#weapon')) { unpaid.add(g.name + '#weapon'); say(`${S.label}: ${t(S.dmg.reason)}`, 'dust'); } } else if (S) { unpaid.delete(g.name + '#weapon'); K.toggle(S); } } }   // one the weapon in hand cannot use stays off (a Soul Crystal without His Grave Command), as use(); said once
       else if (!unpaid.has(g.name)) { unpaid.add(g.name); untoggle(g.name); say(t('{0} stays off: it reserves {1} Spirit and {2} is left', api.info(g).label, r, free), 'dust'); }
@@ -19870,6 +19875,10 @@ export function initScene(el, api) {
     const WALL = base(i)?.kind === 'wall' && base(i).P.earthen, walled = () => objs.some(o => o.segs && o.earth && o.shatter && !o.dead && o.segs.some(q => q.life > 0 && dummies.some(x => !x.dead && dist(x.pos, q.p) <= q.r + SIM.body * x.sc)));
     const other = e => WALL ? walled() : FUEL.includes(base(i).P.ground) || base(i).dmg?.stats?.base_grenade_limit ? laid(e) : e.rarity !== 'unique' || lacks(i, e) || !ready(i);
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
+    // a build made for persistent minions (its skill stays on): you near enough for them to go for the enemy, using only their
+    // Command, once one of them can. ponytail: not the Arsonist's, which blows up another of your minions
+    const lead = !!base(i)?.P.toggle, CM = lead && base(i).name !== 'Skeletal Arsonist' && (api.info(base(i).g).gem?.types || []).includes('CommandableMinion');
+    const commands = () => CM && !(time < me.rvAt) && objs.some(o => o.minion && !o.dead && o.ofS === base(i).name && !(time < Math.max(o.gasAt || 0, o.stormAt || 0, o.roarAt || 0, o.rimeAt || 0)));
     let t = 0, walk = 0, j = i, was = null, idle = 0, moved = false, packs = null, near = 0, nearOff = 0, spot = null; const skip = new Map();   // spot: the earthen object a Warcry goes to shatter   // near: Parry's block distance from the target, to stand within (not till nearOff once that could not be done)   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round; on its way to it (moved) five times as long: with 3 s it went to and fro between two far ones for a whole run
     for (; base(i) && t < max && dummies.some(e => !e.dead); t += d) {
       const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || (was && !was[0].dead && ok(was[0]) ? was[0] : null) || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the one it is on its way to, else the nearest
@@ -19886,13 +19895,13 @@ export function initScene(el, api) {
         const wc = slots().find(k => base(k)?.kind === 'warcry' && ready(k));
         spot = wc != null && objs.filter(o => o.earth && o.shatter && !o.dead && !o.segs && dummies.some(x => !x.dead && o.near(x.pos) <= o.reach + SIM.body * x.sc)).sort((a, b) => a.near(pp) - b.near(pp))[0] || null; if (spot) j = wc;
         if (j === i && walled()) j = slots().find(k => k !== i && base(k)?.P.shatters && ready(k) && glory(k)) ?? j; }
-      idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + (moved ? d / 5 : d) : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
-      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity, 2 * SIM.body * e.sc / fanOf(S, sh(S).projectiles || 1)) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
+      idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + (moved ? d / 5 : d) : 0; was = [e, e.life + e.es]; if (idle > (lead ? 6 : 3)) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
+      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : lead && j === i ? SIM.castRange / 2 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity, 2 * SIM.body * e.sc / fanOf(S, sh(S).projectiles || 1)) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
       // (Spark from half the range: its sparks fan out nearly all round and wander; from 14 m they cleared the packs in 119 s,
       // from 5 to 8 in 83 to 86; a fan from where two of its projectiles are no further apart than the enemy is wide, so one
       // always hits it: Ethereal Knives' from 14 m passed on both sides of it, 165 s, and 100 from 9)
       if (objs.some(o => o.plunge && o.primed && !o.dead)) { held = goal = null; tick(); continue; }   // Blade Plunge let go once primed, as a player does
-      goal = dist(to, pp) > R || !shot(to) ? roundWalls(pp, { x: to.x, z: to.z }, SIM.body) : null; held = goal ? null : { i: j, key: null };
+      goal = dist(to, pp) > R || !shot(to) ? roundWalls(pp, { x: to.x, z: to.z }, SIM.body) : null; held = goal || lead && j === i && !commands() ? null : { i: j, key: null };
       if (!goal && due && j !== i) last[j] = time;
       // a skill charged while held (Snipe, Flameblast): pressed, charged where it stands and released once full (at its
       // Perfect Timing: fill), as a player does; not used at once with no charge (fire). Plasma Blast once it can fire

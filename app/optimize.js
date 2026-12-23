@@ -236,13 +236,13 @@ export const damage = (s, g, b, sum) => { if (g?.all) { const v = [null, ...subs
   // Bleeding), for a skill with uses a second (a part the gem sets off is counted per hit)
   const x0 = g?.sub && subsOf(g, s).find(y => y.key === g.sub)?.s, z0 = x0 || s, ad = z0.dps != null ? ailDot(z0, b, sum) : {}, z = { ...z0, dot: { ...z0.dot } }, x = x0 && z, F = FOE();
   for (const k in ad) z.dot[k] = (z.dot[k] || 0) + ad[k];
-  const dot = dotSum(z);
+  const dot = dotSum(z), n = !x0 && s.count || 1;   // n: its minions, each dealing it (calc.js minionCount)
   if (z.noUse) return null;
   if (z.dps == null && !dot) return x ? x.perHit ?? null : subDamage(s)?.v ?? null;
   const L = !F && lowered(b, sum), tk = shockTaken(z0, b), vs = y => tk * (F ? versus(y, cursedFoe(F.st, b, sum)) : L ? versus(y, L) : (y.dps || 0) + dotSum(y)), own = vs({ ...z, dps: (z.dps || 0) * stateMore(z, b, F) });
   const BM = bannerMore(s, b, sum, F); if (x) return own * BM;
   // per use: the skill's damage and its parts', the share infused using its part (in place of it or besides it); the spells it triggers
-  return (own + perUse(g, s, b).reduce((t, y) => t + y.w * vs({ ...y.s, dps: y.s.dps * stateMore(y.s, b, F) }), 0) + infused(s, g, b, sum, F).reduce((t, y) => t + y.p * (vs({ ...y.s, dps: (y.s.perHit || 0) * s.speed }) - (y.instead ? own : 0)), 0)) * BM + (F ? triggeredBy(s, g, b, sum, F).reduce((t, y) => t + y.dps, 0) : 0); };
+  return n * (own + perUse(g, s, b).reduce((t, y) => t + y.w * vs({ ...y.s, dps: y.s.dps * stateMore(y.s, b, F) }), 0) + infused(s, g, b, sum, F).reduce((t, y) => t + y.p * (vs({ ...y.s, dps: (y.s.perHit || 0) * s.speed }) - (y.instead ? own : 0)), 0)) * BM + (F ? triggeredBy(s, g, b, sum, F).reduce((t, y) => t + y.dps, 0) : 0); };
 // the number an objective looks at, for build b with summed stats `sum` (g: the gem of b the skill objectives rate)
 // The radius is app.js geo(g, sum, b) (the scene's): it sets it here
 let geoOf = null;

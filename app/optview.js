@@ -7,8 +7,8 @@ import { t, esc, tn, fmt, termOf } from './i18n.js';
 import { OBJECTIVES, score, leeched, PACK, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, GEMS, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules, condKey, rageOf, perId } from './calc.js';
-import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery, SOCKETABLES, gearStats } from './items.js';
+import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules, condKey, rageOf, perId, manyOf, minionCount } from './calc.js';
+import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery, SOCKETABLES, gearStats, grantedSkills } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { stored, put, ask } from './settings.js';
 import { SIM, profile } from './skillfx.js';
@@ -506,7 +506,8 @@ export function initOpt(el, ctx) {
   // what skill `name` is used with (calc.js skill: ActiveSkills.WeaponRequirements): { weapons (bases), shields (the
   // off hand classes it needs, or null) }; no weapon of it in the game's trade list: null
   function armsFor(name) {
-    const W = SK.skills[name]?.weapons?.length ? SK.skills[name].weapons : CASTER, all = tops(wearable('weapon'));
+    // a pack of companions: the heaviest, a share of whose damage Spirit Walker gives them (poe.ninja, 2,067 Wolf Pack characters: 60% hold a Two Handed Mace)
+    const W = SK.skills[name]?.weapons?.length ? SK.skills[name].weapons : GEM[name]?.types?.includes('CreatesPackCompanion') ? ['Two Hand Maces'] : CASTER, all = tops(wearable('weapon'));
     const own = all.filter(x => W.includes(x.class)), shields = W.filter(isShield);
     if (own.length) return { weapons: own, shields: null };
     if (shields.length) return { weapons: all.filter(x => x.tags.includes('onehand') && x.tags.includes('weapon')), shields };
@@ -517,6 +518,8 @@ export function initOpt(el, ctx) {
   // a weapon and, for a shield skill, the highest shield of its kinds
   const armed = (w, shields) => { const it = w && newItem(w.name), off = it && shields && offsFor(it, shields)[0]; return { ...it && { weapon: it }, ...off && { offhand: newItem(off.name) } }; };
   const SKILLS = Object.values(GEM).filter(x => x.kind === 'active' && x.source === 'gem_cutting' && !x.nodes && !x.tags?.includes('meta') && !(x.types || []).some(y => y === 'Persistent' || y === 'InbuiltTrigger'));
+  // the persistent minions a build can be made for: those kept as many as the Spirit holds (calc.js manyOf) and the pack
+  const HERDS = Object.values(GEM).filter(x => x.kind === 'active' && x.source === 'gem_cutting' && !x.nodes && (manyOf(x) || (x.types || []).includes('CreatesPackCompanion')));
   const BUFFS = Object.values(GEM).filter(x => x.source === 'gem_cutting' && !x.nodes && (x.types || []).includes('Persistent') && !(x.types || []).some(y => /Minion|Companion|Meta/.test(y)));
   // the meta gems your skills fill with Energy per the enemy's Power (optimize.js triggeredBy) and the spells they can trigger
   const METAS = Object.values(GEM).filter(x => x.source === 'gem_cutting' && Object.keys(SK.skills[x.name]?.constant || {}).some(k => /_gain_X_centienergy_per_monster_power_on_/.test(k)));
@@ -530,6 +533,14 @@ export function initOpt(el, ctx) {
     ['Life Recovery per second from Regeneration', (y, sum, c, r) => r.lifeRegen], ['Mana Recovery per second from Regeneration', (y, sum, c, r) => r.manaRegen]];
   const others = (y, x) => { const sum = ctx.sumOf(y), c = character(y, sum), r = recovery(c, sum); return OTHER.map(([, fn]) => +fn(y, sum, c, r, x) || 0); };
   const roomOf = z => { const sum = ctx.sumOf(z); return character(z, sum).spirit - z.gems.reduce((s, x) => s + reservation(x, sum, z), 0); };
+  // how many times the minions g counts now the Spirit holds of it, the rest of the build's reservations paid: while the
+  // build creator makes a build (herding) it weighs them so, in fractions (each point of Spirit, of the gear or the tree,
+  // is worth something), and puts the whole ones once it is made (fill)
+  let herding = false;
+  const herd = (z, sum, g, c = character(z, sum)) => { if (!herding || !manyOf(g)) return 1;
+    const one = reservation({ ...g, count: 100 }, sum, z) / 100, left = c.spirit - z.gems.reduce((s, x) => s + (x.name === g.name ? 0 : reservation(x, sum, z)), 0);
+    return one > 0 ? Math.max(.01, left / one) / minionCount(g) : 1; };
+  const fill = (z, L) => { for (let more = true; more;) { more = false; for (const h of L) { if (!manyOf(h)) continue; const n = h.count; h.count = minionCount(h) + 1; if (h.count < 100 && roomOf(z) >= 0) more = true; else if (n) h.count = n; else delete h.count; } } };
   // what a persistent buff shares with skill G: none without one of its kinds of damage, nor when it is for attacks (or
   // spells) and the skill is not; else the tags they share (Herald of Ice for a cold attack, Briarpatch for a physical spell)
   const KINDS = ['fire', 'cold', 'lightning', 'chaos', 'physical'];
@@ -559,12 +570,12 @@ export function initOpt(el, ctx) {
   const gapOf = m => Math.max(m.spend - m.regen - m.leech, m.life.spend - m.life.regen - m.life.leech);
   // Balanced (damage x toughness), the mana left out: the tree, the gear and the supports go for the most damage, as a
   // player would, and what the mana then lacks is made up for at the end (kept)
-  const balOf = (z, sum, g, box = {}) => val(BAL, z, sum, g, box) || 0;
+  const balOf = (z, sum, g, box = {}) => (val(BAL, z, sum, g, box) || 0) * herd(z, sum, g, box.c);
   // Balanced if the mana lasts; else below every build it lasts for, higher the less mana a second it lacks: the supports
   // and a gear made up again pick by it, so the build ends with a skill it can keep using
-  const kept = (z, sum, g) => { const box = {}, v = val(BAL, z, sum, g, box) || 0, m = manaOf(z, sum, g, box.s, box.c), gap = gapOf(m);
+  const kept = (z, sum, g) => { const box = {}, v = balOf(z, sum, g, box), m = manaOf(z, sum, g, box.s, box.c), gap = gapOf(m);
     return gap > 1e-9 * Math.max(1, m.spend + m.life.spend) ? -gap : v; };
-  const dps = (z, g) => rate('dps', z, g) || 0;
+  const dps = (z, g) => (rate('dps', z, g) || 0) * (herding ? herd(z, ctx.sumOf(z), g) : 1);
   // ---------- the Simulator's enemies (its room, poe2scene:dungeon), two or more placed: the build creator counts each
   // skill's damage against them besides against one enemy (the geometric mean of the two). You at the room's start
   // (0, 0), your target the nearest of them, a melee skill used at its reach from it; how many each use hits by the
@@ -769,7 +780,7 @@ export function initOpt(el, ctx) {
     let gs = null, shields = null, weapon = null, D = [];
     ailKeep = null; stateMemo.clear(); blockedAil = new Set();
     const why = { weapons: [], ascs: [], buffs: [], curses: [], partners: [], metas: [] };   // what each choice was made from, for explain()
-    const tries = want ? [want.names] : SKILLS.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => [x[1].name]);
+    const tries = want ? [want.names] : [...SKILLS, ...HERDS].map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => [x[1].name]);
     for (const names of tries) {
       const A = names.map(armsFor).filter(Boolean); if (!A.length) continue;
       const sh = [...new Set(A.flatMap(a => a.shields || []))], W = [...new Map(A.flatMap(a => a.weapons).map(w => [w.name, w])).values()];
@@ -787,6 +798,9 @@ export function initOpt(el, ctx) {
     }
     if (!gs) return null;
     PK = room();
+    const HERD = D.some(h => HERDS.some(x => x.name === h.name));   // made for persistent minions
+    // the test with as many of them as the Spirit holds
+    const play = (z, ...a) => { fill(z, D); try { return ctx.trial?.(z, ...a) || null; } finally { for (const h of D) delete h.count; } };
     // walk: the share of the test map's time spent walking, once measured: a faster character clears that much of it faster
     let walk = 0;
     const g = D[0], all = (z, sum = ctx.sumOf(z)) => geo(D.map(h => worth(z, sum, h))) * metOf(z, sum) * Math.max(.1, 1 + (sum['base_movement_velocity_+%'] || 0) / 100) ** walk, F = z => all(z);
@@ -944,7 +958,7 @@ export function initOpt(el, ctx) {
     veil.say(t('Picking the supports and the gear…'));
     const A = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc), cls = classOf(z.items.weapon);   // without the weapons' own attributes: the game does not count an item's for itself
     const planned = T?.giant && ctx.sumOf(z).keystone_giants_blood;   // two two-handed weapons the tree took Giant's Blood for: their requirements met later
-    const Aw = planned ? null : A; if (cls) await dress(z, 'weapon', tops(wearable('weapon', Aw).filter(x => x.class === cls)), f, Aw);
+    const Aw = planned ? null : A; if (cls) await dress(z, 'weapon', (L => { const M = HERD ? L.filter(x => x.grants?.some(n => GEM[n]?.types?.includes('CreatesMinion'))) : []; return M.length ? M : L; })(tops(wearable('weapon', Aw).filter(x => x.class === cls))), f, Aw);   // for minions a sceptre that grants more of them (Rattling Sceptre's Skeletal Warriors), as players hold
     if (z.items.weapon) await dress(z, 'offhand', offsFor(z.items.weapon, shields, A), f, A);
     { const W = twinOf(z); if (W && (!W.giant || ctx.sumOf(z).keystone_giants_blood) && (planned || canWear(baseOf(z.items.weapon), A)) && (T || above(F(W.z), F(z)))) z.items = W.z.items; }   // the weapon in both hands when it raises the build, or the tree was made for it
     for (const s of ['body', 'helmet', 'gloves', 'boots']) { await dress(z, s, tops(wearable(s, A)), f, A); if (me.stop) return null; }
@@ -984,7 +998,7 @@ export function initOpt(el, ctx) {
     if (!pass && ctx.trial) {
       const sup = D.map(h => [h.supports, h.sockets]);
       for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }
-      seen = ctx.trial(z, z.gems.indexOf(g)); D.forEach((h, i) => { [h.supports, h.sockets] = sup[i]; }); blockedAil.clear();
+      seen = play(z, z.gems.indexOf(g)); D.forEach((h, i) => { [h.supports, h.sockets] = sup[i]; }); blockedAil.clear();
     }
     const share = (h, a) => { const u = seen?.on[h.name]; return u?.n + u?.un > 0 ? ((u[a] || 0) / (u.n || 1) + (u['u' + a] || 0) / (u.un || 1)) / (!!u.n + !!u.un) : null; };
     const sz = ctx.sumOf(z), was = new Set(), now = new Set();
@@ -1083,6 +1097,8 @@ export function initOpt(el, ctx) {
       if (!top) break;
       takeSet(z, top); z.gems.push(top.h); z.conds = { ...z.conds, ...Object.fromEntries(tk.map(k => [k, true])) }; why.partners.push([top.h.name, tk]);
     }
+    // the minions the weapon grants (ponytail: at gem level 20, as the other skills)
+    if (HERD) for (const [n] of grantedSkills(z.items)) if (GEM[n]?.types?.includes('CreatesMinion') && !z.gems.some(h => h.name === n)) z.gems.push(gemOf(n));
     for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }   // each skill its own, in the order listed
     // the skills added for the build (the buffs, the partners): their supports by Balanced first; of
     // those that leave it as it is, the ones that raise the skill's own damage the most (a partner that hits harder causes
@@ -1221,7 +1237,7 @@ export function initOpt(el, ctx) {
     // deaths are noise at that size (the Gas Arrow Infiltrator died 2 to 7 times in the same test, and Lifetap, which halved
     // its time, lost to it by half a death), and a build that hardly attacks does not die (the Spark Stormweaver, Lifetap
     // taking its last life at each cast: no death in 320 s, against 2 in 130 without it)
-    const trialRun = (alt = 0) => { const r = ctx.trial?.(z, z.gems.indexOf(slayer || g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(slayer ? packer || g : packer), alt) || null; veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, slow = r => pace(r) / .75 ** r.deaths, better = (r, o) => r?.map > 0 && !(o.cleared && !r.cleared) && slow(r) < slow(o) * .97;
+    const trialRun = (alt = 0) => { const r = play(z, z.gems.indexOf(slayer || g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(slayer ? packer || g : packer), alt); veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, slow = r => pace(r) / .75 ** r.deaths, better = (r, o) => r?.map > 0 && !(o.cleared && !r.cleared) && slow(r) < slow(o) * .97;
     // a test that would change the build is run again on other random numbers, up to 4 runs, and counts by their mean: one run is
     // no proof (the same build cleared the test map in 79 to 109 s by them, a death or two the most of it). The build as it
     // is gets all 4 from the start; a test that loses by the mean of its runs so far costs no more of them. The mean: all their
@@ -1368,6 +1384,16 @@ export function initOpt(el, ctx) {
         if (better(r, r0)) { r0 = r; why.charms = N; swaps.push([was.belt?.base, z.items.belt.base]); } else z.items = was; await breath();
       }
     }
+    // beside persistent minions, as players keep more (poe.ninja, 2,667 Skeletal Storm Mage characters: 90% with Pain
+    // Offering, 85% with Ravenous Swarm, 40% with a Skeletal Brute): the Offerings for minions, Ravenous Swarm and one of each other
+    // skeleton, in the Spirit of the build's own, each kept when the test is faster with it
+    if (r0 && HERD) for (const x of Object.values(GEM).filter(x => x.source === 'gem_cutting' && (['Pain Offering', 'Bone Offering', 'Ravenous Swarm'].includes(x.name) || HERDS.includes(x) && manyOf(x)))) {
+      if (z.gems.some(h => h.name === x.name)) continue;
+      const h = fitted(z, gemOf(x.name)); z.gems.push(h); await supportsFor(z, h, me, dps(z, h) > 0 ? null : inPlace(h)); if (me.stop) return null;
+      const r = roomOf(z) >= 0 ? often(trialRun(), y => better(y, r0)) : null;
+      if (better(r, r0)) { r0 = r; why.herd = [...why.herd || [], x.name]; } else z.gems.pop();
+      await breath(); if (me.stop) return null;
+    }
     // an ascendancy notable with a choice (Formative Years: Pit Fighter, Blackguard Training, Slumborn Cunning), which costs
     // no point and was left unpicked: each option tried in the test with the skill it grants (as app.js treeGems), the
     // fastest kept, as players pick one (poe.ninja: 15,500 of 22,400 Sandblast characters take Pit Fighter's Blood of the Arena).
@@ -1432,14 +1458,14 @@ export function initOpt(el, ctx) {
       }
       if (top) { z.gems.push(top.c); r0 = top.r; swaps.push(['', top.c.name]); }
     }
-    if (r0 && !me.stop && !packer) await packSkill(); if (me.stop) return null;
+    if (r0 && !me.stop && !packer && !HERD) await packSkill(); if (me.stop) return null;   // (persistent minions: the player's hands go to the Offerings and Commands)
     // a skill for the bosses, as players pair one with the skill for the packs (poe.ninja, 10,263 Ice Shot characters: 90%
     // with Snipe): of the skills the weapon in hand can use that deal more to one enemy than g with no supports, the 3 that
     // deal the most, each with its supports, used in the test on the boss (g on the rest), kept the same way. Instead of the
     // skill for the packs, not with it: the skill picked is always used, on the packs or on the boss (asked 2026-12-23: Oil
     // Grenade was left with Explosive Grenade for the packs and Plasma Blast for the boss). ponytail: set I's weapon only;
     // its mana is the test's to run out of
-    if (r0 && !me.stop) {
+    if (r0 && !me.stop && !HERD) {
       const had = { gems: z.gems, packer }; if (packer) { z.gems = z.gems.filter(h => h !== packer && h.name !== why.cry); packer = null; }
       const sum = ctx.sumOf(z), v0 = dps(z, { ...g, supports: [] });
       const C = SKILLS.filter(x => !x.types?.includes('Warcry') && !x.tags?.includes('shapeshift') && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
@@ -1468,6 +1494,7 @@ export function initOpt(el, ctx) {
         why.buffs = why.buffs.flatMap(x => x[0] === n ? H.map(h => [h.name, 'trial']) : [x]); }
     }
     why.trial = r0 && { r: r0, swaps, free };
+    fill(z, D); herding = false;   // made: its minions in whole numbers
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
     // (another skill is tried); the build creator keeps it and says so
     const sum = ctx.sumOf(z), dry = dryOf(z);
@@ -1482,7 +1509,7 @@ export function initOpt(el, ctx) {
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, cry = null, slayer = null, dropped = [], gains = null, charms = [] }) {
+  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, cry = null, slayer = null, dropped = [], gains = null, charms = [], herd: beside = [] }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n] || ctx.N[n] || baseOf({ base: n }));
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -1503,6 +1530,8 @@ export function initOpt(el, ctx) {
     if (PK) { const s = skill(g, z, sum), v = RS ? RS[1] : (s.dps || 0) * hitsIn(PK, z, sum, g, s);
       P.push(t('Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.', PK.length, fmt(v, 0))); }
     const bv = new Map(buffs.filter(x => x[1] !== 'synergy').map(([n]) => [n, lost({ gems: z.gems.filter(x => x.name !== n) })]));
+    for (const h of D) if (h.count > 1) P.push(t('{0} of {1}: as many as your Spirit holds.', h.count, name(h.name)));
+    if (beside.length) P.push(t('Beside them, the build clears the test map faster: {0}.', list(beside.map(name))));
     if (buffs.length) P.push(t('Kept on by your Spirit: {0}.', list(buffs.map(([n]) => name(n) + (bv.get(n) > 0 ? ` +${pc(bv.get(n))}` : '')))));
     const more = buffs.filter(x => x[1] === 'spirit').map(([n]) => name(n)), sp = character(z, sum).spirit || 0;
     if (more.length) P.push(t('{0} fits with the Spirit of the gear (amulet, body armour): {1} Spirit in all.', list(more), fmt(sp, 0)));
@@ -1570,7 +1599,7 @@ export function initOpt(el, ctx) {
     let z = null;
     try {
       await new Promise(r => setTimeout(r, 30));   // the veil gets on screen first
-      for (let i = 0; i < (want ? 1 : 5) && !z && !me.stop; i++) z = await surprise(me, veil, want);
+      for (let i = 0; i < (want ? 1 : 5) && !z && !me.stop; i++) { herding = true; try { z = await surprise(me, veil, want); } finally { herding = false; } }
     } finally { veil.remove(); }
     if (me.stop) return;
     if (z) ctx.add(z);   // the new build saved and open

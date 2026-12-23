@@ -1143,6 +1143,8 @@
  "Delete from the history": "Supprimer de l'historique",
  "How it plays": "Comment le jouer",
  "Why it was made this way": "Pourquoi il est fait ainsi",
+ "{0} of {1}: as many as your Spirit holds.": "{0} de {1} : autant que votre Esprit le permet.",
+ "Beside them, the build clears the test map faster: {0}.": "Avec ceux-ci à leurs côtés, le build nettoie plus vite la carte d'essai : {0}.",
  "Kept on by your Spirit: {0}.": "Actifs grâce à votre Esprit : {0}.",
  "{0}: {1} damage per second": "{0} : {1} dégâts par seconde",
  "Character: {0}.": "Personnage : {0}.",

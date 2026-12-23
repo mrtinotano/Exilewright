@@ -1143,6 +1143,8 @@
  "Delete from the history": "履歴から削除",
  "How it plays": "プレイ方法",
  "Why it was made this way": "この構成にした理由",
+ "{0} of {1}: as many as your Spirit holds.": "{1}を{0}体：スピリットが許すだけの数。",
+ "Beside them, the build clears the test map faster: {0}.": "これらを加えると、テストマップをより速く掃討できる：{0}。",
  "Kept on by your Spirit: {0}.": "スピリットで常時維持：{0}。",
  "{0}: {1} damage per second": "{0}：毎秒ダメージ {1}",
  "Character: {0}.": "キャラクター：{0}。",
