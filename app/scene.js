@@ -19870,9 +19870,9 @@ export function initScene(el, api) {
     const WALL = base(i)?.kind === 'wall' && base(i).P.earthen, walled = () => objs.some(o => o.segs && o.earth && o.shatter && !o.dead && o.segs.some(q => q.life > 0 && dummies.some(x => !x.dead && dist(x.pos, q.p) <= q.r + SIM.body * x.sc)));
     const other = e => WALL ? walled() : FUEL.includes(base(i).P.ground) || base(i).dmg?.stats?.base_grenade_limit ? laid(e) : e.rarity !== 'unique' || lacks(i, e) || !ready(i);
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
-    let t = 0, walk = 0, j = i, was = null, idle = 0, packs = null, near = 0, nearOff = 0, spot = null; const skip = new Map();   // spot: the earthen object a Warcry goes to shatter   // near: Parry's block distance from the target, to stand within (not till nearOff once that could not be done)   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round
+    let t = 0, walk = 0, j = i, was = null, idle = 0, moved = false, packs = null, near = 0, nearOff = 0, spot = null; const skip = new Map();   // spot: the earthen object a Warcry goes to shatter   // near: Parry's block distance from the target, to stand within (not till nearOff once that could not be done)   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round; on its way to it (moved) five times as long: with 3 s it went to and fro between two far ones for a whole run
     for (; base(i) && t < max && dummies.some(e => !e.dead); t += d) {
-      const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the nearest
+      const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || (was && !was[0].dead && ok(was[0]) ? was[0] : null) || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the one it is on its way to, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
       if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && glory(k) && !(WALL && base(k).P.shatters && !walled())) ?? (c >= 0 && base(c) && glory(c) && other(e) ? c : i); const P = base(j).P;
@@ -19886,7 +19886,7 @@ export function initScene(el, api) {
         const wc = slots().find(k => base(k)?.kind === 'warcry' && ready(k));
         spot = wc != null && objs.filter(o => o.earth && o.shatter && !o.dead && !o.segs && dummies.some(x => !x.dead && o.near(x.pos) <= o.reach + SIM.body * x.sc)).sort((a, b) => a.near(pp) - b.near(pp))[0] || null; if (spot) j = wc;
         if (j === i && walled()) j = slots().find(k => k !== i && base(k)?.P.shatters && ready(k) && glory(k)) ?? j; }
-      idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + d : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
+      idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + (moved ? d / 5 : d) : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
       const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity, 2 * SIM.body * e.sc / fanOf(S, sh(S).projectiles || 1)) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
       // (Spark from half the range: its sparks fan out nearly all round and wander; from 14 m they cleared the packs in 119 s,
       // from 5 to 8 in 83 to 86; a fan from where two of its projectiles are no further apart than the enemy is wide, so one
@@ -19900,7 +19900,7 @@ export function initScene(el, api) {
       else if (!goal && due && S.P.stages && S.P.channel) { charge = { i: j, s: 0 }; held = { i: j, key: null }; }   // as press(), which takes a skill with a slot only (fire() any)
       // its flasks drunk as a player does (poe.ninja: every character carries a life flask), once what it lacks is what one recovers
       flasks().forEach((f, n) => { if (f && !f.always && !f.noManual && !me.drink[n] && (n ? me.maxM - me.mana : me.maxL - me.life) >= f.amount) drink(n, true); });
-      const x0 = pp.x, z0 = pp.z; tick(); if (goal && Math.hypot(pp.x - x0, pp.z - z0) > 1e-3) walk += d; if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
+      const x0 = pp.x, z0 = pp.z; tick(); moved = !!goal && Math.hypot(pp.x - x0, pp.z - z0) > 1e-3; if (moved) walk += d; if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
       if (packs == null && dummies.every(e => e.dead || e.rarity === 'unique')) packs = t + d;
     }
     const leftOf = D => D.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, D.length);   // the share of their life left
