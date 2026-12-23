@@ -1430,9 +1430,12 @@ export function initOpt(el, ctx) {
     }
     // a skill for the bosses, as players pair one with the skill for the packs (poe.ninja, 10,263 Ice Shot characters: 90%
     // with Snipe): of the skills the weapon in hand can use that deal more to one enemy than g with no supports, the 3 that
-    // deal the most, each with its supports, used in the test on the boss (g, or the skill for the packs, on the rest), kept
-    // the same way. ponytail: set I's weapon only; its mana is the test's to run out of
+    // deal the most, each with its supports, used in the test on the boss (g on the rest), kept the same way. Instead of the
+    // skill for the packs, not with it: the skill picked is always used, on the packs or on the boss (asked 2026-12-23: Oil
+    // Grenade was left with Explosive Grenade for the packs and Plasma Blast for the boss). ponytail: set I's weapon only;
+    // its mana is the test's to run out of
     if (r0 && !me.stop) {
+      const had = { gems: z.gems, packer }; if (packer) { z.gems = z.gems.filter(h => h !== packer && h.name !== why.cry); packer = null; }
       const sum = ctx.sumOf(z), v0 = dps(z, { ...g, supports: [] });
       const C = SKILLS.filter(x => !x.types?.includes('Warcry') && !x.tags?.includes('shapeshift') && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
         .map(x => { const h = fitted(z, gemOf(x.name), sum); return [h, dps(z, h)]; }).filter(([, v]) => v > v0).sort((p, q) => q[1] - p[1]).slice(0, 3);
@@ -1442,7 +1445,8 @@ export function initOpt(el, ctx) {
         slayer = h; const r = often(trialRun(), x => better(x, top?.r || r0)); slayer = null; z.gems.pop(); if (better(r, top?.r || r0)) top = { h, r };
         await breath(); if (me.stop) return null;
       }
-      if (top) { z.gems.push(top.h); slayer = top.h; r0 = top.r; why.slayer = top.h.name; }
+      if (top) { z.gems.push(top.h); slayer = top.h; r0 = top.r; why.slayer = top.h.name; why.clear = why.cry = null; }
+      else { z.gems = had.gems; packer = had.packer; }
     }
     for (const [n] of r0 ? [...why.buffs] : []) {
       const i = z.gems.findIndex(h => h.name === n), old = z.gems[i], sum = ctx.sumOf(z), v0 = f(), d0 = dryOf(z).length;
