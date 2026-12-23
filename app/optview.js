@@ -7,8 +7,9 @@ import { t, esc, tn, fmt, termOf } from './i18n.js';
 import { OBJECTIVES, score, leeched, PACK, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, GEMS, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules, condKey, rageOf, perId, manyOf, minionCount } from './calc.js';
-import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, needOf, haveFor, uniquesFor, flaskRecovery, SOCKETABLES, gearStats, grantedSkills } from './items.js';
+import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules, condKey, rageOf, perId, manyOf, minionCount, gemName as labelOf, companionLimit, TAMED, tamedShare } from './calc.js';
+import { BEASTS, uniqueBeast } from './enemies.js';
+import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, itemNeeds, haveFor, uniquesFor, flaskRecovery, SOCKETABLES, gearStats, grantedSkills } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { stored, put, ask } from './settings.js';
 import { SIM, profile } from './skillfx.js';
@@ -498,7 +499,7 @@ export function initOpt(el, ctx) {
   const POINTS = (() => { let k = 0; while (k < ctx.total && requiredLevel(k + 1) <= LEVEL) k++; return k; })();
   const CASTER = ['Wands', 'Staves', 'Sceptres'];   // a skill with no weapon of its own (a spell, a minion): what a caster holds
   const attrsOf = (sum, asc) => ({ ...attributes(sum, asc), ...reqRules(sum) });   // the attributes and the rules requirements go by (Giant's Blood)
-  const canWear = (x, A) => !A || Object.entries(x.req || {}).every(([k, n]) => needOf(A, k, n, { base: x.name }) <= haveFor(A, k, { base: x.name }));   // the game's rule (items.js needOf: Giant's Blood triples a martial weapon's)
+  const canWear = (x, A, it = { base: x.name }) => !A || Object.entries(itemNeeds(A, it)).every(([k, n]) => n <= haveFor(A, k, it));   // the game's rule (items.js needOf: Giant's Blood triples a martial weapon's)
   const wearable = (slot, A) => basesFor(slot).filter(x => x.level <= LEVEL && canWear(x, A));
   // the highest base of each kind of a list (a class; armour, evasion, energy shield and their mixes), as items.js affixLines
   const tops = L => { const m = new Map(), k = x => x.class + '|' + x.tags.filter(y => !/_basetype$|^runeforged$|^default$/.test(y)).sort();
@@ -537,10 +538,26 @@ export function initOpt(el, ctx) {
   // build creator makes a build (herding) it weighs them so, in fractions (each point of Spirit, of the gear or the tree,
   // is worth something), and puts the whole ones once it is made (fill)
   let herding = false;
-  const herd = (z, sum, g, c = character(z, sum)) => { if (!herding || !manyOf(g)) return 1;
+  // beside a pack of companions (Wolf Pack) the tamed Beasts the build can have, as players keep (poe.ninja, Wolf Pack
+  // Spirit Walkers: 80% with Zekoa, 41% with a Diretusk Boar): team, [{ h: its gem, k: its damage by the pack's, boss }],
+  // the most damage per Spirit first; beside: those in the Spirit left and the companions allowed, [it, how much of it fits]
+  // wolf: the Azmerian Wolf Sylvan's Effigy grants, by the pack's damage
+  let team = [], wolf = 0;
+  const isPack = n => !!GEM[n]?.types?.includes('CreatesPackCompanion');
+  const teamOf = (z, p) => { const at = h => { const s = skill(h, z, {}); return (s.dps || 0) * (s.count || 1); }, all = at(p), L = new Map(); wolf = at(gemOf('Azmerian Wolf')) / all || 0;
+    for (const m of BEASTS) { const boss = uniqueBeast(m), key = m.en + boss, h = { ...gemOf(TAMED), spectre: m.id }, k = at(h) / all; if (k > 0 && isFinite(k) && !(L.get(key)?.k >= k)) L.set(key, { h, k, boss, en: m.en, share: tamedShare(m.id) }); }
+    const S = [...L.values()].sort((x, y) => y.k / y.share - x.k / x.share); return [...S.filter(x => x.boss).slice(0, 1), ...S.filter(x => !x.boss).slice(0, 6)].sort((x, y) => y.k / y.share - x.k / x.share); };
+  const beside = (z, sum, c = character(z, sum)) => { const out = [];
+    let room = companionLimit(sum) - z.gems.filter(x => x.name !== 'Wild Protector' && GEM[x.name]?.types?.includes('CreatesCompanion')).length, left = c.spirit - z.gems.reduce((s, x) => s + reservation(x, sum, z, false, c), 0);
+    for (const x of team) { if (room < 1 || left <= 0) break; if (x.boss ? !sum.tame_beast_can_target_unique_beasts : out.some(([y]) => y.en === x.en)) continue;
+      const r = reservation(x.h, sum, z, false, c); out.push([x, r > 0 ? Math.min(1, left / r) : 1]); left -= r; room--; }
+    return out; };
+  const herd = (z, sum, g, c = character(z, sum)) => { if (herding && team.length && isPack(g.name)) return beside(z, sum, c).reduce((s, [x, n]) => s + x.k * n, 1 + (sum.can_have_unlimited_companions ? wolf : 0));
+    if (!herding || !manyOf(g)) return 1;
     const one = reservation({ ...g, count: 100 }, sum, z) / 100, left = c.spirit - z.gems.reduce((s, x) => s + (x.name === g.name ? 0 : reservation(x, sum, z)), 0);
     return one > 0 ? Math.max(.01, left / one) / minionCount(g) : 1; };
-  const fill = (z, L) => { for (let more = true; more;) { more = false; for (const h of L) { if (!manyOf(h)) continue; const n = h.count; h.count = minionCount(h) + 1; if (h.count < 100 && roomOf(z) >= 0) more = true; else if (n) h.count = n; else delete h.count; } } };
+  const fill = (z, L) => { for (let more = true; more;) { more = false; for (const h of L) { if (!manyOf(h)) continue; const n = h.count; h.count = minionCount(h) + 1; if (h.count < 100 && roomOf(z) >= 0) more = true; else if (n) h.count = n; else delete h.count; } }
+    for (const [x, n] of team.length ? beside(z, ctx.sumOf(z)) : []) if (n >= 1) { z.gems.push(x.h); if (roomOf(z) < 0) z.gems.pop(); } };
   // what a persistent buff shares with skill G: none without one of its kinds of damage, nor when it is for attacks (or
   // spells) and the skill is not; else the tags they share (Herald of Ice for a cold attack, Briarpatch for a physical spell)
   const KINDS = ['fire', 'cold', 'lightning', 'chaos', 'physical'];
@@ -718,7 +735,7 @@ export function initOpt(el, ctx) {
   // what is there when it raises f more, never one that takes the Spirit the buffs added later need (Kaom's Heart: none)
   function uniqueIn(z, slot, bases, f, A) {
     const kinds = new Set(bases.map(x => x.class)), sp = character(z, ctx.sumOf(z)).spirit || 0; let bv = f(), best = z.items[slot];
-    for (const n of uniquesFor(slot)) { const it = newItem(n), x = baseOf(it); if (!x || !kinds.has(x.class) || x.level > LEVEL || !canWear(x, A)) continue;
+    for (const n of uniquesFor(slot)) { const it = newItem(n), x = baseOf(it); if (!x || !kinds.has(x.class) || x.level > LEVEL || !canWear(x, A, it) || statsOf(it).your_elemental_resistances_do_not_exist) continue;   // (nor Veil of the Night: the resistances are made up to their maximum)
       z.items = { ...z.items, [slot]: it }; fillDrawn(z, slot, f); if ((character(z, ctx.sumOf(z)).spirit || 0) < sp) continue;
       const y = f(); if (above(y, bv)) { bv = y; best = z.items[slot]; } }
     z.items = { ...z.items, [slot]: best };
@@ -800,7 +817,8 @@ export function initOpt(el, ctx) {
     PK = room();
     const HERD = D.some(h => HERDS.some(x => x.name === h.name));   // made for persistent minions
     // the test with as many of them as the Spirit holds
-    const play = (z, ...a) => { fill(z, D); try { return ctx.trial?.(z, ...a) || null; } finally { for (const h of D) delete h.count; } };
+    const play = (z, ...a) => { fill(z, D); try { return ctx.trial?.(z, ...a) || null; } finally { for (const h of D) delete h.count; if (team.length) z.gems = z.gems.filter(h => !team.some(x => x.h === h)); } };
+    { const p = D.find(h => isPack(h.name)); team = p ? teamOf({ ...ctx.blank(), level: LEVEL, gems: [p], items: armed(weapon, null) }, p) : []; }
     // walk: the share of the test map's time spent walking, once measured: a faster character clears that much of it faster
     let walk = 0;
     const g = D[0], all = (z, sum = ctx.sumOf(z)) => geo(D.map(h => worth(z, sum, h))) * metOf(z, sum) * Math.max(.1, 1 + (sum['base_movement_velocity_+%'] || 0) / 100) ** walk, F = z => all(z);
@@ -830,13 +848,17 @@ export function initOpt(el, ctx) {
       cands = ctx.ascs.filter(a => near.has(a.class));
     }
     let b = null, bv = -Infinity;
+    // a pack of companions: with the sceptre and the gloves it will hold (twinOf) and an idol in each socket, so Idolatry's
+    // damage per idol and The Natural Order's Unique Beasts are weighed (poe.ninja: 87% and all of them)
+    const idol = team.length && Object.values(SOCKETABLES).find(x => x.kind === 'Idol')?.name, W0 = armed(weapon, shields);
     for (const a of cands) {
-      const y = { ...ctx.blank(), asc: a.name, level: LEVEL, gems: gs, items: armed(weapon, shields) };
+      const y = { ...ctx.blank(), asc: a.name, level: LEVEL, gems: gs, items: idol && W0.weapon ? { weapon: { ...W0.weapon, socketed: Array(8).fill(idol) }, offhand: newItem("Sylvan's Effigy"), gloves: newItem('Treefingers') } : W0 };
       await ctx.ascBest(y, [F, z => dps(z, g), z => score('tough', z, ctx.sumOf(z)) || 0, z => score('pool', z, ctx.sumOf(z)) || 0, z => score('spirit', z, ctx.sumOf(z)) || 0], breath);
       const v = F(y); why.ascs.push([a, v]); if (v > bv) { bv = v; b = y; }
       if (me.stop) return null;
     }
     if (!b || !(bv > 0)) return null;
+    b.items = W0;
     // the armour of the skills' attributes, plain, so the tree search weighs the passives that raise its defence (a player
     // picks it first: energy shield for an Intelligence caster, evasion for a Dexterity archer; with none, only the life of
     // Strength counted and every build went into Strength armour); the gear is chosen after among all it can wear
@@ -893,8 +915,8 @@ export function initOpt(el, ctx) {
     const bare = ({ weapon, offhand, ...rest }) => rest;
     // a weapon whose requirements the character does not meet with what it has without the weapons (items.js needOf, haveFor)
     // the attributes a weapon lacks for its requirements, the other gear's counted (not its own: the game's rule), by attribute
-    const lackOf = (z, slot) => { const it = z.items[slot], x = baseOf(it), out = {}; if (!x?.req) return out; const { [slot]: _, ...rest } = z.items, A = attrsOf(ctx.sumOf({ ...z, items: rest }), z.asc);
-      for (const [k, n] of Object.entries(x.req)) { const d = needOf(A, k, n, it) - haveFor(A, k, it); if (d > 0) out[k] = d; } return out; };
+    const lackOf = (z, slot) => { const it = z.items[slot], out = {}; if (!baseOf(it)) return out; const { [slot]: _, ...rest } = z.items, A = attrsOf(ctx.sumOf({ ...z, items: rest }), z.asc);
+      for (const [k, n] of Object.entries(itemNeeds(A, it))) { const d = n - haveFor(A, k, it); if (d > 0) out[k] = d; } return out; };
     // what set I's weapons lack, and set II's (in hand, the rest of the gear the same)
     const lacks = z => [z, ...z.swap?.weapon ? [{ ...z, items: { ...bare(z.items), ...z.swap } }] : []].flatMap(y => ['weapon', 'offhand'].map(k => lackOf(y, k)));
     const lack = z => lacks(z).reduce((t, o) => t + Object.values(o).reduce((a, d) => a + d, 0), 0);
@@ -935,7 +957,10 @@ export function initOpt(el, ctx) {
     // the attributes z's gear gives besides the weapons (the tree's guess at what it will give again)
     const gearOf = z => { const a = attributes(ctx.sumOf(z), z.asc), o = attributes(ctx.sumOf({ ...z, items: { weapon: z.items.weapon } }), z.asc);
       return Object.fromEntries(Object.keys(a).map(k => [k, (a[k] || 0) - (o[k] || 0)])); };
-    const twinOf = z => { const c = classOf(z.items.weapon) || ''; return shields || !/^(One Hand (Maces|Swords|Axes)|Daggers|Two Hand (Maces|Swords|Axes))$/.test(c) ? null
+    // a pack of companions: Sylvan's Effigy (any number of companions, an Azmerian Wolf, much Spirit) beside the two-handed
+    // weapon Treefingers holds in one hand, as players do (poe.ninja, Wolf Pack Spirit Walkers: 87% and 84%)
+    const PACK_ = D.some(h => isPack(h.name)), kin = z => z.items.offhand?.unique === "Sylvan's Effigy";
+    const twinOf = z => { const c = classOf(z.items.weapon) || ''; if (PACK_) return kin(z) || !c.startsWith('Two Hand') ? null : { z: { ...z, items: { ...z.items, offhand: newItem("Sylvan's Effigy"), gloves: newItem('Treefingers') } }, kin: true }; return shields || !/^(One Hand (Maces|Swords|Axes)|Daggers|Two Hand (Maces|Swords|Axes))$/.test(c) ? null
       : { z: { ...z, items: { ...z.items, offhand: structuredClone(z.items.weapon) } }, giant: c.startsWith('Two Hand') }; };
     const minusOf = (a, o) => Object.fromEntries(Object.keys(a).filter(k => typeof a[k] === 'number' && a[k] !== (o[k] || 0)).map(k => [k, a[k] - (o[k] || 0)]));
     let T = null, twinTried = false;
@@ -943,8 +968,8 @@ export function initOpt(el, ctx) {
     // (ponytail: a guide for the search so the attribute passives go where they are needed; the real requirement is met or the
     // second weapon undone after, meetReqs)
     const tw = s => { const v = all(b, s); if (!T || T.giant && !s.keystone_giants_blood) return v;
-      const vt = all(T.z, plusOf(s, T.add)), it = T.z.items.weapon, x = baseOf(it), A = attrsOf(s, b.asc); if (!(vt > v)) return v;
-      let need = 0, miss = 0; for (const [k, n] of Object.entries(x?.req || {})) { const d = needOf(A, k, n, it); need += d; miss += Math.max(0, d - haveFor(A, k, it) - (T.G[k] || 0)); }
+      const vt = all(T.z, plusOf(s, T.add)), it = T.z.items.weapon, A = attrsOf(T.kin ? plusOf(s, T.add) : s, b.asc); if (!(vt > v)) return v;
+      let need = 0, miss = 0; for (const [k, d] of Object.entries(itemNeeds(A, it))) { need += d; miss += Math.max(0, d - haveFor(A, k, it) - (T.G[k] || 0)); }
       return v + (vt - v) * Math.max(0, 1 - miss / (need || 1)); };
     let z; const f = () => F(z);
     for (let pass = 0; ; pass++) {
@@ -958,10 +983,10 @@ export function initOpt(el, ctx) {
     veil.say(t('Picking the supports and the gear…'));
     const A = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc), cls = classOf(z.items.weapon);   // without the weapons' own attributes: the game does not count an item's for itself
     const planned = T?.giant && ctx.sumOf(z).keystone_giants_blood;   // two two-handed weapons the tree took Giant's Blood for: their requirements met later
-    const Aw = planned ? null : A; if (cls) await dress(z, 'weapon', (L => { const M = HERD ? L.filter(x => x.grants?.some(n => GEM[n]?.types?.includes('CreatesMinion'))) : []; return M.length ? M : L; })(tops(wearable('weapon', Aw).filter(x => x.class === cls))), f, Aw);   // for minions a sceptre that grants more of them (Rattling Sceptre's Skeletal Warriors), as players hold
-    if (z.items.weapon) await dress(z, 'offhand', offsFor(z.items.weapon, shields, A), f, A);
-    { const W = twinOf(z); if (W && (!W.giant || ctx.sumOf(z).keystone_giants_blood) && (planned || canWear(baseOf(z.items.weapon), A)) && (T || above(F(W.z), F(z)))) z.items = W.z.items; }   // the weapon in both hands when it raises the build, or the tree was made for it
-    for (const s of ['body', 'helmet', 'gloves', 'boots']) { await dress(z, s, tops(wearable(s, A)), f, A); if (me.stop) return null; }
+    const Aw = planned ? null : T?.kin ? { ...A, giant: true, ...Object.fromEntries(Object.entries(T.G).map(([k, n]) => [k, (A[k] || 0) + n])) } : A; if (cls) await dress(z, 'weapon', (L => { const M = HERD ? L.filter(x => x.grants?.some(n => GEM[n]?.types?.includes('CreatesMinion'))) : []; return M.length ? M : L; })(tops(wearable('weapon', Aw).filter(x => x.class === cls))), f, Aw);   // for minions a sceptre that grants more of them (Rattling Sceptre's Skeletal Warriors), as players hold
+    if (z.items.weapon && !T?.kin) await dress(z, 'offhand', offsFor(z.items.weapon, shields, A), f, A);
+    { const W = twinOf(z); if (W && !(W.kin && !T) && (!W.giant || ctx.sumOf(z).keystone_giants_blood) && (planned || canWear(baseOf(z.items.weapon), A, z.items.weapon)) && (T || above(F(W.z), F(z)))) z.items = W.z.items; }   // the weapon in both hands when it raises the build, or the tree was made for it
+    for (const s of ['body', 'helmet', 'gloves', 'boots']) { if (s === 'gloves' && kin(z)) continue; await dress(z, s, tops(wearable(s, A)), f, A); if (me.stop) return null; }
     for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await dress(z, s, wearable(s), f); if (me.stop) return null; }
     // flasks: the base of the highest level, magic with the prefix and the suffix that let it recover the most over a full
     // flask's charges (flaskOf: amount × uses, less what it takes from the other resource, one point for one: Sapping's),
@@ -1008,8 +1033,8 @@ export function initOpt(el, ctx) {
     // each with its requirements and resistances made up, as the finished build's (a shield's own resistances won over a second dagger the gear had room to pay for)
     const Z = W && !W.giant ? { ...z } : z; if (Z !== z) for (const y of [W.z, Z]) { await meetReqs(y); await meetRes(y); if (me.stop) return null; }
     const twin = W && above(all(W.z, W.giant ? plusOf(ctx.sumOf(W.z), { keystone_giants_blood: 1 }) : ctx.sumOf(W.z)), F(Z));
-    if (twin) { twinTried = true; b = { ...b, items: { ...b.items, weapon: z.items.weapon } }; const bw = { ...b, items: { ...b.items, offhand: structuredClone(z.items.weapon) } };
-      T = { z: bw, giant: W.giant, base: ctx.sumOf(b), G: gearOf(z) }; T.add = minusOf(ctx.sumOf(bw), T.base); }
+    if (twin) { twinTried = true; b = { ...b, items: { ...b.items, weapon: z.items.weapon } }; const bw = { ...b, items: { ...b.items, ...W.kin ? { offhand: W.z.items.offhand, gloves: W.z.items.gloves } : { offhand: structuredClone(z.items.weapon) } } };
+      T = { z: bw, giant: W.giant, kin: W.kin, base: ctx.sumOf(b), G: gearOf(z) }; T.add = minusOf(ctx.sumOf(bw), T.base); }
     if (pass > 1 || !twin && (pass || now.size === was.size && !seen?.walk)) break;
     if (seen) walk = seen.walk;
     if (now.size !== was.size) { ailKeep = now; stateMemo.clear(); }
@@ -1100,6 +1125,7 @@ export function initOpt(el, ctx) {
     // the minions the weapon grants (ponytail: at gem level 20, as the other skills)
     if (HERD) for (const [n] of grantedSkills(z.items)) if (GEM[n]?.types?.includes('CreatesMinion') && !z.gems.some(h => h.name === n)) z.gems.push(gemOf(n));
     for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }   // each skill its own, in the order listed
+    for (const [x] of team.length ? beside(z, ctx.sumOf(z)) : []) { z.gems.push(x.h); await supportsFor(z, x.h, me, y => dps(z, y)); z.gems.pop(); if (me.stop) return null; }
     // the skills added for the build (the buffs, the partners): their supports by Balanced first; of
     // those that leave it as it is, the ones that raise the skill's own damage the most (a partner that hits harder causes
     // its state sooner), then the planner's other numbers (OTHER), none of them lowered. Within the Spirit (a support can
@@ -1116,6 +1142,7 @@ export function initOpt(el, ctx) {
     await meetRes(z); if (me.stop) return null;
     if (classOf(z.items.offhand) === classOf(z.items.weapon) && (heavy(z, 'weapon') || heavy(z, 'offhand'))) {
       z.items = { ...z.items }; delete z.items.offhand; if (ctx.sumOf(z).keystone_giants_blood) ctx.setNodes(z, z.nodes.filter(id => !ctx.N[id]?.stats?.keystone_giants_blood)); }
+    if (kin(z) && lack(z) > 0) { const { offhand, gloves, ...rest } = z.items; z.items = rest; const Az = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc); await dress(z, 'gloves', tops(wearable('gloves', Az)), f, Az); await meetReqs(z); await meetRes(z); if (me.stop) return null; }
     // the mana still short with no support adding to the cost: made up for by the gear (several skills: what all of them lack)
     const fk = () => { const r = roomOf(z), l = lack(z), e = resLack(z); if (r < 0 || l > 0 || e > 0) return -1e12 + r - l - e;   // never at the cost of the Spirit the buffs taken hold or of the weapons' requirements
       const sum = ctx.sumOf(z), ks = D.map(h => kept(z, sum, h)), neg = ks.filter(v => v < 0); return neg.length ? neg.reduce((s, v) => s + v, 0) : geo(ks); }, short = () => fk() < 0;
@@ -1188,7 +1215,7 @@ export function initOpt(el, ctx) {
       }
       await spend(x => all(z, x)); if (me.stop) return null;
       const Az = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc);
-      for (const s of ['body', 'helmet', 'gloves', 'boots']) { await dress(z, s, tops(wearable(s, Az)), f, Az); if (me.stop) return null; }
+      for (const s of ['body', 'helmet', 'gloves', 'boots']) { if (s === 'gloves' && kin(z)) continue; await dress(z, s, tops(wearable(s, Az)), f, Az); if (me.stop) return null; }
       for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await dress(z, s, wearable(s), f); if (me.stop) return null; }
       // a piece whose new one leaves the buffs without their Spirit: the one it had back
       for (const s of ['amulet', 'body', 'helmet', 'gloves', 'boots', 'ring1', 'ring2', 'belt']) { if (roomOf(z) >= 0) break; z.items = { ...z.items, [s]: snapOf.items[s] }; }
@@ -1530,6 +1557,7 @@ export function initOpt(el, ctx) {
     if (PK) { const s = skill(g, z, sum), v = RS ? RS[1] : (s.dps || 0) * hitsIn(PK, z, sum, g, s);
       P.push(t('Also counted against the {0} enemies placed in the Simulator: {1} damage per second against all of them.', PK.length, fmt(v, 0))); }
     const bv = new Map(buffs.filter(x => x[1] !== 'synergy').map(([n]) => [n, lost({ gems: z.gems.filter(x => x.name !== n) })]));
+    { const T = z.gems.filter(h => h.name === TAMED); if (T.length) P.push(t('Beasts to capture with {0}, as many as your Spirit holds: {1}.', name('Tame Beast'), list(T.map(h => { const m = BEASTS.find(x => x.id === h.spectre); const a = m.areas?.find(x => /\(/.test(x)) || m.areas?.[0]; return a ? `${m.name} (${a})` : m.name; })))); }
     for (const h of D) if (h.count > 1) P.push(t('{0} of {1}: as many as your Spirit holds.', h.count, name(h.name)));
     if (beside.length) P.push(t('Beside them, the build clears the test map faster: {0}.', list(beside.map(name))));
     if (buffs.length) P.push(t('Kept on by your Spirit: {0}.', list(buffs.map(([n]) => name(n) + (bv.get(n) > 0 ? ` +${pc(bv.get(n))}` : '')))));
@@ -1587,10 +1615,10 @@ export function initOpt(el, ctx) {
     for (const h of z.gems) if (!D.includes(h) && h.supports.length) {   // those of a buff or the movement skill: what each adds to the build, or else just its name
       const at = k => F({ ...z, gems: z.gems.map(x => x === h ? { ...h, supports: h.supports.slice(0, k) } : x) });
       let was = at(0);
-      W.push(t('Supports of {0}: {1}.', name(h.name), list(h.supports.map((n, i) => { const v = at(i + 1), x = was > 0 ? v / was - 1 : 0; was = v; return x > 5e-4 ? `${name(n)} +${pc(x)}` : name(n); }))));
+      W.push(t('Supports of {0}: {1}.', labelOf(h), list(h.supports.map((n, i) => { const v = at(i + 1), x = was > 0 ? v / was - 1 : 0; was = v; return x > 5e-4 ? `${name(n)} +${pc(x)}` : name(n); }))));
     }
     const bare = z.gems.filter(h => !D.includes(h) && !h.supports.length && !GEM[h.name]?.cannot_be_supported);   // what they do, the calculation cannot weigh
-    if (bare.length) W.push(t('No supports for {0}: none raises a number the planner works out; pick them yourself.', list(bare.map(h => name(h.name)))));
+    if (bare.length) W.push(t('No supports for {0}: none raises a number the planner works out; pick them yourself.', list(bare.map(labelOf))));
     return [...P, ...W].map((s, i) => i && i !== P.length ? dot(s) : s).join('\n');
   }
   let mkMsg = '', mkWhy = '';   // what the last build made was, or why none came out; and how it was made

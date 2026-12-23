@@ -350,9 +350,9 @@ const plus = (to, stats) => { for (const id in stats) to[id] = (to[id] || 0) + s
 // the keystones the objectives weigh whole, by their stat: Resolute Technique, Iron Reflexes, Chaos Inoculation, Avatar
 // of Fire, Blackflame Covenant, Crimson Assault, Giant's Blood (its two-handed weapon in each hand: the build creator's),
 // Mind Over Matter and Eldritch Battery (their mana costs and recovery: the build creator's mana at the end), Whispers of
-// Doom (ponytail: the curses' doubled activation delay is not in the objectives, only the Simulator's)
+// Doom, Trusted Kinship (ponytail: the curses' doubled activation delay is not in the objectives, only the Simulator's)
 const KEYSTONES = new Set(['resolute_technique', 'keystone_iron_reflexes', 'keystone_chaos_inoculation', 'keystone_avatar_of_fire', 'keystone_fire_spells_become_chaos_spells', 'keystone_crimson_assault', 'keystone_giants_blood',
-  'keystone_mana_shield', 'keystone_eldritch_battery', 'keystone_hex_master']);
+  'keystone_mana_shield', 'keystone_eldritch_battery', 'keystone_hex_master', 'keystone_2_companions']);
 export async function optimizeTree({ tree, b, cls, base, root, extra = [], jewels = [], f, points, pref = 'str', tick, stop, top = Infinity }) {
   const N = tree.nodes, roots = new Set(tree.class_roots.map(String)), mine = id => (N[id].classes?.[cls] || N[id]).stats;   // cls: the build's class, its own passives (passive_tree.json classes)
   // nor a passive that is only ever granted, or that others unlock (the Oracle's own) until the build has those

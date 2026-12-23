@@ -133,10 +133,10 @@ const live = (b, g) => isOn(g) && onSet(b, g) && !OVER.get(b)?.has(g);   // on, 
 // for the character panel to say it
 export function overSpirit(b, sum) {
   const out = new Set(); OVER.set(b, out);
-  if (!(b.gems || []).some(g => isOn(g) && reservation(g, sum, b, false, 0) > 0)) return out;
+  if (!(b.gems || []).some(g => isOn(g) && reservation(g, sum, b, false, { spirit: 100 }) > 0)) return out;
   const c = character(b, sum);
   let used = 0;
-  for (const g of b.gems) { const r = isOn(g) ? reservation(g, sum, b, false, c.life || 0) : 0; if (r > 0 && used + r > c.spirit) out.add(g); else used += r; }
+  for (const g of b.gems) { const r = isOn(g) ? reservation(g, sum, b, false, c) : 0; if (r > 0 && used + r > c.spirit) out.add(g); else used += r; }
   return out;
 }
 export const overOf = b => OVER.get(b) || new Set();
@@ -269,16 +269,23 @@ export const minionCount = (g, st = gemStats(g)) => manyOf(g) ? Math.max(1, Math
 // and gear give every skill or those of one of its tags (reservation_efficiency_+%_of_herald_skills).
 // Blasphemy's: its amount per curse socketed in it (the build b's gems in it). note: rounded to the nearest, as Path of Building 2 does
 // Atziri's Communion: no Spirit, its % of maximum life per base Spirit instead (life: that %)
+// A tamed Beast's Companion: a share of your Spirit, 30% times the square root of its experience multiplier (two decimals
+// kept). note: Path of Building 2's formula; the game's own numbers fit it (Zekoa 47.4%, Starlit Harvester 42.3%, Porcupine Crab 27.6%)
+export const TAMED = 'Companion: {0}', tamedShare = id => { const m = enemy(id); return m ? Math.floor(Math.sqrt(m.xp ?? 1) * 100 + 1e-9) * .003 : 0; };
+// how many Companions you can have at once, each of another type (KeywordPopups Companion: one; Trusted Kinship: two;
+// Sylvan's Effigy: any number). Wild Protector is not one of them (its text)
+export const companionLimit = (sum = {}) => sum.can_have_unlimited_companions ? Infinity : sum.keystone_2_companions ? 2 : 1;
 // Target: Cadigan's Forge's skill to choose: no Reservation, cheaper Runic Ward cost (in skill())
 export const STOLEN = new Set(['Leylines', 'Remnants of Kalguur', 'Conductive Runes', 'Fragments Of The Past']);
-export function reservation(g, sum = {}, b, life = false, maxLife) {
+export function reservation(g, sum = {}, b, life = false, have) {   // have: the character's life and Spirit, when character() itself asks
   const st = gemStats(g, sum), id = 'base_spirit_reservation_efficiency_+%';   // with its quality's (Bind Spectre's, Mirage Archer's)
-  // Prism Guardian: Buff skills' own per 100 maximum life (maxLife: character() gives it, which asks for this itself)
-  const PG = sum['buff_skills_spirit_reservation_efficiency_+%_per_100_maximum_life'], perLife = PG && b && GEM[g.name]?.tags?.includes('buff') ? PG * Math.floor((maxLife ?? character(b, sum).life ?? 0) / 100) : 0;
+  // Prism Guardian: Buff skills' own per 100 maximum life
+  const PG = sum['buff_skills_spirit_reservation_efficiency_+%_per_100_maximum_life'], perLife = PG && b && GEM[g.name]?.tags?.includes('buff') ? PG * Math.floor(((have || character(b, sum)).life || 0) / 100) : 0;
   const eff = perLife + v(st, id, 'base_reservation_efficiency_+%') + v(sum, id, 'base_reservation_efficiency_+%', ...(GEM[g.name]?.tags || []).map(t => `reservation_efficiency_+%_of_${t}_skills`));
   // each of its minions its own (minionCount), Skeletal Warrior's first ones none
   const n = manyOf(g) ? Math.max(0, minionCount(g, st) - v(st, 'first_X_minions_have_0_base_spirit_reservation')) : 1;
   const own = (spectreSpirit(g.spectre, st._spirit || 0) + (st.blasphemy_base_spirit_reservation_per_socketed_curse || 0) * (b?.gems || []).filter(x => x.meta === g.name).length
+    + (!life && g.name === TAMED && b ? tamedShare(g.spectre) * ((have || character(b, sum)).spirit || 0) : 0)
     + (sum.keystone_ancestral_bond ? 75 * (totem(g, sum)?.limit || 0) : 0)   // Ancestral Bond: 75 Spirit per totem, every one it can have placed
     + (g.supports || []).reduce((t, n) => t + (SK.skills[n]?.constant?._spirit || 0), 0))   // the Spirit its supports cost on top (Vitality II: 40, Clarity II: 20)
     * Math.floor((g.supports || []).reduce((x, n) => x * (SK.skills[n]?.constant?._reservation_multiplier ?? 100) / 100, 1) * 1e4) / 1e4;   // and those that make it reserve more (Hulking Minions: 130%)
@@ -298,6 +305,8 @@ export function reservation(g, sum = {}, b, life = false, maxLife) {
   console.assert(reservation({ ...g, supports: ['Vitality II', 'Clarity II'] }) === 160, 'supports\' Spirit');
   const w = n => reservation({ name: 'Skeletal Warrior', level: 20, count: n });
   console.assert(!SK.skills['Skeletal Warrior'] || w() === 0 && w(2) === 0 && w(5) === 60 && reservation({ ...z, count: 3 }) === 3 * reservation(z) && reservation({ ...h, count: 3 }) === reservation(h), 'Spirit of each minion', w(5));
+  const zk = ENEMIES.find(m => m.en === 'Zekoa, the Headcrusher'), tb = zk && { name: TAMED, level: 20, spectre: zk.id };
+  console.assert(!tb || Math.abs(tamedShare(zk.id) - .474) < 1e-9 && reservation(tb, {}, { gems: [], items: {} }, false, { spirit: 200 }) === 95 && reservation(tb, { keystone_2_companions: 1 }, { gems: [], items: {} }, false, { spirit: 200 }) === 73, 'a tamed Beast reserves a share of the Spirit');
   console.assert(reservation({ ...z, supports: ['Hulking Minions'] }) === Math.round(reservation(z) * 1.3), 'a support that makes it reserve more'); }
 
 // monster of a given level (DefaultMonsterStats): the character panel rates armour / evasion against it
@@ -588,7 +597,7 @@ export function character(b, sum) {
     // Shaman's Reactive Growth / Avatar of Evolution: Adaptations to the highest elemental type of each hit you take (KeywordPopups Adaptation: 3 at a time, no duration unless one is given)
     adapt: sum.gain_X_adaptation_matching_type_when_hit_by_elemental_damage ? { gain: sum.gain_X_adaptation_matching_type_when_hit_by_elemental_damage, max: v(sum, 'base_max_adaptations') || 3,
       per: v(sum, 'ascendancy_druid_shaman_elemental_damage_taken_+%_final_per_matching_adaptation') * (sum.double_adaptation_effect ? 2 : 1), less: v(sum, 'ascendancy_shaman_reactive_growth_elemental_damage_taken_+%_final'), dur: v(sum, 'adaptation_duration_ms') / 1000 || Infinity } : null,
-    lifeReserved: v(sum, 'life_reserved_by_stat_only_for_midnight_bargain_and_infernalist_%') + (b.gems || []).reduce((t, g) => t + (isOn(g) ? reservation(g, sum, b, true, 0) : 0), 0),   // Infernalist's Beidat's Gaze and Atziri's Communion: their share of life reserved
+    lifeReserved: v(sum, 'life_reserved_by_stat_only_for_midnight_bargain_and_infernalist_%') + (b.gems || []).reduce((t, g) => t + (isOn(g) ? reservation(g, sum, b, true, {}) : 0), 0),   // Infernalist's Beidat's Gaze and Atziri's Communion: their share of life reserved
     presCd: v(sum, 'enemies_in_presence_cooldown_recovery_+%'),   // the increased (reduced) cooldown recovery of enemies in your Presence
     presExpo: !!sum.enemies_in_presence_have_exposure,   // Shaman's Turning of the Seasons
     // Blood Mage's Sanguine Tides: life flask charges per 2% of life spent (its text), a hit while the life flask is full consuming its share of the charges
@@ -743,7 +752,7 @@ export function character(b, sum) {
   if (sum.keystone_iron_reflexes) { c.armour += c.evasion; c.evasion = 0; c.armourPct = armourReduction(c.armour, lvl); c.evadePct = 0; }
   if (sum.base_cannot_evade) c.evadePct = c.evadeMax = 0;   // Bramblejack: no chance to evade with whatever evasion (the hits roll against evadeMax; what is worked out from the evasion still counts it)
   if (sum.keystone_lord_of_the_wilds) c.spirit = Math.round(c.spirit / 2);
-  c.reserved = (b.gems || []).reduce((t, g) => t + (isOn(g) ? reservation(g, sum, b, false, c.life || 0) : 0), 0);   // spirit reserved by the build's persistent skills (here: Prism Guardian's is by the maximum life)
+  c.reserved = (b.gems || []).reduce((t, g) => t + (isOn(g) ? reservation(g, sum, b, false, c) : 0), 0);   // spirit reserved by the build's persistent skills (here: Prism Guardian's is by the maximum life)
   // Embrace the Night (keystone_darkness; KeywordPopups EmbraceTheNight): no Spirit, Nightguard 100 + 10 per level, damage taken
   // reserved from it before life or energy shield, each reservation lasting 5 s (the former Darkness: *_old_darkness stats)
   c.darkMax = darkMax(sum); c.darkRegen = v(sum, 'base_darkness_regeneration_per_minute'); c.darkAll = !!sum.ambushing_skills_count_as_consuming_maximum_darkness_instead;   // 1.0's Darkness (Ambushing attacks expend it)
@@ -2690,7 +2699,7 @@ function minionOf(st, sum, fin, id, at = {}, wAdd = null, key0 = null, si = 0) {
   return { name: m.name, level, hits, dot, res, ail: a.ail,   // its attack's own chances (Ravenous Swarm's Poison on Hit)
     gigantic: !!ms.is_gigantic, regen: v(ms, 'life_regeneration_rate_per_minute_%') * rec, recoup: v(ms, 'damage_taken_goes_to_life_over_4_seconds_%') * rec,
     es: v(ms, 'maximum_life_%_to_gain_as_maximum_energy_shield'), stun: v(ms, 'hit_damage_stun_multiplier_+%'), breakPct: v(ms, 'armour_break_physical_damage_%_dealt_as_armour_break'),
-    speed: Math.min(speed / period, a.cooldown ? (1 + v(ms, 'base_cooldown_speed_+%') / 100) / a.cooldown : Infinity),
+    speed: Math.min(period ? speed / period : a.cooldown ? Infinity : 0, a.cooldown ? (1 + v(ms, 'base_cooldown_speed_+%') / 100) / a.cooldown : Infinity),
     crit: Math.min(100, a.crit * (1 + inc(ms, 'critical_strike_chance_+%', tags) / 100)),
     critBonus: a.critBonus + v(ms, 'base_critical_hit_damage_bonus') + inc(ms, 'critical_strike_multiplier_+', tags) };
 }

@@ -2,6 +2,7 @@
 // A code is base64url( zlib deflate( <PathOfBuilding2> XML ) ), see PoB's src/Classes/ImportTab.lua.
 import { itemText, itemNote, parseItem, swapSet } from './items.js';
 import { usedBy, manyOf, minionCount } from './calc.js';
+import { enemy } from './enemies.js';
 import { t } from './i18n.js';
 
 // Path of Building's own ids (its tree 0_5 "classes" list): not game data, only needed to talk to PoB
@@ -51,7 +52,7 @@ export function toXML(b, ctx) {
   const items = [...inHand, ...Object.entries(b.swap || {}).map(([s, it]) => [hand ? s : 'swap:' + s, it])].map(([slot, it]) => [slot, itemText(it)]).filter(([, txt]) => txt);
   const iid = Object.fromEntries(items.map(([slot], i) => [slot, i + 1]));
   const byName = Object.fromEntries(ctx.gems.map(g => [g.name, g]));
-  const gem = (name, level, quality = 0, count = 1) => `<Gem nameSpec="${x(name)}"${byName[name] ? ` gemId="${x(byName[name].id)}"` : ''} level="${level}" quality="${quality}" count="${count}" enabled="true"/>`;
+  const gem = (name, level, quality = 0, count = 1, who = '') => `<Gem nameSpec="${x(name)}"${byName[name] ? ` gemId="${x(byName[name].id)}"` : ''} level="${level}" quality="${quality}" count="${count}"${who ? ` skillMinion="${x(who)}"` : ''} enabled="true"/>`;   // who: the monster a Spectre or a tamed Beast is
   const jewels = items.filter(([s]) => s.startsWith('jewel:'));
   return `<?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
@@ -62,7 +63,7 @@ ${[[1, set1], [2, set2]].filter(([, s]) => s.length).map(([k, s]) => `<WeaponSet
 <Overrides><AttributeOverride strNodes="${attr('str')}" dexNodes="${attr('dex')}" intNodes="${attr('int')}"/></Overrides>
 </Spec></Tree>
 <Skills activeSkillSet="1"><SkillSet id="1">
-${b.gems.map((g, i) => usedBy(b, i) ? null : `<Skill enabled="${g.enabled !== false}" slot="" mainActiveSkill="1">${gem(g.name, g.level ?? 20, g.quality, manyOf(g) ? minionCount(g) : 1)}${
+${b.gems.map((g, i) => usedBy(b, i) ? null : `<Skill enabled="${g.enabled !== false}" slot="" mainActiveSkill="1">${gem(g.name, g.level ?? 20, g.quality, manyOf(g) ? minionCount(g) : 1, g.spectre)}${
    b.gems.filter((x, k) => usedBy(b, k) === g).map(x => gem(x.name, x.level ?? 20, x.quality)).join('')}${(g.supports || []).filter(Boolean).map(s => gem(s, 1)).join('')}</Skill>`).filter(Boolean).join('\n')}
 </SkillSet></Skills>
 <Items activeItemSet="1">
@@ -118,7 +119,7 @@ export function fromXML(xml, ctx, blank, at) {
     const gs = kids(sk, 'Gem').map(e => {
       const g = byId[e.getAttribute('gemId')] || byName[(e.getAttribute('nameSpec') || '').toLowerCase()];
       if (!g) warn.push(e.getAttribute('nameSpec') || e.getAttribute('gemId'));
-      return g && { g, level: +e.getAttribute('level') || 20, quality: +e.getAttribute('quality') || 0, count: Math.floor(+e.getAttribute('count')) || 1 };
+      return g && { g, level: +e.getAttribute('level') || 20, quality: +e.getAttribute('quality') || 0, count: Math.floor(+e.getAttribute('count')) || 1, spectre: /\{0\}/.test(g.name) && enemy(e.getAttribute('skillMinion'))?.id };
     }).filter(Boolean);
     const sup = gs.filter(o => o.g.kind === 'support').map(o => o.g.name).slice(0, ctx.maxSockets);
     // a skill the tree or an item grants comes twice from an imported character: as the game lists it, and as PoB adds it
@@ -127,7 +128,7 @@ export function fromXML(xml, ctx, blank, at) {
     const act = gs.filter(o => o.g.kind !== 'support' && !again.includes(o.g.name)), meta = act.find(o => o.g.tags?.includes('meta'));
     const metaN = meta && b.gems.filter(x => x.name === meta.g.name).length;   // the build's second meta gem of that name, or third...
     for (const o of act)
-      b.gems.push({ name: o.g.name, level: o.level, ...o.quality ? { quality: o.quality } : {}, ...o.count > 1 && manyOf(o.g) ? { count: Math.min(o.count, 99) } : {}, sockets: Math.min(ctx.maxSockets, Math.max(2, sup.length + (o === meta ? act.length - 1 : 0))),
+      b.gems.push({ name: o.g.name, level: o.level, ...o.quality ? { quality: o.quality } : {}, ...o.count > 1 && manyOf(o.g) ? { count: Math.min(o.count, 99) } : {}, ...o.spectre && { spectre: o.spectre }, sockets: Math.min(ctx.maxSockets, Math.max(2, sup.length + (o === meta ? act.length - 1 : 0))),
         supports: [...sup], ...meta && o !== meta && { meta: meta.g.name, ...metaN && { metaN } }, ...sk.getAttribute('enabled') === 'false' && { enabled: false } });
   }
   // items: the active item set's slots, and the tree's jewel sockets

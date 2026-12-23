@@ -6,7 +6,7 @@ import { attributes, skill, reservation, overOf, totem, usedBy, manyOf, minionCo
 import { BINDABLE, UNDEAD, BEASTS, enemy } from './enemies.js';
 // a bindable monster as the picker lists it: varieties of one name (their skills differ) by the tail of their game id
 const PICK = { 'Soul Crystal: {0}': 'undeadNames', 'Tame Beast': 'beastNames', 'Companion: {0}': 'beastNames' };   // which monsters a gem's picker lists (else Bind Spectre's)
-const LISTS = sum => ({ spectreNames: BINDABLE, undeadNames: UNDEAD, beastNames: BEASTS.filter(m => !m.boss || sum.tame_beast_can_target_unique_beasts) });
+const LISTS = sum => ({ spectreNames: BINDABLE, undeadNames: UNDEAD, beastNames: BEASTS.filter(m => !uniqueBeast(m) || sum.tame_beast_can_target_unique_beasts) });
 const spLabel = m => m ? m.variant ? `${m.name} (${m.variant})` : m.name : '';
 export { GEM };
 import { shownLines } from './stats.js';

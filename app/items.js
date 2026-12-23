@@ -1033,6 +1033,10 @@ const ATTR = { str: 'Strength', dex: 'Dexterity', int: 'Intelligence' };
 // attribute meets it on melee weapons)
 export const needOf = (s, k, x, it, pct = 0) => s?.reqFree || k === 'str' && s?.noStrMelee && isMelee(it) ? 0 : Math.floor(x * Math.max(0, 1 + (pct + (s?.reqPct || 0)) / 100) * (s?.giant && martial(it) ? 3 : 1));
 export const haveFor = (s, k, it) => Math.max(s?.[k] || 0, ...isMelee(it) ? (s?.satisfy || []).map(a => s[a] || 0) : []);
+// what item `it` asks of character s, by attribute, its own modifiers counted (Marohi Erqi: +150 Strength Requirement; a rare's reduced ones)
+export const itemNeeds = (s, it) => { const r = rolled(it); return r.local_no_attribute_requirements || s?.glovesFree && classOf(it) === 'Gloves' ? {}
+  : Object.fromEntries(Object.entries(reqOf(it)).filter(([, x]) => x > 0).map(([k, x]) => [k, needOf(s, k, x, it, r['local_attribute_requirements_+%'] || 0)])); };
+console.assert(!UNIQ['Marohi Erqi'] || itemNeeds({}, newItem('Marohi Erqi')).str === baseOf({ base: 'Totemic Greatclub' }).req.str + 150 && itemNeeds({ giant: true }, newItem('Marohi Erqi')).str === 3 * itemNeeds({}, newItem('Marohi Erqi')).str, 'an item\'s own requirements');
 export function unmet(l, lvl, s) {
   const r = l.req || {}, out = r.lvl > lvl ? [t('Not usable yet: reach level {0} ({1} levels to go).', r.lvl, r.lvl - lvl)] : [];
   for (const k of s ? Object.keys(ATTR) : []) { const need = needOf(s, k, r[k] || 0, l.item), have = haveFor(s, k, l.item);

@@ -33,6 +33,10 @@ export const enemy = id => BY_ID.get(id) || BY_ID.get(MON.alias?.[id]) || null; 
 export const BINDABLE = PLACED.filter(m => !m.boss && !m.no_spectre);
 export const UNDEAD = PLACED.filter(m => !m.boss && m.category === 'Undead');   // what His Grave Command captures into a Soul Crystal (a Rare one: its rarity the zone's)
 export const BEASTS = PLACED.filter(m => m.category === 'Beast');   // what Tame Beast captures into its Companion gem (a Rare one; a Unique one only with Spirit Walker's The Natural Order: tame_beast_can_target_unique_beasts)
+// a Unique one: a boss, or the variety without its rarity that is only where the boss of its name is (The Frostborn Fiend's in Ice Cave)
+const BOSS_BEASTS = new Set(BEASTS.filter(m => m.boss).map(m => m.en));
+export const uniqueBeast = m => !!m.boss || BOSS_BEASTS.has(m.en) && (m.areas || []).length < 2;
+{ const u = n => BEASTS.filter(m => m.en === n).map(uniqueBeast); console.assert(u('The Frostborn Fiend').every(Boolean) && u('Zekoa, the Headcrusher').every(Boolean) && !u('Diretusk Boar').some(Boolean) && u('Sun Clan Scavenger').includes(false), 'Unique Beasts'); }
 export const spectreOf = id => { const m = enemy(id); return m && (enemy(m.spectre_of) || m); };
 // its Spirit: the gem's base times its experience multiplier to the 0.75. note: Path of Building 2's formula (the game's
 // tables do not say it); it fits 0.3.0's change, high costs lower and low ones higher than the half of the experience before
