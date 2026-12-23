@@ -1258,5 +1258,6 @@
  "Another build was opened meanwhile: the changes of the AI were not made.": "期間開啟了另一個構築：AI 的變更未套用。",
  "Monster to bind with {0}: {1}.": "用{0}束縛的怪物：{1}。",
  "Keep casting {0} near the enemies, with {1} on: each use also summons them, about {2} at once.": "開啟{1}，在敵人附近持續施放{0}：每次使用也會召喚它們，同時約 {2} 個。",
- "Ride it: use {0} again once it is out, and shoot on the move. The test does not count the Heavy Stun from being hit while mounted: the game's tables do not say how much.": "騎上去：召喚後再次使用{0}，並在移動中射擊。測試不計入騎乘時被擊中造成的沉重暈眩：遊戲的資料表沒有說明數值。"
+ "Ride it: use {0} again once it is out, and shoot on the move. The test does not count the Heavy Stun from being hit while mounted: the game's tables do not say how much.": "騎上去：召喚後再次使用{0}，並在移動中射擊。測試不計入騎乘時被擊中造成的沉重暈眩：遊戲的資料表沒有說明數值。",
+ "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "對敵人施放 {0}，再將 {1} 射向其龍捲風：龍捲風會複製投射物。"
 }

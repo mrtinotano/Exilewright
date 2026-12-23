@@ -256,7 +256,12 @@ export function gemStats(g, sum = {}, split = false) {
   // and fire blasts, Apocalypse's, Explosive Transmutation's)
   const PL = P && (levelRow(P.levels, level) || P.levels?.[g.level]), base = k => /_(minimum|maximum)_base_\w+_damage$/.test(k);
   if (PL && Object.keys(PL).some(base)) for (const k in st) if (base(k)) delete st[k];
-  if (P) Object.assign(st, P.constant, PL);
+  if (P) {
+    // the quality's of a stat only the part has goes on top of it (Tornado Shot's copies' damage, Essence Drain's duration):
+    // laid over, the part's own hid it
+    const M = { ...DW.constant, ...levelRow(DW.levels, level) }, own = { ...P.constant, ...PL };
+    for (const k in own) st[k] = own[k] + (typeof own[k] === 'number' && !(k in M) && k in (d.quality || {}) ? st[k] || 0 : 0);
+  }
   return st;
 }
 // how many minions of a gem are up: of those each with its own Spirit (the game's type MultipleReservation: the skeletons,
@@ -2782,6 +2787,7 @@ function curseOf(st, sum, finals = {}) {
   console.assert(Math.round(c.cooldown) === 10989 && c.uses === 2 && c.cdInc === -9, 'cooldown and uses', c); }
 // a gem marked corrupted: the levels of corrupted gems (Atziri's Rule), not another's
 { const s = { 'corrupted_spell_skill_gem_level_+': 3 }, L = c => gemStats({ name: 'Fireball', level: 10, corrupted: c }, s)._level; console.assert(L(true) === 13 && L(false) === 10, 'corrupted gems', L(true), L(false)); }
+{ const q = quality => gemStats({ name: 'Tornado Shot', level: 20, quality, part: 'TornadoShotNovaPlayer' })['tornado_shot_projectile_damage_+%_final']; console.assert(q(20) - q(0) === 15, "a part's quality", q(20), q(0)); }
 { const g = { name: 'Mace Strike', level: 20 }, b = { gems: [], items: { weapon: newItem('Wooden Club') }, level: 50 }, s = { 'opening_strike_damage_+%': 40, maximum_darkness: 10 };
   const x = skill(g, b, s).avg, y = skill(g, { ...b, conds: { Ambushing: 1, '#Darkness': 99, 'enemy:OpeningBlow': 1 } }, s).avg;
   console.assert(Math.abs(y / x - 1.4 * 1.8) < .03 && !skill({ name: 'Spark', level: 20 }, b, { 'ambushing_skill_damage_+%': 50 }).when.some(w => w.cond.some(c => c.var === 'Ambushing')), 'Opening Blows; an Ambushing attack: 2% more per Darkness, 30 + 10 at most; spells never Ambush'); }

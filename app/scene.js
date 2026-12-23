@@ -4629,6 +4629,7 @@ export function initScene(el, api) {
   // up to a limit: the oldest of the objects f picks gives way
   // S: the skill, for the tree's more of it (Orb skills', Elemental skills')
   const limit = (f, max, S) => { const T = S && max && sheet(); if (T) max += (T.limit || 0) + (S.kind === 'orb' ? T.orbLimit : 0) + (S.els?.some(e => ELEM.includes(e)) ? T.elLimit : 0);
+    if (max) max += S?.dmg?.sum?.['base_limit_+'] || 0;   // its supports' (Overabundance)
     const mine = objs.filter(o => f(o) && !o.dead); while (max && mine.length >= max) mine.shift().dead = true; };
   // Spearfield's look (spear_spearfield; its tutorial video). As you wind up, wind gathers round your spear for 0.49-0.5 s
   // (onAct_windGather: spiralWnd_Ribbons); at the contact your spear stabs the ground (onAct_grdStab: dust for 0.4-1.3 s,
@@ -9660,7 +9661,7 @@ export function initScene(el, api) {
   }
   function vortex(S, c, R, dur, o = {}) {   // Tornado: drifts towards the enemies and takes the element of the ground it crosses
     const g = holder(c), ts = S.dmg?.stats || {}, pull = ts['tornado_pull_strength_%'], GL = galer(S), DOT = Object.keys(S.dmg?.dot || {}).length > 0; let cur = S, tk = .2, pt = 0, gt = 0, pl = 0;
-    limit(x => x.vortex && x.name === S.name, ts.number_of_tornados_allowed ?? ts.base_number_of_tornado_shots_allowed);
+    limit(x => x.vortex && x.name === S.name, ts.number_of_tornados_allowed ?? ts.base_number_of_tornado_shots_allowed, S);
     // Tornado Shot's: it stays where it lands and Hinders the enemies standing in it; your arrows, spears and bolts that reach
     // it are sucked in and it spits a ring of copies (its number, range and less damage) that are not copied again, up to
     // its most times
@@ -9669,7 +9670,7 @@ export function initScene(el, api) {
     const TW = o.rehit, F = TW && twistFunnel(g);   // Twister
     const e = thing(g, dur, { name: S.name, vortex: true, R, off: () => SP?.remove(), copy: cs && { left: cs.tornado_shot_number_of_hits_allowed + lasts(S) },
       spit(C, k) {
-        const n = cs.base_number_of_projectiles, a0 = rnd(TAU), p = { x: g.position.x, z: g.position.z };
+        const n = sh(S).projectiles || cs.base_number_of_projectiles, a0 = rnd(TAU), p = { x: g.position.x, z: g.position.z };
         if (--e.copy.left <= 0) e.dur = e.s;
         fx.ring(p, .3, 2, TSHOT.wind, .3, { a: .45 }); fx.emit(10, { p: { x: p.x, y: 1, z: p.z }, r: .3, v: 5, up: .5, life: .3, size: .25, c: TSHOT.wind, c2: 'white', k: 1.3, drag: 2 });   // its surge of wind
         for (let i = 0; i < n; i++) { const a = a0 + i * TAU / n; shoot({ ...C, copied: true, mult: C.mult * k * (1 + cs['tornado_shot_projectile_damage_+%_final'] / 100) }, p, Math.sin(a), Math.cos(a), { range: cs.tornado_shot_projectile_range / 10 }); }
@@ -12139,7 +12140,7 @@ export function initScene(el, api) {
           else if (Math.random() < dt * R * 8) fx.emit(1, { p: { x: c.x, y: .05, z: c.z }, r: R * .9, v: .2, up: 1.4, life: .7, size: .22, c: S.el });
           if ((tk -= dt) > 0) return; tk = .5;
           if (!VX) return area(c, e.R, { ...S, self: e, mult: S.mult * (e.more || 1) }, { mult: .25, noPay: e.s > .6, noTouch: true });
-          const PS = e.poison?.until > time ? e.poison.dps * (1 + (vs[vk] || 0) / 100) * (1 + (S.dmg.stats[vk] || 0) / 100) : 0;
+          const PS = e.poison?.until > time ? e.poison.dps * (1 + (vs[vk] || 0) / 100) : 0;
           for (const d of inside(c, VX.A * e.R / R)) {
             const o = dot(d, { ...VX, mult: VX.mult * (e.more || 1), P: { ...VX.P, dur: .6 } }); if (PS) o.dps += defence(d, 'chaos', PS * (e.more || 1), false);
             if (VA) vaVine(c, d);
@@ -13872,7 +13873,7 @@ export function initScene(el, api) {
   function frenzy(S) {
     if (!me.form) { me.form = S.name; me.shiftAt = time; }   // forced into animal form
     me.skin = { at: time, hex: SKIN.bloodrage, dur: .5 };
-    const F = SK.skills[S.name].parts.SavageFuryActivePlayer, lv = F.levels[S.g?.level || 1] || {}, d = me.wild * F.constant.base_skill_effect_duration / 1000;
+    const F = SK.skills[S.name].parts.SavageFuryActivePlayer, lv = S.dmg?.parts?.SavageFuryActivePlayer?.stats || {}, d = me.wild * F.constant.base_skill_effect_duration / 1000;
     me.wildUntil = time + d; me.wildMore = 1 + (lv['wild_beast_damage_+%_final'] || 0) / 100; me.wildLoss = F.constant['wild_beast_life_lost_%_per_minute_nonlethal']; me.wild = 0;
     setBuff({ label: S.label, name: S.name, c: css('blood'), s: d }); say(t('{0} active', S.label), 'blood');
   }
@@ -14129,7 +14130,7 @@ export function initScene(el, api) {
   K.tbell = S => {
     if (!S.landed) { const T = TB_CONTACT * useTime(S), h = hand(); fx.glow(h, .5, TBL.glow, T, 2); fx.emit(12, { p: h, r: .2, v: .3, up: .4, life: rnd(1, 2), size: .03, c: TBL.ember, c2: TBL.gold, k: 2.4, drag: 1 }); later(T, () => K.tbell({ ...S, landed: true })); return; }   // your staff aglow until its blow (weaponGlow, weaponSurge)
     const st = S.dmg.stats, X = partOf(S, 'TempestBellShockwavePlayer'), xs = X?.dmg?.stats || {}, c = { x: S.at.x, z: S.at.z }, ail = new Set();
-    tbSummon(c); tbWave(c, S.A, new Set()); area(c, S.A, S); limit(o => o.tbell, st.base_number_of_tempest_bells_allowed);
+    tbSummon(c); tbWave(c, S.A, new Set()); area(c, S.A, S); limit(o => o.tbell, st.base_number_of_tempest_bells_allowed, S);
     const g = holder(c), m = new THREE.Mesh(BELL, new THREE.MeshStandardMaterial({ color: TBL.bronze, emissive: TBL.glow, emissiveIntensity: 0, metalness: .6, roughness: .45, side: THREE.DoubleSide })); m.scale.setScalar(3); g.add(m);
     const far = (xs.bell_distance_limit_for_recall || 0) / 10;
     let hits = 0, next = 0, rung = -9;
@@ -19876,7 +19877,9 @@ export function initScene(el, api) {
     // a Shield Wall up with an enemy in what a segment's blast reaches: the build's Slam, Warcry or Shield Charge then, which
     // shatters it (its text), as players do; not cried before, with no wall to shatter
     const WALL = base(i)?.kind === 'wall' && base(i).P.earthen, walled = () => objs.some(o => o.segs && o.earth && o.shatter && !o.dead && o.segs.some(q => q.life > 0 && dummies.some(x => !x.dead && dist(x.pos, q.p) <= q.r + SIM.body * x.sc)));
-    const other = e => WALL ? walled() : FUEL.includes(base(i).P.ground) || base(i).dmg?.stats?.base_grenade_limit ? laid(e) : e.rarity !== 'unique' || lacks(i, e) || !ready(i);
+    // Tornado Shot's tornado with the enemy in it: the build's other bow attack then, shot through it, which it copies (its text)
+    const TSH = base(i)?.name === 'Tornado Shot', blown = e => objs.some(o => o.copy && !o.dead && dist(o.pos, e.pos) <= o.R);
+    const other = e => WALL ? walled() : TSH ? blown(e) : FUEL.includes(base(i).P.ground) || base(i).dmg?.stats?.base_grenade_limit ? laid(e) : e.rarity !== 'unique' || lacks(i, e) || !ready(i);
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
     // a build made for persistent minions (its skill stays on): you near enough for them to go for the enemy, using only their
     // Command, once one of them can. ponytail: not the Arsonist's, which blows up another of your minions
