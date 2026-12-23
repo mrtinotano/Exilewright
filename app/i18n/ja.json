@@ -1243,6 +1243,7 @@
  "Left out after that test (it clears as fast without, with fewer buttons): {0}.": "そのテスト後に外したもの（なしでも同じ速さで掃討でき、ボタンが少なくなる）：{0}。",
  "Use {0} to gain the {1} {2} needs.": "{2}に必要な{1}を得るために{0}を使用してください。",
  "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "敵に{0}を使い、その敵に{1}を使って、{3}に必要な{2}を得てください。",
+ "Raise {0} on the enemies, then shatter it with {1}: its segments explode.": "敵のいる場所に{0}を築き、{1}で粉砕してください：区画が爆発します。",
  "Use {0} near the earthen pillars of {1} to shatter them.": "{1}の土の柱の近くで{0}を使用して、柱を砕いてください。",
  "Its seconds: the mean of {0} tests on other random numbers.": "秒数：別の乱数による{0}回のテストの平均。",
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "その{1}回のテストで{0}回死亡しました：最も難しいマップでは防御が持ちこたえません。",

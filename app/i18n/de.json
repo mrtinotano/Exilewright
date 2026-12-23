@@ -1243,6 +1243,7 @@
  "Left out after that test (it clears as fast without, with fewer buttons): {0}.": "Nach diesem Test entfernt (räumt ohne genauso schnell, mit weniger Tasten): {0}.",
  "Use {0} to gain the {1} {2} needs.": "Setzt {0} ein, um die {1} zu erhalten, die {2} braucht.",
  "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "Setzt {0} gegen einen Gegner ein, dann {1} gegen ihn, um die {2} zu erhalten, die {3} braucht.",
+ "Raise {0} on the enemies, then shatter it with {1}: its segments explode.": "Errichtet {0} bei den Gegnern und zerschmettert sie dann mit {1}: Ihre Segmente explodieren.",
  "Use {0} near the earthen pillars of {1} to shatter them.": "Setzt {0} in der Nähe der Erdsäulen von {1} ein, um sie explodieren zu lassen.",
  "Its seconds: the mean of {0} tests on other random numbers.": "Ihre Sekunden: der Mittelwert aus {0} Tests mit anderem Zufall.",
  "It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.": "Sie starb {0}-mal in diesen {1} Tests: Ihre Verteidigung hält den schwersten Karten nicht stand.",

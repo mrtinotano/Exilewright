@@ -1241,7 +1241,7 @@ export function initOpt(el, ctx) {
     // source weapon_default), which the test uses on the enemy first. Before every other test: they judged a skill that could
     // not be used (Mind Over Matter kept, no option of the ascendancy). One is always taken, and not one that gains them only
     // by killing (Rending Dash): a boss never gave it any
-    const P0 = profile(GEM[g.name]);
+    const P0 = profile(GEM[g.name]), WALL = P0.kind === 'wall' && P0.earthen;   // WALL: a Shield Wall
     if (r0 && P0.needsCharges && P0.spend.length && !z.gems.some(h => { const G = profile(GEM[h.name]); return P0.spend.includes(G.gain) && !G.gainKill; })) {
       const sum = ctx.sumOf(z), C = SKILLS.filter(x => P0.spend.includes(profile(x).gain) && !profile(x).gainKill && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
         .map(x => { const h = fitted(z, gemOf(x.name), sum); return [h, dps(z, h)]; }).sort((p, q) => q[1] - p[1]).slice(0, 3);
@@ -1318,6 +1318,33 @@ export function initOpt(el, ctx) {
         if (top) { swaps.push([top[3], top[0]]); h.supports = top[2]; r0 = top[1]; z.conds = { ...top[4], ...z.conds }; }   // its condition ticked, as the test showed it holds (the player's own stays)
       }
     };
+    // a skill for the packs, as players pair one with the skill for the bosses (poe.ninja: Earthshatter with Boneshatter):
+    // of the area skills the weapon in hand can use, the 3 that deal the most, each with its supports, used in the test on
+    // the packs (g on the boss), kept the same way. One whose spikes a Warcry shatters (Earthshatter, its gem text) with
+    // the Warcry that has it deal the most, when the build has none (poe.ninja: Infernal or Seismic Cry with it).
+    // For a skill that leaves gas or oil (Oil Grenade), of those that set it alight, the 5 that deal the most (scene.js touch: fire or a Detonator),
+    // the test alternating the two (poe.ninja, 5,617 Oil Grenade Gemlings: 92% with Incendiary Shot, the 5th of 7 by damage);
+    // for a Shield Wall, of those that shatter it (scene.js walled)
+    // ponytail: set I's weapon only; its mana is the test's to run out of; the Warcry with no supports
+    const packSkill = async () => {
+      const sum = ctx.sumOf(z), hasCry = z.gems.some(y => GEM[y.name]?.types?.includes('Warcry'));
+      const cryFor = h => hasCry || !SK.skills[h.name]?.parts?.EarthshatterSpikePlayer ? [] : [SKILLS.filter(x => x.types?.includes('Warcry') && usable(z, x.name))
+        .map(x => { const c = fitted(z, gemOf(x.name), sum); z.gems.push(c); const v = dps(z, h); z.gems.pop(); return [c, v]; }).sort((p, q) => q[1] - p[1])[0]?.[0]].filter(Boolean);
+      const fuel = ['gas', 'oil'], lit = x => { const X = profile(x); return WALL ? X.shatters : !fuel.includes(P0.ground) || !fuel.includes(X.ground) && (X.detonator || X.els.includes('fire')); };
+      const C = SKILLS.filter(x => (x.tags || []).includes('area') && lit(x) && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
+        .map(x => { const h = fitted(z, gemOf(x.name), sum), w = cryFor(h); z.gems.push(...w); const v = dps(z, h); z.gems.splice(z.gems.length - w.length); return [h, v, w]; })
+        .filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1]).slice(0, WALL || fuel.includes(P0.ground) ? 5 : 3);
+      let top = null;
+      for (const [h, , w] of C) {
+        z.gems.push(...w, h); await supportsFor(z, h, me); if (me.stop) return;
+        packer = h; const r = often(trialRun(), x => better(x, top?.r || r0)); packer = null; z.gems.splice(z.gems.length - 1 - w.length); if (better(r, top?.r || r0)) top = { h, r, w };
+        await breath(); if (me.stop) return;
+      }
+      if (top) { z.gems.push(...top.w, top.h); packer = top.h; r0 = top.r; why.clear = top.h.name; why.cry = top.w[0]?.name; }
+    };
+    // a Shield Wall's first of all: with nothing to shatter it the test tells nothing apart (Lifetap lost with none, and with
+    // Shield Charge the Smith of Kitava's went from 0 of 3 maps cleared to 3 in 101 s)
+    if (r0 && WALL) await packSkill(); if (me.stop) return null;
     // the test ran out of mana: the cost first, as every test after it would be lost to it (the Ice Shot Deadeye's, dry and
     // dying 6 times a run, tried Freezing Mark and Herald of Ice to no avail; Lifetap then halved its time and deaths)
     if (r0?.dry) await swapSupports(true); if (me.stop) return null;
@@ -1405,29 +1432,7 @@ export function initOpt(el, ctx) {
       }
       if (top) { z.gems.push(top.c); r0 = top.r; swaps.push(['', top.c.name]); }
     }
-    // a skill for the packs, as players pair one with the skill for the bosses (poe.ninja: Earthshatter with Boneshatter):
-    // of the area skills the weapon in hand can use, the 3 that deal the most, each with its supports, used in the test on
-    // the packs (g on the boss), kept the same way. One whose spikes a Warcry shatters (Earthshatter, its gem text) with
-    // the Warcry that has it deal the most, when the build has none (poe.ninja: Infernal or Seismic Cry with it).
-    // For a skill that leaves gas or oil (Oil Grenade), of those that set it alight, the 5 that deal the most (scene.js touch: fire or a Detonator),
-    // the test alternating the two (poe.ninja, 5,617 Oil Grenade Gemlings: 92% with Incendiary Shot, the 5th of 7 by damage)
-    // ponytail: set I's weapon only; its mana is the test's to run out of; the Warcry with no supports
-    if (r0 && !me.stop) {
-      const sum = ctx.sumOf(z), hasCry = z.gems.some(y => GEM[y.name]?.types?.includes('Warcry'));
-      const cryFor = h => hasCry || !SK.skills[h.name]?.parts?.EarthshatterSpikePlayer ? [] : [SKILLS.filter(x => x.types?.includes('Warcry') && usable(z, x.name))
-        .map(x => { const c = fitted(z, gemOf(x.name), sum); z.gems.push(c); const v = dps(z, h); z.gems.pop(); return [c, v]; }).sort((p, q) => q[1] - p[1])[0]?.[0]].filter(Boolean);
-      const fuel = ['gas', 'oil'], lit = x => { const X = profile(x); return !fuel.includes(P0.ground) || !fuel.includes(X.ground) && (X.detonator || X.els.includes('fire')); };
-      const C = SKILLS.filter(x => (x.tags || []).includes('area') && lit(x) && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
-        .map(x => { const h = fitted(z, gemOf(x.name), sum), w = cryFor(h); z.gems.push(...w); const v = dps(z, h); z.gems.splice(z.gems.length - w.length); return [h, v, w]; })
-        .filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1]).slice(0, fuel.includes(P0.ground) ? 5 : 3);
-      let top = null;
-      for (const [h, , w] of C) {
-        z.gems.push(...w, h); await supportsFor(z, h, me); if (me.stop) return null;
-        packer = h; const r = often(trialRun(), x => better(x, top?.r || r0)); packer = null; z.gems.splice(z.gems.length - 1 - w.length); if (better(r, top?.r || r0)) top = { h, r, w };
-        await breath(); if (me.stop) return null;
-      }
-      if (top) { z.gems.push(...top.w, top.h); packer = top.h; r0 = top.r; why.clear = top.h.name; why.cry = top.w[0]?.name; }
-    }
+    if (r0 && !me.stop && !packer) await packSkill(); if (me.stop) return null;
     // a skill for the bosses, as players pair one with the skill for the packs (poe.ninja, 10,263 Ice Shot characters: 90%
     // with Snipe): of the skills the weapon in hand can use that deal more to one enemy than g with no supports, the 3 that
     // deal the most, each with its supports, used in the test on the boss (g on the rest), kept the same way. Instead of the
@@ -1511,8 +1516,10 @@ export function initOpt(el, ctx) {
       if (r.packs < r.map) P.push(t('Its packs in {0} s, its boss in {1} s.', sec(r.packs), sec(r.map - r.packs)));
       if (gains) { const k = profile(GEM[gains[0]]).gain, c = chargeName(k[0].toUpperCase() + k.slice(1));
         P.push(gains[1] ? t('Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.', name(gains[1]), name(gains[0]), c, name(g.name)) : t('Use {0} to gain the {1} {2} needs.', name(gains[0]), c, name(g.name))); }
+      const wall = profile(GEM[g.name]).kind === 'wall' && profile(GEM[g.name]).earthen && z.gems.filter(h => profile(GEM[h.name]).shatters).map(h => name(h.name));   // what shatters its Shield Wall
+      if (wall?.length) P.push(t('Raise {0} on the enemies, then shatter it with {1}: its segments explode.', name(g.name), list(wall)));
       if (clear && !slayer && ['gas', 'oil'].includes(profile(GEM[g.name]).ground)) P.push(t('Alternate {0} and {1}, which sets it alight: the build clears the test map faster.', name(g.name), name(clear)));
-      else if (clear || slayer) P.push(t('Use {0} on the packs and {1} on the bosses: the build clears the test map faster.', name(clear || g.name), name(slayer || g.name)));
+      else if (slayer || clear && !wall?.length) P.push(t('Use {0} on the packs and {1} on the bosses: the build clears the test map faster.', name(clear || g.name), name(slayer || g.name)));
       if (cry) P.push(t('Use {0} near the earthen pillars of {1} to shatter them.', name(cry), name(clear)));
       if (charms.length) P.push(t('Charms: {0}, against what cost it the most life in that test.', list(charms)));
       if (dropped.length) P.push(t('Left out after that test (it clears as fast without, with fewer buttons): {0}.', list(dropped.map(name))));

@@ -208,6 +208,7 @@ export function profile(gem, d = {}) {
     absorbs: has('InteractsWithElementalGround'),
     crystal: has('IceCrystal'),
     object: has('ObjectDurability'), earthen: has('CanCreateStoneElementals'),
+    shatters: has('Slam') || has('Warcry') || name === 'Shield Charge',   // a Shield Wall (its text)
     rainy: has('Rain'),
     spiral: has('ProjectileSpiral'),
     single: has('SingleMainProjectile'),   // one main projectile (Eye of Winter: its projectiles are its shards)

@@ -7408,6 +7408,9 @@ export function initScene(el, api) {
   // Permafrost Bolts: the same as Incendiary Shot, its bolts icy (crossbow_permafrost projectile.ao burst_01:
   // projectileBURST.pet, 22-32 shards of ice for 0.075-0.145 s at a time, snow for 3.75-6.25 s and 128 puffs of mist
   // for 2.5 s; impact_burst.pet: a flash, sparks, slices and snow); its cone the same reading of its angle (4°)
+  // the angle between two projectiles of a fan with its own whole angle, however many (Ethereal Knives 60°, 20° from Stealth;
+  // Pestilent Volley 45°)
+  const fanOf = (S, n) => (S.dmg?.stats?.total_projectile_spread_angle_override || 0) * Math.PI / 180 / Math.max(1, n - 1);
   const BURST = new Set(['Incendiary Shot', 'Permafrost Bolts']), projR = S => BURST.has(S.name) ? 8 /* its screenshots' range */ : S.G.speed ? S.G.range : SIM.projRange;   // how far a skill's projectiles fly
   const PFB = { ...INC, head: 0xbfd2ff, trail: 0x99bbff, ember: 0xdfecff, spark: 0x99bbff, cone: 0xd9e7ff, mist: 0xa1a3a9, emberLife: [3.75, 6.25], emberG: .3,
     muzzle: { flash: 0xb2d1ff, cone: 0xb3d1ff, ring: 0x99bbff, flame: 0xb3d1ff, steam: 0xa1a3a9, ember: 0xdfecff } };   // its muzzle (mflashBurst01_permafrost.pet: its flash, cone, sparks, steam and embers)
@@ -11205,7 +11208,7 @@ export function initScene(el, api) {
       if (X && X.dmg.stats.base_number_of_projectiles) S = { ...X, circle: true };
       if (SPH) S = { ...S, sparkHits: { set: new Set(), t0: time, every: SPH / 1000 } };
       { const SS = S.P.spell && !S.src && S.dmg?.sum, WS = SS?.['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova_per_wildshard_stack'], N = SS && (SS.spell_projectile_skills_fire_X_additional_projectiles_in_a_circle || (Math.random() * 100 < (SS['spell_skill_%_chance_to_fire_8_additional_projectiles_in_nova'] || 0) + (WS ? WS * (me.wildshard || 0) : 0) ? 8 : 0)); if (N) { S = { ...S, circle: true, addProj: (S.addProj || 0) + N }; if (WS) me.wildshard = 0; } }   // Sire of Shards, Seed of Cataclysm: spells' additional projectiles in a circle; Sione's Temper: its chance per Wildshard, all lost on the circle
-      const n = S.P.single || S.P.fixed ? 1 : (sh(S).projectiles || S.P.count || 1) + (throwsSpear ? 0 : S.spent * 2) + (S.addProj || 0) + moreProj(S), a0 = Math.atan2(S.dx, S.dz), spread = S.circle ? TAU / n : S.P.wander ? .45 : .13, h = hand();
+      const n = S.P.single || S.P.fixed ? 1 : (sh(S).projectiles || S.P.count || 1) + (throwsSpear ? 0 : S.spent * 2) + (S.addProj || 0) + moreProj(S), a0 = Math.atan2(S.dx, S.dz), spread = S.circle ? TAU / n : fanOf(S, n) || (S.P.wander ? .45 : .13), h = hand();
       // a scatter (Fragmentation Rounds): each projectile's direction off the aim by a normal distribution of its standard
       // deviation, its speed varying by its % either way and its range by its distance variance. note: the variances read
       // as a % either way, evenly
@@ -17297,7 +17300,7 @@ export function initScene(el, api) {
     if (RS) for (let k = Math.min(rs.skill_raging_spirits_max_per_action, Math.max(1, Math.floor(S.A * 10 / rs.skill_raging_spirit_per_x_radius))); k > 0; k--) {
       limit(o => o.kind === RS.name, tmpN(rs.base_number_of_raging_spirits_allowed)); minion(RS, around(pp, 1), durOf(RS), { kind: RS.name, look: rsLook(), ghost: true });   // enemies neither engage them nor are stopped by them (its text)
     }
-    if (!auto && (P.slams || S.kind === 'warcry' || S.name === 'Shield Charge')) for (const o of [...objs]) if (o.segs && o.shatter && !o.dead) o.shatter(P.slams ? 'slam' : 'warcry');
+    if (!auto && P.shatters) for (const o of [...objs]) if (o.segs && o.shatter && !o.dead) o.shatter(P.slams ? 'slam' : 'warcry');
     // Trickster's Shard: a spell you cast leaves a Fractured Mimic where you cast it, for its duration; at their limit they
     // all cast their spells, with their less damage, and are gone
     const TS = !auto && S.P.spell && S.dmg?.trig?.find(T => T.stats?.support_tricksters_shard_maximum_active_mimics);
@@ -19842,7 +19845,7 @@ export function initScene(el, api) {
     const safe = f => { try { f(); } catch (e) { if (e.message !== lastErr) { lastErr = e.message; console.error('scene:', e); } } };   // as the loop does
     const fresh = () => { for (const k in me) delete me[k]; Object.assign(me, JSON.parse(ME0)); Object.keys(tog).forEach(untoggle);
       for (const k in trigReady) delete trigReady[k]; fields.static.length = fields.rift.length = crystals.length = used.length = reloads.length = 0; cd = rollCd = facing = 0; castAt = -9; spdC = { at: -99, v: 0 }; cullHL = { at: -99, S: null };   // and the caches kept by the clock
-      for (const o of [rains, auraD, chanAt, chan0, chanInf, fus, clips, cdReady, castK]) for (const k in o) delete o[k]; merging.clear(); wolfSlots.clear(); ffs.clear(); };   // cooldowns, cast times, bolts, channels. ponytail: by name; a new table of the scene's that outlives a run goes here too, or runs differ again
+      for (const o of [rains, auraD, chanAt, chan0, chanInf, fus, clips, cdReady, castK, remnantAt, chargeAt]) for (const k in o) delete o[k]; gsAt = frgAt = -1; hwfSide = 1; merging.clear(); wolfSlots.clear(); ffs.clear(); };   // cooldowns, cast times, bolts, channels. ponytail: by name; a new table of the scene's that outlives a run goes here too, or runs differ again (remnantAt: from the second run on, no Remnant came until the clock passed the first's). The first use of a skill in the page still draws other numbers: its look is made then
     dungeonOn = false; [...walls].forEach(dropWall); wipe(); cache.clear(); shC.at = -99; fresh(); time = 0; safe(reset); pp.x = pp.z = 0; goal = held = null;
     try {
     for (const j of toggles()) { press(j); for (let k = 0; k < 150 && !tog[base(j).name]; k++) tick(); }   // on before the map: at most 5 s each
@@ -19862,14 +19865,17 @@ export function initScene(el, api) {
     // its gas or oil under the target, or its uses spent: the build's other skill then, which sets it alight (Oil Grenade, then
     // Incendiary Shot), as players alternate them
     const FUEL = ['gas', 'oil'], laid = e => !ready(i) || FUEL.includes(base(i).P.ground) && grounds.some(g => !g.dead && (FUEL.includes(g.type) || g.oil) && g.S?.name === base(i).name && dist(g, e.pos) <= g.r) || objs.some(o => o.planned === base(i).name && !o.dead && dist(o.pos, e.pos) <= base(i).A);
-    const other = e => FUEL.includes(base(i).P.ground) || base(i).dmg?.stats?.base_grenade_limit ? laid(e) : e.rarity !== 'unique' || lacks(i, e) || !ready(i);
+    // a Shield Wall up with an enemy in what a segment's blast reaches: the build's Slam, Warcry or Shield Charge then, which
+    // shatters it (its text), as players do; not cried before, with no wall to shatter
+    const WALL = base(i)?.kind === 'wall' && base(i).P.earthen, walled = () => objs.some(o => o.segs && o.earth && o.shatter && !o.dead && o.segs.some(q => q.life > 0 && dummies.some(x => !x.dead && dist(x.pos, q.p) <= q.r + SIM.body * x.sc)));
+    const other = e => WALL ? walled() : FUEL.includes(base(i).P.ground) || base(i).dmg?.stats?.base_grenade_limit ? laid(e) : e.rarity !== 'unique' || lacks(i, e) || !ready(i);
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
     let t = 0, walk = 0, j = i, was = null, idle = 0, packs = null, near = 0, nearOff = 0, spot = null; const skip = new Map();   // spot: the earthen object a Warcry goes to shatter   // near: Parry's block distance from the target, to stand within (not till nearOff once that could not be done)   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round
     for (; base(i) && t < max && dummies.some(e => !e.dead); t += d) {
       const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
-      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && glory(k)) ?? (c >= 0 && base(c) && glory(c) && other(e) ? c : i); const P = base(j).P;
+      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && glory(k) && !(WALL && base(k).P.shatters && !walled())) ?? (c >= 0 && base(c) && glory(c) && other(e) ? c : i); const P = base(j).P;
         if (P.needsCharges && P.spend.length && !P.spend.some(k => charges[k] > 0)) { const G = slots().filter(k => P.spend.includes(base(k)?.P.gain)); j = G.find(k => !base(k).P.gainKill) ?? G[0] ?? j;   // one that gains them without a kill first (a boss gave Rending Dash none)
           const pa = base(j).dmg?.stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && slots().find(k => base(k)?.P.kind === 'parry');   // Engage's: from a Parried enemy only, so Parry it first
           const PS = pa != null && base(pa).dmg.stats, far = x => (x.atk?.shape === 'projectile' ? PS.base_maximum_active_block_distance_for_projectiles : PS.base_maximum_active_block_distance_for_non_projectiles) / 10 + SIM.body * (1 + x.sc);
@@ -19878,11 +19884,13 @@ export function initScene(el, api) {
         // a Warcry once one of the build's earthen objects (Earthshatter's spikes) has an enemy in what its shattering hits,
         // gone to within its area of it, as a player shatters them; ready: off its cooldown, or an Endurance Charge to bypass it
         const wc = slots().find(k => base(k)?.kind === 'warcry' && ready(k));
-        spot = wc != null && objs.filter(o => o.earth && o.shatter && !o.dead && !o.segs && dummies.some(x => !x.dead && o.near(x.pos) <= o.reach + SIM.body * x.sc)).sort((a, b) => a.near(pp) - b.near(pp))[0] || null; if (spot) j = wc; }
+        spot = wc != null && objs.filter(o => o.earth && o.shatter && !o.dead && !o.segs && dummies.some(x => !x.dead && o.near(x.pos) <= o.reach + SIM.body * x.sc)).sort((a, b) => a.near(pp) - b.near(pp))[0] || null; if (spot) j = wc;
+        if (j === i && walled()) j = slots().find(k => k !== i && base(k)?.P.shatters && ready(k) && glory(k)) ?? j; }
       idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + d : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
-      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
+      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity, 2 * SIM.body * e.sc / fanOf(S, sh(S).projectiles || 1)) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
       // (Spark from half the range: its sparks fan out nearly all round and wander; from 14 m they cleared the packs in 119 s,
-      // from 5 to 8 in 83 to 86)
+      // from 5 to 8 in 83 to 86; a fan from where two of its projectiles are no further apart than the enemy is wide, so one
+      // always hits it: Ethereal Knives' from 14 m passed on both sides of it, 165 s, and 100 from 9)
       if (objs.some(o => o.plunge && o.primed && !o.dead)) { held = goal = null; tick(); continue; }   // Blade Plunge let go once primed, as a player does
       goal = dist(to, pp) > R || !shot(to) ? roundWalls(pp, { x: to.x, z: to.z }, SIM.body) : null; held = goal ? null : { i: j, key: null };
       if (!goal && due && j !== i) last[j] = time;
