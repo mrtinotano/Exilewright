@@ -4,7 +4,7 @@
 //   ctx: { build(), id(), rev(), sumOf(b), snap(b), tree, N, rootOf(b), total (tree points), setNodes(b, nodes), sockets(b) (its allocated jewel sockets),
 //          change(fn(b)) (edits the build, saves, redraws), showOnTree(ids) }
 import { t, esc, tn, fmt, termOf } from './i18n.js';
-import { OBJECTIVES, score, leeched, PACK, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
+import { OBJECTIVES, score, toughness, leeched, PACK, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, GEMS, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
 import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules, condKey, rageOf, perId, manyOf, minionCount, gemName as labelOf, companionLimit, TAMED, tamedShare, spectreDps } from './calc.js';
@@ -845,7 +845,8 @@ export function initOpt(el, ctx) {
     { const p = D.find(h => isPack(h.name)); team = p ? teamOf({ ...ctx.blank(), level: LEVEL, gems: [p], items: armed(weapon, null) }, p) : []; }
     // walk: the share of the test map's time spent walking, once measured: a faster character clears that much of it faster
     let walk = 0;
-    const g = D[0], all = (z, sum = ctx.sumOf(z)) => geo(D.map(h => worth(z, sum, h))) * metOf(z, sum) * Math.max(.1, 1 + (sum['base_movement_velocity_+%'] || 0) / 100) ** walk, F = z => all(z);
+    let guard = 0;   // the toughness' extra weight, for a build that dies in the test
+    const g = D[0], all = (z, sum = ctx.sumOf(z)) => geo(D.map(h => worth(z, sum, h))) * (guard ? toughness(character(z, sum), sum, skill(g, z, sum)) ** guard : 1) * metOf(z, sum) * Math.max(.1, 1 + (sum['base_movement_velocity_+%'] || 0) / 100) ** walk, F = z => all(z);
     // a partner is used as the skills are, between their uses: an attack for attacks, a spell for spells (no Comet cast
     // between the sword's slashes)
     const kindOf = n => ['Attack', 'Spell'].find(k => (GEM[n]?.types || []).includes(k)), alike = n => D.some(h => kindOf(h.name) === kindOf(n));
@@ -1233,7 +1234,7 @@ export function initOpt(el, ctx) {
       const pref = colour(GEM[g.name]) || 'str', rr = reroute(z);
       if (rr) { ctx.setNodes(z, rr); for (const id of rr) if (ctx.N[id].type === 'attribute' && !z.attrs[id]) z.attrs[id] = pref; }
       const root = ctx.rootOf(z), fixed = new Set([root, ...z.set1 || [], ...z.set2 || [], ...ctx.sockets(z)]);
-      for (let k = 0; k < 8; k++) {
+      for (let k = 0; k < (guard && pass === 1 ? 20 : 8); k++) {
         const has = new Set([...z.nodes, ...ctx.splitRoots(z)]), leaves = z.nodes.filter(id => !fixed.has(id) && ctx.N[id].links.filter(w => has.has(String(w))).length === 1);
         let low = null, lv = Infinity;
         const had = z.nodes; for (const id of leaves) { z.nodes = had.filter(x => x !== id); const y = f(); if (v0 - y < lv) { lv = v0 - y; low = id; } } z.nodes = had;
@@ -1245,7 +1246,7 @@ export function initOpt(el, ctx) {
       for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await dress(z, s, wearable(s), f); if (me.stop) return null; }
       // a piece whose new one leaves the buffs without their Spirit: the one it had back
       for (const s of ['amulet', 'body', 'helmet', 'gloves', 'boots', 'ring1', 'ring2', 'belt']) { if (roomOf(z) >= 0) break; z.items = { ...z.items, [s]: snapOf.items[s] }; }
-      for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }
+      if (!guard) for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }
       await meetReqs(z); if (me.stop) return null;
       await meetRes(z); if (me.stop) return null;
       await meetMana(z); if (me.stop) return null;
@@ -1558,6 +1559,17 @@ export function initOpt(el, ctx) {
       z.gems = top?.gems || keep;
       if (top) { r0 = top.r; swaps.push(['', 'Rhoa Mount'], ...top.off.map(n => [n, []])); why.buffs = why.buffs.filter(x => !top.off.includes(x[0])); }
     }
+    // a build that dies: the tree and the gear gone over again (the supports stay, chosen by the test) with the toughness
+    // weighing more, which Balanced trades for damage point by point; the test tells whether what it loses in damage pays.
+    // .25, measured with the Pestilent Volley Acolyte of Chayula (1.5 deaths a run in 86 s): none in 105 s; .1: 1 in 94 s,
+    // .5: .7 in 107 s, 1: .2 in 124 s. Not Chaos Inoculation: with the passives it takes to live on Energy Shield alone
+    // the Ethereal Knives one killed at half the speed and died more
+    if (r0?.deaths >= .5 && !HERD) {
+      const was = { nodes: [...z.nodes], attrs: { ...z.attrs }, set1: [...z.set1 || []], set2: [...z.set2 || []], items: structuredClone(z.items) }, G = z.gems.map(h => [h.supports, h.sockets]), had = [why.passes, why.split];
+      guard = .25; await tune(); guard = 0; if (me.stop) return null;
+      const r = lack(z) > 0 || roomOf(z) < 0 ? null : often(trialRun(), x => better(x, r0));
+      if (better(r, r0)) { why.tough = r.deaths < r0.deaths; r0 = r; } else { Object.assign(z, was); z.gems.forEach((h, i) => { [h.supports, h.sockets] = G[i]; }); why.split = had[1]; }
+      why.passes = had[0]; await breath(); }
     why.trial = r0 && { r: r0, swaps, free };
     why.ragers = rager && [rager, ragers(z, ctx.sumOf(z))]; fill(z, crowd()); herding = false;   // made: its minions in whole numbers
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
@@ -1574,7 +1586,7 @@ export function initOpt(el, ctx) {
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, cry = null, slayer = null, dropped = [], gains = null, charms = [], herd: beside = [], ragers: raging = null }) {
+  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, cry = null, slayer = null, dropped = [], gains = null, charms = [], tough = false, herd: beside = [], ragers: raging = null }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n] || ctx.N[n] || baseOf({ base: n }));
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -1622,6 +1634,7 @@ export function initOpt(el, ctx) {
       if (cry) P.push(t('Use {0} near the earthen pillars of {1} to shatter them.', name(cry), name(clear)));
       if (charms.length) P.push(t('Charms: {0}, against what cost it the most life in that test.', list(charms)));
       if (dropped.length) P.push(t('Left out after that test (it clears as fast without, with fewer buttons): {0}.', list(dropped.map(name))));
+      if (tough) P.push(t('It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.'));
       if (r.runs > 1) P.push(t('Its seconds: the mean of {0} tests on other random numbers.', r.runs));
       if (r.died) P.push(r.runs > 1 ? t('It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.', r.died * r.runs, r.runs) : t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.died));
       if (swaps.length) P.push(t('Changed after that test (it clears faster or dies less): {0}.', list(swaps.map(([a, b]) => `${!b.length ? '− ' + name(a) : a ? name(a) + ' → ' : '+ '}${[b].flat().map(name).join(' + ')}`))));

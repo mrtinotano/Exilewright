@@ -48,7 +48,7 @@ export function toughness(c, sum, s) {
   const lost = TYPES.reduce((s, type) => s + MIX[type] * playerTakes(c, type, m.damage) / ((life + (c.mom ? c.mana || 0 : 0) + c.es / (type === 'chaos' ? 2 : 1)) || 1), 0);   // share of the pool an average hit removes
   const lands = hitChanceExact(m.accuracy, c.evasion * (1 + (c.windEva || 0) / 100), c.evadeMax) / 100 * (1 - clamp(c.block || 0, 0, c.blockMax ?? K.player_max_block ?? 50) / 100 * (1 - (c.blockTaken || 0) / 100));
   const k = lost * lands; if (!(k > 0)) return 0;
-  const r = sum && recovery(c, sum), rec = r ? (r.lifeRegen || 0) + leeched(s, 'life') * (r.recMore ?? 1) : 0;
+  const r = sum && recovery(c, sum), rec = r && life > 1 ? (r.lifeRegen || 0) + leeched(s, 'life') * (r.recMore ?? 1) : 0;   // (Chaos Inoculation's one life: nothing to recover)
   return (1 + rec / (rec + PACK * k * (life + (c.mom ? c.mana || 0 : 0) + c.es) || 1)) / k;
 }
 // life or mana (r) a skill's hits leech a second, as the simulator (scene.js leech): of the damage of the types it leeches

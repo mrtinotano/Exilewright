@@ -1259,5 +1259,6 @@
  "Monster to bind with {0}: {1}.": "{0}(으)로 속박할 몬스터: {1}.",
  "Keep casting {0} near the enemies, with {1} on: each use also summons them, about {2} at once.": "{1}을(를) 켠 채 적 근처에서 {0}을(를) 계속 시전하세요: 사용할 때마다 함께 소환되어 동시에 약 {2}마리가 됩니다.",
  "Ride it: use {0} again once it is out, and shoot on the move. The test does not count the Heavy Stun from being hit while mounted: the game's tables do not say how much.": "탑승하세요: 소환한 뒤 {0}을(를) 다시 사용하고 움직이면서 쏘세요. 탑승 중 피격으로 인한 강력 기절은 테스트에 포함되지 않습니다: 게임 데이터에 수치가 없습니다.",
- "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "적에게 {0}을(를) 쏜 뒤 회오리를 향해 {1}을(를) 쏘세요: 회오리가 투사체를 복제합니다."
+ "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "적에게 {0}을(를) 쏜 뒤 회오리를 향해 {1}을(를) 쏘세요: 회오리가 투사체를 복제합니다.",
+ "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "이 시험에서 사망하여 생존력에 더 비중을 두고 패시브와 장비를 다시 골랐습니다: 이제 덜 죽습니다."
 }

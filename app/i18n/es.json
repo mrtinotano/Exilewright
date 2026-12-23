@@ -1259,5 +1259,6 @@
  "Monster to bind with {0}: {1}.": "Monstruo que vincular con {0}: {1}.",
  "Keep casting {0} near the enemies, with {1} on: each use also summons them, about {2} at once.": "Lanza {0} sin parar cerca de los enemigos, con {1} activado: cada uso también los invoca, unos {2} a la vez.",
  "Ride it: use {0} again once it is out, and shoot on the move. The test does not count the Heavy Stun from being hit while mounted: the game's tables do not say how much.": "Móntalo: usa {0} otra vez cuando haya salido y dispara en movimiento. La prueba no cuenta el Aturdimiento total por los golpes recibidos montado: las tablas del juego no dicen cuánto es.",
- "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "Dispara {0} a los enemigos y luego {1} a través de su tornado, que copia los proyectiles."
+ "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "Dispara {0} a los enemigos y luego {1} a través de su tornado, que copia los proyectiles.",
+ "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "Moría en esa prueba, así que sus pasivas y su equipo se eligieron otra vez dando más peso al aguante: ahora muere menos."
 }

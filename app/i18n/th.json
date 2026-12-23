@@ -1259,5 +1259,6 @@
  "Monster to bind with {0}: {1}.": "มอนสเตอร์ที่ต้องผูกด้วย {0}: {1}",
  "Keep casting {0} near the enemies, with {1} on: each use also summons them, about {2} at once.": "ร่าย {0} ใกล้ศัตรูต่อเนื่องโดยเปิด {1} ไว้: การใช้แต่ละครั้งจะอัญเชิญพวกมันด้วย ประมาณ {2} ตัวพร้อมกัน",
  "Ride it: use {0} again once it is out, and shoot on the move. The test does not count the Heavy Stun from being hit while mounted: the game's tables do not say how much.": "ขี่มัน: ใช้ {0} อีกครั้งเมื่อมันออกมาแล้ว และยิงขณะเคลื่อนที่ การทดสอบไม่นับสตันหนักจากการถูกปะทะขณะขี่: ตารางของเกมไม่ได้บอกว่าเท่าใด",
- "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "ยิง {0} ใส่ศัตรู แล้วยิง {1} ผ่านพายุสลาตันของมัน ซึ่งจะจำลองโพรเจกไทล์ออกมา"
+ "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "ยิง {0} ใส่ศัตรู แล้วยิง {1} ผ่านพายุสลาตันของมัน ซึ่งจะจำลองโพรเจกไทล์ออกมา",
+ "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "บิลด์ตายในการทดสอบนั้น จึงเลือกพาสซีฟและอุปกรณ์ใหม่โดยให้น้ำหนักกับความทนทานมากขึ้น: ตอนนี้ตายน้อยลง"
 }

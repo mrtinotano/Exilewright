@@ -1259,5 +1259,6 @@
  "Monster to bind with {0}: {1}.": "Монстр, которого нужно связать умением «{0}»: {1}.",
  "Keep casting {0} near the enemies, with {1} on: each use also summons them, about {2} at once.": "Постоянно применяйте «{0}» рядом с врагами при включённом умении «{1}»: каждое применение также призывает их, около {2} одновременно.",
  "Ride it: use {0} again once it is out, and shoot on the move. The test does not count the Heavy Stun from being hit while mounted: the game's tables do not say how much.": "Садитесь верхом: примените «{0}» ещё раз после призыва и стреляйте на ходу. Проверка не учитывает Сильное оглушение от ударов, полученных верхом: в таблицах игры нет его величины.",
- "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "Выпустите {0} по врагам, затем стреляйте {1} через торнадо, которое копирует снаряды."
+ "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "Выпустите {0} по врагам, затем стреляйте {1} через торнадо, которое копирует снаряды.",
+ "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "В этом тесте билд погибал, поэтому пассивные умения и снаряжение выбраны заново с большим упором на живучесть: теперь он погибает реже."
 }
