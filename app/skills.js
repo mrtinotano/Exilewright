@@ -14,7 +14,7 @@ import { dpsDiff, impactLine } from './impact.js';
 import { SK } from './skilldata.js';
 import { grantedSkills, wornItems, SLOTS } from './items.js';
 import { load } from './data.js';
-const GEMS = await load('gems.json');
+export const GEMS = await load('gems.json');
 const GTAGS = await load('gem_tags.json');   // the gem tags' names, as the gem shows them (gems.json shown_tags)
 export const SUPPORTS = GEMS.filter(g => g.kind === 'support');
 const img = p => p ? 'poe2_data/available/img/' + p.toLowerCase().replace(/\.dds$/, '.webp') : '';

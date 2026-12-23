@@ -175,6 +175,7 @@ export function profile(gem, d = {}) {
   const spend = N.spend || ['Frenzy', 'Power', 'Endurance'].filter(c => has(`SkillConsumes${c}ChargesOnUse`)).map(c => c.toLowerCase());
   // the charges it grants: as its description names them (Crushing Fear, a Killing Palm of Horror's Flight, keeps the type but grants none)
   const gain = has('GeneratesCharges') ? desc.match(/\[Charges\|(Power|Frenzy|Endurance) Charges?\]/)?.[1].toLowerCase() || null : null;
+  const gainKill = !!gain && /\b(?:kill|cull)[^.]*\[Charges\|/i.test(desc);   // gained only from enemies it kills (Rending Dash, Killing Palm)
 
   // Which ailments the hits of this skill inflict. Bleeding, poison and Armour Break need a stat of the skill that gives them
   // (the game's glossary: damage alone never bleeds or poisons); the tree and gear can add them too (calc.js ailments()).
@@ -191,7 +192,7 @@ export function profile(gem, d = {}) {
   }
 
   return {
-    name, kind, el, els, attack, spell, dur, applies, consumes, bonus, ground, spend, gain, corpse, channel,
+    name, kind, el, els, attack, spell, dur, applies, consumes, bonus, ground, spend, gain, gainKill, corpse, channel,
     spendOne: /\bconsumes? an? \[Charges\|/i.test(desc),   // its text: "Consumes a Frenzy Charge", not all of them
     toggle: ['herald', 'aura', 'meta', 'minion'].includes(kind),
     culls: /\[CullingStrike\|Cull(?:ing)?\] (?:enemies|range)/i.test(desc) || !!d.flags?.includes('kill_enemy_on_hit_if_under_10%_life'), merges: /\[Merging\|/.test(desc), leaves, infuses, stages: has('GainsStages', 'PerfectTiming'), perfect: has('PerfectTiming'),   // culls: Reap's implicit Culling Strike too

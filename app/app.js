@@ -423,7 +423,8 @@ function trialOf(b, i, max = 180, c = -1, alt = 0) {   // c: a skill for its pac
   if (!M || !scene3d) return null;
   const was = sceneCfg.map, W = { tier, mods: Object.fromEntries(MAP.mods.filter(m => !m.radius && rollOf(m, tier)).map(m => [m.id, topRoll(m, tier)])) };
   trialB = b; dmgCache.clear(); useMap(W);
-  const set = { items: { ...b.items }, swap: b.swap && { ...b.swap }, wset: b.wset }, fight = sceneCfg.fight;   // the scene swaps weapon sets as it uses a skill of the other
+  const set = { items: { ...b.items }, swap: b.swap && { ...b.swap }, wset: b.wset, gems: b.gems }, fight = sceneCfg.fight;   // the scene swaps weapon sets as it uses a skill of the other
+  const G = b.gems[i], K = b.gems[c]; treeGems(b); i = b.gems.indexOf(G); c = K ? b.gems.indexOf(K) : -1;   // played with the skills its tree grants, as the made build has them (Scapegoat): the creator's own list has none
   sceneCfg.fight = true;
   try {
     const r = scene3d.trial(i, max, M, !!b.conds?.LowLife, c, alt);
@@ -433,7 +434,8 @@ function trialOf(b, i, max = 180, c = -1, alt = 0) {   // c: a skill for its pac
     const map = boss != null ? r.packs + boss : r.left ? r.t / Math.max(.01, 1 - r.left) : r.t;
     // its deaths the same, for the whole map (a run that cleared an eighth with half a death did not die less: Escape Shot for
     // the Gas Arrow Infiltrator's packs); died: those of the run
-    return { map, packs: r.packs ?? map, boss: r.packs == null ? map : map - r.packs, deaths: r.deaths * map / Math.max(r.t, 1e-9), died: r.deaths, cleared: !r.left, ail: r.ail, dry: r.dry, walk: r.walk / r.t, on: r.on, foes: { name: M.name, n: M.foes.length, level: L, tier } };
+    // secs, done: the seconds its packs and its boss took and the share of each done in them (optview.js often)
+    return { t: r.t, secs: [r.packs ?? r.t, r.packs == null ? 0 : r.t - r.packs], done: r.packs == null ? [1 - r.left, 0] : [1, 1 - r.bossLeft], map, packs: r.packs ?? map, boss: r.packs == null ? map : map - r.packs, deaths: r.deaths * map / Math.max(r.t, 1e-9), died: r.deaths, cleared: !r.left, ail: r.ail, dry: r.dry, walk: r.walk / r.t, on: r.on, foes: { name: M.name, n: M.foes.length, level: L, tier } };
   } finally { Object.assign(b, set); if (set.swap === undefined) delete b.swap; if (set.wset === undefined) delete b.wset;   // the build as it came: its set in hand
     sceneCfg.fight = fight; trialB = null; trialSum = {}; useMap(was); scene3d.remap(); dmgCache.clear(); }   // remap: your enemies, back before, take your map again
 }
@@ -1932,7 +1934,9 @@ scene3d = initScene($('scene'), { build: B, geo, playerSpeed, still: () => scene
     flasks: ['flask1', 'flask2'].map(k => { const f = flaskOf(B().items?.[k], sum); return f && { ...f, img: gemImg(f.img) }; }),
     charms: sum.keystone_oasis ? [] : Object.keys(SLOTS).filter(k => k.startsWith('charm')).map(k => { const f = charmOf(B().items?.[k], { ...sum, 'charm_effect_+%': (sum['charm_effect_+%'] || 0) + (sum['charm_effect_+%_per_empty_charm_slot'] || 0) * c.emptyCharms }); return f && { ...f, img: gemImg(f.img), icon: gemImg(f.icon) }; }) }; },
   chargeIcon: c => gemImg(SK.charge_icons?.[c]), infusion: e => SK.infusions?.[e] && { icon: gemImg(SK.infusions[e].icon), name: tn(SK.infusions[e]) }, revive: { icon: gemImg(SK.revive.icon), name: tn(SK.revive) }, moveIcon: gemImg(SK.move_icon), wardOrb: k => gemImg(`art/textures/interface/2d/2dart/uiimages/ingame/hud/4k/orb_ward${k}.dds`), ailmentIcon: a => gemImg(SK.ailment_icons?.[a]), archonIcon: gemImg(SK.archon_nature_icon), archon: SK.archon_nature,
-  swapSet: () => { swapSet(B(), B().wset === 2 ? 1 : 2); save(); renderSide(); return B().wset; },
+  // not saved while the creator tests a build (trialOf): it put that build in the open one's undo steps, and treeGems changed
+  // the skills being tested
+  swapSet: () => { swapSet(B(), B().wset === 2 ? 1 : 2); if (trialB) dmgCache.clear(); else { save(); renderSide(); } return B().wset; },
   look: sq => { const I = (sq ? B().squire?.items : B().items) || {}; return { weapon: baseOf(I.weapon)?.class, offhand: baseOf(I.offhand)?.class }; },   // what the figure holds (sq: the Squire's)
   bar: () => sceneBars[cur], setBar: v => { sceneBars[cur] = v; put(BAR_KEY, sceneBars); renderSceneSkills(); } });
 renderDungeon();

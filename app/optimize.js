@@ -440,7 +440,8 @@ const TOP = 22;   // supports that go into the combinations: the best by themsel
 // supports that pay for what they give with when the skill can be used (a long cooldown, enough Combo, having moved
 // first): more per use, not more per second, so they are left out unless asked for. Read from Path of Building's text.
 const LIMITS = /gain a (long )?cooldown|can only be used|cannot be used (until|unless)/i;
-export const limitsUse = name => LIMITS.test(SK.supports?.[name]?.text || '');
+// and Planned Fuse (base_grenade_limit): its grenades only explode set off by a Detonator Skill
+export const limitsUse = name => LIMITS.test(SK.supports?.[name]?.text || '') || !!SK.skills?.[name]?.constant?.base_grenade_limit;
 
 // The supports that raise rate(gem) (the Optimizer's objectives) of gem g of build b the most, for `sockets` sockets:
 // every compatible support the data can calculate is tried alone, then every combination of the best ones, since

@@ -3342,11 +3342,17 @@ export function initScene(el, api) {
     for (const g of grounds) {
       if (g.dead || stays(g) || dist(g, c) > R + g.r || !inSight(c, g)) continue;
       if (g.type === 'gas') gasBoom(g, S.label);
-      else if (g.type === 'oil' && fire) {
-        g.dead = true; say(t('{0}: the oil catches fire', S.label), 'fire');
-        fx.explode(g, g.r, 'fire', { soft: true }); ground('burning', g, g.r, GROUND_TIME.burning, { ...g.S, els: ['fire'], el: 'fire', ail: ['ignite'], src: 'ground' });
-      }
+      else if (g.type === 'oil') oilBurn(g, S.label);
     }
+  }
+  // Oil Ground catches fire (keywords.json: Ignited enemies, Ignited Ground or Detonator Skills that touch it), Igniting
+  // instead of Slowing and still inflicting its Exposure (oil). Its Ignite: the skill's % of its attack's fire damage (Oil
+  // Grenade 150%, Oil Barrage 100%). note: the damage the ground has besides is not in the data
+  function oilBurn(g, label) {
+    g.dead = true; say(t('{0}: the oil catches fire', label), 'fire');
+    const D = g.S?.dmg, H = D?.hits?.fire, K = D?.part?.skill_main_hand_total_attack_fire_damage_permyriad_to_add_as_unscalable_damage_to_oil_ground_ignite;
+    fx.explode(g, g.r, 'fire', { soft: true });
+    ground('burning', g, g.r, GROUND_TIME.burning, { ...g.S, els: ['fire'], el: 'fire', ail: ['ignite'], src: 'ground', ...H && K && { raw: { fire: (H[0] + H[1]) / 2 * K / 1e4 } } }).oil = true;
   }
   // a gas cloud set off (by fire or a Detonator touching it, or an Ignited enemy in it: Gas Arrow's text)
   function gasBoom(g, label) {
@@ -11329,7 +11335,9 @@ export function initScene(el, api) {
         // hitting its area and covering the enemies in it in Oil for its Oil duration, and leaves its Oil Ground
         // note: its bounce is not simulated
         const OIL = P.ground === 'oil', oil = e => { ogBurst(c, S.A); area(c, S.A, { ...S, self: e }); const od = (S.dmg?.stats?.base_secondary_skill_effect_duration || 0) / 1000 || P.dur; for (const d of inside(c, S.A)) { oilOn(d, S, od); d.wob = .6; } ground(P.ground, c, S.A, od, S); };
-        if (OIL && inside(c, .25).length) return oil();   // on an enemy: at once
+        // Planned Fuse: it only explodes set off by a Detonator, up to its limit of grenades. note: how long they lie is not in the data
+        const PF = S.dmg?.stats?.base_grenade_limit; if (PF) limit(o => o.planned === S.name, PF, S);
+        if (OIL && !PF && inside(c, .25).length) return oil();   // on an enemy: at once
         const m = shell(.12); m.position.set(c.x, .15, c.z);
         const blow = (e, again) => {
           if (!again && Math.random() * 100 < (S.dmg?.sum?.['grenade_skill_%_chance_to_explode_twice'] || 0)) later(.3, () => blow(e, true));   // the tree's second activation
@@ -11337,10 +11345,10 @@ export function initScene(el, api) {
           if (CL) { clusterMain(c, S.A); area(c, S.A, X); clusterMinis(S, CL, c, e); } else if (EG) { egBlast(c, S.A); area(c, S.A, X); } else if (FG) { area(c, S.A, X); fgBlast(c, S.A); } else if (OIL) oil(e); else if (GG) { gasBurst(c, S.A); area(c, S.A, X); poisonCloud(S, c, S.A, 'ToxicGrenadeCloudPlayer', 'ToxicGrenadeCloudExplosionPlayer'); } else if (GR) { clusterMini(c, S.A); area(c, S.A, X); } else if (VG) { vgBlast(c, S.A); area(c, S.A, X); const until = time + (S.dmg?.stats?.base_secondary_skill_effect_duration || 0) / 1000; for (const d of inside(c, S.A)) d.enerv = Math.max(d.enerv || 0, until); } else boom(c, S.A, X);   // Grenade (the Trarthan Cannon's): Cluster Grenade's grenade, its mini grenades' blast (PlayerMeleeGrenadeExplosion)
         };
         // its fuse counts from when it is fired (its 0.55 s flight off it); Explosive Fervour: it explodes where it lands
-        thing(m, time < me.fervour ? .05 : sh(S).detonate ? Math.max(.05, sh(S).detonate - .55) : /Flash/.test(S.name) ? .7 : SIM.fuse, { r: .25, name: S.name,
+        thing(m, PF ? SIM.lifetime : time < me.fervour ? .05 : sh(S).detonate ? Math.max(.05, sh(S).detonate - .55) : /Flash/.test(S.name) ? .7 : SIM.fuse, { r: .25, name: S.name, planned: PF && S.name,
           tick(dt, e) { if (CS) return clusterFuse(m, dt); if (EG) return egFuse(m, dt); if (FG) return fgFuse(m, dt); if (OG) return ogFuse(m, dt); if (VG) vgFuse(m, dt); m.userData.glow.scale.setScalar(.7 + Math.sin(e.s * (6 + e.s * 9)) ** 2 * 1.3); },
           touch(by) { if (by.P.detonator && !this.dead) { this.dead = true; say(t('{0} detonates {1}', by.label, S.label), 'fire'); later(.06, () => blow(this)); } },
-          end: e => blow(e) });
+          end: e => { if (!PF) blow(e); } });
       }, { spin: true, trail: OG ? null : CS ? CGR.ember : EG ? EGR.trail : GG ? GGR.smoke : VG ? VGR.smoke : S.el, each: OG ? dt => ogTrail(sm, dt) : null });
     },
     orb(S) {
@@ -19740,13 +19748,14 @@ export function initScene(el, api) {
       if (g.tick > 0) continue;
       g.tick = .5;
       if (g.type === 'gas' && g.S && !stays(g) && inside(g, g.r).some(d => d.st.ignite > 0)) { gasBoom(g, g.S.label); continue; }   // an Ignited enemy in it sets it off
+      if (g.type === 'oil' && g.S && !stays(g) && (inside(g, g.r).some(d => d.st.ignite > 0) || grounds.some(b => !b.dead && b.type === 'burning' && dist(b, g) <= b.r + g.r && inSight(b, g)))) { oilBurn(g, g.S.label); continue; }   // and the oil, or Ignited Ground touching it
       // Jagged Ground slows the enemies standing in it, more with increased Jagged Ground effect, and they take its increased damage (Spike Pit)
       if (g.type === 'jagged') { const U = g.S?.dmg?.sum || {}, T = U['jagged_ground_enemy_damage_taken_+%'];
         standSlow(g.slow ||= new Map(), g, g.r, -JAGGED.slow * (1 + (U['jagged_ground_effect_+%'] || 0) / 100) * slowK(g.S), .6);
         if (T) for (const d of inside(g, g.r)) { d.jag = time + .6; d.jagPct = T; } }
       if (g.type === 'withering' && (g.wt = (g.wt ?? 0) - .5) <= 0) { g.wt = 1; for (const d of inside(g, g.r)) withers(d, g.S.dmg.stats.active_skill_withered_base_duration_ms / 1000); }   // Withered every second (keywords.json), its duration
       if (g.type === 'oasis') for (const o of objs) if (o.plant && !o.overgrown && dist(o.c, g) <= g.r) overgrow(o);   // Navira's Oasis: the plants in it Overgrown
-      if (g.type === 'oil' && g.S) { const sl = g.S.dmg?.stats?.['skill_base_oil_movement_speed_+%_final_to_apply']; if (sl) standSlow(OIL_GROUND, g, g.r, sl * slowK(g.S), .6); for (const d of inside(g, g.r)) expo(d, ELEM, expoMag(g.S), .6); }   // Oil Ground (keywords.json): Slowed and Exposed while in it, one debuff however many patches (BuffDefinitions ground_oil)
+      if ((g.type === 'oil' || g.oil) && g.S) { const sl = !g.oil && g.S.dmg?.stats?.['skill_base_oil_movement_speed_+%_final_to_apply']; if (sl) standSlow(OIL_GROUND, g, g.r, sl * slowK(g.S), .6); for (const d of inside(g, g.r)) expo(d, ELEM, expoMag(g.S), .6); }   // Oil Ground (keywords.json): Slowed and Exposed while in it, one debuff however many patches (BuffDefinitions ground_oil)
       const a = GAIL[g.type]; if (!a) continue;
       for (const d of dummies) if (!d.dead && inSight(g, d.pos) && dist(d.pos, g) <= g.r + SIM.body) inflict(d, a, g.S, 1, g.S?.raw);   // raw: a ground with a damage of its own (Burning Inscription)
     }
@@ -19849,14 +19858,19 @@ export function initScene(el, api) {
     const CONSUMES = { SkillConsumesFreeze: 'freeze', SkillConsumesShock: 'shock', SkillConsumesIgnite: 'ignite', SkillConsumesBleeding: 'bleed' };
     const lacks = (k, e) => (api.info(base(k).g).gem?.types || []).some(x => CONSUMES[x] && !has(e, CONSUMES[x]));
     const ready = k => { const B = base(k); return !B?.dmg?.cooldown || (cdReady[B.name] || []).filter(at => at > time).length < (B.dmg.uses || 1) || B.kind === 'warcry' && charges.endurance > 0; };
+    const glory = k => !((me.glory[base(k).name] || 0) < gloryNeed(base(k)));   // the Glory it needs (Sandblast): without it the other skill, which builds it up
+    // its gas or oil under the target, or its uses spent: the build's other skill then, which sets it alight (Oil Grenade, then
+    // Incendiary Shot), as players alternate them
+    const FUEL = ['gas', 'oil'], laid = e => !ready(i) || FUEL.includes(base(i).P.ground) && grounds.some(g => !g.dead && (FUEL.includes(g.type) || g.oil) && g.S?.name === base(i).name && dist(g, e.pos) <= g.r) || objs.some(o => o.planned === base(i).name && !o.dead && dist(o.pos, e.pos) <= base(i).A);
+    const other = e => FUEL.includes(base(i).P.ground) || base(i).dmg?.stats?.base_grenade_limit ? laid(e) : e.rarity !== 'unique' || lacks(i, e) || !ready(i);
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
     let t = 0, walk = 0, j = i, was = null, idle = 0, packs = null, near = 0, nearOff = 0, spot = null; const skip = new Map();   // spot: the earthen object a Warcry goes to shatter   // near: Parry's block distance from the target, to stand within (not till nearOff once that could not be done)   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round
     for (; base(i) && t < max && dummies.some(e => !e.dead); t += d) {
       const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
-      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && !((me.glory[base(k).name] || 0) < gloryNeed(base(k)))) ?? (c >= 0 && base(c) && (e.rarity !== 'unique' || lacks(i, e)) ? c : i); const P = base(j).P;
-        if (P.needsCharges && P.spend.length && !P.spend.some(k => charges[k] > 0)) { j = slots().find(k => P.spend.includes(base(k)?.P.gain)) ?? j;
+      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && glory(k)) ?? (c >= 0 && base(c) && glory(c) && other(e) ? c : i); const P = base(j).P;
+        if (P.needsCharges && P.spend.length && !P.spend.some(k => charges[k] > 0)) { const G = slots().filter(k => P.spend.includes(base(k)?.P.gain)); j = G.find(k => !base(k).P.gainKill) ?? G[0] ?? j;   // one that gains them without a kill first (a boss gave Rending Dash none)
           const pa = base(j).dmg?.stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && slots().find(k => base(k)?.P.kind === 'parry');   // Engage's: from a Parried enemy only, so Parry it first
           const PS = pa != null && base(pa).dmg.stats, far = x => (x.atk?.shape === 'projectile' ? PS.base_maximum_active_block_distance_for_projectiles : PS.base_maximum_active_block_distance_for_non_projectiles) / 10 + SIM.body * (1 + x.sc);
           if (PS && !(time < (e.parried?.until ?? -1))) near = far(e);
@@ -19866,7 +19880,7 @@ export function initScene(el, api) {
         const wc = slots().find(k => base(k)?.kind === 'warcry' && ready(k));
         spot = wc != null && objs.filter(o => o.earth && o.shatter && !o.dead && !o.segs && dummies.some(x => !x.dead && o.near(x.pos) <= o.reach + SIM.body * x.sc)).sort((a, b) => a.near(pp) - b.near(pp))[0] || null; if (spot) j = wc; }
       idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + d : 0; was = [e, e.life + e.es]; if (idle > 3) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
-      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity) : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
+      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
       // (Spark from half the range: its sparks fan out nearly all round and wander; from 14 m they cleared the packs in 119 s,
       // from 5 to 8 in 83 to 86)
       if (objs.some(o => o.plunge && o.primed && !o.dead)) { held = goal = null; tick(); continue; }   // Blade Plunge let go once primed, as a player does
