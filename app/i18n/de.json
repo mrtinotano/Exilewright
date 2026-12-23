@@ -1255,5 +1255,8 @@
  "Taken as well, free and no slower in that test: {0}.": "Ebenfalls genommen, kostenlos und in diesem Test nicht langsamer: {0}.",
  "{0} spotted you": "{0} hat dich entdeckt",
  "There is room for {0} dungeons: delete one first.": "Es ist Platz für {0} Verliese: Lösche zuerst eines.",
- "Another build was opened meanwhile: the changes of the AI were not made.": "Inzwischen wurde ein anderer Build geöffnet: Die Änderungen der KI wurden nicht vorgenommen."
+ "Another build was opened meanwhile: the changes of the AI were not made.": "Inzwischen wurde ein anderer Build geöffnet: Die Änderungen der KI wurden nicht vorgenommen.",
+ "Monster to bind with {0}: {1}.": "Mit {0} zu bindendes Monster: {1}.",
+ "Keep casting {0} near the enemies, with {1} on: each use also summons them, about {2} at once.": "Wirke {0} fortlaufend nahe den Gegnern, mit {1} aktiv: Jede Anwendung beschwört sie zusätzlich, etwa {2} gleichzeitig.",
+ "Ride it: use {0} again once it is out, and shoot on the move. The test does not count the Heavy Stun from being hit while mounted: the game's tables do not say how much.": "Reite es: Benutze {0} erneut, sobald es da ist, und schieße in Bewegung. Der Test zählt die Schwere Betäubung durch Treffer im Sattel nicht mit: Die Tabellen des Spiels sagen nicht, wie viel es ist."
 }

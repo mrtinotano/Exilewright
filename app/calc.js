@@ -5,7 +5,7 @@ import { t, tn, fmt, cap, lang, termOf } from './i18n.js';
 import { weaponStats, statsOf, classOf, isShield, SLOTS, gearStats, rowReader, flaskRecovery, armourItems, pieceDef, wornItems, newItem, swapSet, grantedSkills, martial } from './items.js';
 import { SK } from './skilldata.js';
 import { statLinesEn, tableLine } from './stats.js';
-import { enemy, spectreOf, spectreSpirit, attackOf, attacksOf, monSkill, ENEMIES, deflection, playerHitChance, K as MON_K } from './enemies.js';
+import { enemy, spectreOf, spectreSpirit, attackOf, attacksOf, spectreAttacks, monSkill, ENEMIES, deflection, playerHitChance, K as MON_K } from './enemies.js';
 
 // Campaign rewards a character keeps for good. Which the campaign gives and which are a choice comes from Path of
 // Building 2 (skilldata.js); the stats of each are the game's own table's, met through the wording of each line.
@@ -265,6 +265,19 @@ export function gemStats(g, sum = {}, split = false) {
 // are up depends on the fight
 export const manyOf = g => !!GEM[g?.name]?.types?.includes('MultipleReservation');
 export const minionCount = (g, st = gemStats(g)) => manyOf(g) ? Math.max(1, Math.floor(+g.count) || st.first_X_minions_have_0_base_spirit_reservation || 1) : st.skill_wolf_pack_size || st.skill_hyena_cackle_size || 1;
+// a Spectre's damage a second with all its monster's skills (skill() spectre): the one it used the longest ago of those off
+// cooldown each time, for a minute, as the Simulator's (which picks among them at random)
+export function spectreDps(L) {
+  const at = L.map(() => 0), last = L.map(() => -1); let t = 0, d = 0;
+  while (t < 60) {
+    const k = L.reduce((k, _, i) => at[i] <= t && (k < 0 || last[i] < last[k]) ? i : k, -1); if (k < 0) { t = Math.min(...at); continue; }
+    const a = L[k], use = a.cooldown ? a.period : 1 / a.speed; if (!(use > 0 && use < 60)) return 0;
+    last[k] = t; at[k] = t + (a.cooldown || 0); t += use;
+    d += Object.values(a.hits).reduce((s, h) => s + (h[0] + h[1]) / 2, 0) * (1 + (a.crit || 0) / 100 * (a.critBonus || 0) / 100);
+  }
+  return d / t;
+}
+{ const a = { hits: { fire: [100, 100] }, speed: 1, period: 1, cooldown: 0 }; console.assert(spectreDps([a]) === 100 && Math.abs(spectreDps([a, { ...a, hits: { fire: [300, 300] }, cooldown: 2 }]) - 200) < 5, "a Spectre's skills in turn"); }
 // Spirit a gem reserves: its amount over (100% + reservation efficiency), the gem's own (quality) plus what passives
 // and gear give every skill or those of one of its tags (reservation_efficiency_+%_of_herald_skills).
 // Blasphemy's: its amount per curse socketed in it (the build b's gems in it). note: rounded to the nearest, as Path of Building 2 does
@@ -2152,7 +2165,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // Muster: more damage per different persistent undead minion
   if (mid && finals[MUSTER]) fin[MUSTER.split('_per_')[0]] = finals[MUSTER] * new Set((b?.gems || []).filter(x => x.enabled !== false && ['Persistent', 'CreatesUndeadMinion'].every(t => GEM[x.name]?.types?.includes(t))).map(x => x.name)).size;
   const mst = host ? skill(host, b, treeGear).stats : st, djPart = (key, si) => attacksOf(DJ).some(a => a.key === key) && monSkill(key).sets[si]?.label !== 'Hidden' ? minionOf(mst, gsum, fin, mid, attributes(sum, b?.asc), wAdd, key, si) : null;
-  const mn = out.minion = DJ ? djPart(ckey, 0) : mid ? minionOf(st, gsum, { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] }, mid, attributes(sum, b?.asc), wAdd, g.name === 'Spirit Vessel' ? 'basic' : null) : null;   // Spirit Vessel's: its monster's own attack, scaled by the skills it copies
+  const mn = out.minion = DJ ? djPart(ckey, 0) : mid ? minionOf(st, gsum, { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] }, mid, attributes(sum, b?.asc), wAdd, g.name === 'Spirit Vessel' ? 'basic' : g.spectre ? spectreAttacks(enemy(mid)).find(a => a.key !== 'basic')?.key : null) : null;   // Spirit Vessel's: its monster's own attack, scaled by the skills it copies
   // Spiraling Conspiracy: its flock's damage over time (Winged Entropy) as the gem's, and the Mad Flight its Command sends
   if (g.name === 'Spiralling Conspiracy' && mn) { out.dot = mn.dot; out.flight = minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, 'TangmazuMadFlightMinion'); }
   // Spirit Vessel: its Companion uses copies of the Bear, Werewolf and Wyvern skills socketed in it, each with its
@@ -2200,11 +2213,11 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // Skeletal Storm Mage: the Death Storm its gem Commands
   if (g.name === 'Skeletal Storm Mage' && mn) out.storm = minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, 'DeathStormSkeletonStormMageMinion')?.hits;
   // a Spectre (Bind Spectre's monster) uses every skill of its monster that deals damage, each with its own hits, speed
-  // (its cooldown) and how it reaches (enemies.js attackOf: melee, slam, projectile, bolt, area). note: the DPS shown is
-  // its first skill's; how often the game's monster picks each skill is not in the data (the scene picks at random among those off cooldown)
+  // (its cooldown) and how it reaches (enemies.js attackOf: melee, slam, projectile, bolt, area). note: the hits shown are
+  // its first skill's, the DPS all of them's in turn (spectreDps); how often the game's monster picks each skill is not in the data (the scene picks at random among those off cooldown)
   if (g.spectre && mid) { const M = enemy(mid), FS = { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] };
-    out.spectre = attacksOf(M).flatMap(a => { const x = minionOf(st, gsum, FS, mid, attributes(sum, b?.asc), wAdd, a.key), A = x && attackOf(M, x.level, a.key, 'normal', true);
-      return x && Object.keys(x.hits).length ? [{ key: a.key, name: a.name, hits: x.hits, speed: x.speed, crit: x.crit, critBonus: x.critBonus, shape: A.shape, radius: A.radius, count: A.count, projSpeed: A.projSpeed, period: A.period, cooldown: A.cooldown }] : []; }); }
+    out.spectre = spectreAttacks(M).flatMap(a => { const x = minionOf(st, gsum, FS, mid, attributes(sum, b?.asc), wAdd, a.key), A = x && attackOf(M, x.level, a.key, 'normal', true);
+      return x && Object.keys(x.hits).length ? [{ key: a.key, name: a.name, hits: x.hits, speed: x.speed, crit: x.crit, critBonus: x.critBonus, shape: A.shape, radius: A.radius, count: A.count, projSpeed: A.projSpeed, period: A.period, cooldown: a.cooldown }] : []; }); }
   // Carrion Call: your minions' resistances are your own
   if (mn?.res && sum.minion_resistances_equal_yours) { const R = character(b, sum).res; for (const e of ['fire', 'cold', 'lightning', 'chaos']) mn.res[e] = R[e].capped; }
   if (DJ) {
@@ -2307,7 +2320,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
     // a skill the gem sets off itself (Volcanic Steps): its average per hit, as the game's window, with no rate of its own.
     // An attack's counts its chance to hit at 2 m (the game's window, 17/11: unarmed, 97%, 570.74 = 553 x 1.064 x .97)
     out.perHit = out.avg * k * (out.hitAt ? out.hitAt[0][1] / 100 : 1); out.triggered = !!PT && gt.includes('Triggered');
-    if (!out.triggered && out.speed) out.dps = out.perHit * out.speed;
+    if (!out.triggered && out.speed) out.dps = out.spectre?.length > 1 ? spectreDps(out.spectre) : out.perHit * out.speed;
     // the attacks of its combo that hit separately with both weapons while dual wielding (display_attack_X_hits_with_both_weapons_while_dual_wielding:
     // its digits are the attacks, 1 Haemorrhage's first, 23 Perforate's second and third, 13 Shadow Assault's first and third) also deal the
     // off hand's hit (the skill with that weapon in the main hand's place), over the attacks of its combo (statset_index_for_*_animation_combo_index, as the scene's chain)

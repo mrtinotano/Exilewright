@@ -1255,5 +1255,8 @@
  "Taken as well, free and no slower in that test: {0}.": "Также взято — бесплатно и не медленнее в этом тесте: {0}.",
  "{0} spotted you": "{0} заметил вас",
  "There is room for {0} dungeons: delete one first.": "Помещается подземелий: {0}. Сначала удалите одно.",
- "Another build was opened meanwhile: the changes of the AI were not made.": "Тем временем был открыт другой билд: изменения ИИ не внесены."
+ "Another build was opened meanwhile: the changes of the AI were not made.": "Тем временем был открыт другой билд: изменения ИИ не внесены.",
+ "Monster to bind with {0}: {1}.": "Монстр, которого нужно связать умением «{0}»: {1}.",
+ "Keep casting {0} near the enemies, with {1} on: each use also summons them, about {2} at once.": "Постоянно применяйте «{0}» рядом с врагами при включённом умении «{1}»: каждое применение также призывает их, около {2} одновременно.",
+ "Ride it: use {0} again once it is out, and shoot on the move. The test does not count the Heavy Stun from being hit while mounted: the game's tables do not say how much.": "Садитесь верхом: примените «{0}» ещё раз после призыва и стреляйте на ходу. Проверка не учитывает Сильное оглушение от ударов, полученных верхом: в таблицах игры нет его величины."
 }

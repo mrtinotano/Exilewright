@@ -1255,5 +1255,8 @@
  "Taken as well, free and no slower in that test: {0}.": "Pris aussi, gratuit et pas plus lent dans ce test : {0}.",
  "{0} spotted you": "{0} vous a repéré",
  "There is room for {0} dungeons: delete one first.": "Il y a de la place pour {0} donjons : supprimez-en d'abord un.",
- "Another build was opened meanwhile: the changes of the AI were not made.": "Un autre build a été ouvert entre-temps : les changements de l'IA n'ont pas été faits."
+ "Another build was opened meanwhile: the changes of the AI were not made.": "Un autre build a été ouvert entre-temps : les changements de l'IA n'ont pas été faits.",
+ "Monster to bind with {0}: {1}.": "Monstre à lier avec {0} : {1}.",
+ "Keep casting {0} near the enemies, with {1} on: each use also summons them, about {2} at once.": "Lancez {0} en continu près des ennemis, avec {1} activé : chaque utilisation les invoque aussi, environ {2} à la fois.",
+ "Ride it: use {0} again once it is out, and shoot on the move. The test does not count the Heavy Stun from being hit while mounted: the game's tables do not say how much.": "Montez-le : utilisez {0} à nouveau une fois qu'il est là et tirez en mouvement. Le test ne compte pas l'Étourdissement massif des coups reçus monté : les tables du jeu ne disent pas combien."
 }

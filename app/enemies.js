@@ -142,6 +142,16 @@ export function attacksOf(m) {
   return list;
 }
 
+// The attacks a monster uses as your Spectre, over and over: none that happens as it dies (the Vaal Guard's grenades dropped
+// on death), and a part of a skill with a cooldown (the slam a Teleport Strike ends in: a key of its own, that skill's name
+// after its prefix) at that cooldown. { key, name, cooldown: that one }
+const bareKey = k => k.replace(/^[A-Z]{2,3}(?=[A-Z][a-z])/, '');
+export function spectreAttacks(m) {
+  const own = (m.skills || []).filter(k => MON.skills[k]?.cooldown), L = attacksOf(m).filter(a => !/Death(?!Knight)/.test(a.key));
+  return L.map(a => ({ ...a, cooldown: MON.skills[a.key]?.cooldown || MON.skills[own.find(k => k !== a.key && bareKey(a.key).startsWith(bareKey(k)))]?.cooldown || 0 }));
+}
+{ const of = n => spectreAttacks(ENEMIES.find(m => m.id.endsWith('/' + n)) || {}), g = of('VaalGuardMortarLiving'); console.assert(!g.some(a => /Death/.test(a.key)) && g.length === 3 && of('UpperPrisonStalker').find(a => a.key === 'GAStalkerTeleportStrike').cooldown === 3, "a Spectre's attacks"); }
+
 // Values of one attack of a monster at a level: damage per type before your defences, use interval, crit, and how it
 // reaches you (shape: melee | slam | projectile | area | bolt).
 export function attackOf(m, level, key, rarity, ally = false, mods = [], si = 0) {   // si: which of the skill's stat sets (its parts)

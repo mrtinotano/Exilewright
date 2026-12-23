@@ -1255,5 +1255,8 @@
  "Taken as well, free and no slower in that test: {0}.": "Ayrıca alındı, ücretsiz ve o testte daha yavaş değil: {0}.",
  "{0} spotted you": "{0} seni fark etti",
  "There is room for {0} dungeons: delete one first.": "{0} zindana yer var: önce birini sil.",
- "Another build was opened meanwhile: the changes of the AI were not made.": "Bu sırada başka bir yapılandırma açıldı: yapay zekânın değişiklikleri yapılmadı."
+ "Another build was opened meanwhile: the changes of the AI were not made.": "Bu sırada başka bir yapılandırma açıldı: yapay zekânın değişiklikleri yapılmadı.",
+ "Monster to bind with {0}: {1}.": "{0} ile bağlanacak canavar: {1}.",
+ "Keep casting {0} near the enemies, with {1} on: each use also summons them, about {2} at once.": "{1} açıkken düşmanların yakınında sürekli {0} kullan: her kullanım onları da çağırır, aynı anda yaklaşık {2} tane.",
+ "Ride it: use {0} again once it is out, and shoot on the move. The test does not count the Heavy Stun from being hit while mounted: the game's tables do not say how much.": "Bin: çıktıktan sonra {0} yeteneğini tekrar kullan ve hareket ederken ateş et. Test, binerken aldığın vuruşların Ağır Sersemletmesini saymaz: oyunun tabloları ne kadar olduğunu söylemiyor."
 }

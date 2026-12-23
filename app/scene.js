@@ -19855,6 +19855,9 @@ export function initScene(el, api) {
     try {
     for (const j of toggles()) { press(j); for (let k = 0; k < 150 && !tog[base(j).name]; k++) tick(); }   // on before the map: at most 5 s each
     loadDungeon(map); dungeonOn = false; [pp.x, pp.z] = map.start || [0, 0];   // not kept as yours
+    if (onS('Rhoa Mount') && sheet().mountOk && base(i) && mountable(base(i))) { press(slots().find(j => base(j)?.name === 'Rhoa Mount')); for (let k = 0; k < 150 && !me.mounted; k++) tick(); }   // out, used again: you ride it
+    // Raging Spirits: the build's fire spell that summons them, from near enough for them to go for the enemy
+    const rage = base(i)?.name === 'Raging Spirits'; if (rage) i = slots().find(j => { const B = base(j); return B?.P.spell && !B.P.toggle && B.els.includes('fire') && B.dmg?.dps > 0; }) ?? i;
     stayDead = true;   // the dead stay dead (yours back with your dungeon)
     // a Mark: on a rare or unique enemy, again once none has it (consumed, or its enemy dead), as players mark the ones that
     // take long to kill (Freezing Mark's Freeze, its text: what one hit kills is never Frozen)
@@ -19895,18 +19898,19 @@ export function initScene(el, api) {
         const wc = slots().find(k => base(k)?.kind === 'warcry' && ready(k));
         spot = wc != null && objs.filter(o => o.earth && o.shatter && !o.dead && !o.segs && dummies.some(x => !x.dead && o.near(x.pos) <= o.reach + SIM.body * x.sc)).sort((a, b) => a.near(pp) - b.near(pp))[0] || null; if (spot) j = wc;
         if (j === i && walled()) j = slots().find(k => k !== i && base(k)?.P.shatters && ready(k) && glory(k)) ?? j; }
-      idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + (moved ? d / 5 : d) : 0; was = [e, e.life + e.es]; if (idle > (lead ? 6 : 3)) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
-      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : lead && j === i ? SIM.castRange / 2 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity, 2 * SIM.body * e.sc / fanOf(S, sh(S).projectiles || 1)) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
+      idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + (moved ? d / 5 : d) : 0; was = [e, e.life + e.es]; if (idle > (lead || rage ? 6 : 3)) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
+      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : (lead || rage) && j === i ? SIM.castRange / 2 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity, 2 * SIM.body * e.sc / fanOf(S, sh(S).projectiles || 1)) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
       // (Spark from half the range: its sparks fan out nearly all round and wander; from 14 m they cleared the packs in 119 s,
       // from 5 to 8 in 83 to 86; a fan from where two of its projectiles are no further apart than the enemy is wide, so one
       // always hits it: Ethereal Knives' from 14 m passed on both sides of it, 165 s, and 100 from 9)
       if (objs.some(o => o.plunge && o.primed && !o.dead)) { held = goal = null; tick(); continue; }   // Blade Plunge let go once primed, as a player does
       goal = dist(to, pp) > R || !shot(to) ? roundWalls(pp, { x: to.x, z: to.z }, SIM.body) : null; held = goal || lead && j === i && !commands() ? null : { i: j, key: null };
-      if (!goal && due && j !== i) last[j] = time;
+      const ride = !goal && held && me.mounted && dist(to, pp) > R / 2; if (ride) goal = { x: to.x, z: to.z };   // mounted you move while you use your skills: on towards the enemy, to half its reach
+      if (!(goal && !ride) && due && j !== i) last[j] = time;
       // a skill charged while held (Snipe, Flameblast): pressed, charged where it stands and released once full (at its
       // Perfect Timing: fill), as a player does; not used at once with no charge (fire). Plasma Blast once it can fire
       if (charge) { goal = null; held = { i: charge.i, key: null }; const C = base(charge.i); if (fill(C, charge.s) >= 1 && !(C.name === 'Plasma Blast' && charge.s < plbAt(C))) release(); }
-      else if (!goal && due && S.P.stages && S.P.channel) { charge = { i: j, s: 0 }; held = { i: j, key: null }; }   // as press(), which takes a skill with a slot only (fire() any)
+      else if (held && due && S.P.stages && S.P.channel) { charge = { i: j, s: 0 }; held = { i: j, key: null }; }   // as press(), which takes a skill with a slot only (fire() any)
       // its flasks drunk as a player does (poe.ninja: every character carries a life flask), once what it lacks is what one recovers
       flasks().forEach((f, n) => { if (f && !f.always && !f.noManual && !me.drink[n] && (n ? me.maxM - me.mana : me.maxL - me.life) >= f.amount) drink(n, true); });
       const x0 = pp.x, z0 = pp.z; tick(); moved = !!goal && Math.hypot(pp.x - x0, pp.z - z0) > 1e-3; if (moved) walk += d; if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
