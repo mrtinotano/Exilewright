@@ -9832,30 +9832,6 @@
  },
  {
   "stats": [
-   "trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "{0}% increased [SkillSpeed|Skill Speed] while total [Affinity] is over 250",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "{0}% reduced [SkillSpeed|Skill Speed] while total [Affinity] is over 250",
-    "h": [
-     "negate",
-     "1"
-    ]
-   }
-  ]
- },
- {
-  "stats": [
    "skill_unusable_until_moved_X_distance"
   ],
   "rows": [
@@ -9892,6 +9868,27 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "skill_werewolf_pack_size"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Summons {0} Werewolf",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Summons {0} Werewolves",
+    "h": []
    }
   ]
  },
@@ -25204,6 +25201,30 @@
     ],
     "t": "[Shade|Shades] have {0} maximum Life",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased [SkillSpeed|Skill Speed] while total [Affinity] at least 250",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% reduced [SkillSpeed|Skill Speed] while total [Affinity] at least 250",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -41317,6 +41338,22 @@
  },
  {
   "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Deals {0} to {1} [Fire|Fire] Damage",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "secondary_minimum_base_cold_damage",
    "secondary_maximum_base_cold_damage"
   ],
@@ -43708,7 +43745,7 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased Elemental Resistances",
+    "t": "{0}% increased [ElementalDamage|Elemental] Resistances",
     "h": []
    },
    {
@@ -64462,6 +64499,20 @@
  },
  {
   "stats": [
+   "arcane_surge_effect_on_self_+%_per_10%_missing_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased [BuffEffect|Effect] of [ArcaneSurge|Arcane Surge] on you per ten percent missing Mana",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "arcane_surge_mana_regen_modifier_on_you_applies_to_life_regen_instead"
   ],
   "rows": [
@@ -64650,6 +64701,22 @@
      "#"
     ],
     "t": "Arctic Armour has no Reservation",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_minimum_added_cold_damage_per_stage",
+   "arctic_tomb_maximum_added_cold_damage_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Deals {0} to {1} [Cold] Damage per stage",
     "h": []
    }
   ]
@@ -65453,6 +65520,30 @@
     ],
     "t": "Gloves you equip have their [BaseType|Base Type] transformed to [HandWraps|Fists of Stone] while equipped, and\\ntheir Explicit Modifiers are transformed into more powerful related Modifiers",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Spell|Spells] which do not already consume [Charges|Power Charges] consume a [Charges|Power Charge] if able to deal {0}% more Damage",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Spell|Spells] which do not already consume [Charges|Power Charges] consume a [Charges|Power Charge] if able to deal {0}% less Damage",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -72911,6 +73002,20 @@
  },
  {
   "stats": [
+   "critical_chance_vs_self_is_unlucky"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Enemy [Critical|Critical Hit Chance] against you is [Unlucky]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "critical_damage_bonus_+_against_enemies_on_high_alert"
   ],
   "rows": [
@@ -77574,6 +77679,20 @@
      "100|#"
     ],
     "t": "[Evasion|Evasion Rating] also grants [ElementalDamage|Elemental Damage] reduction",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "elemental_damage_removed_from_mana_before_life_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% of [ElementalDamage|Elemental Damage] is taken from Mana before Life",
     "h": []
    }
   ]
@@ -109184,6 +109303,20 @@
  },
  {
   "stats": [
+   "poison_on_ambushing_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Ambushing] [Hit|Hits] inflict [Poison]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "poison_on_critical_strike"
   ],
   "rows": [
@@ -110520,18 +110653,15 @@
  },
  {
   "stats": [
-   "recover_4_life_per_x_life_regeneration_per_minute_every_4_seconds"
+   "recover_4_life_per_30_life_regeneration_per_minute_every_4_seconds"
   ],
   "rows": [
    {
     "c": [
      "1|#"
     ],
-    "t": "Every 4 seconds, Recover 4 Life for every {0} Life Recovery per second from Regeneration",
-    "h": [
-     "per_minute_to_per_second",
-     "1"
-    ]
+    "t": "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+    "h": []
    }
   ]
  },
@@ -120459,20 +120589,6 @@
  },
  {
   "stats": [
-   "arcane_surge_effect_on_self_+%_per_10%_missing_mana"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "{0}% increased [BuffEffect|Effect] of [ArcaneSurge|Arcane Surge] on you per ten percent missing Mana",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
    "armour_from_equipped_boots_+%_final_while_totem_active"
   ],
   "rows": [
@@ -120600,30 +120716,6 @@
     ],
     "t": "Skills detonated by [Detonator|Detonators] deal {0}% more Damage",
     "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "[Spell|Spells] which do not already consume [Charges|Power Charges] consume a [Charges|Power Charge] if able to deal {0}% more Damage",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "[Spell|Spells] which do not already consume [Charges|Power Charges] consume a [Charges|Power Charge] if able to deal {0}% less Damage",
-    "h": [
-     "negate",
-     "1"
-    ]
    }
   ]
  },
@@ -121010,20 +121102,6 @@
  },
  {
   "stats": [
-   "critical_chance_vs_self_is_unlucky"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "Enemy [Critical|Critical Hit Chance] against you is [Unlucky]",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
    "crushing_blow"
   ],
   "rows": [
@@ -121088,20 +121166,6 @@
      "1"
     ],
     "t": "You discovered Maligaro's Workshop and stole the Black Venom, granting:",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "elemental_damage_removed_from_mana_before_life_%"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "{0}% of [ElementalDamage|Elemental Damage] is taken from Mana before Life",
     "h": []
    }
   ]
@@ -123640,6 +123704,82 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "quality_display_active_skill_base_area_of_effect_radius_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "0"
+    ],
+    "t": "{0:+d} metre to impact radius",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "{0:+d} metres to impact radius",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "Impact radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Impact radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Anchor Drop"
+  ]
+ },
+ {
+  "stats": [
+   "skill_unscalable_fall_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Anchor fall delay@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Anchor Drop"
+  ]
+ },
+ {
+  "stats": [
    "base_remnant_duration_ms"
   ],
   "rows": [
@@ -124591,6 +124731,97 @@
  },
  {
   "stats": [
+   "arctic_tomb_maximum_number_of_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0} maximum stages",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_stages_gained_every_x_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Stage gain interval@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Gain a stage every {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_armour_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "More [Armour|Armour] per stage@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d}% more [Armour|Armour] per stage",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% more [Armour|Armour] per stage\\nLose all stages when [Hit] by an Enemy to [Trigger] Arctic Force",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% less [Armour|Armour] per stage\\nLose all stages when [Hit] by an Enemy to [Trigger] Arctic Force",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
    "armour_breaker_armour_break_amount_+%_final"
   ],
   "rows": [
@@ -125354,6 +125585,113 @@
  },
  {
   "stats": [
+   "base_skill_buff_life_regeneration_rate_per_minute_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Bastion of Light grants {0} Life Regeneration per second",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_movement_speed_+%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Bastion of Light grants {0}% increased Movement Speed",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Bastion of Light grants {0}% reduced Movement Speed",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Buff] duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff] duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
+   "bastion_of_light_consecrated_ground_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[ConsecratedGround|Consecrated Ground] radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ConsecratedGround|Consecrated Ground] radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
    "batwing_brume_batstorm_hit_interval_ms"
   ],
   "rows": [
@@ -125621,6 +125959,118 @@
   ],
   "skill": [
    "Rampage"
+  ]
+ },
+ {
+  "stats": [
+   "maximum_beetle_swarm_beetles_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "gem_quality"
+    ],
+    "t": "{0:+d} maximum Beetle",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} maximum Beetles",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Maximum {0} Beetle",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Maximum {0} Beetles",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
+  ]
+ },
+ {
+  "stats": [
+   "base_secondary_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0} second duration between summoning Beetles",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0} second duration between [Corpse] consumptions",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Beetles per [Corpse]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Summons {0} Beetle per [Corpse] consumed",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Summons {0} Beetles per [Corpse] consumed",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
   ]
  },
  {
@@ -127442,6 +127892,96 @@
   "rows": [
    {
     "c": [
+     "#"
+    ],
+    "t": "[Knockback|Knocks back] enemies in a {0} metre radius",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blessing of Lunaris"
+  ]
+ },
+ {
+  "stats": [
+   "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "gem_quality"
+    ],
+    "t": "[Buff] grants {0:+d}% of [Spell] damage [Gain|Gained] as extra [Cold] damage",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Buff] grants {0}% of [Spell] damage [Gain|Gained] as extra [Cold] damage",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blessing of Lunaris"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration",
+   "skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Buff] duration@{1}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "#"
+    ],
+    "t": "[Buff] duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Buff] duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blessing of Lunaris"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "Cone length is {0} metre",
@@ -127664,6 +128204,61 @@
   ],
   "skill": [
    "Blood Boil"
+  ]
+ },
+ {
+  "stats": [
+   "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Blood Tithe required for [BloodHarvest|Blood Harvest]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Lose {0} Blood Tithe when able to gain [BloodHarvest|Blood Harvest]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Feasting Blade"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[BloodHarvest|Blood Harvest] duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BloodHarvest|Blood Harvest] duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Feasting Blade"
   ]
  },
  {
@@ -128539,6 +129134,168 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Bonespears emerge within a {0} metre length cone",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Bonespear duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Bonespear duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "bonespear_field_maximum_active_spears"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Maximum active bonespears@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Maximum {0} active bonespears",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "spear_wall_cm_per_spear"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Creates 1 Bonespear per {0} metre of Radius",
+    "h": [
+     "divide_by_one_hundred_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Creates 1 Bonespear per {0} metres of Radius",
+    "h": [
+     "divide_by_one_hundred_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_impale_magnitude_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% more [Impale] [BuffMagnitude|Magnitude]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% less [Impale] [BuffMagnitude|Magnitude]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Explosion radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Explosion radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
    "base_number_of_allowed_bone_storm_projectiles"
   ],
   "rows": [
@@ -129109,6 +129866,316 @@
   ],
   "skill": [
    "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "archon_of_chayula_tornado_attack_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Tornado deals Damage every {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Tornado deals Damage every {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Storm Caster",
+   "Storm Caster"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Tornado radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Tornado radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Storm Caster",
+   "Storm Caster"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "{0:+d} second to Tornado duration",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} seconds to Tornado duration",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Tornado duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Tornado duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Storm Caster",
+   "Storm Caster"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Cone length is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Cone length is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "base_fire_damage_to_deal_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Deals {0} [Fire] Damage per second",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "spell_minimum_base_fire_damage",
+   "spell_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Ignite|Ignites] as though dealing {0} to {1} [Fire] damage, every 0.075 seconds",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_gain_stage_every_x_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Gains 1 Stage every {0} seconds while Channelling",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_damage_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% more Damage per Stage",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_maximum_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0} maximum Stages",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_channel_consume_fire_infusion_per_X_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Consumes a [ElementalInfusion|Fire Infusion] every\\nsecond while [Channelling] to remain [ElementalInfusion|Infused]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Consumes a [ElementalInfusion|Fire Infusion] every\\n{0} seconds while [Channelling] to remain [ElementalInfusion|Infused]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_base_area_of_effect_radius_+%_if_consumed_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "more Cone Length from [ElementalInfusion|Fire Infusion]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ElementalInfusion|Fire Infusion] grants {0}% more Cone Length",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_applies_%_exposure_if_consumed_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ElementalInfusion|Fire Infusion] grants a Cone that applies [Exposure]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
   ]
  },
  {
@@ -131941,6 +133008,77 @@
    }
   ],
   "skill": [
+   "Shadow Illusion"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Shade] duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Shade] duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shadow Illusion"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metres to explosion radius",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Explosion radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Explosion radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Void Illusion"
   ]
  },
@@ -132985,6 +134123,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133002,6 +134141,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133027,6 +134167,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133076,6 +134217,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133117,6 +134259,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133147,6 +134290,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133177,6 +134321,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133201,6 +134346,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133231,6 +134377,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133269,6 +134416,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -135510,6 +136658,53 @@
     "c": [
      "1000"
     ],
+    "t": "[Buff|Buff] duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|Buff] duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Empower Medallion"
+  ]
+ },
+ {
+  "stats": [
+   "empowered_medallion_amulet_effect_of_bonuses_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff] grants {0}% increased bonuses gained from [Equipped] Amulet per Stage",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Empower Medallion"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
     "t": "[Guard] duration is {0} second",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
@@ -136340,6 +137535,26 @@
  },
  {
   "stats": [
+   "active_skill_damage_tick_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|Hits] affected enemies every {0} seconds until the affected [Pinned|Pin] expires",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Eternal Screams"
+  ]
+ },
+ {
+  "stats": [
    "inflict_impale_X_times_on_hit"
   ],
   "rows": [
@@ -136403,74 +137618,11 @@
   "rows": [
    {
     "c": [
-     "1",
-     "1",
-     "1"
-    ],
-    "t": "[Rarity|Normal] monsters grant {0} additional [Strike]\\n[Rarity|Magic] monsters grant {1} additional [Strike]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike]",
-    "h": []
-   },
-   {
-    "c": [
-     "1",
-     "1",
-     "#"
-    ],
-    "t": "[Rarity|Normal] monsters grant {0} additional [Strike]\\n[Rarity|Magic] monsters grant {1} additional [Strike]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike|Strikes]",
-    "h": []
-   },
-   {
-    "c": [
-     "1",
-     "#",
-     "#"
-    ],
-    "t": "[Rarity|Normal] monsters grant {0} additional [Strike]\\n[Rarity|Magic] monsters grant {1} additional [Strike|Strikes]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike|Strikes]",
-    "h": []
-   },
-   {
-    "c": [
-     "#",
-     "1",
-     "1"
-    ],
-    "t": "[Rarity|Normal] monsters grant {0} additional [Strike|Strikes]\\n[Rarity|Magic] monsters grant {1} additional [Strike]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike]",
-    "h": []
-   },
-   {
-    "c": [
-     "#",
-     "1",
-     "#"
-    ],
-    "t": "[Rarity|Normal] monsters grant {0} additional [Strike|Strikes]\\n[Rarity|Magic] monsters grant {1} additional [Strike]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike|Strikes]",
-    "h": []
-   },
-   {
-    "c": [
-     "#",
-     "#",
-     "1"
-    ],
-    "t": "[Rarity|Normal] monsters grant {0} additional [Strike|Strikes]\\n[Rarity|Magic] monsters grant {1} additional [Strike|Strikes]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike]",
-    "h": []
-   },
-   {
-    "c": [
-     "1",
-     "#",
-     "1"
-    ],
-    "t": "[Rarity|Normal] monsters grant {0} additional [Strike]\\n[Rarity|Magic] monsters grant {1} additional [Strike|Strikes]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike]",
-    "h": []
-   },
-   {
-    "c": [
      "#",
      "#",
      "#"
     ],
-    "t": "[Rarity|Normal] monsters grant {0} additional [Strike|Strikes]\\n[Rarity|Magic] monsters grant {1} additional [Strike|Strikes]\\n[Rarity|Rare and Unique] monsters grant {2} additional [Strike|Strikes]",
+    "t": "[KillingBlow|Killing Blows] grant [EviscerateAdditionalStrikes|Additional Strikes]",
     "h": []
    }
   ],
@@ -138869,6 +140021,88 @@
  },
  {
   "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Drops [IgnitedGround|Ignited Ground] while moving, which lasts 6 seconds and [Ignite|Ignites] as though dealing {0} to {1} [Fire] Damage",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Flamewalker"
+  ]
+ },
+ {
+  "stats": [
+   "flamewalker_ignite_proliferation_radius",
+   "active_skill_ignite_proliferation_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "1000"
+    ],
+    "t": "[Ignite|Ignites] inflicted by this Skill [AilmentSpread|Spread] to other enemies that stay within {0} metre for {1} second",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "[Ignite|Ignites] inflicted by this Skill [AilmentSpread|Spread] to other enemies that stay within {0} metre for {1} seconds",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "1000"
+    ],
+    "t": "[Ignite|Ignites] inflicted by this Skill [AilmentSpread|Spread] to other enemies that stay within {0} metres for {1} second",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "[Ignite|Ignites] inflicted by this Skill [AilmentSpread|Spread] to other enemies that stay within {0} metres for {1} seconds",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Flamewalker"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -140507,6 +141741,7 @@
    }
   ],
   "skill": [
+   "Frostflame",
    "Frostflame Nova"
   ]
  },
@@ -140527,6 +141762,7 @@
    }
   ],
   "skill": [
+   "Frostflame",
    "Frostflame Nova"
   ]
  },
@@ -140544,6 +141780,7 @@
    }
   ],
   "skill": [
+   "Frostflame",
    "Frostflame Nova"
   ]
  },
@@ -140769,6 +142006,212 @@
   ],
   "skill": [
    "Fulmination"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Mushroom duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Mushroom duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_maximum_mushrooms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Maximum Mushrooms@{0:+d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Maximum {0} Mushrooms",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_number_of_mushrooms_per_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Cultivates {0} Mushrooms per Skill Use",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Explosion radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Explosion radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_tertiary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Spore cloud radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Spore cloud radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "base_secondary_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Spore Cloud duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Spore Cloud duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_hinder_on_hit_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% chance to [Hinder] Enemies on [Hit]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "[Hinder] Enemies on [Hit]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_spore_cloud_physical_damage_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Spore Cloud deals {0} [Physical] damage per second",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
   ]
  },
  {
@@ -141341,6 +142784,66 @@
   ],
   "skill": [
    "Gelid Palm"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Geyser radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Geyser radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Geyser"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Geyser duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Geyser duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Geyser"
   ]
  },
  {
@@ -142405,6 +143908,119 @@
   ],
   "skill": [
    "Grim Pillars"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "quality_display_active_skill_base_area_of_effect_radius_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "0"
+    ],
+    "t": "{0:+d} metre to impact radius",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "{0:+d} metres to impact radius",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "Impact radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Impact radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Guillotine"
+  ]
+ },
+ {
+  "stats": [
+   "gain_executioner_buff_chance_%_per_monster_power_on_killing_blow"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% chance per enemy [Power] to gain [Executioner] for 20 seconds on [KillingBlow|Killing Blow]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Guillotine"
+  ]
+ },
+ {
+  "stats": [
+   "skill_unscalable_fall_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Guillotine fall delay@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Guillotine fall delay is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Guillotine fall delay is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Guillotine"
   ]
  },
  {
@@ -144762,6 +146378,82 @@
   ],
   "skill": [
    "Icestorm"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Create a Puppet every {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Create a Puppet every {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Idle Hands"
+  ]
+ },
+ {
+  "stats": [
+   "spellflux_frequency_+%_final_per_socketed_valid_spell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% more Puppet frequency per [Spell] Puppets could cast",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% less Puppet frequency per [Spell] Puppets could cast",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Idle Hands"
+  ]
+ },
+ {
+  "stats": [
+   "skill_speed_+%_from_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone",
+   "gain_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "You gain {0}% increased Skill Speed per different [Spell] your Puppets have cast in the past {1} seconds",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Idle Hands"
   ]
  },
  {
@@ -148654,6 +150346,122 @@
  },
  {
   "stats": [
+   "skill_leylines_all_damage_%_to_gain_as_fire"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Damage as Extra [Fire] Damage@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Gain] {0}% of Damage as Extra [Fire] Damage while on an Oaksworn Path",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Oaksworn Path radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Oaksworn Path radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_lifetime_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Oaksworn Paths dissipate after standing over them for {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_respawn_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Oaksworn Path reappearance time@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Oaksworn Paths reappear a second after dissipating",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Oaksworn Paths reappear {0} seconds after dissipating",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -151109,6 +152917,97 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Power Leyline radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Power Leyline radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Power Leylines"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_lifetime_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Power Leylines dissipate after standing over\\nthem for {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Power Leylines"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_respawn_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Power Leyline reappearance time@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Power Leylines reappear a second after dissipating",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Power Leylines reappear {0} seconds after dissipating",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Power Leylines"
+  ]
+ },
+ {
+  "stats": [
    "chance_to_gain_1_more_charge_%"
   ],
   "rows": [
@@ -151513,6 +153412,55 @@
   ],
   "skill": [
    "Queen's Procession"
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Ignite|Ignites] as though dealing {0} to {1} [Fire] damage",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Radiance"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Ignite radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Ignite radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Radiance"
   ]
  },
  {
@@ -154956,6 +156904,152 @@
  },
  {
   "stats": [
+   "self_sacrifice_%_of_maximum_life_to_sacrifice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Sacrifices {0}% of maximum Life",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Self Sacrifice"
+  ]
+ },
+ {
+  "stats": [
+   "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield",
+   "self_sacrifice_energy_shield_recovery_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Energy Shield Recovery duration@{1}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Recovers {0}% of sacrificed Life as [EnergyShield|Energy Shield] over {1} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Self Sacrifice"
+  ]
+ },
+ {
+  "stats": [
+   "serpent_bearer_gains_venom_per_minute",
+   "serpent_bearer_maximum_stored_poison_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#",
+     "table_only"
+    ],
+    "t": "Venom stored per second (cap)@{0} ({1})",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Stores {0} Venom per second while [Sprint|Sprinting], up to {1}\\nDeals [Physical] damage equal to the stored Venom",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Serpent Bearer"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Nova radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Nova radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Serpent Bearer"
+  ]
+ },
+ {
+  "stats": [
+   "plague_bearer_nova_area_+%_final_per_incubation_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Maximum more Area of Effect from stored Venom@{0}%",
+    "h": [
+     "multiply_by_one_hundred",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Stored Venom grants up to {0}% more Area of Effect",
+    "h": [
+     "multiply_by_one_hundred",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Serpent Bearer"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -156591,6 +158685,87 @@
   ],
   "skill": [
    "Siphoning Strike"
+  ]
+ },
+ {
+  "stats": [
+   "skill_mana_degeneration_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Mana drained per second@{0}",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0} Mana drained per second",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siren's Scales"
+  ]
+ },
+ {
+  "stats": [
+   "skill_cold_damage_taken_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Cold] Damage taken from [Hit|Hits]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} [Cold] Damage taken from [Hit|Hits]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Siren's Scales"
+  ]
+ },
+ {
+  "stats": [
+   "skill_physical_damage_taken_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Physical] Damage taken from [Hit|Hits]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} [Physical] Damage taken from [Hit|Hits]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Siren's Scales"
   ]
  },
  {
@@ -158477,6 +160652,64 @@
   ],
   "skill": [
    "Stomping Ground"
+  ]
+ },
+ {
+  "stats": [
+   "stone_ward_gains_%_of_mitigated_physical_damage_as_guard",
+   "stone_ward_maximum_stored_mitigated_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Mitigated [Physical] damage stored (cap)@{0}% ({1})",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Stores {0}% of mitigated [Physical] damage, up to {1}\\nGain [Guard] equal to the stored mitigated damage",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stone Ward"
+  ]
+ },
+ {
+  "stats": [
+   "stone_ward_guard_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Guard] duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Guard] duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stone Ward"
   ]
  },
  {
@@ -162803,6 +165036,96 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "quality_display_active_skill_base_area_of_effect_radius_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "0"
+    ],
+    "t": "{0:+d} metre to explosion radius",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "{0:+d} metres to explosion radius",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "Explosion radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Explosion radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_area_of_effect_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "More area of effect per stage lost@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% more area of effect per stage lost",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% less area of effect per stage lost",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -166623,6 +168946,77 @@
  },
  {
   "stats": [
+   "base_skill_buff_life_regeneration_rate_per_minute_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura] grants {0} Life Regeneration per second",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_damage_taken_goes_to_life_%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura] grants {0}% of Damage taken [Recoup|Recouped] as Life",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_damage_taken_goes_to_mana_%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura] grants {0}% of Damage taken [Recoup|Recouped] as Mana",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_recoup_speed_%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura] grants {0}% increased speed of [Recoup] Effects",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -168074,6 +170468,7 @@
    }
   ],
   "skill": [
+   "Blessing of Lunaris",
    "Lunar Blessing"
   ]
  },
@@ -168138,6 +170533,7 @@
    }
   ],
   "skill": [
+   "Blessing of Lunaris",
    "Lunar Blessing"
   ]
  },

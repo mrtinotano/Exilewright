@@ -9835,30 +9835,6 @@
  },
  {
   "stats": [
-   "trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "{0}% повышение [SkillSpeed|скорости умений] пока ваше итоговое [Affinity|Родство] выше 250",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "{0}% снижение [SkillSpeed|скорости умений] пока ваше итоговое [Affinity|Родство] выше 250",
-    "h": [
-     "negate",
-     "1"
-    ]
-   }
-  ]
- },
- {
-  "stats": [
    "skill_unusable_until_moved_X_distance"
   ],
   "rows": [
@@ -9895,6 +9871,27 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "skill_werewolf_pack_size"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Призывает оборотней: {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Призывает оборотней: {0}",
+    "h": []
    }
   ]
  },
@@ -25206,6 +25203,30 @@
     ],
     "t": "Максимум здоровья [Shade|теней] - {0}",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% повышение [SkillSpeed|скорости умений] пока ваше итоговое [Affinity|Родство] выше 250",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% снижение [SkillSpeed|скорости умений] пока ваше итоговое [Affinity|Родство] выше 250",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -41313,6 +41334,22 @@
      "#"
     ],
     "t": "Наносит от {0} до {1} [Physical|физического] урона",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Наносит от {0} до {1} урона от [Fire|огня]",
     "h": []
    }
   ]
@@ -64464,6 +64501,20 @@
  },
  {
   "stats": [
+   "arcane_surge_effect_on_self_+%_per_10%_missing_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% усиление [BuffEffect|эффекта] [ArcaneSurge|Колдовского всплеска] на вас за каждые 10% недостающей маны",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "arcane_surge_mana_regen_modifier_on_you_applies_to_life_regen_instead"
   ],
   "rows": [
@@ -64652,6 +64703,22 @@
      "#"
     ],
     "t": "Северная броня не удерживает ресурсы",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_minimum_added_cold_damage_per_stage",
+   "arctic_tomb_maximum_added_cold_damage_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Наносит от {0} до {1} урона от [Cold|холода] за стадию",
     "h": []
    }
   ]
@@ -65455,6 +65522,30 @@
     ],
     "t": "[BaseType|Базовый тип] одеваемых вами перчаток меняется на [HandWraps|каменные кулаки], а\\nих добавленные свойства заменяются на более мощные похожие свойства",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Spell|Чары], еще не поглощавшие [Charges|заряды энергии], поглощают [Charges|заряд энергии], если это возможно, и наносят на {0}% больше урона",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Spell|Чары], еще не поглощавшие [Charges|заряды энергии], поглощают [Charges|заряд энергии], если это возможно, и наносят на {0}% меньше урона",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -72913,6 +73004,20 @@
  },
  {
   "stats": [
+   "critical_chance_vs_self_is_unlucky"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Critical|Шанс критического удара] врагов по вам [Unlucky|неудачлив]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "critical_damage_bonus_+_against_enemies_on_high_alert"
   ],
   "rows": [
@@ -77576,6 +77681,20 @@
      "100|#"
     ],
     "t": "[Evasion|Уклонение] также уменьшает получаемый [ElementalDamage|урон от стихий]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "elemental_damage_removed_from_mana_before_life_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}% получаемого [ElementalDamage|стихийного урона] берется из маны вместо здоровья",
     "h": []
    }
   ]
@@ -109183,6 +109302,20 @@
  },
  {
   "stats": [
+   "poison_on_ambushing_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Ambushing] [Hit|Hits] inflict [Poison]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "poison_on_critical_strike"
   ],
   "rows": [
@@ -110519,18 +110652,15 @@
  },
  {
   "stats": [
-   "recover_4_life_per_x_life_regeneration_per_minute_every_4_seconds"
+   "recover_4_life_per_30_life_regeneration_per_minute_every_4_seconds"
   ],
   "rows": [
    {
     "c": [
      "1|#"
     ],
-    "t": "Каждые 4 секунды восстанавливает 4 здоровья за каждые {0} восстановления здоровья в секунду от регенерации",
-    "h": [
-     "per_minute_to_per_second",
-     "1"
-    ]
+    "t": "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+    "h": []
    }
   ]
  },
@@ -120458,20 +120588,6 @@
  },
  {
   "stats": [
-   "arcane_surge_effect_on_self_+%_per_10%_missing_mana"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "{0}% усиление [BuffEffect|эффекта] [ArcaneSurge|Колдовского всплеска] на вас за каждые 10% недостающей маны",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
    "armour_from_equipped_boots_+%_final_while_totem_active"
   ],
   "rows": [
@@ -120599,30 +120715,6 @@
     ],
     "t": "Взорванные [Detonator|детонаторами] умения наносят на {0}% больше урона",
     "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "[Spell|Чары], еще не поглощавшие [Charges|заряды энергии], поглощают [Charges|заряд энергии], если это возможно, и наносят на {0}% больше урона",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "[Spell|Чары], еще не поглощавшие [Charges|заряды энергии], поглощают [Charges|заряд энергии], если это возможно, и наносят на {0}% меньше урона",
-    "h": [
-     "negate",
-     "1"
-    ]
    }
   ]
  },
@@ -121009,20 +121101,6 @@
  },
  {
   "stats": [
-   "critical_chance_vs_self_is_unlucky"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "[Critical|Шанс критического удара] врагов по вам [Unlucky|неудачлив]",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
    "crushing_blow"
   ],
   "rows": [
@@ -121087,20 +121165,6 @@
      "1"
     ],
     "t": "Вы нашли Мастерскую Малигаро и украли Черный яд, дарующий:",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "elemental_damage_removed_from_mana_before_life_%"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "{0}% получаемого [ElementalDamage|стихийного урона] берется из маны вместо здоровья",
     "h": []
    }
   ]
@@ -123639,6 +123703,82 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "quality_display_active_skill_base_area_of_effect_radius_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "0"
+    ],
+    "t": "{0:+d} м к радиусу воздействия",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "{0:+d} м к радиусу воздействия",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "Радиус воздействия равен {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Радиус воздействия равен {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Anchor Drop"
+  ]
+ },
+ {
+  "stats": [
+   "skill_unscalable_fall_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Задержка падения якорей@{0} с",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Anchor Drop"
+  ]
+ },
+ {
+  "stats": [
    "base_remnant_duration_ms"
   ],
   "rows": [
@@ -124588,6 +124728,97 @@
  },
  {
   "stats": [
+   "arctic_tomb_maximum_number_of_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Максимум стадий: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_stages_gained_every_x_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Интервал получения стадий@{0} с",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Получает стадию каждые {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_armour_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Множитель [Armour|брони] за стадию@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "На {0:+d}% больше [Armour|брони] за стадию",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "На {0}% больше [Armour|брони] за стадию\\nПри получении [Hit|удара] от врага поглощает все стадии для [Trigger|активации] Северных сил",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "На {0}% меньше [Armour|брони] за стадию\\nПри получении [Hit|удара] от врага поглощает все стадии для [Trigger|активации] Северных сил",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
    "armour_breaker_armour_break_amount_+%_final"
   ],
   "rows": [
@@ -125350,6 +125581,113 @@
  },
  {
   "stats": [
+   "base_skill_buff_life_regeneration_rate_per_minute_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Бастион света дарует {0} регенерации здоровья в секунду",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_movement_speed_+%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Бастион света дарует {0}% повышение скорости передвижения",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Бастион света дарует {0}% снижение скорости передвижения",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность [Buff|положительного эффекта] - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность [Buff|положительного эффекта] - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
+   "bastion_of_light_consecrated_ground_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус [ConsecratedGround|освященной земли] - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус [ConsecratedGround|освященной земли] - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
    "batwing_brume_batstorm_hit_interval_ms"
   ],
   "rows": [
@@ -125617,6 +125955,118 @@
   ],
   "skill": [
    "Rampage"
+  ]
+ },
+ {
+  "stats": [
+   "maximum_beetle_swarm_beetles_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "gem_quality"
+    ],
+    "t": "{0:+d} к максимуму жуков",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} к максимуму жуков",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Максимум жуков: {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Максимум жуков: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
+  ]
+ },
+ {
+  "stats": [
+   "base_secondary_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Интервал призыва жуков - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0} секунд(-ы) интервал между поглощением [Corpse|трупов]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Жуков за [Corpse|труп]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Призывает {0} жука за каждый поглощенный [Corpse|труп]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Призывает {0} жуков за каждый поглощенный [Corpse|труп]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
   ]
  },
  {
@@ -127438,6 +127888,96 @@
   "rows": [
    {
     "c": [
+     "#"
+    ],
+    "t": "[Knockback|Отбрасывает] врагов в радиусе {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blessing of Lunaris"
+  ]
+ },
+ {
+  "stats": [
+   "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "gem_quality"
+    ],
+    "t": "[Buff|Положительный эффект] дарует {0:+d}% [Gain|наносимого] урона от [Spell|чар] в виде дополнительного урона от [Cold|холода]",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Buff|Положительный эффект] дарует {0}% [Gain|наносимого] урона от [Spell|чар] в виде дополнительного урона от [Cold|холода]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blessing of Lunaris"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration",
+   "skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Длительность [Buff|положительного эффекта]@{1} с",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "#"
+    ],
+    "t": "Длительность [Buff|положительного эффекта] - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Длительность [Buff|положительного эффекта] - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blessing of Lunaris"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "Длина конуса равна {0} м",
@@ -127660,6 +128200,61 @@
   ],
   "skill": [
    "Blood Boil"
+  ]
+ },
+ {
+  "stats": [
+   "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Требуется Кровавого подношения для [BloodHarvest|Кровавой жатвы]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Теряет {0} зарядов Кровавого подношения, если возможно, для получения [BloodHarvest|Кровавой жатвы]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Feasting Blade"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность [BloodHarvest|Кровавой жатвы] - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность [BloodHarvest|Кровавой жатвы] - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Feasting Blade"
   ]
  },
  {
@@ -128535,6 +129130,168 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Костяные копья появляются в конусе длиной {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность Костяного копья - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность Костяного копья - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "bonespear_field_maximum_active_spears"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Максимум активных Костяных копий@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Максимум активных Костяных копий: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "spear_wall_cm_per_spear"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Создает 1 Костяное копье за каждые {0} м радиуса",
+    "h": [
+     "divide_by_one_hundred_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Создает 1 Костяное копье за каждые {0} м радиуса",
+    "h": [
+     "divide_by_one_hundred_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_impale_magnitude_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "На {0}% больше [BuffMagnitude|силы] [Impale|прокола]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "На {0}% меньше [BuffMagnitude|силы] [Impale|прокола]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус взрыва равен {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус взрыва равен {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
    "base_number_of_allowed_bone_storm_projectiles"
   ],
   "rows": [
@@ -129105,6 +129862,314 @@
   ],
   "skill": [
    "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "archon_of_chayula_tornado_attack_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Торнадо наносит урон каждую {0} секунду",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Торнадо наносит урон каждые {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Storm Caster",
+   "Storm Caster"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус Торнадо - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус Торнадо - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Storm Caster",
+   "Storm Caster"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность Торнадо - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность Торнадо - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность Торнадо - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность Торнадо - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Storm Caster",
+   "Storm Caster"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Длина конуса равна {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длина конуса равна {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "base_fire_damage_to_deal_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Наносит {0} урона от [Fire|огня] в секунду",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "spell_minimum_base_fire_damage",
+   "spell_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Ignite|Поджигает] каждые 0.075 секунды как при нанесении от {0} до {1} урона от [Fire|огня]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_gain_stage_every_x_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Получает 1 стадию каждые {0} секунд(-ы) при поддержании",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_damage_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "На {0}% больше урона за стадию",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_maximum_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Максимум стадий: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_channel_consume_fire_infusion_per_X_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Поглощает [ElementalInfusion|насыщение огнем] каждую секунду\\nво время [Channelling|поддержания] для сохранения [ElementalInfusion|насыщенности]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Поглощает [ElementalInfusion|насыщение огнем] каждые {0} секунд(-ы)\\nво время [Channelling|поддержания] для сохранения [ElementalInfusion|насыщенности]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_base_area_of_effect_radius_+%_if_consumed_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Множитель длины конуса от [ElementalInfusion|насыщения огнем]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ElementalInfusion|Насыщение огнем] дарует на {0}% больше длины конуса",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_applies_%_exposure_if_consumed_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ElementalInfusion|Насыщение огнем] дарует конус, накладывающий [Exposure|восприимчивость]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
   ]
  },
  {
@@ -131937,6 +133002,77 @@
    }
   ],
   "skill": [
+   "Shadow Illusion"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность [Shade|тени] - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность [Shade|тени] - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shadow Illusion"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} м к радиусу взрыва",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус взрыва - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус взрыва - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Void Illusion"
   ]
  },
@@ -132981,6 +134117,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -132998,6 +134135,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133023,6 +134161,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133072,6 +134211,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133113,6 +134253,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133143,6 +134284,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133173,6 +134315,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133197,6 +134340,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133227,6 +134371,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133265,6 +134410,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -135506,6 +136652,53 @@
     "c": [
      "1000"
     ],
+    "t": "[Buff|Buff] duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|Buff] duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Empower Medallion"
+  ]
+ },
+ {
+  "stats": [
+   "empowered_medallion_amulet_effect_of_bonuses_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff] grants {0}% increased bonuses gained from [Equipped] Amulet per Stage",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Empower Medallion"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
     "t": "Длительность [Guard|обороны] - {0} секунда",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
@@ -136336,6 +137529,26 @@
  },
  {
   "stats": [
+   "active_skill_damage_tick_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Наносит [Hit|удары] по затронутым врагам каждые {0} секунд(-ы), пока действует эффект [Pinned|пригвождения]",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Eternal Screams"
+  ]
+ },
+ {
+  "stats": [
    "inflict_impale_X_times_on_hit"
   ],
   "rows": [
@@ -136399,74 +137612,11 @@
   "rows": [
    {
     "c": [
-     "1",
-     "1",
-     "1"
-    ],
-    "t": "[Rarity|Обычные] монстры даруют дополнительных [Strike|ударов]: {0}\\n[Rarity|Волшебные] монстры даруют дополнительных [Strike|ударов]: {1}\\n[Rarity|Редкие] монстры даруют дополнительных [Strike|ударов]: {2}",
-    "h": []
-   },
-   {
-    "c": [
-     "1",
-     "1",
-     "#"
-    ],
-    "t": "[Rarity|Обычные] монстры даруют дополнительных [Strike|ударов]: {0}\\n[Rarity|Волшебные] монстры даруют дополнительных [Strike|ударов]: {1}\\n[Rarity|Редкие] монстры даруют дополнительных [Strike|ударов]: {2}",
-    "h": []
-   },
-   {
-    "c": [
-     "1",
-     "#",
-     "#"
-    ],
-    "t": "[Rarity|Обычные] монстры даруют дополнительных [Strike|ударов]: {0}\\n[Rarity|Волшебные] монстры даруют дополнительных [Strike|ударов]: {1}\\n[Rarity|Редкие] монстры даруют дополнительных [Strike|ударов]: {2}",
-    "h": []
-   },
-   {
-    "c": [
-     "#",
-     "1",
-     "1"
-    ],
-    "t": "[Rarity|Обычные] монстры даруют дополнительных [Strike|ударов]: {0}\\n[Rarity|Волшебные] монстры даруют дополнительных [Strike|ударов]: {1}\\n[Rarity|Редкие] монстры даруют дополнительных [Strike|ударов]: {2}",
-    "h": []
-   },
-   {
-    "c": [
-     "#",
-     "1",
-     "#"
-    ],
-    "t": "[Rarity|Обычные] монстры даруют дополнительных [Strike|ударов]: {0}\\n[Rarity|Волшебные] монстры даруют дополнительных [Strike|ударов]: {1}\\n[Rarity|Редкие] монстры даруют дополнительных [Strike|ударов]: {2}",
-    "h": []
-   },
-   {
-    "c": [
-     "#",
-     "#",
-     "1"
-    ],
-    "t": "[Rarity|Обычные] монстры даруют дополнительных [Strike|ударов]: {0}\\n[Rarity|Волшебные] монстры даруют дополнительных [Strike|ударов]: {1}\\n[Rarity|Редкие] монстры даруют дополнительных [Strike|ударов]: {2}",
-    "h": []
-   },
-   {
-    "c": [
-     "1",
-     "#",
-     "1"
-    ],
-    "t": "[Rarity|Обычные] монстры даруют дополнительных [Strike|ударов]: {0}\\n[Rarity|Волшебные] монстры даруют дополнительных [Strike|ударов]: {1}\\n[Rarity|Редкие] монстры даруют дополнительных [Strike|ударов]: {2}",
-    "h": []
-   },
-   {
-    "c": [
      "#",
      "#",
      "#"
     ],
-    "t": "[Rarity|Обычные] монстры даруют дополнительных [Strike|ударов]: {0}\\n[Rarity|Волшебные] монстры даруют дополнительных [Strike|ударов]: {1}\\n[Rarity|Редкие] монстры даруют дополнительных [Strike|ударов]: {2}",
+    "t": "[KillingBlow|Killing Blows] grant [EviscerateAdditionalStrikes|Additional Strikes]",
     "h": []
    }
   ],
@@ -138865,6 +140015,88 @@
  },
  {
   "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Оставляет [IgnitedGround|подожженную землю] при передвижении, длящуюся 6 секунд и [Ignite|поджигающую] как при нанесении от {0} до {1} урона от [Fire|огня]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Flamewalker"
+  ]
+ },
+ {
+  "stats": [
+   "flamewalker_ignite_proliferation_radius",
+   "active_skill_ignite_proliferation_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "1000"
+    ],
+    "t": "Наложенные этим умением [Ignite|поджоги] [AilmentSpread|распространяются] на других врагов, находящихся в радиусе {0} м в течение {1} секунды",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "Наложенные этим умением [Ignite|поджоги] [AilmentSpread|распространяются] на других врагов, находящихся в радиусе {0} м в течение {1} секунд(-ы)",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "1000"
+    ],
+    "t": "Наложенные этим умением [Ignite|поджоги] [AilmentSpread|распространяются] на других врагов, находящихся в радиусе {0} м в течение {1} секунды",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "Наложенные этим умением [Ignite|поджоги] [AilmentSpread|распространяются] на других врагов, находящихся в радиусе {0} м в течение {1} секунд(-ы)",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Flamewalker"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -140499,6 +141731,7 @@
    }
   ],
   "skill": [
+   "Frostflame",
    "Frostflame Nova"
   ]
  },
@@ -140519,6 +141752,7 @@
    }
   ],
   "skill": [
+   "Frostflame",
    "Frostflame Nova"
   ]
  },
@@ -140536,6 +141770,7 @@
    }
   ],
   "skill": [
+   "Frostflame",
    "Frostflame Nova"
   ]
  },
@@ -140761,6 +141996,212 @@
   ],
   "skill": [
    "Fulmination"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность гриба - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность гриба - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_maximum_mushrooms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Максимум грибов@{0:+d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Максимум грибов: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_number_of_mushrooms_per_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Выращивает грибов за каждое использование умения: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус взрыва равен {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус взрыва равен {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_tertiary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Радиус облака спор - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Радиус облака спор - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "base_secondary_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность облака спор - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность облака спор - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_hinder_on_hit_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "{0}% шанс [Hinder|сковать] врагов при нанесении [Hit|удара]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "[Hinder|Сковывает] врагов при нанесении [Hit|удара]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_spore_cloud_physical_damage_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Облако спор наносит {0} [Physical|физического] урона в секунду",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
   ]
  },
  {
@@ -141333,6 +142774,66 @@
   ],
   "skill": [
    "Gelid Palm"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус гейзера - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус гейзера - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Geyser"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность гейзера - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность гейзера - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Geyser"
   ]
  },
  {
@@ -142397,6 +143898,119 @@
   ],
   "skill": [
    "Grim Pillars"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "quality_display_active_skill_base_area_of_effect_radius_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "0"
+    ],
+    "t": "{0:+d} м к радиусу воздействия",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "{0:+d} м к радиусу воздействия",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "Радиус воздействия равен {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Радиус воздействия равен {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Guillotine"
+  ]
+ },
+ {
+  "stats": [
+   "gain_executioner_buff_chance_%_per_monster_power_on_killing_blow"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% шанс за [Power|уровень угрозы] врага получить эффект [Executioner|Палача] на 20 секунд при нанесении [KillingBlow|смертельного удара]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Guillotine"
+  ]
+ },
+ {
+  "stats": [
+   "skill_unscalable_fall_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Задержка падения гильотины@{0} с",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Задержка падения гильотины - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Задержка падения гильотины - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Guillotine"
   ]
  },
  {
@@ -144753,6 +146367,82 @@
   ],
   "skill": [
    "Icestorm"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Создает марионетку каждую {0} секунду",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Создает марионетку каждые {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Idle Hands"
+  ]
+ },
+ {
+  "stats": [
+   "spellflux_frequency_+%_final_per_socketed_valid_spell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "На {0}% больше частоты появления марионеток за каждые [Spell|чары], которые могут сотворить марионетки",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "На {0}% меньше частоты появления марионеток за каждые [Spell|чары], которые могут сотворить марионетки",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Idle Hands"
+  ]
+ },
+ {
+  "stats": [
+   "skill_speed_+%_from_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone",
+   "gain_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Вы получаете {0}% повышение скорости умений за каждые отдельные [Spell|чары], которые ваши марионетки сотворяли за последние {1} секунд(-ы)",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Idle Hands"
   ]
  },
  {
@@ -148645,6 +150335,122 @@
  },
  {
   "stats": [
+   "skill_leylines_all_damage_%_to_gain_as_fire"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Урон в виде дополнительного урона от [Fire|огня]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Gain|Наносит] {0}% от урона в виде дополнительного урона от [Fire|огня], пока вы находитесь на пути старого дуба",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус Дубовой тропы - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус Дубовой тропы - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_lifetime_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Дубовые тропы рассеиваются после нахождения на них в течение {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_respawn_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Время повторного появления дубовой тропы@{0} с",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Дубовая тропа появляется снова через секунду после рассеивания",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Дубовая тропа появляется снова через {0} секунд(-ы) после рассеивания",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -151100,6 +152906,97 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус силовой линии - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус силовой линии - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Power Leylines"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_lifetime_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Силовые линии рассеиваются после\\nнахождения на них в течение {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Power Leylines"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_respawn_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Время повторного появления силовой линии@{0} с",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Силовые линии снова снова через секунду после рассеивания",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Силовые линии снова снова через {0} секунд(-ы) после рассеивания",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Power Leylines"
+  ]
+ },
+ {
+  "stats": [
    "chance_to_gain_1_more_charge_%"
   ],
   "rows": [
@@ -151504,6 +153401,55 @@
   ],
   "skill": [
    "Queen's Procession"
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Ignite|Поджигает], как если бы было нанесено от {0} до {1} урона от [Fire|огня]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Radiance"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус поджога - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус поджога - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Radiance"
   ]
  },
  {
@@ -154947,6 +156893,152 @@
  },
  {
   "stats": [
+   "self_sacrifice_%_of_maximum_life_to_sacrifice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Жертвует {0}% от максимума здоровья",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Self Sacrifice"
+  ]
+ },
+ {
+  "stats": [
+   "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield",
+   "self_sacrifice_energy_shield_recovery_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Длительность восстановления энергетического щита@{1} с",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Восстанавливает {0}% от пожертвованного здоровья в виде [EnergyShield|энергетического щита] в течение {1} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Self Sacrifice"
+  ]
+ },
+ {
+  "stats": [
+   "serpent_bearer_gains_venom_per_minute",
+   "serpent_bearer_maximum_stored_poison_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#",
+     "table_only"
+    ],
+    "t": "Откладываемый яд в секунду (максимум)@{0} ({1})",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "Откладывает {0} яда в секунду во время [Sprint|бега], вплоть до {1}\\nНаносит [Physical|физический] урон в размере, равном отложенному яду",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Serpent Bearer"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус кольца - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус кольца - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Serpent Bearer"
+  ]
+ },
+ {
+  "stats": [
+   "plague_bearer_nova_area_+%_final_per_incubation_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Максимальный множитель области действия от накопленного яда@{0}%",
+    "h": [
+     "multiply_by_one_hundred",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Накопленный яд дарует вплоть до {0}% больше области действия",
+    "h": [
+     "multiply_by_one_hundred",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Serpent Bearer"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -156582,6 +158674,87 @@
   ],
   "skill": [
    "Siphoning Strike"
+  ]
+ },
+ {
+  "stats": [
+   "skill_mana_degeneration_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Расход маны в секунду@{0}",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Расходует {0} маны в секунду",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siren's Scales"
+  ]
+ },
+ {
+  "stats": [
+   "skill_cold_damage_taken_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Получаемый урон от [Cold|холода] от [Hit|ударов]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} получаемого урона от [Cold|холода] от [Hit|ударов]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Siren's Scales"
+  ]
+ },
+ {
+  "stats": [
+   "skill_physical_damage_taken_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Получаемый [Physical|физический] урон от [Hit|ударов]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} получаемого [Physical|физического] урона от [Hit|ударов]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Siren's Scales"
   ]
  },
  {
@@ -158468,6 +160641,64 @@
   ],
   "skill": [
    "Stomping Ground"
+  ]
+ },
+ {
+  "stats": [
+   "stone_ward_gains_%_of_mitigated_physical_damage_as_guard",
+   "stone_ward_maximum_stored_mitigated_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "Отложенный предотвращенный [Physical|физический] урон (максимум)@{0}% ({1})",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Откладывает {0}% от предотвращенного [Physical|физического] урона, вплоть до {1}\\nДарует [Guard|оборону] в размере отложенного предотвращенного урона",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stone Ward"
+  ]
+ },
+ {
+  "stats": [
+   "stone_ward_guard_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность [Guard|обороны] - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность [Guard|обороны] - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stone Ward"
   ]
  },
  {
@@ -162789,6 +165020,96 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "quality_display_active_skill_base_area_of_effect_radius_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "0"
+    ],
+    "t": "{0:+d} м к радиусу взрыва",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "{0:+d} м к радиусу взрыва",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "Радиус взрыва - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Радиус взрыва - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_area_of_effect_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Множитель области действия за потерянную стадию@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "На {0}% больше области действия за потерянную стадию",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "На {0}% меньше области действия за потерянную стадию",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -166607,6 +168928,77 @@
  },
  {
   "stats": [
+   "base_skill_buff_life_regeneration_rate_per_minute_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura|Аура] дарует регенерацию {0} здоровья в секунду",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_damage_taken_goes_to_life_%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura|Аура] дарует [Recoup|восполнение] {0}% полученного урона в виде здоровья",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_damage_taken_goes_to_mana_%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura|Аура] дарует [Recoup|восполнение] {0}% полученного урона в виде маны",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_recoup_speed_%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura|Аура] дарует {0}% повышение скорости эффектов [Recoup|восполнения]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -168054,6 +170446,7 @@
    }
   ],
   "skill": [
+   "Blessing of Lunaris",
    "Lunar Blessing"
   ]
  },
@@ -168118,6 +170511,7 @@
    }
   ],
   "skill": [
+   "Blessing of Lunaris",
    "Lunar Blessing"
   ]
  },

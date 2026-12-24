@@ -378,6 +378,20 @@
    "name_tr": "Şifreli Anahtar",
    "img": "Art/2DItems/Currency/StrongboxSkeletonKey.dds"
   },
+  "mark-of-silas": {
+   "name": "Mark of Silas",
+   "name_es": "Emblema de Silas",
+   "name_pt": "Marca de Silas",
+   "name_fr": "Mark of Silas",
+   "name_de": "Mal von Silas",
+   "name_ru": "Метка Сайласа",
+   "name_ja": "サイラスの印",
+   "name_ko": "실라스의 징표",
+   "name_th": "รอยประทับแห่งไซลัส",
+   "name_zh": "賽拉斯之印",
+   "name_tr": "Mark of Silas",
+   "img": "Art/2DItems/Currency/ConquerorsofWraeclast/BloodmoonCurrencyItem.dds"
+  },
   "lesser-jewellers-orb": {
    "name": "Lesser Jeweller's Orb",
    "name_es": "Orbe de joyero menor",

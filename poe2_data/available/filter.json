@@ -25358,6 +25358,20 @@
    "class": "Bucklers"
   },
   {
+   "name": "Runeforged Array Buckler",
+   "name_es": "Broquel con diseño forjado con runas",
+   "name_pt": "Broquel Decorado Runiforjado",
+   "name_fr": "Bocle en arceaux runeforgé",
+   "name_de": "Runengeschmiedeter Geschmückter Faustschild",
+   "name_ru": "Руннокованый колющий баклер",
+   "name_ja": "ルーンフォージの整列のフォーカス",
+   "name_ko": "룬벼림 배열 버클러",
+   "name_th": "Runeforged Array Buckler",
+   "name_zh": "符鍛排列輕盾",
+   "name_tr": "<if:possessive>{Ründövümlü Sıralı Küçük Kalkanı}<else>{Ründövümlü Sıralı Küçük Kalkan}",
+   "class": "Bucklers"
+  },
+  {
    "name": "Runeforged Aegis Buckler",
    "name_es": "Broquel de égida forjado con runas",
    "name_pt": "Broquel-égide Runiforjado",
@@ -28029,6 +28043,20 @@
    "name_th": "Runemastered Tense Crossbow",
    "name_zh": "符煉緊繃十字弓",
    "name_tr": "<if:possessive>{Rün Ustalığı Gerili Arbaleti}<else>{Rün Ustalığı Gerili Arbalet}",
+   "class": "Crossbows"
+  },
+  {
+   "name": "Runeforged Sturdy Crossbow",
+   "name_es": "Ballesta maciza forjada con runas",
+   "name_pt": "Besta Firme Runiforjada",
+   "name_fr": "Arbalète solide runeforgée",
+   "name_de": "Runengeschmiedete Stabile Armbrust",
+   "name_ru": "Руннокованый прочный самострел",
+   "name_ja": "ルーンフォージの頑丈なクロスボウ",
+   "name_ko": "룬벼림 튼튼한 석궁",
+   "name_th": "Runeforged Sturdy Crossbow",
+   "name_zh": "符鍛堅固十字弓",
+   "name_tr": "<if:possessive>{Ründövümlü Sağlam Arbaleti}<else>{Ründövümlü Sağlam Arbalet}",
    "class": "Crossbows"
   },
   {
@@ -45504,20 +45532,6 @@
    "class": "Body Armours"
   },
   {
-   "name": "Runemastered Torment Jacket",
-   "name_es": "Chaqueta de tormento perfeccionada con runas",
-   "name_pt": "Jaqueta do Tormento Runimor",
-   "name_fr": "Runemastered Torment Jacket",
-   "name_de": "Runenveredelter Folterrock",
-   "name_ru": "Рунномастерский плащ мучителя",
-   "name_ja": "ルーンマスターの苦痛のジャケット",
-   "name_ko": "룬숙련 고통 재킷",
-   "name_th": "Runemastered Torment Jacket",
-   "name_zh": "符煉苦難外衣",
-   "name_tr": "Rün Ustalığı İşkence Ceketi",
-   "class": "Body Armours"
-  },
-  {
    "name": "Runemastered Assassin Garb",
    "name_es": "Traje de asesino perfeccionado con runas",
    "name_pt": "Veste de Assassino Runimor",
@@ -46789,6 +46803,20 @@
    "name_th": "Runemastered Embossed Boots",
    "name_zh": "符煉浮雕長靴",
    "name_tr": "<if:possessive>{Rün Ustalığı Kabartmalı Çizmesi}<else>{Rün Ustalığı Kabartmalı Çizme}",
+   "class": "Boots"
+  },
+  {
+   "name": "Runemastered Studded Boots",
+   "name_es": "Botas reforzadas perfeccionadas con runas",
+   "name_pt": "Botas Cravejadas Runimor",
+   "name_fr": "Bottes cloutées runomaîtrisées",
+   "name_de": "Runenveredelte Nietenstiefel",
+   "name_ru": "Рунномастерские клёпаные сапоги",
+   "name_ja": "ルーンマスターのスタッドブーツ",
+   "name_ko": "룬숙련 징 박힌 장화",
+   "name_th": "Runemastered Studded Boots",
+   "name_zh": "符煉鉚釘長靴",
+   "name_tr": "<if:possessive>{Rün Ustalığı Çivili Çizmesi}<else>{Rün Ustalığı Çivili Çizme}",
    "class": "Boots"
   },
   {
@@ -48920,7 +48948,7 @@
    "class": "Stackable Currency"
   },
   {
-   "name": "Crimson Copper",
+   "name": "Sanguar Resin",
    "name_es": "Cobre carmesí",
    "name_pt": "Cobre Carmesim",
    "name_fr": "Cuivre cramoisi",
@@ -48930,7 +48958,7 @@
    "name_ko": "진홍 구리",
    "name_th": "ทองแดงเลือดนก",
    "name_zh": "腥紅銅錠",
-   "name_tr": "Crimson Copper",
+   "name_tr": "Sanguar Resin",
    "class": "Stackable Currency"
   },
   {
@@ -48976,7 +49004,7 @@
    "class": "Stackable Currency"
   },
   {
-   "name": "Crimson Leather",
+   "name": "Sanguar Thread",
    "name_es": "Cuero carmesí",
    "name_pt": "Couro Carmesim",
    "name_fr": "Cuir cramoisi",
@@ -48986,7 +49014,7 @@
    "name_ko": "진홍 가죽",
    "name_th": "หนังเลือดนก",
    "name_zh": "腥紅皮革",
-   "name_tr": "Crimson Leather",
+   "name_tr": "Sanguar Thread",
    "class": "Stackable Currency"
   },
   {
@@ -49032,7 +49060,7 @@
    "class": "Stackable Currency"
   },
   {
-   "name": "Crimson Silver",
+   "name": "Sanguar Oil",
    "name_es": "Plata carmesí",
    "name_pt": "Prata Carmesim",
    "name_fr": "Argent cramoisi",
@@ -49042,7 +49070,7 @@
    "name_ko": "진홍 은",
    "name_th": "เงินเลือดนก",
    "name_zh": "腥紅銀錠",
-   "name_tr": "Crimson Silver",
+   "name_tr": "Sanguar Oil",
    "class": "Stackable Currency"
   },
   {
@@ -49200,7 +49228,7 @@
    "class": "Pinnacle Keys"
   },
   {
-   "name": "Crimson Copper",
+   "name": "Sanguar Resin",
    "name_es": "Cobre carmesí",
    "name_pt": "Cobre Carmesim",
    "name_fr": "Cuivre cramoisi",

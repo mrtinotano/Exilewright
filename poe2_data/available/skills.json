@@ -145,6 +145,7 @@
   "recover_%_maximum_mana_on_cull",
   "remnant_effect_+%",
   "remnant_pickup_range_+%",
+  "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield",
   "shade_duration_+%",
   "shade_maximum_life_+%",
   "shock_duration_+%",
@@ -6108,7 +6109,8 @@
       "Duration",
       "BuriedBlade",
       "SpecialAncestralBoost",
-      "Cooldown"
+      "Cooldown",
+      "Area"
      ],
      "cast_time_ms": 1000,
      "csd": "data/statdescriptions/specific_skill_stat_descriptions/weaponmaster_triggered_blade_pillar/statset_1.csd"
@@ -7471,7 +7473,9 @@
       "Cooldown",
       "TriggersOtherSkill",
       "Cold",
-      "ObjectDurability"
+      "ObjectDurability",
+      "Melee",
+      "Hit"
      ],
      "cast_time_ms": 1000,
      "csd": "data/statdescriptions/specific_skill_stat_descriptions/tempest_of_the_mutewind.csd"
@@ -7523,7 +7527,9 @@
      "Cooldown",
      "TriggersOtherSkill",
      "Cold",
-     "ObjectDurability"
+     "ObjectDurability",
+     "Melee",
+     "Hit"
     ],
     "cast_time_ms": 1000,
     "csd": "data/statdescriptions/specific_skill_stat_descriptions/tempest_of_the_mutewind.csd"
@@ -7981,7 +7987,7 @@
     "movement_speed_+%_final_while_performing_action": -50,
     "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
     "movement_speed_while_performing_action_locked_duration_%": 50,
-    "active_skill_base_secondary_area_of_effect_radius": 50,
+    "active_skill_base_secondary_area_of_effect_radius": 26,
     "_cooldown_ms": 6000,
     "_stored_uses": 1
    },
@@ -8233,7 +8239,9 @@
       "Cooldown",
       "TriggersOtherSkill",
       "Lightning",
-      "ObjectDurability"
+      "ObjectDurability",
+      "Melee",
+      "Hit"
      ],
      "cast_time_ms": 1000
     },
@@ -8599,7 +8607,9 @@
      "Cooldown",
      "TriggersOtherSkill",
      "Lightning",
-     "ObjectDurability"
+     "ObjectDurability",
+     "Melee",
+     "Hit"
     ],
     "cast_time_ms": 1000
    },
@@ -9078,7 +9088,9 @@
       "Cooldown",
       "TriggersOtherSkill",
       "Fire",
-      "ObjectDurability"
+      "ObjectDurability",
+      "Melee",
+      "Hit"
      ],
      "cast_time_ms": 1000,
      "csd": "data/statdescriptions/specific_skill_stat_descriptions/forge_of_the_redblade.csd"
@@ -9234,7 +9246,8 @@
       "Triggerable",
       "Triggered",
       "InbuiltTrigger",
-      "Cooldown"
+      "Cooldown",
+      "Melee"
      ],
      "cast_time_ms": 1000,
      "csd": "data/statdescriptions/specific_skill_stat_descriptions/forge_of_the_redblade_eruption.csd"
@@ -9260,7 +9273,8 @@
      "Fire",
      "Triggerable",
      "Triggered",
-     "InbuiltTrigger"
+     "InbuiltTrigger",
+     "Melee"
     ],
     "cast_time_ms": 1000,
     "csd": "data/statdescriptions/specific_skill_stat_descriptions/forge_of_the_redblade_flare.csd",
@@ -9286,7 +9300,9 @@
      "Cooldown",
      "TriggersOtherSkill",
      "Fire",
-     "ObjectDurability"
+     "ObjectDurability",
+     "Melee",
+     "Hit"
     ],
     "cast_time_ms": 1000,
     "csd": "data/statdescriptions/specific_skill_stat_descriptions/forge_of_the_redblade.csd"
@@ -10660,6 +10676,189 @@
    },
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/charge_detonator_pulse.csd"
   },
+  "Bastion of Light": {
+   "quality": {
+    "base_skill_effect_duration": 100000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "skill_desired_amount_override": 1,
+    "base_bastion_of_light_buildup_permyriad_per_second": 5000,
+    "bastion_of_light_consecrated_ground_radius": 20,
+    "base_skill_effect_duration": 8000
+   },
+   "levels": {
+    "1": {
+     "base_skill_buff_movement_speed_+%_to_apply": 11,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 240
+    },
+    "2": {
+     "base_skill_buff_movement_speed_+%_to_apply": 12,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 295
+    },
+    "3": {
+     "base_skill_buff_movement_speed_+%_to_apply": 13,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 351
+    },
+    "4": {
+     "base_skill_buff_movement_speed_+%_to_apply": 14,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 406
+    },
+    "5": {
+     "base_skill_buff_movement_speed_+%_to_apply": 15,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 462
+    },
+    "6": {
+     "base_skill_buff_movement_speed_+%_to_apply": 16,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 517
+    },
+    "7": {
+     "base_skill_buff_movement_speed_+%_to_apply": 17,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 572
+    },
+    "8": {
+     "base_skill_buff_movement_speed_+%_to_apply": 18,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 628
+    },
+    "9": {
+     "base_skill_buff_movement_speed_+%_to_apply": 19,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 683
+    },
+    "10": {
+     "base_skill_buff_movement_speed_+%_to_apply": 20,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 738
+    },
+    "11": {
+     "base_skill_buff_movement_speed_+%_to_apply": 21,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 794
+    },
+    "12": {
+     "base_skill_buff_movement_speed_+%_to_apply": 22,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 849
+    },
+    "13": {
+     "base_skill_buff_movement_speed_+%_to_apply": 23,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 905
+    },
+    "14": {
+     "base_skill_buff_movement_speed_+%_to_apply": 24,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 960
+    },
+    "15": {
+     "base_skill_buff_movement_speed_+%_to_apply": 25,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1015
+    },
+    "16": {
+     "base_skill_buff_movement_speed_+%_to_apply": 26,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1071
+    },
+    "17": {
+     "base_skill_buff_movement_speed_+%_to_apply": 27,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1126
+    },
+    "18": {
+     "base_skill_buff_movement_speed_+%_to_apply": 28,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1182
+    },
+    "19": {
+     "base_skill_buff_movement_speed_+%_to_apply": 29,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1237
+    },
+    "20": {
+     "base_skill_buff_movement_speed_+%_to_apply": 30,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1292
+    },
+    "21": {
+     "base_skill_buff_movement_speed_+%_to_apply": 30,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1348
+    },
+    "22": {
+     "base_skill_buff_movement_speed_+%_to_apply": 30,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1403
+    },
+    "23": {
+     "base_skill_buff_movement_speed_+%_to_apply": 30,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1458
+    },
+    "24": {
+     "base_skill_buff_movement_speed_+%_to_apply": 31,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1514
+    },
+    "25": {
+     "base_skill_buff_movement_speed_+%_to_apply": 31,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1569
+    },
+    "26": {
+     "base_skill_buff_movement_speed_+%_to_apply": 31,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1625
+    },
+    "27": {
+     "base_skill_buff_movement_speed_+%_to_apply": 31,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1680
+    },
+    "28": {
+     "base_skill_buff_movement_speed_+%_to_apply": 32,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1735
+    },
+    "29": {
+     "base_skill_buff_movement_speed_+%_to_apply": 32,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1791
+    },
+    "30": {
+     "base_skill_buff_movement_speed_+%_to_apply": 32,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1846
+    },
+    "31": {
+     "base_skill_buff_movement_speed_+%_to_apply": 32,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1902
+    },
+    "32": {
+     "base_skill_buff_movement_speed_+%_to_apply": 33,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1957
+    },
+    "33": {
+     "base_skill_buff_movement_speed_+%_to_apply": 33,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2012
+    },
+    "34": {
+     "base_skill_buff_movement_speed_+%_to_apply": 33,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2068
+    },
+    "35": {
+     "base_skill_buff_movement_speed_+%_to_apply": 33,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2123
+    },
+    "36": {
+     "base_skill_buff_movement_speed_+%_to_apply": 34,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2178
+    },
+    "37": {
+     "base_skill_buff_movement_speed_+%_to_apply": 34,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2234
+    },
+    "38": {
+     "base_skill_buff_movement_speed_+%_to_apply": 34,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2289
+    },
+    "39": {
+     "base_skill_buff_movement_speed_+%_to_apply": 34,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2345
+    },
+    "40": {
+     "base_skill_buff_movement_speed_+%_to_apply": 35,
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2400
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 8000,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/bastion_of_light.csd"
+  },
   "Suspend in Time": {
    "quality": {
     "base_skill_effect_duration": 100000
@@ -11253,6 +11452,248 @@
    "weapons": null,
    "meta_support": null
   },
+  "Flamewalker": {
+   "quality": {
+    "base_skill_area_of_effect_+%": 1000
+   },
+   "cast_time_ms": 0,
+   "constant": {
+    "flamewalker_ignite_proliferation_radius": 20,
+    "active_skill_ignite_proliferation_delay_ms": 500
+   },
+   "levels": {
+    "1": {
+     "secondary_minimum_base_fire_damage": 24,
+     "secondary_maximum_base_fire_damage": 36
+    },
+    "2": {
+     "secondary_minimum_base_fire_damage": 35,
+     "secondary_maximum_base_fire_damage": 53
+    },
+    "3": {
+     "secondary_minimum_base_fire_damage": 51,
+     "secondary_maximum_base_fire_damage": 77
+    },
+    "4": {
+     "secondary_minimum_base_fire_damage": 69,
+     "secondary_maximum_base_fire_damage": 104
+    },
+    "5": {
+     "secondary_minimum_base_fire_damage": 90,
+     "secondary_maximum_base_fire_damage": 135
+    },
+    "6": {
+     "secondary_minimum_base_fire_damage": 113,
+     "secondary_maximum_base_fire_damage": 170
+    },
+    "7": {
+     "secondary_minimum_base_fire_damage": 140,
+     "secondary_maximum_base_fire_damage": 210
+    },
+    "8": {
+     "secondary_minimum_base_fire_damage": 171,
+     "secondary_maximum_base_fire_damage": 256
+    },
+    "9": {
+     "secondary_minimum_base_fire_damage": 206,
+     "secondary_maximum_base_fire_damage": 309
+    },
+    "10": {
+     "secondary_minimum_base_fire_damage": 246,
+     "secondary_maximum_base_fire_damage": 369
+    },
+    "11": {
+     "secondary_minimum_base_fire_damage": 292,
+     "secondary_maximum_base_fire_damage": 438
+    },
+    "12": {
+     "secondary_minimum_base_fire_damage": 345,
+     "secondary_maximum_base_fire_damage": 517
+    },
+    "13": {
+     "secondary_minimum_base_fire_damage": 405,
+     "secondary_maximum_base_fire_damage": 608
+    },
+    "14": {
+     "secondary_minimum_base_fire_damage": 475,
+     "secondary_maximum_base_fire_damage": 712
+    },
+    "15": {
+     "secondary_minimum_base_fire_damage": 554,
+     "secondary_maximum_base_fire_damage": 831
+    },
+    "16": {
+     "secondary_minimum_base_fire_damage": 645,
+     "secondary_maximum_base_fire_damage": 968
+    },
+    "17": {
+     "secondary_minimum_base_fire_damage": 750,
+     "secondary_maximum_base_fire_damage": 1126
+    },
+    "18": {
+     "secondary_minimum_base_fire_damage": 872,
+     "secondary_maximum_base_fire_damage": 1307
+    },
+    "19": {
+     "secondary_minimum_base_fire_damage": 1011,
+     "secondary_maximum_base_fire_damage": 1517
+    },
+    "20": {
+     "secondary_minimum_base_fire_damage": 1172,
+     "secondary_maximum_base_fire_damage": 1758
+    },
+    "21": {
+     "secondary_minimum_base_fire_damage": 1358,
+     "secondary_maximum_base_fire_damage": 2037
+    },
+    "22": {
+     "secondary_minimum_base_fire_damage": 1573,
+     "secondary_maximum_base_fire_damage": 2360
+    },
+    "23": {
+     "secondary_minimum_base_fire_damage": 1823,
+     "secondary_maximum_base_fire_damage": 2734
+    },
+    "24": {
+     "secondary_minimum_base_fire_damage": 2112,
+     "secondary_maximum_base_fire_damage": 3168
+    },
+    "25": {
+     "secondary_minimum_base_fire_damage": 2448,
+     "secondary_maximum_base_fire_damage": 3672
+    },
+    "26": {
+     "secondary_minimum_base_fire_damage": 2839,
+     "secondary_maximum_base_fire_damage": 4258
+    },
+    "27": {
+     "secondary_minimum_base_fire_damage": 3294,
+     "secondary_maximum_base_fire_damage": 4941
+    },
+    "28": {
+     "secondary_minimum_base_fire_damage": 3824,
+     "secondary_maximum_base_fire_damage": 5737
+    },
+    "29": {
+     "secondary_minimum_base_fire_damage": 4444,
+     "secondary_maximum_base_fire_damage": 6666
+    },
+    "30": {
+     "secondary_minimum_base_fire_damage": 5169,
+     "secondary_maximum_base_fire_damage": 7753
+    },
+    "31": {
+     "secondary_minimum_base_fire_damage": 6018,
+     "secondary_maximum_base_fire_damage": 9027
+    },
+    "32": {
+     "secondary_minimum_base_fire_damage": 7014,
+     "secondary_maximum_base_fire_damage": 10520
+    },
+    "33": {
+     "secondary_minimum_base_fire_damage": 8184,
+     "secondary_maximum_base_fire_damage": 12275
+    },
+    "34": {
+     "secondary_minimum_base_fire_damage": 9560,
+     "secondary_maximum_base_fire_damage": 14340
+    },
+    "35": {
+     "secondary_minimum_base_fire_damage": 11182,
+     "secondary_maximum_base_fire_damage": 16773
+    },
+    "36": {
+     "secondary_minimum_base_fire_damage": 13096,
+     "secondary_maximum_base_fire_damage": 19645
+    },
+    "37": {
+     "secondary_minimum_base_fire_damage": 15360,
+     "secondary_maximum_base_fire_damage": 23039
+    },
+    "38": {
+     "secondary_minimum_base_fire_damage": 18039,
+     "secondary_maximum_base_fire_damage": 27059
+    },
+    "39": {
+     "secondary_minimum_base_fire_damage": 21217,
+     "secondary_maximum_base_fire_damage": 31826
+    },
+    "40": {
+     "secondary_minimum_base_fire_damage": 24993,
+     "secondary_maximum_base_fire_damage": 37489
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/flamewalker.csd"
+  },
+  "Empower Medallion": {
+   "quality": {
+    "base_skill_effect_duration": 200000
+   },
+   "cast_time_ms": 600,
+   "constant": {
+    "base_skill_effect_duration": 8000,
+    "empowered_medallion_amulet_effect_of_bonuses_+%": 50
+   },
+   "levels": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {},
+    "7": {},
+    "8": {},
+    "9": {},
+    "10": {},
+    "11": {},
+    "12": {},
+    "13": {},
+    "14": {},
+    "15": {},
+    "16": {},
+    "17": {},
+    "18": {},
+    "19": {},
+    "20": {},
+    "21": {},
+    "22": {},
+    "23": {},
+    "24": {},
+    "25": {},
+    "26": {},
+    "27": {},
+    "28": {},
+    "29": {},
+    "30": {},
+    "31": {},
+    "32": {},
+    "33": {},
+    "34": {},
+    "35": {},
+    "36": {},
+    "37": {},
+    "38": {},
+    "39": {},
+    "40": {}
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 8000,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/empowered_medallion.csd"
+  },
   "Batwing Brume": {
    "quality": {
     "base_cooldown_speed_+%": 500
@@ -11486,6 +11927,146 @@
    ],
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/batwing_brume.csd"
+  },
+  "Feasting Blade": {
+   "quality": {
+    "base_skill_effect_duration": 50000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "base_skill_effect_duration": 10000
+   },
+   "levels": {
+    "1": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 9900
+    },
+    "2": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 9800
+    },
+    "3": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 9700
+    },
+    "4": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 9600
+    },
+    "5": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 9500
+    },
+    "6": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 9400
+    },
+    "7": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 9300
+    },
+    "8": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 9200
+    },
+    "9": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 9100
+    },
+    "10": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 9000
+    },
+    "11": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 8900
+    },
+    "12": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 8800
+    },
+    "13": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 8700
+    },
+    "14": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 8600
+    },
+    "15": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 8500
+    },
+    "16": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 8400
+    },
+    "17": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 8300
+    },
+    "18": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 8200
+    },
+    "19": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 8100
+    },
+    "20": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 8000
+    },
+    "21": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 7900
+    },
+    "22": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 7800
+    },
+    "23": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 7700
+    },
+    "24": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 7600
+    },
+    "25": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 7500
+    },
+    "26": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 7400
+    },
+    "27": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 7300
+    },
+    "28": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 7200
+    },
+    "29": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 7100
+    },
+    "30": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 7000
+    },
+    "31": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 6900
+    },
+    "32": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 6800
+    },
+    "33": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 6700
+    },
+    "34": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 6600
+    },
+    "35": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 6500
+    },
+    "36": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 6400
+    },
+    "37": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 6300
+    },
+    "38": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 6200
+    },
+    "39": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 6100
+    },
+    "40": {
+     "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest": 6000
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 10000,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/blood_harvest_reservation.csd"
   },
   "Dominate": {
    "quality": {
@@ -11972,6 +12553,146 @@
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/dominate.csd"
   },
+  "Werewolf Pack": {
+   "quality": {
+    "skill_werewolf_pack_size": 50
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "skill_minion_summon_delay_interval_ms": 100,
+    "skill_desired_amount_override": 1
+   },
+   "levels": {
+    "1": {
+     "skill_werewolf_pack_size": 2
+    },
+    "2": {
+     "skill_werewolf_pack_size": 2
+    },
+    "3": {
+     "skill_werewolf_pack_size": 2
+    },
+    "4": {
+     "skill_werewolf_pack_size": 2
+    },
+    "5": {
+     "skill_werewolf_pack_size": 2
+    },
+    "6": {
+     "skill_werewolf_pack_size": 3
+    },
+    "7": {
+     "skill_werewolf_pack_size": 3
+    },
+    "8": {
+     "skill_werewolf_pack_size": 3
+    },
+    "9": {
+     "skill_werewolf_pack_size": 3
+    },
+    "10": {
+     "skill_werewolf_pack_size": 3
+    },
+    "11": {
+     "skill_werewolf_pack_size": 3
+    },
+    "12": {
+     "skill_werewolf_pack_size": 3
+    },
+    "13": {
+     "skill_werewolf_pack_size": 3
+    },
+    "14": {
+     "skill_werewolf_pack_size": 3
+    },
+    "15": {
+     "skill_werewolf_pack_size": 4
+    },
+    "16": {
+     "skill_werewolf_pack_size": 4
+    },
+    "17": {
+     "skill_werewolf_pack_size": 4
+    },
+    "18": {
+     "skill_werewolf_pack_size": 4
+    },
+    "19": {
+     "skill_werewolf_pack_size": 4
+    },
+    "20": {
+     "skill_werewolf_pack_size": 4
+    },
+    "21": {
+     "skill_werewolf_pack_size": 4
+    },
+    "22": {
+     "skill_werewolf_pack_size": 4
+    },
+    "23": {
+     "skill_werewolf_pack_size": 4
+    },
+    "24": {
+     "skill_werewolf_pack_size": 4
+    },
+    "25": {
+     "skill_werewolf_pack_size": 5
+    },
+    "26": {
+     "skill_werewolf_pack_size": 5
+    },
+    "27": {
+     "skill_werewolf_pack_size": 5
+    },
+    "28": {
+     "skill_werewolf_pack_size": 5
+    },
+    "29": {
+     "skill_werewolf_pack_size": 5
+    },
+    "30": {
+     "skill_werewolf_pack_size": 5
+    },
+    "31": {
+     "skill_werewolf_pack_size": 5
+    },
+    "32": {
+     "skill_werewolf_pack_size": 5
+    },
+    "33": {
+     "skill_werewolf_pack_size": 5
+    },
+    "34": {
+     "skill_werewolf_pack_size": 5
+    },
+    "35": {
+     "skill_werewolf_pack_size": 5
+    },
+    "36": {
+     "skill_werewolf_pack_size": 5
+    },
+    "37": {
+     "skill_werewolf_pack_size": 5
+    },
+    "38": {
+     "skill_werewolf_pack_size": 5
+    },
+    "39": {
+     "skill_werewolf_pack_size": 5
+    },
+    "40": {
+     "skill_werewolf_pack_size": 5
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null
+  },
   "Spirit of Ngamahu": {
    "quality": {
     "active_skill_ignite_effect_+%_final": 1000
@@ -12304,52 +13025,170 @@
     "global_chance_to_blind_on_hit_%": 100,
     "cast_when_hit_%": 100,
     "_cooldown_ms": 1000,
-    "_spell_crit": 500,
-    "_stored_uses": 1,
-    "spell_maximum_base_fire_damage": 520,
-    "spell_minimum_base_fire_damage": 300
+    "_spell_crit": 700,
+    "_stored_uses": 1
    },
    "levels": {
-    "1": {},
-    "2": {},
-    "3": {},
-    "4": {},
-    "5": {},
-    "6": {},
-    "7": {},
-    "8": {},
-    "9": {},
-    "10": {},
-    "11": {},
-    "12": {},
-    "13": {},
-    "14": {},
-    "15": {},
-    "16": {},
-    "17": {},
-    "18": {},
-    "19": {},
-    "20": {},
-    "21": {},
-    "22": {},
-    "23": {},
-    "24": {},
-    "25": {},
-    "26": {},
-    "27": {},
-    "28": {},
-    "29": {},
-    "30": {},
-    "31": {},
-    "32": {},
-    "33": {},
-    "34": {},
-    "35": {},
-    "36": {},
-    "37": {},
-    "38": {},
-    "39": {},
-    "40": {}
+    "1": {
+     "spell_minimum_base_fire_damage": 11,
+     "spell_maximum_base_fire_damage": 16
+    },
+    "2": {
+     "spell_minimum_base_fire_damage": 14,
+     "spell_maximum_base_fire_damage": 22
+    },
+    "3": {
+     "spell_minimum_base_fire_damage": 20,
+     "spell_maximum_base_fire_damage": 30
+    },
+    "4": {
+     "spell_minimum_base_fire_damage": 26,
+     "spell_maximum_base_fire_damage": 39
+    },
+    "5": {
+     "spell_minimum_base_fire_damage": 33,
+     "spell_maximum_base_fire_damage": 49
+    },
+    "6": {
+     "spell_minimum_base_fire_damage": 41,
+     "spell_maximum_base_fire_damage": 61
+    },
+    "7": {
+     "spell_minimum_base_fire_damage": 49,
+     "spell_maximum_base_fire_damage": 74
+    },
+    "8": {
+     "spell_minimum_base_fire_damage": 59,
+     "spell_maximum_base_fire_damage": 89
+    },
+    "9": {
+     "spell_minimum_base_fire_damage": 71,
+     "spell_maximum_base_fire_damage": 106
+    },
+    "10": {
+     "spell_minimum_base_fire_damage": 84,
+     "spell_maximum_base_fire_damage": 126
+    },
+    "11": {
+     "spell_minimum_base_fire_damage": 98,
+     "spell_maximum_base_fire_damage": 148
+    },
+    "12": {
+     "spell_minimum_base_fire_damage": 115,
+     "spell_maximum_base_fire_damage": 173
+    },
+    "13": {
+     "spell_minimum_base_fire_damage": 134,
+     "spell_maximum_base_fire_damage": 201
+    },
+    "14": {
+     "spell_minimum_base_fire_damage": 156,
+     "spell_maximum_base_fire_damage": 233
+    },
+    "15": {
+     "spell_minimum_base_fire_damage": 180,
+     "spell_maximum_base_fire_damage": 270
+    },
+    "16": {
+     "spell_minimum_base_fire_damage": 208,
+     "spell_maximum_base_fire_damage": 312
+    },
+    "17": {
+     "spell_minimum_base_fire_damage": 240,
+     "spell_maximum_base_fire_damage": 360
+    },
+    "18": {
+     "spell_minimum_base_fire_damage": 276,
+     "spell_maximum_base_fire_damage": 415
+    },
+    "19": {
+     "spell_minimum_base_fire_damage": 318,
+     "spell_maximum_base_fire_damage": 477
+    },
+    "20": {
+     "spell_minimum_base_fire_damage": 366,
+     "spell_maximum_base_fire_damage": 548
+    },
+    "21": {
+     "spell_minimum_base_fire_damage": 420,
+     "spell_maximum_base_fire_damage": 630
+    },
+    "22": {
+     "spell_minimum_base_fire_damage": 482,
+     "spell_maximum_base_fire_damage": 724
+    },
+    "23": {
+     "spell_minimum_base_fire_damage": 554,
+     "spell_maximum_base_fire_damage": 831
+    },
+    "24": {
+     "spell_minimum_base_fire_damage": 636,
+     "spell_maximum_base_fire_damage": 954
+    },
+    "25": {
+     "spell_minimum_base_fire_damage": 731,
+     "spell_maximum_base_fire_damage": 1096
+    },
+    "26": {
+     "spell_minimum_base_fire_damage": 840,
+     "spell_maximum_base_fire_damage": 1260
+    },
+    "27": {
+     "spell_minimum_base_fire_damage": 965,
+     "spell_maximum_base_fire_damage": 1448
+    },
+    "28": {
+     "spell_minimum_base_fire_damage": 1110,
+     "spell_maximum_base_fire_damage": 1666
+    },
+    "29": {
+     "spell_minimum_base_fire_damage": 1278,
+     "spell_maximum_base_fire_damage": 1917
+    },
+    "30": {
+     "spell_minimum_base_fire_damage": 1472,
+     "spell_maximum_base_fire_damage": 2208
+    },
+    "31": {
+     "spell_minimum_base_fire_damage": 1696,
+     "spell_maximum_base_fire_damage": 2545
+    },
+    "32": {
+     "spell_minimum_base_fire_damage": 1957,
+     "spell_maximum_base_fire_damage": 2936
+    },
+    "33": {
+     "spell_minimum_base_fire_damage": 2260,
+     "spell_maximum_base_fire_damage": 3390
+    },
+    "34": {
+     "spell_minimum_base_fire_damage": 2612,
+     "spell_maximum_base_fire_damage": 3918
+    },
+    "35": {
+     "spell_minimum_base_fire_damage": 3023,
+     "spell_maximum_base_fire_damage": 4534
+    },
+    "36": {
+     "spell_minimum_base_fire_damage": 3501,
+     "spell_maximum_base_fire_damage": 5252
+    },
+    "37": {
+     "spell_minimum_base_fire_damage": 4061,
+     "spell_maximum_base_fire_damage": 6091
+    },
+    "38": {
+     "spell_minimum_base_fire_damage": 4715,
+     "spell_maximum_base_fire_damage": 7073
+    },
+    "39": {
+     "spell_minimum_base_fire_damage": 5482,
+     "spell_maximum_base_fire_damage": 8223
+    },
+    "40": {
+     "spell_minimum_base_fire_damage": 6382,
+     "spell_maximum_base_fire_damage": 9572
+    }
    },
    "radius": {
     "1": 30,
@@ -12400,6 +13239,189 @@
    "projectile_collision": null,
    "weapons": null,
    "meta_support": null
+  },
+  "Eternal Screams": {
+   "quality": {
+    "active_skill_damage_+%_final": 500
+   },
+   "cast_time_ms": 0,
+   "constant": {
+    "active_skill_damage_tick_interval_ms": 500,
+    "trigger_eternal_screams_on_applying_pin_chance_%": 100,
+    "extract_up_to_X_additional_impale_stacks_on_hit": 2,
+    "_spell_crit": 1500
+   },
+   "levels": {
+    "1": {
+     "spell_minimum_base_physical_damage": 9,
+     "spell_maximum_base_physical_damage": 14
+    },
+    "2": {
+     "spell_minimum_base_physical_damage": 14,
+     "spell_maximum_base_physical_damage": 20
+    },
+    "3": {
+     "spell_minimum_base_physical_damage": 20,
+     "spell_maximum_base_physical_damage": 29
+    },
+    "4": {
+     "spell_minimum_base_physical_damage": 27,
+     "spell_maximum_base_physical_damage": 40
+    },
+    "5": {
+     "spell_minimum_base_physical_damage": 34,
+     "spell_maximum_base_physical_damage": 52
+    },
+    "6": {
+     "spell_minimum_base_physical_damage": 44,
+     "spell_maximum_base_physical_damage": 65
+    },
+    "7": {
+     "spell_minimum_base_physical_damage": 54,
+     "spell_maximum_base_physical_damage": 81
+    },
+    "8": {
+     "spell_minimum_base_physical_damage": 66,
+     "spell_maximum_base_physical_damage": 99
+    },
+    "9": {
+     "spell_minimum_base_physical_damage": 79,
+     "spell_maximum_base_physical_damage": 119
+    },
+    "10": {
+     "spell_minimum_base_physical_damage": 95,
+     "spell_maximum_base_physical_damage": 142
+    },
+    "11": {
+     "spell_minimum_base_physical_damage": 112,
+     "spell_maximum_base_physical_damage": 169
+    },
+    "12": {
+     "spell_minimum_base_physical_damage": 133,
+     "spell_maximum_base_physical_damage": 199
+    },
+    "13": {
+     "spell_minimum_base_physical_damage": 156,
+     "spell_maximum_base_physical_damage": 234
+    },
+    "14": {
+     "spell_minimum_base_physical_damage": 183,
+     "spell_maximum_base_physical_damage": 274
+    },
+    "15": {
+     "spell_minimum_base_physical_damage": 213,
+     "spell_maximum_base_physical_damage": 320
+    },
+    "16": {
+     "spell_minimum_base_physical_damage": 248,
+     "spell_maximum_base_physical_damage": 372
+    },
+    "17": {
+     "spell_minimum_base_physical_damage": 289,
+     "spell_maximum_base_physical_damage": 433
+    },
+    "18": {
+     "spell_minimum_base_physical_damage": 335,
+     "spell_maximum_base_physical_damage": 503
+    },
+    "19": {
+     "spell_minimum_base_physical_damage": 389,
+     "spell_maximum_base_physical_damage": 583
+    },
+    "20": {
+     "spell_minimum_base_physical_damage": 451,
+     "spell_maximum_base_physical_damage": 676
+    },
+    "21": {
+     "spell_minimum_base_physical_damage": 522,
+     "spell_maximum_base_physical_damage": 784
+    },
+    "22": {
+     "spell_minimum_base_physical_damage": 605,
+     "spell_maximum_base_physical_damage": 908
+    },
+    "23": {
+     "spell_minimum_base_physical_damage": 701,
+     "spell_maximum_base_physical_damage": 1052
+    },
+    "24": {
+     "spell_minimum_base_physical_damage": 812,
+     "spell_maximum_base_physical_damage": 1218
+    },
+    "25": {
+     "spell_minimum_base_physical_damage": 942,
+     "spell_maximum_base_physical_damage": 1412
+    },
+    "26": {
+     "spell_minimum_base_physical_damage": 1092,
+     "spell_maximum_base_physical_damage": 1638
+    },
+    "27": {
+     "spell_minimum_base_physical_damage": 1267,
+     "spell_maximum_base_physical_damage": 1900
+    },
+    "28": {
+     "spell_minimum_base_physical_damage": 1471,
+     "spell_maximum_base_physical_damage": 2206
+    },
+    "29": {
+     "spell_minimum_base_physical_damage": 1709,
+     "spell_maximum_base_physical_damage": 2564
+    },
+    "30": {
+     "spell_minimum_base_physical_damage": 1988,
+     "spell_maximum_base_physical_damage": 2982
+    },
+    "31": {
+     "spell_minimum_base_physical_damage": 2315,
+     "spell_maximum_base_physical_damage": 3472
+    },
+    "32": {
+     "spell_minimum_base_physical_damage": 2698,
+     "spell_maximum_base_physical_damage": 4046
+    },
+    "33": {
+     "spell_minimum_base_physical_damage": 3148,
+     "spell_maximum_base_physical_damage": 4721
+    },
+    "34": {
+     "spell_minimum_base_physical_damage": 3677,
+     "spell_maximum_base_physical_damage": 5515
+    },
+    "35": {
+     "spell_minimum_base_physical_damage": 4301,
+     "spell_maximum_base_physical_damage": 6451
+    },
+    "36": {
+     "spell_minimum_base_physical_damage": 5037,
+     "spell_maximum_base_physical_damage": 7556
+    },
+    "37": {
+     "spell_minimum_base_physical_damage": 5908,
+     "spell_maximum_base_physical_damage": 8861
+    },
+    "38": {
+     "spell_minimum_base_physical_damage": 6938,
+     "spell_maximum_base_physical_damage": 10407
+    },
+    "39": {
+     "spell_minimum_base_physical_damage": 8161,
+     "spell_maximum_base_physical_damage": 12241
+    },
+    "40": {
+     "spell_minimum_base_physical_damage": 9613,
+     "spell_maximum_base_physical_damage": 14419
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/eternal_screams.csd"
   },
   "Honourbound Blade": {
    "quality": {
@@ -15356,6 +16378,7 @@
     "skill_stealth_art_variation": 1,
     "base_skill_buff_movement_speed_+%_to_apply": 10,
     "bloodstalker_%_maximum_life_recovered_on_marked_kill": 15,
+    "active_skill_unscalable_area_of_effect_radius": 50,
     "_cooldown_ms": 9000,
     "_stored_uses": 1
    },
@@ -16671,6 +17694,911 @@
    "weapons": null,
    "meta_support": null
   },
+  "Radiance": {
+   "quality": {
+    "active_skill_base_area_of_effect_radius": 200
+   },
+   "cast_time_ms": 0,
+   "constant": {
+    "skill_desired_amount_override": 1,
+    "active_skill_base_area_of_effect_radius": 24
+   },
+   "levels": {
+    "1": {
+     "secondary_minimum_base_fire_damage": 23,
+     "secondary_maximum_base_fire_damage": 35
+    },
+    "2": {
+     "secondary_minimum_base_fire_damage": 34,
+     "secondary_maximum_base_fire_damage": 51
+    },
+    "3": {
+     "secondary_minimum_base_fire_damage": 49,
+     "secondary_maximum_base_fire_damage": 74
+    },
+    "4": {
+     "secondary_minimum_base_fire_damage": 66,
+     "secondary_maximum_base_fire_damage": 100
+    },
+    "5": {
+     "secondary_minimum_base_fire_damage": 86,
+     "secondary_maximum_base_fire_damage": 129
+    },
+    "6": {
+     "secondary_minimum_base_fire_damage": 109,
+     "secondary_maximum_base_fire_damage": 163
+    },
+    "7": {
+     "secondary_minimum_base_fire_damage": 135,
+     "secondary_maximum_base_fire_damage": 202
+    },
+    "8": {
+     "secondary_minimum_base_fire_damage": 164,
+     "secondary_maximum_base_fire_damage": 247
+    },
+    "9": {
+     "secondary_minimum_base_fire_damage": 198,
+     "secondary_maximum_base_fire_damage": 297
+    },
+    "10": {
+     "secondary_minimum_base_fire_damage": 237,
+     "secondary_maximum_base_fire_damage": 355
+    },
+    "11": {
+     "secondary_minimum_base_fire_damage": 281,
+     "secondary_maximum_base_fire_damage": 422
+    },
+    "12": {
+     "secondary_minimum_base_fire_damage": 332,
+     "secondary_maximum_base_fire_damage": 498
+    },
+    "13": {
+     "secondary_minimum_base_fire_damage": 390,
+     "secondary_maximum_base_fire_damage": 585
+    },
+    "14": {
+     "secondary_minimum_base_fire_damage": 456,
+     "secondary_maximum_base_fire_damage": 684
+    },
+    "15": {
+     "secondary_minimum_base_fire_damage": 533,
+     "secondary_maximum_base_fire_damage": 799
+    },
+    "16": {
+     "secondary_minimum_base_fire_damage": 621,
+     "secondary_maximum_base_fire_damage": 931
+    },
+    "17": {
+     "secondary_minimum_base_fire_damage": 722,
+     "secondary_maximum_base_fire_damage": 1082
+    },
+    "18": {
+     "secondary_minimum_base_fire_damage": 838,
+     "secondary_maximum_base_fire_damage": 1257
+    },
+    "19": {
+     "secondary_minimum_base_fire_damage": 972,
+     "secondary_maximum_base_fire_damage": 1458
+    },
+    "20": {
+     "secondary_minimum_base_fire_damage": 1127,
+     "secondary_maximum_base_fire_damage": 1690
+    },
+    "21": {
+     "secondary_minimum_base_fire_damage": 1306,
+     "secondary_maximum_base_fire_damage": 1959
+    },
+    "22": {
+     "secondary_minimum_base_fire_damage": 1513,
+     "secondary_maximum_base_fire_damage": 2269
+    },
+    "23": {
+     "secondary_minimum_base_fire_damage": 1753,
+     "secondary_maximum_base_fire_damage": 2629
+    },
+    "24": {
+     "secondary_minimum_base_fire_damage": 2031,
+     "secondary_maximum_base_fire_damage": 3046
+    },
+    "25": {
+     "secondary_minimum_base_fire_damage": 2354,
+     "secondary_maximum_base_fire_damage": 3531
+    },
+    "26": {
+     "secondary_minimum_base_fire_damage": 2729,
+     "secondary_maximum_base_fire_damage": 4094
+    },
+    "27": {
+     "secondary_minimum_base_fire_damage": 3167,
+     "secondary_maximum_base_fire_damage": 4751
+    },
+    "28": {
+     "secondary_minimum_base_fire_damage": 3677,
+     "secondary_maximum_base_fire_damage": 5516
+    },
+    "29": {
+     "secondary_minimum_base_fire_damage": 4273,
+     "secondary_maximum_base_fire_damage": 6410
+    },
+    "30": {
+     "secondary_minimum_base_fire_damage": 4970,
+     "secondary_maximum_base_fire_damage": 7455
+    },
+    "31": {
+     "secondary_minimum_base_fire_damage": 5786,
+     "secondary_maximum_base_fire_damage": 8680
+    },
+    "32": {
+     "secondary_minimum_base_fire_damage": 6744,
+     "secondary_maximum_base_fire_damage": 10116
+    },
+    "33": {
+     "secondary_minimum_base_fire_damage": 7869,
+     "secondary_maximum_base_fire_damage": 11803
+    },
+    "34": {
+     "secondary_minimum_base_fire_damage": 9192,
+     "secondary_maximum_base_fire_damage": 13788
+    },
+    "35": {
+     "secondary_minimum_base_fire_damage": 10752,
+     "secondary_maximum_base_fire_damage": 16128
+    },
+    "36": {
+     "secondary_minimum_base_fire_damage": 12593,
+     "secondary_maximum_base_fire_damage": 18889
+    },
+    "37": {
+     "secondary_minimum_base_fire_damage": 14769,
+     "secondary_maximum_base_fire_damage": 22153
+    },
+    "38": {
+     "secondary_minimum_base_fire_damage": 17346,
+     "secondary_maximum_base_fire_damage": 26018
+    },
+    "39": {
+     "secondary_minimum_base_fire_damage": 20401,
+     "secondary_maximum_base_fire_damage": 30602
+    },
+    "40": {
+     "secondary_minimum_base_fire_damage": 24032,
+     "secondary_maximum_base_fire_damage": 36047
+    }
+   },
+   "radius": {
+    "1": 24,
+    "2": 24,
+    "3": 24,
+    "4": 24,
+    "5": 24,
+    "6": 24,
+    "7": 24,
+    "8": 24,
+    "9": 24,
+    "10": 24,
+    "11": 24,
+    "12": 24,
+    "13": 24,
+    "14": 24,
+    "15": 24,
+    "16": 24,
+    "17": 24,
+    "18": 24,
+    "19": 24,
+    "20": 24,
+    "21": 24,
+    "22": 24,
+    "23": 24,
+    "24": 24,
+    "25": 24,
+    "26": 24,
+    "27": 24,
+    "28": 24,
+    "29": 24,
+    "30": 24,
+    "31": 24,
+    "32": 24,
+    "33": 24,
+    "34": 24,
+    "35": 24,
+    "36": 24,
+    "37": 24,
+    "38": 24,
+    "39": 24,
+    "40": 24
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/radiance.csd"
+  },
+  "Self Sacrifice": {
+   "quality": {
+    "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 1500
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "self_sacrifice_%_of_maximum_life_to_sacrifice": 20,
+    "self_sacrifice_energy_shield_recovery_duration_ms": 4000
+   },
+   "levels": {
+    "1": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 300
+    },
+    "2": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 305
+    },
+    "3": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 310
+    },
+    "4": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 315
+    },
+    "5": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 320
+    },
+    "6": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 325
+    },
+    "7": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 330
+    },
+    "8": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 335
+    },
+    "9": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 340
+    },
+    "10": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 345
+    },
+    "11": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 350
+    },
+    "12": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 355
+    },
+    "13": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 360
+    },
+    "14": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 365
+    },
+    "15": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 370
+    },
+    "16": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 375
+    },
+    "17": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 380
+    },
+    "18": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 385
+    },
+    "19": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 390
+    },
+    "20": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 395
+    },
+    "21": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 400
+    },
+    "22": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 405
+    },
+    "23": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 410
+    },
+    "24": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 415
+    },
+    "25": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 420
+    },
+    "26": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 425
+    },
+    "27": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 430
+    },
+    "28": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 435
+    },
+    "29": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 440
+    },
+    "30": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 445
+    },
+    "31": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 450
+    },
+    "32": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 455
+    },
+    "33": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 460
+    },
+    "34": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 465
+    },
+    "35": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 470
+    },
+    "36": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 475
+    },
+    "37": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 480
+    },
+    "38": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 485
+    },
+    "39": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 490
+    },
+    "40": {
+     "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield": 495
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/self_sacrifice.csd"
+  },
+  "Arctic Tomb": {
+   "quality": {
+    "arctic_tomb_armour_+%_final_per_stage": 100
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "arctic_tomb_maximum_number_of_stages": 10,
+    "arctic_tomb_armour_+%_final_per_stage": 10,
+    "chance_to_trigger_arctic_tomb_on_taken_hit_%": 100,
+    "active_skill_base_area_of_effect_radius": 16,
+    "arctic_tomb_area_of_effect_+%_final_per_stage": 50,
+    "active_skill_chill_effect_+%_final": 100,
+    "active_skill_hit_damage_freeze_multiplier_+%_final": 100,
+    "_cooldown_ms": 250,
+    "_spell_crit": 1100,
+    "_stored_uses": 1
+   },
+   "levels": {
+    "1": {
+     "arctic_tomb_stages_gained_every_x_ms": 1250,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 2,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 3
+    },
+    "2": {
+     "arctic_tomb_stages_gained_every_x_ms": 1230,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 3,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 4
+    },
+    "3": {
+     "arctic_tomb_stages_gained_every_x_ms": 1210,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 4,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 6
+    },
+    "4": {
+     "arctic_tomb_stages_gained_every_x_ms": 1190,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 5,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 7
+    },
+    "5": {
+     "arctic_tomb_stages_gained_every_x_ms": 1170,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 6,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 9
+    },
+    "6": {
+     "arctic_tomb_stages_gained_every_x_ms": 1150,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 8,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 11
+    },
+    "7": {
+     "arctic_tomb_stages_gained_every_x_ms": 1130,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 9,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 14
+    },
+    "8": {
+     "arctic_tomb_stages_gained_every_x_ms": 1110,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 11,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 17
+    },
+    "9": {
+     "arctic_tomb_stages_gained_every_x_ms": 1090,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 13,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 20
+    },
+    "10": {
+     "arctic_tomb_stages_gained_every_x_ms": 1070,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 16,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 23
+    },
+    "11": {
+     "arctic_tomb_stages_gained_every_x_ms": 1050,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 18,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 27
+    },
+    "12": {
+     "arctic_tomb_stages_gained_every_x_ms": 1030,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 21,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 32
+    },
+    "13": {
+     "arctic_tomb_stages_gained_every_x_ms": 1010,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 25,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 37
+    },
+    "14": {
+     "arctic_tomb_stages_gained_every_x_ms": 990,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 29,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 43
+    },
+    "15": {
+     "arctic_tomb_stages_gained_every_x_ms": 970,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 34,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 50
+    },
+    "16": {
+     "arctic_tomb_stages_gained_every_x_ms": 950,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 39,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 58
+    },
+    "17": {
+     "arctic_tomb_stages_gained_every_x_ms": 930,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 45,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 67
+    },
+    "18": {
+     "arctic_tomb_stages_gained_every_x_ms": 910,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 51,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 77
+    },
+    "19": {
+     "arctic_tomb_stages_gained_every_x_ms": 890,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 59,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 89
+    },
+    "20": {
+     "arctic_tomb_stages_gained_every_x_ms": 870,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 68,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 102
+    },
+    "21": {
+     "arctic_tomb_stages_gained_every_x_ms": 860,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 78,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 117
+    },
+    "22": {
+     "arctic_tomb_stages_gained_every_x_ms": 850,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 90,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 135
+    },
+    "23": {
+     "arctic_tomb_stages_gained_every_x_ms": 840,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 103,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 155
+    },
+    "24": {
+     "arctic_tomb_stages_gained_every_x_ms": 830,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 118,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 178
+    },
+    "25": {
+     "arctic_tomb_stages_gained_every_x_ms": 820,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 136,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 204
+    },
+    "26": {
+     "arctic_tomb_stages_gained_every_x_ms": 810,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 156,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 234
+    },
+    "27": {
+     "arctic_tomb_stages_gained_every_x_ms": 800,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 180,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 269
+    },
+    "28": {
+     "arctic_tomb_stages_gained_every_x_ms": 790,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 207,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 310
+    },
+    "29": {
+     "arctic_tomb_stages_gained_every_x_ms": 780,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 238,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 357
+    },
+    "30": {
+     "arctic_tomb_stages_gained_every_x_ms": 770,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 274,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 411
+    },
+    "31": {
+     "arctic_tomb_stages_gained_every_x_ms": 760,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 316,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 473
+    },
+    "32": {
+     "arctic_tomb_stages_gained_every_x_ms": 750,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 364,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 546
+    },
+    "33": {
+     "arctic_tomb_stages_gained_every_x_ms": 740,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 420,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 631
+    },
+    "34": {
+     "arctic_tomb_stages_gained_every_x_ms": 730,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 486,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 729
+    },
+    "35": {
+     "arctic_tomb_stages_gained_every_x_ms": 720,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 562,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 844
+    },
+    "36": {
+     "arctic_tomb_stages_gained_every_x_ms": 710,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 651,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 977
+    },
+    "37": {
+     "arctic_tomb_stages_gained_every_x_ms": 700,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 755,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 1133
+    },
+    "38": {
+     "arctic_tomb_stages_gained_every_x_ms": 690,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 877,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 1316
+    },
+    "39": {
+     "arctic_tomb_stages_gained_every_x_ms": 680,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 1020,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 1530
+    },
+    "40": {
+     "arctic_tomb_stages_gained_every_x_ms": 670,
+     "arctic_tomb_minimum_added_cold_damage_per_stage": 1187,
+     "arctic_tomb_maximum_added_cold_damage_per_stage": 1781
+    }
+   },
+   "radius": {
+    "1": 16,
+    "2": 16,
+    "3": 16,
+    "4": 16,
+    "5": 16,
+    "6": 16,
+    "7": 16,
+    "8": 16,
+    "9": 16,
+    "10": 16,
+    "11": 16,
+    "12": 16,
+    "13": 16,
+    "14": 16,
+    "15": 16,
+    "16": 16,
+    "17": 16,
+    "18": 16,
+    "19": 16,
+    "20": 16,
+    "21": 16,
+    "22": 16,
+    "23": 16,
+    "24": 16,
+    "25": 16,
+    "26": 16,
+    "27": 16,
+    "28": 16,
+    "29": 16,
+    "30": 16,
+    "31": 16,
+    "32": 16,
+    "33": 16,
+    "34": 16,
+    "35": 16,
+    "36": 16,
+    "37": 16,
+    "38": 16,
+    "39": 16,
+    "40": 16
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "hit": {
+    "label": "Arctic Force",
+    "label_es": "Fuerza ártica",
+    "label_pt": "Força Ártica",
+    "label_fr": "Force arctique",
+    "label_de": "Arktische Kraft",
+    "label_ru": "Сила севера",
+    "label_ja": "アークティックフォース",
+    "label_ko": "한기의 힘",
+    "label_th": "พลังเยือกแข็ง",
+    "label_zh": "極寒憾破",
+    "label_tr": "Arktik Güç",
+    "types": [
+     "Spell",
+     "Cold",
+     "Triggered",
+     "InbuiltTrigger",
+     "Triggerable",
+     "Area",
+     "Cooldown",
+     "NoAttackOrCastTime",
+     "AttackInPlace",
+     "Hit"
+    ],
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/triggered_arctic_tomb.csd",
+    "radius": 16
+   },
+   "tab": {
+    "label": "Buff",
+    "label_es": "Efecto beneficioso",
+    "label_pt": "Bônus",
+    "label_fr": "Effet bénéfique",
+    "label_de": "Stärkung",
+    "label_ru": "Положительный эффект",
+    "label_ja": "バフ",
+    "label_ko": "버프",
+    "label_th": "บัฟ",
+    "label_zh": "增益效果",
+    "label_tr": "Güçlendirme",
+    "types": [
+     "Spell",
+     "Cold",
+     "Buff",
+     "HasReservation",
+     "OngoingSkill",
+     "Persistent",
+     "GainsStages",
+     "AttackInPlace"
+    ],
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/arctic_tomb.csd"
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/arctic_tomb.csd"
+  },
+  "Siren's Scales": {
+   "quality": {
+    "skill_physical_damage_taken_+": -500,
+    "skill_cold_damage_taken_+": -500
+   },
+   "cast_time_ms": 0,
+   "constant": {},
+   "levels": {
+    "1": {
+     "skill_mana_degeneration_per_minute": 162,
+     "skill_physical_damage_taken_+": -10,
+     "skill_cold_damage_taken_+": -10
+    },
+    "2": {
+     "skill_mana_degeneration_per_minute": 184,
+     "skill_physical_damage_taken_+": -11,
+     "skill_cold_damage_taken_+": -11
+    },
+    "3": {
+     "skill_mana_degeneration_per_minute": 213,
+     "skill_physical_damage_taken_+": -13,
+     "skill_cold_damage_taken_+": -13
+    },
+    "4": {
+     "skill_mana_degeneration_per_minute": 245,
+     "skill_physical_damage_taken_+": -15,
+     "skill_cold_damage_taken_+": -15
+    },
+    "5": {
+     "skill_mana_degeneration_per_minute": 278,
+     "skill_physical_damage_taken_+": -17,
+     "skill_cold_damage_taken_+": -17
+    },
+    "6": {
+     "skill_mana_degeneration_per_minute": 314,
+     "skill_physical_damage_taken_+": -19,
+     "skill_cold_damage_taken_+": -19
+    },
+    "7": {
+     "skill_mana_degeneration_per_minute": 351,
+     "skill_physical_damage_taken_+": -21,
+     "skill_cold_damage_taken_+": -21
+    },
+    "8": {
+     "skill_mana_degeneration_per_minute": 391,
+     "skill_physical_damage_taken_+": -23,
+     "skill_cold_damage_taken_+": -23
+    },
+    "9": {
+     "skill_mana_degeneration_per_minute": 433,
+     "skill_physical_damage_taken_+": -26,
+     "skill_cold_damage_taken_+": -26
+    },
+    "10": {
+     "skill_mana_degeneration_per_minute": 476,
+     "skill_physical_damage_taken_+": -29,
+     "skill_cold_damage_taken_+": -29
+    },
+    "11": {
+     "skill_mana_degeneration_per_minute": 522,
+     "skill_physical_damage_taken_+": -31,
+     "skill_cold_damage_taken_+": -31
+    },
+    "12": {
+     "skill_mana_degeneration_per_minute": 569,
+     "skill_physical_damage_taken_+": -34,
+     "skill_cold_damage_taken_+": -34
+    },
+    "13": {
+     "skill_mana_degeneration_per_minute": 619,
+     "skill_physical_damage_taken_+": -37,
+     "skill_cold_damage_taken_+": -37
+    },
+    "14": {
+     "skill_mana_degeneration_per_minute": 671,
+     "skill_physical_damage_taken_+": -40,
+     "skill_cold_damage_taken_+": -40
+    },
+    "15": {
+     "skill_mana_degeneration_per_minute": 724,
+     "skill_physical_damage_taken_+": -43,
+     "skill_cold_damage_taken_+": -43
+    },
+    "16": {
+     "skill_mana_degeneration_per_minute": 780,
+     "skill_physical_damage_taken_+": -47,
+     "skill_cold_damage_taken_+": -47
+    },
+    "17": {
+     "skill_mana_degeneration_per_minute": 838,
+     "skill_physical_damage_taken_+": -50,
+     "skill_cold_damage_taken_+": -50
+    },
+    "18": {
+     "skill_mana_degeneration_per_minute": 897,
+     "skill_physical_damage_taken_+": -54,
+     "skill_cold_damage_taken_+": -54
+    },
+    "19": {
+     "skill_mana_degeneration_per_minute": 959,
+     "skill_physical_damage_taken_+": -58,
+     "skill_cold_damage_taken_+": -58
+    },
+    "20": {
+     "skill_mana_degeneration_per_minute": 1023,
+     "skill_physical_damage_taken_+": -61,
+     "skill_cold_damage_taken_+": -61
+    },
+    "21": {
+     "skill_mana_degeneration_per_minute": 1089,
+     "skill_physical_damage_taken_+": -65,
+     "skill_cold_damage_taken_+": -65
+    },
+    "22": {
+     "skill_mana_degeneration_per_minute": 1156,
+     "skill_physical_damage_taken_+": -69,
+     "skill_cold_damage_taken_+": -69
+    },
+    "23": {
+     "skill_mana_degeneration_per_minute": 1226,
+     "skill_physical_damage_taken_+": -74,
+     "skill_cold_damage_taken_+": -74
+    },
+    "24": {
+     "skill_mana_degeneration_per_minute": 1298,
+     "skill_physical_damage_taken_+": -78,
+     "skill_cold_damage_taken_+": -78
+    },
+    "25": {
+     "skill_mana_degeneration_per_minute": 1372,
+     "skill_physical_damage_taken_+": -82,
+     "skill_cold_damage_taken_+": -82
+    },
+    "26": {
+     "skill_mana_degeneration_per_minute": 1447,
+     "skill_physical_damage_taken_+": -87,
+     "skill_cold_damage_taken_+": -87
+    },
+    "27": {
+     "skill_mana_degeneration_per_minute": 1525,
+     "skill_physical_damage_taken_+": -92,
+     "skill_cold_damage_taken_+": -92
+    },
+    "28": {
+     "skill_mana_degeneration_per_minute": 1605,
+     "skill_physical_damage_taken_+": -96,
+     "skill_cold_damage_taken_+": -96
+    },
+    "29": {
+     "skill_mana_degeneration_per_minute": 1687,
+     "skill_physical_damage_taken_+": -101,
+     "skill_cold_damage_taken_+": -101
+    },
+    "30": {
+     "skill_mana_degeneration_per_minute": 1771,
+     "skill_physical_damage_taken_+": -106,
+     "skill_cold_damage_taken_+": -106
+    },
+    "31": {
+     "skill_mana_degeneration_per_minute": 1857,
+     "skill_physical_damage_taken_+": -111,
+     "skill_cold_damage_taken_+": -111
+    },
+    "32": {
+     "skill_mana_degeneration_per_minute": 1944,
+     "skill_physical_damage_taken_+": -117,
+     "skill_cold_damage_taken_+": -117
+    },
+    "33": {
+     "skill_mana_degeneration_per_minute": 2034,
+     "skill_physical_damage_taken_+": -122,
+     "skill_cold_damage_taken_+": -122
+    },
+    "34": {
+     "skill_mana_degeneration_per_minute": 2126,
+     "skill_physical_damage_taken_+": -128,
+     "skill_cold_damage_taken_+": -128
+    },
+    "35": {
+     "skill_mana_degeneration_per_minute": 2220,
+     "skill_physical_damage_taken_+": -133,
+     "skill_cold_damage_taken_+": -133
+    },
+    "36": {
+     "skill_mana_degeneration_per_minute": 2316,
+     "skill_physical_damage_taken_+": -139,
+     "skill_cold_damage_taken_+": -139
+    },
+    "37": {
+     "skill_mana_degeneration_per_minute": 2414,
+     "skill_physical_damage_taken_+": -145,
+     "skill_cold_damage_taken_+": -145
+    },
+    "38": {
+     "skill_mana_degeneration_per_minute": 2514,
+     "skill_physical_damage_taken_+": -151,
+     "skill_cold_damage_taken_+": -151
+    },
+    "39": {
+     "skill_mana_degeneration_per_minute": 2616,
+     "skill_physical_damage_taken_+": -157,
+     "skill_cold_damage_taken_+": -157
+    },
+    "40": {
+     "skill_mana_degeneration_per_minute": 2720,
+     "skill_physical_damage_taken_+": -163,
+     "skill_cold_damage_taken_+": -163
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/sirens_scales.csd"
+  },
   "Siege of Sands": {
    "quality": {
     "sandstorm_waltz_max_stages": 100
@@ -17064,6 +18992,147 @@
    },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/siege_of_sands.csd"
+  },
+  "Stone Ward": {
+   "quality": {
+    "stone_ward_gains_%_of_mitigated_physical_damage_as_guard": 250
+   },
+   "cast_time_ms": 300,
+   "constant": {
+    "stone_ward_gains_%_of_mitigated_physical_damage_as_guard": 30,
+    "stone_ward_guard_duration_ms": 6000
+   },
+   "levels": {
+    "1": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 39
+    },
+    "2": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 57
+    },
+    "3": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 81
+    },
+    "4": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 109
+    },
+    "5": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 139
+    },
+    "6": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 172
+    },
+    "7": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 209
+    },
+    "8": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 249
+    },
+    "9": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 293
+    },
+    "10": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 341
+    },
+    "11": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 393
+    },
+    "12": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 451
+    },
+    "13": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 514
+    },
+    "14": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 583
+    },
+    "15": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 659
+    },
+    "16": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 741
+    },
+    "17": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 832
+    },
+    "18": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 931
+    },
+    "19": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 1039
+    },
+    "20": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 1158
+    },
+    "21": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 1289
+    },
+    "22": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 1431
+    },
+    "23": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 1588
+    },
+    "24": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 1759
+    },
+    "25": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 1948
+    },
+    "26": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 2155
+    },
+    "27": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 2382
+    },
+    "28": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 2631
+    },
+    "29": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 2906
+    },
+    "30": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 3208
+    },
+    "31": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 3540
+    },
+    "32": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 3906
+    },
+    "33": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 4309
+    },
+    "34": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 4754
+    },
+    "35": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 5244
+    },
+    "36": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 5786
+    },
+    "37": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 6383
+    },
+    "38": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 7044
+    },
+    "39": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 7775
+    },
+    "40": {
+     "stone_ward_maximum_stored_mitigated_physical_damage": 8583
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/stone_ward.csd"
   },
   "Summon Squire": {
    "quality": {
@@ -17826,13 +19895,16 @@
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/infernal_step.csd"
   },
   "Perfect Draw": {
+   "quality": {
+    "base_cooldown_speed_+%": 1000
+   },
    "cast_time_ms": 1000,
    "constant": {
     "base_minimum_channel_time_ms": 300,
     "perfect_strike_timing_window_base_ms": 300,
     "base_melee_dash_range": 60,
     "perfect_draw_minimum_dash_range": 20,
-    "active_skill_base_area_of_effect_radius": 26,
+    "active_skill_base_area_of_effect_radius": 16,
     "channel_end_duration_as_%_of_use_time": 61,
     "base_maximum_channel_time_ms": 2500,
     "_cooldown_ms": 8000,
@@ -18081,46 +20153,46 @@
     }
    },
    "radius": {
-    "1": 26,
-    "2": 26,
-    "3": 26,
-    "4": 26,
-    "5": 26,
-    "6": 26,
-    "7": 26,
-    "8": 26,
-    "9": 26,
-    "10": 26,
-    "11": 26,
-    "12": 26,
-    "13": 26,
-    "14": 26,
-    "15": 26,
-    "16": 26,
-    "17": 26,
-    "18": 26,
-    "19": 26,
-    "20": 26,
-    "21": 26,
-    "22": 26,
-    "23": 26,
-    "24": 26,
-    "25": 26,
-    "26": 26,
-    "27": 26,
-    "28": 26,
-    "29": 26,
-    "30": 26,
-    "31": 26,
-    "32": 26,
-    "33": 26,
-    "34": 26,
-    "35": 26,
-    "36": 26,
-    "37": 26,
-    "38": 26,
-    "39": 26,
-    "40": 26
+    "1": 16,
+    "2": 16,
+    "3": 16,
+    "4": 16,
+    "5": 16,
+    "6": 16,
+    "7": 16,
+    "8": 16,
+    "9": 16,
+    "10": 16,
+    "11": 16,
+    "12": 16,
+    "13": 16,
+    "14": 16,
+    "15": 16,
+    "16": 16,
+    "17": 16,
+    "18": 16,
+    "19": 16,
+    "20": 16,
+    "21": 16,
+    "22": 16,
+    "23": 16,
+    "24": 16,
+    "25": 16,
+    "26": 16,
+    "27": 16,
+    "28": 16,
+    "29": 16,
+    "30": 16,
+    "31": 16,
+    "32": 16,
+    "33": 16,
+    "34": 16,
+    "35": 16,
+    "36": 16,
+    "37": 16,
+    "38": 16,
+    "39": 16,
+    "40": 16
    },
    "projectile": false,
    "projectile_speed": null,
@@ -18134,7 +20206,8 @@
    "parts": {
     "PerfectDrawSlashPlayer": {
      "constant": {
-      "base_melee_dash_range": 100
+      "base_melee_dash_range": 100,
+      "melee_range_+": 10
      },
      "levels": {
       "1": {
@@ -30332,6 +32405,236 @@
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/hollow_shell.csd"
   },
+  "Frostflame": {
+   "quality": {
+    "active_skill_freeze_duration_+%_final": 750
+   },
+   "cast_time_ms": 0,
+   "constant": {
+    "trigger_frostfire_%": 100,
+    "active_skill_hit_damage_freeze_multiplier_+permyriad_final_per_1%_of_target_ailment_threshold_being_dealt_by_ignite_per_second": 500,
+    "skill_specific_stat_description_mode": 1,
+    "frostflame_art_variation": 1,
+    "_spell_crit": 1200
+   },
+   "levels": {
+    "1": {
+     "spell_minimum_base_cold_damage": 2,
+     "spell_maximum_base_cold_damage": 3
+    },
+    "2": {
+     "spell_minimum_base_cold_damage": 2,
+     "spell_maximum_base_cold_damage": 4
+    },
+    "3": {
+     "spell_minimum_base_cold_damage": 4,
+     "spell_maximum_base_cold_damage": 5
+    },
+    "4": {
+     "spell_minimum_base_cold_damage": 5,
+     "spell_maximum_base_cold_damage": 7
+    },
+    "5": {
+     "spell_minimum_base_cold_damage": 6,
+     "spell_maximum_base_cold_damage": 9
+    },
+    "6": {
+     "spell_minimum_base_cold_damage": 8,
+     "spell_maximum_base_cold_damage": 12
+    },
+    "7": {
+     "spell_minimum_base_cold_damage": 10,
+     "spell_maximum_base_cold_damage": 15
+    },
+    "8": {
+     "spell_minimum_base_cold_damage": 12,
+     "spell_maximum_base_cold_damage": 18
+    },
+    "9": {
+     "spell_minimum_base_cold_damage": 14,
+     "spell_maximum_base_cold_damage": 21
+    },
+    "10": {
+     "spell_minimum_base_cold_damage": 17,
+     "spell_maximum_base_cold_damage": 26
+    },
+    "11": {
+     "spell_minimum_base_cold_damage": 20,
+     "spell_maximum_base_cold_damage": 30
+    },
+    "12": {
+     "spell_minimum_base_cold_damage": 24,
+     "spell_maximum_base_cold_damage": 36
+    },
+    "13": {
+     "spell_minimum_base_cold_damage": 28,
+     "spell_maximum_base_cold_damage": 42
+    },
+    "14": {
+     "spell_minimum_base_cold_damage": 33,
+     "spell_maximum_base_cold_damage": 49
+    },
+    "15": {
+     "spell_minimum_base_cold_damage": 38,
+     "spell_maximum_base_cold_damage": 58
+    },
+    "16": {
+     "spell_minimum_base_cold_damage": 45,
+     "spell_maximum_base_cold_damage": 67
+    },
+    "17": {
+     "spell_minimum_base_cold_damage": 52,
+     "spell_maximum_base_cold_damage": 78
+    },
+    "18": {
+     "spell_minimum_base_cold_damage": 60,
+     "spell_maximum_base_cold_damage": 91
+    },
+    "19": {
+     "spell_minimum_base_cold_damage": 70,
+     "spell_maximum_base_cold_damage": 105
+    },
+    "20": {
+     "spell_minimum_base_cold_damage": 81,
+     "spell_maximum_base_cold_damage": 122
+    },
+    "21": {
+     "spell_minimum_base_cold_damage": 94,
+     "spell_maximum_base_cold_damage": 141
+    },
+    "22": {
+     "spell_minimum_base_cold_damage": 109,
+     "spell_maximum_base_cold_damage": 163
+    },
+    "23": {
+     "spell_minimum_base_cold_damage": 126,
+     "spell_maximum_base_cold_damage": 189
+    },
+    "24": {
+     "spell_minimum_base_cold_damage": 146,
+     "spell_maximum_base_cold_damage": 219
+    },
+    "25": {
+     "spell_minimum_base_cold_damage": 169,
+     "spell_maximum_base_cold_damage": 254
+    },
+    "26": {
+     "spell_minimum_base_cold_damage": 197,
+     "spell_maximum_base_cold_damage": 295
+    },
+    "27": {
+     "spell_minimum_base_cold_damage": 228,
+     "spell_maximum_base_cold_damage": 342
+    },
+    "28": {
+     "spell_minimum_base_cold_damage": 265,
+     "spell_maximum_base_cold_damage": 397
+    },
+    "29": {
+     "spell_minimum_base_cold_damage": 308,
+     "spell_maximum_base_cold_damage": 462
+    },
+    "30": {
+     "spell_minimum_base_cold_damage": 358,
+     "spell_maximum_base_cold_damage": 537
+    },
+    "31": {
+     "spell_minimum_base_cold_damage": 417,
+     "spell_maximum_base_cold_damage": 625
+    },
+    "32": {
+     "spell_minimum_base_cold_damage": 486,
+     "spell_maximum_base_cold_damage": 728
+    },
+    "33": {
+     "spell_minimum_base_cold_damage": 567,
+     "spell_maximum_base_cold_damage": 850
+    },
+    "34": {
+     "spell_minimum_base_cold_damage": 662,
+     "spell_maximum_base_cold_damage": 993
+    },
+    "35": {
+     "spell_minimum_base_cold_damage": 774,
+     "spell_maximum_base_cold_damage": 1161
+    },
+    "36": {
+     "spell_minimum_base_cold_damage": 907,
+     "spell_maximum_base_cold_damage": 1360
+    },
+    "37": {
+     "spell_minimum_base_cold_damage": 1063,
+     "spell_maximum_base_cold_damage": 1595
+    },
+    "38": {
+     "spell_minimum_base_cold_damage": 1249,
+     "spell_maximum_base_cold_damage": 1873
+    },
+    "39": {
+     "spell_minimum_base_cold_damage": 1469,
+     "spell_maximum_base_cold_damage": 2203
+    },
+    "40": {
+     "spell_minimum_base_cold_damage": 1730,
+     "spell_maximum_base_cold_damage": 2595
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "hit": {
+    "label": "Volatile Ice",
+    "label_es": "Hielo volátil",
+    "label_pt": "Gelo Volátil",
+    "label_fr": "Glace instable",
+    "label_de": "Explosives Eis",
+    "label_ru": "Нестабильный лёд",
+    "label_ja": "ボラタイルアイス",
+    "label_ko": "폭발성 얼음",
+    "label_th": "น้ำแข็งย่องตาม",
+    "label_zh": "易變寒冰",
+    "label_tr": "Dengesiz Buz",
+    "types": [
+     "Spell",
+     "Hit",
+     "Triggerable",
+     "Triggered",
+     "InbuiltTrigger",
+     "Cold",
+     "Fire"
+    ],
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/frostflame_nova.csd"
+   },
+   "tab": {
+    "label": "Frostflame",
+    "label_es": "Llamas heladas",
+    "label_pt": "Chama Gélida",
+    "label_fr": "Givreflamme",
+    "label_de": "Frostflamme",
+    "label_ru": "Морозное пламя",
+    "label_ja": "フロストフレイム",
+    "label_ko": "서리불꽃",
+    "label_th": "เพลิงเยือกแข็ง",
+    "label_zh": "冰炎",
+    "label_tr": "Ayazalev",
+    "types": [
+     "OngoingSkill",
+     "HasReservation",
+     "Buff",
+     "Persistent",
+     "Duration",
+     "AttackInPlace"
+    ],
+    "cast_time_ms": 0
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/frostflame_nova.csd"
+  },
   "Frostflame Nova": {
    "quality": {
     "active_skill_base_area_of_effect_radius": 500
@@ -30744,6 +33047,192 @@
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/frostflame_nova.csd"
   },
+  "Oaksworn Flame": {
+   "quality": {
+    "skill_leylines_all_damage_%_to_gain_as_fire": 500
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "skill_leylines_respawn_time_ms": 8000,
+    "active_skill_base_area_of_effect_radius": 16,
+    "skill_leylines_density_per_myriad": 60,
+    "skill_leylines_reveal_radius": 150,
+    "skill_leylines_minimum_distance_between_leyline_ground_units": 20,
+    "skill_leylines_lifetime_ms": 4000
+   },
+   "levels": {
+    "1": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 31
+    },
+    "2": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 32
+    },
+    "3": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 33
+    },
+    "4": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 34
+    },
+    "5": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 35
+    },
+    "6": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 36
+    },
+    "7": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 37
+    },
+    "8": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 38
+    },
+    "9": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 39
+    },
+    "10": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 40
+    },
+    "11": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 41
+    },
+    "12": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 42
+    },
+    "13": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 43
+    },
+    "14": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 44
+    },
+    "15": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 45
+    },
+    "16": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 46
+    },
+    "17": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 47
+    },
+    "18": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 48
+    },
+    "19": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 49
+    },
+    "20": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 50
+    },
+    "21": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 51
+    },
+    "22": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 52
+    },
+    "23": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 53
+    },
+    "24": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 54
+    },
+    "25": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 55
+    },
+    "26": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 56
+    },
+    "27": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 57
+    },
+    "28": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 58
+    },
+    "29": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 59
+    },
+    "30": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 60
+    },
+    "31": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 61
+    },
+    "32": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 62
+    },
+    "33": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 63
+    },
+    "34": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 64
+    },
+    "35": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 65
+    },
+    "36": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 66
+    },
+    "37": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 67
+    },
+    "38": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 68
+    },
+    "39": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 69
+    },
+    "40": {
+     "skill_leylines_all_damage_%_to_gain_as_fire": 70
+    }
+   },
+   "radius": {
+    "1": 16,
+    "2": 16,
+    "3": 16,
+    "4": 16,
+    "5": 16,
+    "6": 16,
+    "7": 16,
+    "8": 16,
+    "9": 16,
+    "10": 16,
+    "11": 16,
+    "12": 16,
+    "13": 16,
+    "14": 16,
+    "15": 16,
+    "16": 16,
+    "17": 16,
+    "18": 16,
+    "19": 16,
+    "20": 16,
+    "21": 16,
+    "22": 16,
+    "23": 16,
+    "24": 16,
+    "25": 16,
+    "26": 16,
+    "27": 16,
+    "28": 16,
+    "29": 16,
+    "30": 16,
+    "31": 16,
+    "32": 16,
+    "33": 16,
+    "34": 16,
+    "35": 16,
+    "36": 16,
+    "37": 16,
+    "38": 16,
+    "39": 16,
+    "40": 16
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/oaksworn_flame.csd"
+  },
   "Leylines": {
    "quality": {
     "skill_leylines_damage_+%_final": 500
@@ -30972,6 +33461,191 @@
    "weapons": null,
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/leylines.csd"
+  },
+  "Power Leylines": {
+   "quality": {
+    "active_skill_base_area_of_effect_radius": 200
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "skill_leylines_respawn_time_ms": 6000,
+    "active_skill_base_area_of_effect_radius": 16,
+    "skill_leylines_density_per_myriad": 60,
+    "skill_leylines_reveal_radius": 150,
+    "skill_leylines_minimum_distance_between_leyline_ground_units": 18
+   },
+   "levels": {
+    "1": {
+     "skill_leylines_lifetime_ms": 1000
+    },
+    "2": {
+     "skill_leylines_lifetime_ms": 1000
+    },
+    "3": {
+     "skill_leylines_lifetime_ms": 1000
+    },
+    "4": {
+     "skill_leylines_lifetime_ms": 1000
+    },
+    "5": {
+     "skill_leylines_lifetime_ms": 1000
+    },
+    "6": {
+     "skill_leylines_lifetime_ms": 1000
+    },
+    "7": {
+     "skill_leylines_lifetime_ms": 1000
+    },
+    "8": {
+     "skill_leylines_lifetime_ms": 900
+    },
+    "9": {
+     "skill_leylines_lifetime_ms": 900
+    },
+    "10": {
+     "skill_leylines_lifetime_ms": 900
+    },
+    "11": {
+     "skill_leylines_lifetime_ms": 900
+    },
+    "12": {
+     "skill_leylines_lifetime_ms": 900
+    },
+    "13": {
+     "skill_leylines_lifetime_ms": 800
+    },
+    "14": {
+     "skill_leylines_lifetime_ms": 800
+    },
+    "15": {
+     "skill_leylines_lifetime_ms": 800
+    },
+    "16": {
+     "skill_leylines_lifetime_ms": 800
+    },
+    "17": {
+     "skill_leylines_lifetime_ms": 800
+    },
+    "18": {
+     "skill_leylines_lifetime_ms": 800
+    },
+    "19": {
+     "skill_leylines_lifetime_ms": 700
+    },
+    "20": {
+     "skill_leylines_lifetime_ms": 700
+    },
+    "21": {
+     "skill_leylines_lifetime_ms": 700
+    },
+    "22": {
+     "skill_leylines_lifetime_ms": 700
+    },
+    "23": {
+     "skill_leylines_lifetime_ms": 700
+    },
+    "24": {
+     "skill_leylines_lifetime_ms": 600
+    },
+    "25": {
+     "skill_leylines_lifetime_ms": 600
+    },
+    "26": {
+     "skill_leylines_lifetime_ms": 600
+    },
+    "27": {
+     "skill_leylines_lifetime_ms": 600
+    },
+    "28": {
+     "skill_leylines_lifetime_ms": 600
+    },
+    "29": {
+     "skill_leylines_lifetime_ms": 500
+    },
+    "30": {
+     "skill_leylines_lifetime_ms": 500
+    },
+    "31": {
+     "skill_leylines_lifetime_ms": 500
+    },
+    "32": {
+     "skill_leylines_lifetime_ms": 500
+    },
+    "33": {
+     "skill_leylines_lifetime_ms": 500
+    },
+    "34": {
+     "skill_leylines_lifetime_ms": 500
+    },
+    "35": {
+     "skill_leylines_lifetime_ms": 400
+    },
+    "36": {
+     "skill_leylines_lifetime_ms": 400
+    },
+    "37": {
+     "skill_leylines_lifetime_ms": 400
+    },
+    "38": {
+     "skill_leylines_lifetime_ms": 400
+    },
+    "39": {
+     "skill_leylines_lifetime_ms": 400
+    },
+    "40": {
+     "skill_leylines_lifetime_ms": 400
+    }
+   },
+   "radius": {
+    "1": 16,
+    "2": 16,
+    "3": 16,
+    "4": 16,
+    "5": 16,
+    "6": 16,
+    "7": 16,
+    "8": 16,
+    "9": 16,
+    "10": 16,
+    "11": 16,
+    "12": 16,
+    "13": 16,
+    "14": 16,
+    "15": 16,
+    "16": 16,
+    "17": 16,
+    "18": 16,
+    "19": 16,
+    "20": 16,
+    "21": 16,
+    "22": 16,
+    "23": 16,
+    "24": 16,
+    "25": 16,
+    "26": 16,
+    "27": 16,
+    "28": 16,
+    "29": 16,
+    "30": 16,
+    "31": 16,
+    "32": 16,
+    "33": 16,
+    "34": 16,
+    "35": 16,
+    "36": 16,
+    "37": 16,
+    "38": 16,
+    "39": 16,
+    "40": 16
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/power_leylines.csd"
   },
   "Concussive Runes": {
    "cast_time_ms": 1000,
@@ -33934,6 +36608,524 @@
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/starborn_onslaught/statset_0.csd"
   },
+  "Arctic Cyclone": {
+   "quality": {
+    "movement_speed_penalty_+%_while_performing_action": -1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "movement_speed_+%_final_while_performing_action": -40,
+    "cyclone_empower_duration_ms": 6000,
+    "cyclone_sand_coating_disk_frequency_ms": 333,
+    "channel_start_lock_cancelling_of_attack_time_%": 230,
+    "channel_end_duration_as_%_of_use_time": 180,
+    "skill_specific_stat_description_mode": 1,
+    "active_skill_attack_speed_+%_final_while_dual_wielding": -35,
+    "twister_gain_%_elemental_damage_of_corresponding_type": 50,
+    "main_channelling_action_sustains_every_%_of_attack_time": 600,
+    "active_skill_base_physical_damage_%_to_convert_to_cold": 50,
+    "active_skill_attack_speed_+%_final": 230
+   },
+   "levels": {
+    "1": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 20,
+     "_base_multiplier": 1800
+    },
+    "2": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 24,
+     "_base_multiplier": 2000
+    },
+    "3": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 28,
+     "_base_multiplier": 2200
+    },
+    "4": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 32,
+     "_base_multiplier": 2400
+    },
+    "5": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 36,
+     "_base_multiplier": 2600
+    },
+    "6": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 40,
+     "_base_multiplier": 2800
+    },
+    "7": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 44,
+     "_base_multiplier": 2900
+    },
+    "8": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 48,
+     "_base_multiplier": 3100
+    },
+    "9": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 52,
+     "_base_multiplier": 3300
+    },
+    "10": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 56,
+     "_base_multiplier": 3400
+    },
+    "11": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 60,
+     "_base_multiplier": 3600
+    },
+    "12": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 64,
+     "_base_multiplier": 3800
+    },
+    "13": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 68,
+     "_base_multiplier": 4000
+    },
+    "14": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 72,
+     "_base_multiplier": 4200
+    },
+    "15": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 76,
+     "_base_multiplier": 4400
+    },
+    "16": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 80,
+     "_base_multiplier": 4600
+    },
+    "17": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 84,
+     "_base_multiplier": 4800
+    },
+    "18": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 88,
+     "_base_multiplier": 5100
+    },
+    "19": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 92,
+     "_base_multiplier": 5300
+    },
+    "20": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 96,
+     "_base_multiplier": 5600
+    },
+    "21": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 100,
+     "_base_multiplier": 5900
+    },
+    "22": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 104,
+     "_base_multiplier": 6200
+    },
+    "23": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 108,
+     "_base_multiplier": 6500
+    },
+    "24": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 112,
+     "_base_multiplier": 6800
+    },
+    "25": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 116,
+     "_base_multiplier": 7200
+    },
+    "26": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 120,
+     "_base_multiplier": 7500
+    },
+    "27": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 124,
+     "_base_multiplier": 7900
+    },
+    "28": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 128,
+     "_base_multiplier": 8300
+    },
+    "29": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 132,
+     "_base_multiplier": 8700
+    },
+    "30": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 136,
+     "_base_multiplier": 9100
+    },
+    "31": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 138,
+     "_base_multiplier": 9600
+    },
+    "32": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 140,
+     "_base_multiplier": 10100
+    },
+    "33": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 142,
+     "_base_multiplier": 10600
+    },
+    "34": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 144,
+     "_base_multiplier": 11100
+    },
+    "35": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 146,
+     "_base_multiplier": 11700
+    },
+    "36": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 148,
+     "_base_multiplier": 12300
+    },
+    "37": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 150,
+     "_base_multiplier": 12900
+    },
+    "38": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 152,
+     "_base_multiplier": 13500
+    },
+    "39": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 154,
+     "_base_multiplier": 14200
+    },
+    "40": {
+     "active_skill_base_all_damage_%_to_gain_as_cold": 156,
+     "_base_multiplier": 14900
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": [
+    "Two Hand Swords"
+   ],
+   "parts": {
+    "ArcticCycloneSandPlayer": {
+     "constant": {
+      "active_skill_base_area_of_effect_radius": 9,
+      "base_skill_effect_duration": 1200,
+      "sand_disk_final_area_of_effect_+%_final": 150,
+      "sand_disk_hit_frequency_ms": 150,
+      "sand_disk_base_number_of_disks_to_create": 1
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 1000
+      },
+      "2": {
+       "_base_multiplier": 1100
+      },
+      "3": {
+       "_base_multiplier": 1200
+      },
+      "4": {
+       "_base_multiplier": 1300
+      },
+      "5": {
+       "_base_multiplier": 1400
+      },
+      "6": {
+       "_base_multiplier": 1500
+      },
+      "7": {
+       "_base_multiplier": 1600
+      },
+      "8": {
+       "_base_multiplier": 1700
+      },
+      "9": {
+       "_base_multiplier": 1800
+      },
+      "10": {
+       "_base_multiplier": 1900
+      },
+      "11": {
+       "_base_multiplier": 2000
+      },
+      "12": {
+       "_base_multiplier": 2100
+      },
+      "13": {
+       "_base_multiplier": 2200
+      },
+      "14": {
+       "_base_multiplier": 2300
+      },
+      "15": {
+       "_base_multiplier": 2400
+      },
+      "16": {
+       "_base_multiplier": 2600
+      },
+      "17": {
+       "_base_multiplier": 2700
+      },
+      "18": {
+       "_base_multiplier": 2800
+      },
+      "19": {
+       "_base_multiplier": 3000
+      },
+      "20": {
+       "_base_multiplier": 3100
+      },
+      "21": {
+       "_base_multiplier": 3300
+      },
+      "22": {
+       "_base_multiplier": 3400
+      },
+      "23": {
+       "_base_multiplier": 3600
+      },
+      "24": {
+       "_base_multiplier": 3800
+      },
+      "25": {
+       "_base_multiplier": 4000
+      },
+      "26": {
+       "_base_multiplier": 4200
+      },
+      "27": {
+       "_base_multiplier": 4400
+      },
+      "28": {
+       "_base_multiplier": 4600
+      },
+      "29": {
+       "_base_multiplier": 4800
+      },
+      "30": {
+       "_base_multiplier": 5100
+      },
+      "31": {
+       "_base_multiplier": 5300
+      },
+      "32": {
+       "_base_multiplier": 5600
+      },
+      "33": {
+       "_base_multiplier": 5900
+      },
+      "34": {
+       "_base_multiplier": 6200
+      },
+      "35": {
+       "_base_multiplier": 6500
+      },
+      "36": {
+       "_base_multiplier": 6800
+      },
+      "37": {
+       "_base_multiplier": 7100
+      },
+      "38": {
+       "_base_multiplier": 7500
+      },
+      "39": {
+       "_base_multiplier": 7900
+      },
+      "40": {
+       "_base_multiplier": 8300
+      }
+     },
+     "label": "Sand-Enhanced",
+     "label_es": "Mejorado con arena",
+     "label_pt": "Melhorado pela Areia",
+     "label_fr": "Sand-Enhanced",
+     "label_de": "Sandverstärkt",
+     "label_ru": "Улучшение песком",
+     "label_ja": "サンドエンハンス",
+     "label_ko": "모래의 향상",
+     "label_th": "เสริมพลังด้วยทราย",
+     "label_zh": "強化版（沙）",
+     "label_tr": "Kumla Geliştirilmiş",
+     "types": [
+      "Attack",
+      "Hit",
+      "Area",
+      "Melee",
+      "Movement",
+      "Channel",
+      "RequiresBothHands",
+      "Sustained",
+      "ConsumesCoating",
+      "CreatesSandDisk",
+      "UsableWhileMoving",
+      "ReadiedSkill",
+      "Strike",
+      "InteractsWithElementalGround",
+      "Wind",
+      "Duration"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/cyclone/statset_1.csd"
+    },
+    "ArcticCycloneBloodPlayer": {
+     "constant": {
+      "active_skill_base_area_of_effect_radius": 25,
+      "active_skill_base_secondary_area_of_effect_radius": 9,
+      "blood_dash_slash_cone_angle": 150,
+      "blood_slash_number_of_waves": 1,
+      "cyclone_blood_coating_wave_frequency_ms": 620
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 7000
+      },
+      "2": {
+       "_base_multiplier": 7700
+      },
+      "3": {
+       "_base_multiplier": 8500
+      },
+      "4": {
+       "_base_multiplier": 9200
+      },
+      "5": {
+       "_base_multiplier": 10000
+      },
+      "6": {
+       "_base_multiplier": 10700
+      },
+      "7": {
+       "_base_multiplier": 11500
+      },
+      "8": {
+       "_base_multiplier": 12200
+      },
+      "9": {
+       "_base_multiplier": 12800
+      },
+      "10": {
+       "_base_multiplier": 13400
+      },
+      "11": {
+       "_base_multiplier": 14100
+      },
+      "12": {
+       "_base_multiplier": 14800
+      },
+      "13": {
+       "_base_multiplier": 15500
+      },
+      "14": {
+       "_base_multiplier": 16300
+      },
+      "15": {
+       "_base_multiplier": 17100
+      },
+      "16": {
+       "_base_multiplier": 18000
+      },
+      "17": {
+       "_base_multiplier": 18900
+      },
+      "18": {
+       "_base_multiplier": 19800
+      },
+      "19": {
+       "_base_multiplier": 20800
+      },
+      "20": {
+       "_base_multiplier": 21800
+      },
+      "21": {
+       "_base_multiplier": 22900
+      },
+      "22": {
+       "_base_multiplier": 24100
+      },
+      "23": {
+       "_base_multiplier": 25300
+      },
+      "24": {
+       "_base_multiplier": 26500
+      },
+      "25": {
+       "_base_multiplier": 27900
+      },
+      "26": {
+       "_base_multiplier": 29300
+      },
+      "27": {
+       "_base_multiplier": 30700
+      },
+      "28": {
+       "_base_multiplier": 32300
+      },
+      "29": {
+       "_base_multiplier": 33900
+      },
+      "30": {
+       "_base_multiplier": 35600
+      },
+      "31": {
+       "_base_multiplier": 37300
+      },
+      "32": {
+       "_base_multiplier": 39200
+      },
+      "33": {
+       "_base_multiplier": 41200
+      },
+      "34": {
+       "_base_multiplier": 43200
+      },
+      "35": {
+       "_base_multiplier": 45400
+      },
+      "36": {
+       "_base_multiplier": 47700
+      },
+      "37": {
+       "_base_multiplier": 50000
+      },
+      "38": {
+       "_base_multiplier": 52500
+      },
+      "39": {
+       "_base_multiplier": 55200
+      },
+      "40": {
+       "_base_multiplier": 57900
+      }
+     },
+     "label": "Blood-Enhanced",
+     "label_es": "Mejorado con sangre",
+     "label_pt": "Melhorado pelo Sangue",
+     "label_fr": "Blood-Enhanced",
+     "label_de": "Blutverstärkt",
+     "label_ru": "Улучшение кровью",
+     "label_ja": "ブラッドエンハンス",
+     "label_ko": "피의 향상",
+     "label_th": "เสริมพลังด้วยโลหิต",
+     "label_zh": "強化版（血）",
+     "label_tr": "Kanla Geliştirilmiş",
+     "types": [
+      "Attack",
+      "Hit",
+      "Area",
+      "Melee",
+      "Movement",
+      "Channel",
+      "RequiresBothHands",
+      "Sustained",
+      "ConsumesCoating",
+      "CreatesSandDisk",
+      "UsableWhileMoving",
+      "ReadiedSkill",
+      "Strike",
+      "InteractsWithElementalGround",
+      "Wind",
+      "Duration"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/cyclone/statset_2.csd"
+    }
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/cyclone/statset_0.csd"
+  },
   "Wildwood's Gifts": {
    "quality": {
     "remnant_effect_+%": 750
@@ -34119,6 +37311,235 @@
    "weapons": null,
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/ancient_gifts.csd"
+  },
+  "Storm Caster": {
+   "quality": {
+    "active_skill_base_area_of_effect_radius": 200
+   },
+   "cast_time_ms": 0,
+   "constant": {
+    "base_skill_effect_duration": 6000,
+    "active_skill_base_area_of_effect_radius": 25,
+    "tornado_movement_speed_+%_final": -50,
+    "tornado_slow_%_at_max_range": 30,
+    "archon_chayula_storm_movement_speed": 20,
+    "archon_of_chayula_tornado_attack_interval_ms": 200,
+    "active_skill_base_secondary_area_of_effect_radius": 80,
+    "archon_of_chayula_chase_enemies_for_ms": 1000,
+    "_spell_crit": 1200
+   },
+   "levels": {
+    "1": {
+     "spell_minimum_base_cold_damage": 2,
+     "spell_maximum_base_cold_damage": 4
+    },
+    "2": {
+     "spell_minimum_base_cold_damage": 3,
+     "spell_maximum_base_cold_damage": 5
+    },
+    "3": {
+     "spell_minimum_base_cold_damage": 5,
+     "spell_maximum_base_cold_damage": 7
+    },
+    "4": {
+     "spell_minimum_base_cold_damage": 6,
+     "spell_maximum_base_cold_damage": 9
+    },
+    "5": {
+     "spell_minimum_base_cold_damage": 8,
+     "spell_maximum_base_cold_damage": 11
+    },
+    "6": {
+     "spell_minimum_base_cold_damage": 9,
+     "spell_maximum_base_cold_damage": 14
+    },
+    "7": {
+     "spell_minimum_base_cold_damage": 11,
+     "spell_maximum_base_cold_damage": 17
+    },
+    "8": {
+     "spell_minimum_base_cold_damage": 14,
+     "spell_maximum_base_cold_damage": 21
+    },
+    "9": {
+     "spell_minimum_base_cold_damage": 16,
+     "spell_maximum_base_cold_damage": 25
+    },
+    "10": {
+     "spell_minimum_base_cold_damage": 19,
+     "spell_maximum_base_cold_damage": 29
+    },
+    "11": {
+     "spell_minimum_base_cold_damage": 23,
+     "spell_maximum_base_cold_damage": 34
+    },
+    "12": {
+     "spell_minimum_base_cold_damage": 27,
+     "spell_maximum_base_cold_damage": 40
+    },
+    "13": {
+     "spell_minimum_base_cold_damage": 31,
+     "spell_maximum_base_cold_damage": 47
+    },
+    "14": {
+     "spell_minimum_base_cold_damage": 36,
+     "spell_maximum_base_cold_damage": 54
+    },
+    "15": {
+     "spell_minimum_base_cold_damage": 42,
+     "spell_maximum_base_cold_damage": 63
+    },
+    "16": {
+     "spell_minimum_base_cold_damage": 48,
+     "spell_maximum_base_cold_damage": 73
+    },
+    "17": {
+     "spell_minimum_base_cold_damage": 56,
+     "spell_maximum_base_cold_damage": 84
+    },
+    "18": {
+     "spell_minimum_base_cold_damage": 64,
+     "spell_maximum_base_cold_damage": 96
+    },
+    "19": {
+     "spell_minimum_base_cold_damage": 74,
+     "spell_maximum_base_cold_damage": 111
+    },
+    "20": {
+     "spell_minimum_base_cold_damage": 85,
+     "spell_maximum_base_cold_damage": 128
+    },
+    "21": {
+     "spell_minimum_base_cold_damage": 98,
+     "spell_maximum_base_cold_damage": 147
+    },
+    "22": {
+     "spell_minimum_base_cold_damage": 112,
+     "spell_maximum_base_cold_damage": 168
+    },
+    "23": {
+     "spell_minimum_base_cold_damage": 129,
+     "spell_maximum_base_cold_damage": 193
+    },
+    "24": {
+     "spell_minimum_base_cold_damage": 148,
+     "spell_maximum_base_cold_damage": 222
+    },
+    "25": {
+     "spell_minimum_base_cold_damage": 170,
+     "spell_maximum_base_cold_damage": 255
+    },
+    "26": {
+     "spell_minimum_base_cold_damage": 195,
+     "spell_maximum_base_cold_damage": 293
+    },
+    "27": {
+     "spell_minimum_base_cold_damage": 225,
+     "spell_maximum_base_cold_damage": 337
+    },
+    "28": {
+     "spell_minimum_base_cold_damage": 258,
+     "spell_maximum_base_cold_damage": 387
+    },
+    "29": {
+     "spell_minimum_base_cold_damage": 297,
+     "spell_maximum_base_cold_damage": 446
+    },
+    "30": {
+     "spell_minimum_base_cold_damage": 342,
+     "spell_maximum_base_cold_damage": 513
+    },
+    "31": {
+     "spell_minimum_base_cold_damage": 395,
+     "spell_maximum_base_cold_damage": 592
+    },
+    "32": {
+     "spell_minimum_base_cold_damage": 455,
+     "spell_maximum_base_cold_damage": 683
+    },
+    "33": {
+     "spell_minimum_base_cold_damage": 526,
+     "spell_maximum_base_cold_damage": 788
+    },
+    "34": {
+     "spell_minimum_base_cold_damage": 607,
+     "spell_maximum_base_cold_damage": 911
+    },
+    "35": {
+     "spell_minimum_base_cold_damage": 703,
+     "spell_maximum_base_cold_damage": 1054
+    },
+    "36": {
+     "spell_minimum_base_cold_damage": 814,
+     "spell_maximum_base_cold_damage": 1221
+    },
+    "37": {
+     "spell_minimum_base_cold_damage": 944,
+     "spell_maximum_base_cold_damage": 1417
+    },
+    "38": {
+     "spell_minimum_base_cold_damage": 1097,
+     "spell_maximum_base_cold_damage": 1645
+    },
+    "39": {
+     "spell_minimum_base_cold_damage": 1275,
+     "spell_maximum_base_cold_damage": 1912
+    },
+    "40": {
+     "spell_minimum_base_cold_damage": 1484,
+     "spell_maximum_base_cold_damage": 2226
+    }
+   },
+   "radius": {
+    "1": 25,
+    "2": 25,
+    "3": 25,
+    "4": 25,
+    "5": 25,
+    "6": 25,
+    "7": 25,
+    "8": 25,
+    "9": 25,
+    "10": 25,
+    "11": 25,
+    "12": 25,
+    "13": 25,
+    "14": 25,
+    "15": 25,
+    "16": 25,
+    "17": 25,
+    "18": 25,
+    "19": 25,
+    "20": 25,
+    "21": 25,
+    "22": 25,
+    "23": 25,
+    "24": 25,
+    "25": 25,
+    "26": 25,
+    "27": 25,
+    "28": 25,
+    "29": 25,
+    "30": 25,
+    "31": 25,
+    "32": 25,
+    "33": 25,
+    "34": 25,
+    "35": 25,
+    "36": 25,
+    "37": 25,
+    "38": 25,
+    "39": 25,
+    "40": 25
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 6000,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/byrnabas_tornado.csd"
   },
   "Archon of Chayula": {
    "quality": {
@@ -39697,6 +43118,508 @@
    "projectile_collision": null,
    "weapons": null,
    "meta_support": null
+  },
+  "Blessing of Lunaris": {
+   "quality": {
+    "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 500
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "base_skill_effect_duration": 10000,
+    "_cooldown_ms": 20000,
+    "_stored_uses": 1
+   },
+   "levels": {
+    "1": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 15,
+     "_cost": {
+      "ES": 30
+     }
+    },
+    "2": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 17,
+     "_cost": {
+      "ES": 36
+     }
+    },
+    "3": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 19,
+     "_cost": {
+      "ES": 41
+     }
+    },
+    "4": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 21,
+     "_cost": {
+      "ES": 48
+     }
+    },
+    "5": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 23,
+     "_cost": {
+      "ES": 54
+     }
+    },
+    "6": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 25,
+     "_cost": {
+      "ES": 62
+     }
+    },
+    "7": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 27,
+     "_cost": {
+      "ES": 70
+     }
+    },
+    "8": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 29,
+     "_cost": {
+      "ES": 79
+     }
+    },
+    "9": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 31,
+     "_cost": {
+      "ES": 88
+     }
+    },
+    "10": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 33,
+     "_cost": {
+      "ES": 99
+     }
+    },
+    "11": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 35,
+     "_cost": {
+      "ES": 110
+     }
+    },
+    "12": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 37,
+     "_cost": {
+      "ES": 122
+     }
+    },
+    "13": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 39,
+     "_cost": {
+      "ES": 135
+     }
+    },
+    "14": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 41,
+     "_cost": {
+      "ES": 150
+     }
+    },
+    "15": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 43,
+     "_cost": {
+      "ES": 165
+     }
+    },
+    "16": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 45,
+     "_cost": {
+      "ES": 182
+     }
+    },
+    "17": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 47,
+     "_cost": {
+      "ES": 200
+     }
+    },
+    "18": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 49,
+     "_cost": {
+      "ES": 219
+     }
+    },
+    "19": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 51,
+     "_cost": {
+      "ES": 240
+     }
+    },
+    "20": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 53,
+     "_cost": {
+      "ES": 263
+     }
+    },
+    "21": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 55,
+     "_cost": {
+      "ES": 287
+     }
+    },
+    "22": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 57,
+     "_cost": {
+      "ES": 313
+     }
+    },
+    "23": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 59,
+     "_cost": {
+      "ES": 341
+     }
+    },
+    "24": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 61,
+     "_cost": {
+      "ES": 372
+     }
+    },
+    "25": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 63,
+     "_cost": {
+      "ES": 404
+     }
+    },
+    "26": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 65,
+     "_cost": {
+      "ES": 440
+     }
+    },
+    "27": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 67,
+     "_cost": {
+      "ES": 477
+     }
+    },
+    "28": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 69,
+     "_cost": {
+      "ES": 518
+     }
+    },
+    "29": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 71,
+     "_cost": {
+      "ES": 562
+     }
+    },
+    "30": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 73,
+     "_cost": {
+      "ES": 609
+     }
+    },
+    "31": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 75,
+     "_cost": {
+      "ES": 659
+     }
+    },
+    "32": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 77,
+     "_cost": {
+      "ES": 713
+     }
+    },
+    "33": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 79,
+     "_cost": {
+      "ES": 771
+     }
+    },
+    "34": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 81,
+     "_cost": {
+      "ES": 834
+     }
+    },
+    "35": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 83,
+     "_cost": {
+      "ES": 900
+     }
+    },
+    "36": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 85,
+     "_cost": {
+      "ES": 972
+     }
+    },
+    "37": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 87,
+     "_cost": {
+      "ES": 1049
+     }
+    },
+    "38": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 89,
+     "_cost": {
+      "ES": 1131
+     }
+    },
+    "39": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 91,
+     "_cost": {
+      "ES": 1219
+     }
+    },
+    "40": {
+     "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage": 93,
+     "_cost": {
+      "ES": 1313
+     }
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 10000,
+   "projectile_collision": null,
+   "weapons": null,
+   "parts": {
+    "BlessingOfLunarisBeamSpellPlayer": {
+     "constant": {
+      "wolf_lunar_blessing_beam_attack_delay_ms": 950,
+      "active_skill_base_area_of_effect_radius": 24,
+      "wolf_lunar_blessing_beam_attack_delay_between_beams_ms": 750,
+      "active_skill_base_secondary_area_of_effect_radius": 60,
+      "active_skill_hit_damage_freeze_multiplier_+%_final": 100,
+      "_cooldown_ms": 2500,
+      "_spell_crit": 1200,
+      "_stored_uses": 1
+     },
+     "levels": {
+      "1": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 3,
+       "spell_minimum_base_cold_damage": 9,
+       "spell_maximum_base_cold_damage": 14
+      },
+      "2": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 3,
+       "spell_minimum_base_cold_damage": 12,
+       "spell_maximum_base_cold_damage": 19
+      },
+      "3": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 3,
+       "spell_minimum_base_cold_damage": 17,
+       "spell_maximum_base_cold_damage": 25
+      },
+      "4": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 3,
+       "spell_minimum_base_cold_damage": 22,
+       "spell_maximum_base_cold_damage": 33
+      },
+      "5": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 3,
+       "spell_minimum_base_cold_damage": 28,
+       "spell_maximum_base_cold_damage": 42
+      },
+      "6": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 3,
+       "spell_minimum_base_cold_damage": 35,
+       "spell_maximum_base_cold_damage": 52
+      },
+      "7": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 3,
+       "spell_minimum_base_cold_damage": 42,
+       "spell_maximum_base_cold_damage": 64
+      },
+      "8": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 3,
+       "spell_minimum_base_cold_damage": 51,
+       "spell_maximum_base_cold_damage": 76
+      },
+      "9": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 3,
+       "spell_minimum_base_cold_damage": 61,
+       "spell_maximum_base_cold_damage": 91
+      },
+      "10": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+       "spell_minimum_base_cold_damage": 72,
+       "spell_maximum_base_cold_damage": 108
+      },
+      "11": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+       "spell_minimum_base_cold_damage": 84,
+       "spell_maximum_base_cold_damage": 127
+      },
+      "12": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+       "spell_minimum_base_cold_damage": 99,
+       "spell_maximum_base_cold_damage": 148
+      },
+      "13": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+       "spell_minimum_base_cold_damage": 115,
+       "spell_maximum_base_cold_damage": 172
+      },
+      "14": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+       "spell_minimum_base_cold_damage": 133,
+       "spell_maximum_base_cold_damage": 200
+      },
+      "15": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+       "spell_minimum_base_cold_damage": 154,
+       "spell_maximum_base_cold_damage": 232
+      },
+      "16": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+       "spell_minimum_base_cold_damage": 178,
+       "spell_maximum_base_cold_damage": 268
+      },
+      "17": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+       "spell_minimum_base_cold_damage": 206,
+       "spell_maximum_base_cold_damage": 309
+      },
+      "18": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+       "spell_minimum_base_cold_damage": 237,
+       "spell_maximum_base_cold_damage": 356
+      },
+      "19": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 4,
+       "spell_minimum_base_cold_damage": 273,
+       "spell_maximum_base_cold_damage": 409
+      },
+      "20": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+       "spell_minimum_base_cold_damage": 313,
+       "spell_maximum_base_cold_damage": 470
+      },
+      "21": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+       "spell_minimum_base_cold_damage": 360,
+       "spell_maximum_base_cold_damage": 540
+      },
+      "22": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+       "spell_minimum_base_cold_damage": 414,
+       "spell_maximum_base_cold_damage": 621
+      },
+      "23": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+       "spell_minimum_base_cold_damage": 475,
+       "spell_maximum_base_cold_damage": 713
+      },
+      "24": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+       "spell_minimum_base_cold_damage": 546,
+       "spell_maximum_base_cold_damage": 818
+      },
+      "25": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+       "spell_minimum_base_cold_damage": 627,
+       "spell_maximum_base_cold_damage": 940
+      },
+      "26": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+       "spell_minimum_base_cold_damage": 720,
+       "spell_maximum_base_cold_damage": 1080
+      },
+      "27": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+       "spell_minimum_base_cold_damage": 828,
+       "spell_maximum_base_cold_damage": 1242
+      },
+      "28": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+       "spell_minimum_base_cold_damage": 952,
+       "spell_maximum_base_cold_damage": 1428
+      },
+      "29": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 5,
+       "spell_minimum_base_cold_damage": 1096,
+       "spell_maximum_base_cold_damage": 1644
+      },
+      "30": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+       "spell_minimum_base_cold_damage": 1262,
+       "spell_maximum_base_cold_damage": 1893
+      },
+      "31": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+       "spell_minimum_base_cold_damage": 1455,
+       "spell_maximum_base_cold_damage": 2182
+      },
+      "32": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+       "spell_minimum_base_cold_damage": 1678,
+       "spell_maximum_base_cold_damage": 2518
+      },
+      "33": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+       "spell_minimum_base_cold_damage": 1938,
+       "spell_maximum_base_cold_damage": 2907
+      },
+      "34": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+       "spell_minimum_base_cold_damage": 2240,
+       "spell_maximum_base_cold_damage": 3360
+      },
+      "35": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+       "spell_minimum_base_cold_damage": 2592,
+       "spell_maximum_base_cold_damage": 3888
+      },
+      "36": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+       "spell_minimum_base_cold_damage": 3003,
+       "spell_maximum_base_cold_damage": 4504
+      },
+      "37": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+       "spell_minimum_base_cold_damage": 3482,
+       "spell_maximum_base_cold_damage": 5224
+      },
+      "38": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+       "spell_minimum_base_cold_damage": 4044,
+       "spell_maximum_base_cold_damage": 6065
+      },
+      "39": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+       "spell_minimum_base_cold_damage": 4701,
+       "spell_maximum_base_cold_damage": 7052
+      },
+      "40": {
+       "wolf_lunar_blessing_beam_attack_extra_beams_to_trigger": 6,
+       "spell_minimum_base_cold_damage": 5473,
+       "spell_maximum_base_cold_damage": 8209
+      }
+     },
+     "label": "Moonbeam",
+     "label_es": "Haz de luna",
+     "label_pt": "Raio Lunar",
+     "label_fr": "Rayon lunaire",
+     "label_de": "Mondstrahl",
+     "label_ru": "Лунный луч",
+     "label_ja": "ムーンビーム",
+     "label_ko": "달의 광선",
+     "label_th": "ลำแสงจันทรา",
+     "label_zh": "映月光束",
+     "label_tr": "Ayışını",
+     "types": [
+      "Spell",
+      "Hit",
+      "Triggered",
+      "Triggerable",
+      "InbuiltTrigger",
+      "Area",
+      "AreaSpell",
+      "Cold",
+      "Cooldown"
+     ],
+     "cast_time_ms": 0,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/wolf_lunar_blessing_beam_attack.csd"
+    }
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/blessing_of_lunaris.csd"
   },
   "Heart of Ice": {
    "quality": {
@@ -50477,6 +54400,281 @@
    },
    "meta_support": null
   },
+  "Shadow Illusion": {
+   "quality": {
+    "active_skill_base_area_of_effect_radius": 200
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "skill_desired_amount_override": 1,
+    "base_skill_effect_duration": 2000,
+    "base_skill_shade_duplicant_art_variation": 4,
+    "_cooldown_ms": 4000,
+    "_stored_uses": 3
+   },
+   "levels": {
+    "1": {},
+    "2": {},
+    "3": {},
+    "4": {},
+    "5": {},
+    "6": {},
+    "7": {},
+    "8": {},
+    "9": {},
+    "10": {},
+    "11": {},
+    "12": {},
+    "13": {},
+    "14": {},
+    "15": {},
+    "16": {},
+    "17": {},
+    "18": {},
+    "19": {},
+    "20": {},
+    "21": {},
+    "22": {},
+    "23": {},
+    "24": {},
+    "25": {},
+    "26": {},
+    "27": {},
+    "28": {},
+    "29": {},
+    "30": {},
+    "31": {},
+    "32": {},
+    "33": {},
+    "34": {},
+    "35": {},
+    "36": {},
+    "37": {},
+    "38": {},
+    "39": {},
+    "40": {}
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 2000,
+   "projectile_collision": null,
+   "weapons": [
+    "One Hand Swords",
+    "Two Hand Swords",
+    "One Hand Axes",
+    "Two Hand Axes",
+    "One Hand Maces",
+    "Two Hand Maces",
+    "Quarterstaves",
+    "Claws",
+    "Daggers",
+    "Spears",
+    "Bows",
+    "Flails",
+    "Crossbows",
+    "",
+    "Talismans",
+    "Traps"
+   ],
+   "parts": {
+    "ExplodeShadowIllusionPlayer": {
+     "constant": {
+      "active_skill_base_area_of_effect_radius": 30
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 35000
+      },
+      "2": {
+       "_base_multiplier": 38500
+      },
+      "3": {
+       "_base_multiplier": 42400
+      },
+      "4": {
+       "_base_multiplier": 46300
+      },
+      "5": {
+       "_base_multiplier": 50100
+      },
+      "6": {
+       "_base_multiplier": 54100
+      },
+      "7": {
+       "_base_multiplier": 58100
+      },
+      "8": {
+       "_base_multiplier": 61900
+      },
+      "9": {
+       "_base_multiplier": 65400
+      },
+      "10": {
+       "_base_multiplier": 69200
+      },
+      "11": {
+       "_base_multiplier": 73200
+      },
+      "12": {
+       "_base_multiplier": 77500
+      },
+      "13": {
+       "_base_multiplier": 82200
+      },
+      "14": {
+       "_base_multiplier": 87200
+      },
+      "15": {
+       "_base_multiplier": 92600
+      },
+      "16": {
+       "_base_multiplier": 98500
+      },
+      "17": {
+       "_base_multiplier": 104700
+      },
+      "18": {
+       "_base_multiplier": 111500
+      },
+      "19": {
+       "_base_multiplier": 118900
+      },
+      "20": {
+       "_base_multiplier": 126800
+      },
+      "21": {
+       "_base_multiplier": 135200
+      },
+      "22": {
+       "_base_multiplier": 144200
+      },
+      "23": {
+       "_base_multiplier": 153800
+      },
+      "24": {
+       "_base_multiplier": 164100
+      },
+      "25": {
+       "_base_multiplier": 175000
+      },
+      "26": {
+       "_base_multiplier": 186700
+      },
+      "27": {
+       "_base_multiplier": 199100
+      },
+      "28": {
+       "_base_multiplier": 212400
+      },
+      "29": {
+       "_base_multiplier": 226500
+      },
+      "30": {
+       "_base_multiplier": 241600
+      },
+      "31": {
+       "_base_multiplier": 257700
+      },
+      "32": {
+       "_base_multiplier": 274900
+      },
+      "33": {
+       "_base_multiplier": 293200
+      },
+      "34": {
+       "_base_multiplier": 312700
+      },
+      "35": {
+       "_base_multiplier": 333500
+      },
+      "36": {
+       "_base_multiplier": 355800
+      },
+      "37": {
+       "_base_multiplier": 379500
+      },
+      "38": {
+       "_base_multiplier": 404700
+      },
+      "39": {
+       "_base_multiplier": 431700
+      },
+      "40": {
+       "_base_multiplier": 460500
+      }
+     },
+     "types": [
+      "Attack",
+      "Hit",
+      "Area",
+      "Triggered",
+      "InbuiltTrigger",
+      "Triggerable",
+      "UsedByClone",
+      "UsedByProxy",
+      "DoesNotBreakStealth"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/create_shadow_illusion.csd"
+    }
+   },
+   "meta_support": null,
+   "meta_skill": {
+    "ShadowIllusionSpawnPlayer": {
+     "constant": {
+      "base_skill_effect_duration": 2000,
+      "base_skill_shade_duplicant_art_variation": 4,
+      "_cooldown_ms": 4000,
+      "_stored_uses": 3
+     },
+     "levels": {
+      "1": {},
+      "2": {},
+      "3": {},
+      "4": {},
+      "5": {},
+      "6": {},
+      "7": {},
+      "8": {},
+      "9": {},
+      "10": {},
+      "11": {},
+      "12": {},
+      "13": {},
+      "14": {},
+      "15": {},
+      "16": {},
+      "17": {},
+      "18": {},
+      "19": {},
+      "20": {},
+      "21": {},
+      "22": {},
+      "23": {},
+      "24": {},
+      "25": {},
+      "26": {},
+      "27": {},
+      "28": {},
+      "29": {},
+      "30": {},
+      "31": {},
+      "32": {},
+      "33": {},
+      "34": {},
+      "35": {},
+      "36": {},
+      "37": {},
+      "38": {},
+      "39": {},
+      "40": {}
+     }
+    }
+   },
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/create_shadow_illusion.csd"
+  },
   "Void Illusion": {
    "quality": {
     "active_skill_base_area_of_effect_radius": 200
@@ -55522,6 +59720,148 @@
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/moment_of_vulnerability.csd"
   },
+  "Idle Hands": {
+   "quality": {
+    "spellflux_frequency_+%_final_per_socketed_valid_spell": 250
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "spellflux_frequency_+%_final_per_socketed_valid_spell": 20,
+    "gain_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone": 20,
+    "skill_speed_+%_from_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone": 3
+   },
+   "levels": {
+    "1": {
+     "base_cooldown_modifiable_repeat_interval_ms": 16000
+    },
+    "2": {
+     "base_cooldown_modifiable_repeat_interval_ms": 15900
+    },
+    "3": {
+     "base_cooldown_modifiable_repeat_interval_ms": 15800
+    },
+    "4": {
+     "base_cooldown_modifiable_repeat_interval_ms": 15700
+    },
+    "5": {
+     "base_cooldown_modifiable_repeat_interval_ms": 15600
+    },
+    "6": {
+     "base_cooldown_modifiable_repeat_interval_ms": 15500
+    },
+    "7": {
+     "base_cooldown_modifiable_repeat_interval_ms": 15400
+    },
+    "8": {
+     "base_cooldown_modifiable_repeat_interval_ms": 15300
+    },
+    "9": {
+     "base_cooldown_modifiable_repeat_interval_ms": 15200
+    },
+    "10": {
+     "base_cooldown_modifiable_repeat_interval_ms": 15100
+    },
+    "11": {
+     "base_cooldown_modifiable_repeat_interval_ms": 15000
+    },
+    "12": {
+     "base_cooldown_modifiable_repeat_interval_ms": 14900
+    },
+    "13": {
+     "base_cooldown_modifiable_repeat_interval_ms": 14800
+    },
+    "14": {
+     "base_cooldown_modifiable_repeat_interval_ms": 14700
+    },
+    "15": {
+     "base_cooldown_modifiable_repeat_interval_ms": 14600
+    },
+    "16": {
+     "base_cooldown_modifiable_repeat_interval_ms": 14500
+    },
+    "17": {
+     "base_cooldown_modifiable_repeat_interval_ms": 14400
+    },
+    "18": {
+     "base_cooldown_modifiable_repeat_interval_ms": 14300
+    },
+    "19": {
+     "base_cooldown_modifiable_repeat_interval_ms": 14200
+    },
+    "20": {
+     "base_cooldown_modifiable_repeat_interval_ms": 14100
+    },
+    "21": {
+     "base_cooldown_modifiable_repeat_interval_ms": 14000
+    },
+    "22": {
+     "base_cooldown_modifiable_repeat_interval_ms": 13900
+    },
+    "23": {
+     "base_cooldown_modifiable_repeat_interval_ms": 13800
+    },
+    "24": {
+     "base_cooldown_modifiable_repeat_interval_ms": 13700
+    },
+    "25": {
+     "base_cooldown_modifiable_repeat_interval_ms": 13600
+    },
+    "26": {
+     "base_cooldown_modifiable_repeat_interval_ms": 13500
+    },
+    "27": {
+     "base_cooldown_modifiable_repeat_interval_ms": 13400
+    },
+    "28": {
+     "base_cooldown_modifiable_repeat_interval_ms": 13300
+    },
+    "29": {
+     "base_cooldown_modifiable_repeat_interval_ms": 13200
+    },
+    "30": {
+     "base_cooldown_modifiable_repeat_interval_ms": 13100
+    },
+    "31": {
+     "base_cooldown_modifiable_repeat_interval_ms": 13000
+    },
+    "32": {
+     "base_cooldown_modifiable_repeat_interval_ms": 12900
+    },
+    "33": {
+     "base_cooldown_modifiable_repeat_interval_ms": 12800
+    },
+    "34": {
+     "base_cooldown_modifiable_repeat_interval_ms": 12700
+    },
+    "35": {
+     "base_cooldown_modifiable_repeat_interval_ms": 12600
+    },
+    "36": {
+     "base_cooldown_modifiable_repeat_interval_ms": 12500
+    },
+    "37": {
+     "base_cooldown_modifiable_repeat_interval_ms": 12400
+    },
+    "38": {
+     "base_cooldown_modifiable_repeat_interval_ms": 12300
+    },
+    "39": {
+     "base_cooldown_modifiable_repeat_interval_ms": 12200
+    },
+    "40": {
+     "base_cooldown_modifiable_repeat_interval_ms": 12100
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/idle_hands.csd"
+  },
   "Align Fate": {
    "quality": {
     "spellflux_frequency_+%_final": 1000
@@ -55663,6 +60003,149 @@
    "weapons": null,
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/align_fate.csd"
+  },
+  "Beetle Swarm": {
+   "quality": {
+    "maximum_beetle_swarm_beetles_allowed": 200
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "skill_desired_amount_override": 1,
+    "skill_specific_stat_description_mode": 2,
+    "base_secondary_cooldown_modifiable_repeat_interval_ms": 2000,
+    "base_cooldown_modifiable_repeat_interval_ms": 1200
+   },
+   "levels": {
+    "1": {
+     "maximum_beetle_swarm_beetles_allowed": 6
+    },
+    "2": {
+     "maximum_beetle_swarm_beetles_allowed": 6
+    },
+    "3": {
+     "maximum_beetle_swarm_beetles_allowed": 6
+    },
+    "4": {
+     "maximum_beetle_swarm_beetles_allowed": 6
+    },
+    "5": {
+     "maximum_beetle_swarm_beetles_allowed": 7
+    },
+    "6": {
+     "maximum_beetle_swarm_beetles_allowed": 7
+    },
+    "7": {
+     "maximum_beetle_swarm_beetles_allowed": 7
+    },
+    "8": {
+     "maximum_beetle_swarm_beetles_allowed": 7
+    },
+    "9": {
+     "maximum_beetle_swarm_beetles_allowed": 8
+    },
+    "10": {
+     "maximum_beetle_swarm_beetles_allowed": 8
+    },
+    "11": {
+     "maximum_beetle_swarm_beetles_allowed": 8
+    },
+    "12": {
+     "maximum_beetle_swarm_beetles_allowed": 8
+    },
+    "13": {
+     "maximum_beetle_swarm_beetles_allowed": 9
+    },
+    "14": {
+     "maximum_beetle_swarm_beetles_allowed": 9
+    },
+    "15": {
+     "maximum_beetle_swarm_beetles_allowed": 9
+    },
+    "16": {
+     "maximum_beetle_swarm_beetles_allowed": 9
+    },
+    "17": {
+     "maximum_beetle_swarm_beetles_allowed": 10
+    },
+    "18": {
+     "maximum_beetle_swarm_beetles_allowed": 10
+    },
+    "19": {
+     "maximum_beetle_swarm_beetles_allowed": 10
+    },
+    "20": {
+     "maximum_beetle_swarm_beetles_allowed": 10
+    },
+    "21": {
+     "maximum_beetle_swarm_beetles_allowed": 11
+    },
+    "22": {
+     "maximum_beetle_swarm_beetles_allowed": 11
+    },
+    "23": {
+     "maximum_beetle_swarm_beetles_allowed": 11
+    },
+    "24": {
+     "maximum_beetle_swarm_beetles_allowed": 11
+    },
+    "25": {
+     "maximum_beetle_swarm_beetles_allowed": 12
+    },
+    "26": {
+     "maximum_beetle_swarm_beetles_allowed": 12
+    },
+    "27": {
+     "maximum_beetle_swarm_beetles_allowed": 12
+    },
+    "28": {
+     "maximum_beetle_swarm_beetles_allowed": 12
+    },
+    "29": {
+     "maximum_beetle_swarm_beetles_allowed": 13
+    },
+    "30": {
+     "maximum_beetle_swarm_beetles_allowed": 13
+    },
+    "31": {
+     "maximum_beetle_swarm_beetles_allowed": 13
+    },
+    "32": {
+     "maximum_beetle_swarm_beetles_allowed": 13
+    },
+    "33": {
+     "maximum_beetle_swarm_beetles_allowed": 14
+    },
+    "34": {
+     "maximum_beetle_swarm_beetles_allowed": 14
+    },
+    "35": {
+     "maximum_beetle_swarm_beetles_allowed": 14
+    },
+    "36": {
+     "maximum_beetle_swarm_beetles_allowed": 14
+    },
+    "37": {
+     "maximum_beetle_swarm_beetles_allowed": 15
+    },
+    "38": {
+     "maximum_beetle_swarm_beetles_allowed": 15
+    },
+    "39": {
+     "maximum_beetle_swarm_beetles_allowed": 15
+    },
+    "40": {
+     "maximum_beetle_swarm_beetles_allowed": 15
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/beetle_swarm.csd"
   },
   "Kelari's Malediction": {
    "quality": {
@@ -64026,6 +68509,7 @@
    "constant": {
     "base_skill_effect_duration": 6000,
     "active_skill_base_area_of_effect_radius": 21,
+    "active_skill_base_secondary_area_of_effect_radius": 20,
     "living_bomb_base_number_of_bombs_allowed": 5,
     "movement_speed_+%_final_while_performing_action": -70,
     "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
@@ -64245,6 +68729,407 @@
    "weapons": null,
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/abyssal_living_bomb.csd"
+  },
+  "Anchor Drop": {
+   "quality": {
+    "active_skill_base_area_of_effect_radius": 200
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "skill_unscalable_fall_time_ms": 1500,
+    "active_skill_base_area_of_effect_radius": 24,
+    "trigger_anchor_drop_%": 100,
+    "chance_to_crush_on_hit_%": 100,
+    "_cooldown_ms": 2000,
+    "_stored_uses": 1
+   },
+   "levels": {
+    "1": {
+     "_base_multiplier": 58000
+    },
+    "2": {
+     "_base_multiplier": 63700
+    },
+    "3": {
+     "_base_multiplier": 69900
+    },
+    "4": {
+     "_base_multiplier": 75900
+    },
+    "5": {
+     "_base_multiplier": 81700
+    },
+    "6": {
+     "_base_multiplier": 87400
+    },
+    "7": {
+     "_base_multiplier": 93000
+    },
+    "8": {
+     "_base_multiplier": 97900
+    },
+    "9": {
+     "_base_multiplier": 102100
+    },
+    "10": {
+     "_base_multiplier": 106300
+    },
+    "11": {
+     "_base_multiplier": 110700
+    },
+    "12": {
+     "_base_multiplier": 115100
+    },
+    "13": {
+     "_base_multiplier": 119600
+    },
+    "14": {
+     "_base_multiplier": 124200
+    },
+    "15": {
+     "_base_multiplier": 128800
+    },
+    "16": {
+     "_base_multiplier": 133500
+    },
+    "17": {
+     "_base_multiplier": 138300
+    },
+    "18": {
+     "_base_multiplier": 143100
+    },
+    "19": {
+     "_base_multiplier": 148000
+    },
+    "20": {
+     "_base_multiplier": 152900
+    },
+    "21": {
+     "_base_multiplier": 158000
+    },
+    "22": {
+     "_base_multiplier": 163200
+    },
+    "23": {
+     "_base_multiplier": 168600
+    },
+    "24": {
+     "_base_multiplier": 174200
+    },
+    "25": {
+     "_base_multiplier": 180000
+    },
+    "26": {
+     "_base_multiplier": 186000
+    },
+    "27": {
+     "_base_multiplier": 192200
+    },
+    "28": {
+     "_base_multiplier": 198500
+    },
+    "29": {
+     "_base_multiplier": 205100
+    },
+    "30": {
+     "_base_multiplier": 211900
+    },
+    "31": {
+     "_base_multiplier": 219000
+    },
+    "32": {
+     "_base_multiplier": 226300
+    },
+    "33": {
+     "_base_multiplier": 233800
+    },
+    "34": {
+     "_base_multiplier": 241500
+    },
+    "35": {
+     "_base_multiplier": 249500
+    },
+    "36": {
+     "_base_multiplier": 257800
+    },
+    "37": {
+     "_base_multiplier": 266400
+    },
+    "38": {
+     "_base_multiplier": 275200
+    },
+    "39": {
+     "_base_multiplier": 284400
+    },
+    "40": {
+     "_base_multiplier": 293800
+    }
+   },
+   "radius": {
+    "1": 24,
+    "2": 24,
+    "3": 24,
+    "4": 24,
+    "5": 24,
+    "6": 24,
+    "7": 24,
+    "8": 24,
+    "9": 24,
+    "10": 24,
+    "11": 24,
+    "12": 24,
+    "13": 24,
+    "14": 24,
+    "15": 24,
+    "16": 24,
+    "17": 24,
+    "18": 24,
+    "19": 24,
+    "20": 24,
+    "21": 24,
+    "22": 24,
+    "23": 24,
+    "24": 24,
+    "25": 24,
+    "26": 24,
+    "27": 24,
+    "28": 24,
+    "29": 24,
+    "30": 24,
+    "31": 24,
+    "32": 24,
+    "33": 24,
+    "34": 24,
+    "35": 24,
+    "36": 24,
+    "37": 24,
+    "38": 24,
+    "39": 24,
+    "40": 24
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": [
+    "One Hand Maces",
+    "Two Hand Maces"
+   ],
+   "flags": [
+    "global_always_hit"
+   ],
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/anchor_drop.csd"
+  },
+  "Guillotine": {
+   "quality": {
+    "active_skill_bleeding_effect_+%_final": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "skill_unscalable_fall_time_ms": 2500,
+    "active_skill_base_area_of_effect_radius": 22,
+    "movement_speed_+%_final_while_performing_action": -70,
+    "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
+    "movement_speed_while_performing_action_locked_duration_%": 50,
+    "gain_executioner_buff_chance_%_per_monster_power_on_killing_blow": 5,
+    "_cooldown_ms": 10000,
+    "_stored_uses": 1,
+    "active_skill_attack_speed_+%_final": -50
+   },
+   "levels": {
+    "1": {
+     "_base_multiplier": 18000
+    },
+    "2": {
+     "_base_multiplier": 19800
+    },
+    "3": {
+     "_base_multiplier": 21800
+    },
+    "4": {
+     "_base_multiplier": 23800
+    },
+    "5": {
+     "_base_multiplier": 25800
+    },
+    "6": {
+     "_base_multiplier": 27800
+    },
+    "7": {
+     "_base_multiplier": 29900
+    },
+    "8": {
+     "_base_multiplier": 31800
+    },
+    "9": {
+     "_base_multiplier": 33600
+    },
+    "10": {
+     "_base_multiplier": 35600
+    },
+    "11": {
+     "_base_multiplier": 37600
+    },
+    "12": {
+     "_base_multiplier": 39900
+    },
+    "13": {
+     "_base_multiplier": 42300
+    },
+    "14": {
+     "_base_multiplier": 44900
+    },
+    "15": {
+     "_base_multiplier": 47600
+    },
+    "16": {
+     "_base_multiplier": 50600
+    },
+    "17": {
+     "_base_multiplier": 53900
+    },
+    "18": {
+     "_base_multiplier": 57400
+    },
+    "19": {
+     "_base_multiplier": 61100
+    },
+    "20": {
+     "_base_multiplier": 65200
+    },
+    "21": {
+     "_base_multiplier": 69500
+    },
+    "22": {
+     "_base_multiplier": 74200
+    },
+    "23": {
+     "_base_multiplier": 79100
+    },
+    "24": {
+     "_base_multiplier": 84400
+    },
+    "25": {
+     "_base_multiplier": 90000
+    },
+    "26": {
+     "_base_multiplier": 96000
+    },
+    "27": {
+     "_base_multiplier": 102400
+    },
+    "28": {
+     "_base_multiplier": 109200
+    },
+    "29": {
+     "_base_multiplier": 116500
+    },
+    "30": {
+     "_base_multiplier": 124300
+    },
+    "31": {
+     "_base_multiplier": 132500
+    },
+    "32": {
+     "_base_multiplier": 141400
+    },
+    "33": {
+     "_base_multiplier": 150800
+    },
+    "34": {
+     "_base_multiplier": 160800
+    },
+    "35": {
+     "_base_multiplier": 171500
+    },
+    "36": {
+     "_base_multiplier": 183000
+    },
+    "37": {
+     "_base_multiplier": 195200
+    },
+    "38": {
+     "_base_multiplier": 208200
+    },
+    "39": {
+     "_base_multiplier": 222000
+    },
+    "40": {
+     "_base_multiplier": 236800
+    }
+   },
+   "radius": {
+    "1": 22,
+    "2": 22,
+    "3": 22,
+    "4": 22,
+    "5": 22,
+    "6": 22,
+    "7": 22,
+    "8": 22,
+    "9": 22,
+    "10": 22,
+    "11": 22,
+    "12": 22,
+    "13": 22,
+    "14": 22,
+    "15": 22,
+    "16": 22,
+    "17": 22,
+    "18": 22,
+    "19": 22,
+    "20": 22,
+    "21": 22,
+    "22": 22,
+    "23": 22,
+    "24": 22,
+    "25": 22,
+    "26": 22,
+    "27": 22,
+    "28": 22,
+    "29": 22,
+    "30": 22,
+    "31": 22,
+    "32": 22,
+    "33": 22,
+    "34": 22,
+    "35": 22,
+    "36": 22,
+    "37": 22,
+    "38": 22,
+    "39": 22,
+    "40": 22
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": [
+    "One Hand Swords",
+    "Two Hand Swords",
+    "One Hand Axes",
+    "Two Hand Axes",
+    "One Hand Maces",
+    "Two Hand Maces",
+    "Quarterstaves",
+    "Claws",
+    "Daggers",
+    "Spears",
+    "Bows",
+    "Flails",
+    "Crossbows",
+    "Talismans",
+    "Traps"
+   ],
+   "flags": [
+    "global_always_hit",
+    "kill_enemy_on_hit_if_under_10%_life"
+   ],
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/guillotine_drop.csd"
   },
   "Malice": {
    "quality": {
@@ -66906,6 +71791,235 @@
    ],
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/shield_block.csd"
+  },
+  "Geyser": {
+   "quality": {
+    "active_skill_hit_damage_freeze_multiplier_+%_final": 2000,
+    "active_skill_chill_effect_+%_final": 2000
+   },
+   "cast_time_ms": 800,
+   "constant": {
+    "base_skill_effect_duration": 6000,
+    "active_skill_base_area_of_effect_radius": 12,
+    "solar_orb_base_pulse_frequency_ms": 150,
+    "active_skill_hit_damage_freeze_multiplier_+%_final": 100,
+    "active_skill_chill_effect_+%_final": 100,
+    "trigger_geyser_chance_%": 100,
+    "geyser_base_limit": 15,
+    "_spell_crit": 1300
+   },
+   "levels": {
+    "1": {
+     "spell_minimum_base_cold_damage": 1,
+     "spell_maximum_base_cold_damage": 1
+    },
+    "2": {
+     "spell_minimum_base_cold_damage": 1,
+     "spell_maximum_base_cold_damage": 2
+    },
+    "3": {
+     "spell_minimum_base_cold_damage": 2,
+     "spell_maximum_base_cold_damage": 3
+    },
+    "4": {
+     "spell_minimum_base_cold_damage": 3,
+     "spell_maximum_base_cold_damage": 4
+    },
+    "5": {
+     "spell_minimum_base_cold_damage": 3,
+     "spell_maximum_base_cold_damage": 5
+    },
+    "6": {
+     "spell_minimum_base_cold_damage": 4,
+     "spell_maximum_base_cold_damage": 6
+    },
+    "7": {
+     "spell_minimum_base_cold_damage": 5,
+     "spell_maximum_base_cold_damage": 8
+    },
+    "8": {
+     "spell_minimum_base_cold_damage": 6,
+     "spell_maximum_base_cold_damage": 9
+    },
+    "9": {
+     "spell_minimum_base_cold_damage": 8,
+     "spell_maximum_base_cold_damage": 11
+    },
+    "10": {
+     "spell_minimum_base_cold_damage": 9,
+     "spell_maximum_base_cold_damage": 14
+    },
+    "11": {
+     "spell_minimum_base_cold_damage": 11,
+     "spell_maximum_base_cold_damage": 17
+    },
+    "12": {
+     "spell_minimum_base_cold_damage": 13,
+     "spell_maximum_base_cold_damage": 19
+    },
+    "13": {
+     "spell_minimum_base_cold_damage": 15,
+     "spell_maximum_base_cold_damage": 23
+    },
+    "14": {
+     "spell_minimum_base_cold_damage": 17,
+     "spell_maximum_base_cold_damage": 26
+    },
+    "15": {
+     "spell_minimum_base_cold_damage": 20,
+     "spell_maximum_base_cold_damage": 30
+    },
+    "16": {
+     "spell_minimum_base_cold_damage": 23,
+     "spell_maximum_base_cold_damage": 35
+    },
+    "17": {
+     "spell_minimum_base_cold_damage": 26,
+     "spell_maximum_base_cold_damage": 40
+    },
+    "18": {
+     "spell_minimum_base_cold_damage": 30,
+     "spell_maximum_base_cold_damage": 46
+    },
+    "19": {
+     "spell_minimum_base_cold_damage": 35,
+     "spell_maximum_base_cold_damage": 52
+    },
+    "20": {
+     "spell_minimum_base_cold_damage": 40,
+     "spell_maximum_base_cold_damage": 60
+    },
+    "21": {
+     "spell_minimum_base_cold_damage": 45,
+     "spell_maximum_base_cold_damage": 68
+    },
+    "22": {
+     "spell_minimum_base_cold_damage": 52,
+     "spell_maximum_base_cold_damage": 78
+    },
+    "23": {
+     "spell_minimum_base_cold_damage": 59,
+     "spell_maximum_base_cold_damage": 89
+    },
+    "24": {
+     "spell_minimum_base_cold_damage": 68,
+     "spell_maximum_base_cold_damage": 102
+    },
+    "25": {
+     "spell_minimum_base_cold_damage": 77,
+     "spell_maximum_base_cold_damage": 116
+    },
+    "26": {
+     "spell_minimum_base_cold_damage": 88,
+     "spell_maximum_base_cold_damage": 133
+    },
+    "27": {
+     "spell_minimum_base_cold_damage": 101,
+     "spell_maximum_base_cold_damage": 151
+    },
+    "28": {
+     "spell_minimum_base_cold_damage": 115,
+     "spell_maximum_base_cold_damage": 173
+    },
+    "29": {
+     "spell_minimum_base_cold_damage": 132,
+     "spell_maximum_base_cold_damage": 198
+    },
+    "30": {
+     "spell_minimum_base_cold_damage": 151,
+     "spell_maximum_base_cold_damage": 226
+    },
+    "31": {
+     "spell_minimum_base_cold_damage": 173,
+     "spell_maximum_base_cold_damage": 259
+    },
+    "32": {
+     "spell_minimum_base_cold_damage": 198,
+     "spell_maximum_base_cold_damage": 297
+    },
+    "33": {
+     "spell_minimum_base_cold_damage": 227,
+     "spell_maximum_base_cold_damage": 341
+    },
+    "34": {
+     "spell_minimum_base_cold_damage": 261,
+     "spell_maximum_base_cold_damage": 391
+    },
+    "35": {
+     "spell_minimum_base_cold_damage": 299,
+     "spell_maximum_base_cold_damage": 449
+    },
+    "36": {
+     "spell_minimum_base_cold_damage": 344,
+     "spell_maximum_base_cold_damage": 516
+    },
+    "37": {
+     "spell_minimum_base_cold_damage": 396,
+     "spell_maximum_base_cold_damage": 594
+    },
+    "38": {
+     "spell_minimum_base_cold_damage": 456,
+     "spell_maximum_base_cold_damage": 685
+    },
+    "39": {
+     "spell_minimum_base_cold_damage": 527,
+     "spell_maximum_base_cold_damage": 790
+    },
+    "40": {
+     "spell_minimum_base_cold_damage": 608,
+     "spell_maximum_base_cold_damage": 912
+    }
+   },
+   "radius": {
+    "1": 12,
+    "2": 12,
+    "3": 12,
+    "4": 12,
+    "5": 12,
+    "6": 12,
+    "7": 12,
+    "8": 12,
+    "9": 12,
+    "10": 12,
+    "11": 12,
+    "12": 12,
+    "13": 12,
+    "14": 12,
+    "15": 12,
+    "16": 12,
+    "17": 12,
+    "18": 12,
+    "19": 12,
+    "20": 12,
+    "21": 12,
+    "22": 12,
+    "23": 12,
+    "24": 12,
+    "25": 12,
+    "26": 12,
+    "27": 12,
+    "28": 12,
+    "29": 12,
+    "30": 12,
+    "31": 12,
+    "32": 12,
+    "33": 12,
+    "34": 12,
+    "35": 12,
+    "36": 12,
+    "37": 12,
+    "38": 12,
+    "39": 12,
+    "40": 12
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 6000,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/geyser.csd"
   },
   "Solar Orb": {
    "quality": {
@@ -69902,6 +75016,427 @@
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/consecrate.csd"
   },
+  "Fungal Terrain": {
+   "quality": {
+    "base_cast_speed_+%": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self": -80,
+    "base_skill_effect_duration": 8000,
+    "movement_speed_+%_final_while_performing_action": -70,
+    "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
+    "movement_speed_while_performing_action_locked_duration_%": 50
+   },
+   "levels": {
+    "1": {
+     "fungal_terrain_number_of_mushrooms_per_use": 5,
+     "fungal_terrain_maximum_mushrooms": 15
+    },
+    "2": {
+     "fungal_terrain_number_of_mushrooms_per_use": 5,
+     "fungal_terrain_maximum_mushrooms": 15
+    },
+    "3": {
+     "fungal_terrain_number_of_mushrooms_per_use": 5,
+     "fungal_terrain_maximum_mushrooms": 15
+    },
+    "4": {
+     "fungal_terrain_number_of_mushrooms_per_use": 5,
+     "fungal_terrain_maximum_mushrooms": 15
+    },
+    "5": {
+     "fungal_terrain_number_of_mushrooms_per_use": 5,
+     "fungal_terrain_maximum_mushrooms": 15
+    },
+    "6": {
+     "fungal_terrain_number_of_mushrooms_per_use": 6,
+     "fungal_terrain_maximum_mushrooms": 18
+    },
+    "7": {
+     "fungal_terrain_number_of_mushrooms_per_use": 6,
+     "fungal_terrain_maximum_mushrooms": 18
+    },
+    "8": {
+     "fungal_terrain_number_of_mushrooms_per_use": 6,
+     "fungal_terrain_maximum_mushrooms": 18
+    },
+    "9": {
+     "fungal_terrain_number_of_mushrooms_per_use": 6,
+     "fungal_terrain_maximum_mushrooms": 18
+    },
+    "10": {
+     "fungal_terrain_number_of_mushrooms_per_use": 6,
+     "fungal_terrain_maximum_mushrooms": 18
+    },
+    "11": {
+     "fungal_terrain_number_of_mushrooms_per_use": 6,
+     "fungal_terrain_maximum_mushrooms": 18
+    },
+    "12": {
+     "fungal_terrain_number_of_mushrooms_per_use": 7,
+     "fungal_terrain_maximum_mushrooms": 21
+    },
+    "13": {
+     "fungal_terrain_number_of_mushrooms_per_use": 7,
+     "fungal_terrain_maximum_mushrooms": 21
+    },
+    "14": {
+     "fungal_terrain_number_of_mushrooms_per_use": 7,
+     "fungal_terrain_maximum_mushrooms": 21
+    },
+    "15": {
+     "fungal_terrain_number_of_mushrooms_per_use": 7,
+     "fungal_terrain_maximum_mushrooms": 21
+    },
+    "16": {
+     "fungal_terrain_number_of_mushrooms_per_use": 7,
+     "fungal_terrain_maximum_mushrooms": 21
+    },
+    "17": {
+     "fungal_terrain_number_of_mushrooms_per_use": 7,
+     "fungal_terrain_maximum_mushrooms": 21
+    },
+    "18": {
+     "fungal_terrain_number_of_mushrooms_per_use": 8,
+     "fungal_terrain_maximum_mushrooms": 24
+    },
+    "19": {
+     "fungal_terrain_number_of_mushrooms_per_use": 8,
+     "fungal_terrain_maximum_mushrooms": 24
+    },
+    "20": {
+     "fungal_terrain_number_of_mushrooms_per_use": 8,
+     "fungal_terrain_maximum_mushrooms": 24
+    },
+    "21": {
+     "fungal_terrain_number_of_mushrooms_per_use": 8,
+     "fungal_terrain_maximum_mushrooms": 24
+    },
+    "22": {
+     "fungal_terrain_number_of_mushrooms_per_use": 8,
+     "fungal_terrain_maximum_mushrooms": 24
+    },
+    "23": {
+     "fungal_terrain_number_of_mushrooms_per_use": 8,
+     "fungal_terrain_maximum_mushrooms": 24
+    },
+    "24": {
+     "fungal_terrain_number_of_mushrooms_per_use": 9,
+     "fungal_terrain_maximum_mushrooms": 27
+    },
+    "25": {
+     "fungal_terrain_number_of_mushrooms_per_use": 9,
+     "fungal_terrain_maximum_mushrooms": 27
+    },
+    "26": {
+     "fungal_terrain_number_of_mushrooms_per_use": 9,
+     "fungal_terrain_maximum_mushrooms": 27
+    },
+    "27": {
+     "fungal_terrain_number_of_mushrooms_per_use": 9,
+     "fungal_terrain_maximum_mushrooms": 27
+    },
+    "28": {
+     "fungal_terrain_number_of_mushrooms_per_use": 9,
+     "fungal_terrain_maximum_mushrooms": 27
+    },
+    "29": {
+     "fungal_terrain_number_of_mushrooms_per_use": 9,
+     "fungal_terrain_maximum_mushrooms": 27
+    },
+    "30": {
+     "fungal_terrain_number_of_mushrooms_per_use": 10,
+     "fungal_terrain_maximum_mushrooms": 30
+    },
+    "31": {
+     "fungal_terrain_number_of_mushrooms_per_use": 10,
+     "fungal_terrain_maximum_mushrooms": 30
+    },
+    "32": {
+     "fungal_terrain_number_of_mushrooms_per_use": 10,
+     "fungal_terrain_maximum_mushrooms": 30
+    },
+    "33": {
+     "fungal_terrain_number_of_mushrooms_per_use": 10,
+     "fungal_terrain_maximum_mushrooms": 30
+    },
+    "34": {
+     "fungal_terrain_number_of_mushrooms_per_use": 10,
+     "fungal_terrain_maximum_mushrooms": 30
+    },
+    "35": {
+     "fungal_terrain_number_of_mushrooms_per_use": 11,
+     "fungal_terrain_maximum_mushrooms": 33
+    },
+    "36": {
+     "fungal_terrain_number_of_mushrooms_per_use": 11,
+     "fungal_terrain_maximum_mushrooms": 33
+    },
+    "37": {
+     "fungal_terrain_number_of_mushrooms_per_use": 11,
+     "fungal_terrain_maximum_mushrooms": 33
+    },
+    "38": {
+     "fungal_terrain_number_of_mushrooms_per_use": 11,
+     "fungal_terrain_maximum_mushrooms": 33
+    },
+    "39": {
+     "fungal_terrain_number_of_mushrooms_per_use": 11,
+     "fungal_terrain_maximum_mushrooms": 33
+    },
+    "40": {
+     "fungal_terrain_number_of_mushrooms_per_use": 12,
+     "fungal_terrain_maximum_mushrooms": 33
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 8000,
+   "projectile_collision": null,
+   "weapons": null,
+   "parts": {
+    "FungalTerrainMushroomPlayer": {
+     "constant": {
+      "active_skill_base_secondary_area_of_effect_radius": 10,
+      "active_skill_base_tertiary_area_of_effect_radius": 15,
+      "base_secondary_skill_effect_duration": 4000,
+      "fungal_terrain_hinder_on_hit_%": 100,
+      "_spell_crit": 1200
+     },
+     "levels": {
+      "1": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 389,
+       "spell_minimum_base_physical_damage": 5,
+       "spell_maximum_base_physical_damage": 7
+      },
+      "2": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 565,
+       "spell_minimum_base_physical_damage": 7,
+       "spell_maximum_base_physical_damage": 10
+      },
+      "3": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 818,
+       "spell_minimum_base_physical_damage": 10,
+       "spell_maximum_base_physical_damage": 15
+      },
+      "4": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 1107,
+       "spell_minimum_base_physical_damage": 13,
+       "spell_maximum_base_physical_damage": 20
+      },
+      "5": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 1437,
+       "spell_minimum_base_physical_damage": 17,
+       "spell_maximum_base_physical_damage": 26
+      },
+      "6": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 1815,
+       "spell_minimum_base_physical_damage": 22,
+       "spell_maximum_base_physical_damage": 33
+      },
+      "7": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 2246,
+       "spell_minimum_base_physical_damage": 27,
+       "spell_maximum_base_physical_damage": 40
+      },
+      "8": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 2739,
+       "spell_minimum_base_physical_damage": 33,
+       "spell_maximum_base_physical_damage": 49
+      },
+      "9": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 3302,
+       "spell_minimum_base_physical_damage": 40,
+       "spell_maximum_base_physical_damage": 59
+      },
+      "10": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 3947,
+       "spell_minimum_base_physical_damage": 47,
+       "spell_maximum_base_physical_damage": 71
+      },
+      "11": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 4684,
+       "spell_minimum_base_physical_damage": 56,
+       "spell_maximum_base_physical_damage": 84
+      },
+      "12": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 5528,
+       "spell_minimum_base_physical_damage": 66,
+       "spell_maximum_base_physical_damage": 100
+      },
+      "13": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 6496,
+       "spell_minimum_base_physical_damage": 78,
+       "spell_maximum_base_physical_damage": 117
+      },
+      "14": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 7605,
+       "spell_minimum_base_physical_damage": 91,
+       "spell_maximum_base_physical_damage": 137
+      },
+      "15": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 8879,
+       "spell_minimum_base_physical_damage": 107,
+       "spell_maximum_base_physical_damage": 160
+      },
+      "16": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 10343,
+       "spell_minimum_base_physical_damage": 124,
+       "spell_maximum_base_physical_damage": 186
+      },
+      "17": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 12027,
+       "spell_minimum_base_physical_damage": 144,
+       "spell_maximum_base_physical_damage": 216
+      },
+      "18": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 13966,
+       "spell_minimum_base_physical_damage": 168,
+       "spell_maximum_base_physical_damage": 251
+      },
+      "19": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 16202,
+       "spell_minimum_base_physical_damage": 194,
+       "spell_maximum_base_physical_damage": 292
+      },
+      "20": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 18783,
+       "spell_minimum_base_physical_damage": 225,
+       "spell_maximum_base_physical_damage": 338
+      },
+      "21": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 21764,
+       "spell_minimum_base_physical_damage": 261,
+       "spell_maximum_base_physical_damage": 392
+      },
+      "22": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 25214,
+       "spell_minimum_base_physical_damage": 303,
+       "spell_maximum_base_physical_damage": 454
+      },
+      "23": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 29211,
+       "spell_minimum_base_physical_damage": 351,
+       "spell_maximum_base_physical_damage": 526
+      },
+      "24": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 33846,
+       "spell_minimum_base_physical_damage": 406,
+       "spell_maximum_base_physical_damage": 609
+      },
+      "25": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 39230,
+       "spell_minimum_base_physical_damage": 471,
+       "spell_maximum_base_physical_damage": 706
+      },
+      "26": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 45492,
+       "spell_minimum_base_physical_damage": 546,
+       "spell_maximum_base_physical_damage": 819
+      },
+      "27": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 52784,
+       "spell_minimum_base_physical_damage": 633,
+       "spell_maximum_base_physical_damage": 950
+      },
+      "28": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 61288,
+       "spell_minimum_base_physical_damage": 735,
+       "spell_maximum_base_physical_damage": 1103
+      },
+      "29": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 71219,
+       "spell_minimum_base_physical_damage": 855,
+       "spell_maximum_base_physical_damage": 1282
+      },
+      "30": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 82835,
+       "spell_minimum_base_physical_damage": 994,
+       "spell_maximum_base_physical_damage": 1491
+      },
+      "31": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 96440,
+       "spell_minimum_base_physical_damage": 1157,
+       "spell_maximum_base_physical_damage": 1736
+      },
+      "32": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 112398,
+       "spell_minimum_base_physical_damage": 1349,
+       "spell_maximum_base_physical_damage": 2023
+      },
+      "33": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 131146,
+       "spell_minimum_base_physical_damage": 1574,
+       "spell_maximum_base_physical_damage": 2361
+      },
+      "34": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 153205,
+       "spell_minimum_base_physical_damage": 1838,
+       "spell_maximum_base_physical_damage": 2758
+      },
+      "35": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 179199,
+       "spell_minimum_base_physical_damage": 2150,
+       "spell_maximum_base_physical_damage": 3226
+      },
+      "36": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 209879,
+       "spell_minimum_base_physical_damage": 2519,
+       "spell_maximum_base_physical_damage": 3778
+      },
+      "37": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 246148,
+       "spell_minimum_base_physical_damage": 2954,
+       "spell_maximum_base_physical_damage": 4431
+      },
+      "38": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 289092,
+       "spell_minimum_base_physical_damage": 3469,
+       "spell_maximum_base_physical_damage": 5204
+      },
+      "39": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 340023,
+       "spell_minimum_base_physical_damage": 4080,
+       "spell_maximum_base_physical_damage": 6120
+      },
+      "40": {
+       "fungal_terrain_spore_cloud_physical_damage_per_minute": 400527,
+       "spell_minimum_base_physical_damage": 4806,
+       "spell_maximum_base_physical_damage": 7209
+      }
+     },
+     "label": "Explosion",
+     "label_es": "Explosión",
+     "label_pt": "Explosão",
+     "label_fr": "Explosion",
+     "label_de": "Explosion",
+     "label_ru": "Взрыв",
+     "label_ja": "爆発",
+     "label_ko": "폭파",
+     "label_th": "ระเบิด",
+     "label_zh": "爆炸",
+     "label_tr": "Patlama",
+     "types": [
+      "Spell",
+      "Hit",
+      "Area",
+      "Hazard",
+      "DamageOverTime",
+      "Physical",
+      "AreaSpell",
+      "Duration",
+      "Limit"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/fungal_terrain/statset_1.csd"
+    }
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/fungal_terrain/statset_0.csd"
+  },
   "Crushing Earth": {
    "quality": {
     "crushing_earth_max_stages": 100
@@ -70284,6 +75819,304 @@
     "skill_disabled_unless_cloned": 1
    },
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/summon_demon_magus.csd"
+  },
+  "Bonespear Field": {
+   "quality": {
+    "hazard_rearm_surpassing_%_chance": 500
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "bonespear_field_maximum_active_spears": 60,
+    "base_skill_effect_duration": 10000,
+    "attack_maximum_action_distance_+": 40,
+    "spear_wall_cm_per_spear": 19,
+    "active_skill_base_secondary_area_of_effect_radius": 6,
+    "hazard_damage_+%_final_for_first_500_ms_when_not_killed_by_self": -80,
+    "inflict_impale_X_times_on_hit": 1,
+    "active_skill_impale_magnitude_+%_final": 300,
+    "active_skill_attack_speed_+%_final": -30
+   },
+   "levels": {
+    "1": {
+     "active_skill_base_area_of_effect_radius": 40,
+     "_base_multiplier": 2500
+    },
+    "2": {
+     "active_skill_base_area_of_effect_radius": 42,
+     "_base_multiplier": 2800
+    },
+    "3": {
+     "active_skill_base_area_of_effect_radius": 43,
+     "_base_multiplier": 3000
+    },
+    "4": {
+     "active_skill_base_area_of_effect_radius": 45,
+     "_base_multiplier": 3300
+    },
+    "5": {
+     "active_skill_base_area_of_effect_radius": 46,
+     "_base_multiplier": 3600
+    },
+    "6": {
+     "active_skill_base_area_of_effect_radius": 48,
+     "_base_multiplier": 3900
+    },
+    "7": {
+     "active_skill_base_area_of_effect_radius": 49,
+     "_base_multiplier": 4200
+    },
+    "8": {
+     "active_skill_base_area_of_effect_radius": 51,
+     "_base_multiplier": 4500
+    },
+    "9": {
+     "active_skill_base_area_of_effect_radius": 52,
+     "_base_multiplier": 4800
+    },
+    "10": {
+     "active_skill_base_area_of_effect_radius": 54,
+     "_base_multiplier": 5100
+    },
+    "11": {
+     "active_skill_base_area_of_effect_radius": 55,
+     "_base_multiplier": 5500
+    },
+    "12": {
+     "active_skill_base_area_of_effect_radius": 57,
+     "_base_multiplier": 5800
+    },
+    "13": {
+     "active_skill_base_area_of_effect_radius": 58,
+     "_base_multiplier": 6200
+    },
+    "14": {
+     "active_skill_base_area_of_effect_radius": 60,
+     "_base_multiplier": 6700
+    },
+    "15": {
+     "active_skill_base_area_of_effect_radius": 61,
+     "_base_multiplier": 7100
+    },
+    "16": {
+     "active_skill_base_area_of_effect_radius": 63,
+     "_base_multiplier": 7600
+    },
+    "17": {
+     "active_skill_base_area_of_effect_radius": 64,
+     "_base_multiplier": 8200
+    },
+    "18": {
+     "active_skill_base_area_of_effect_radius": 66,
+     "_base_multiplier": 8800
+    },
+    "19": {
+     "active_skill_base_area_of_effect_radius": 67,
+     "_base_multiplier": 9500
+    },
+    "20": {
+     "active_skill_base_area_of_effect_radius": 69,
+     "_base_multiplier": 10200
+    },
+    "21": {
+     "active_skill_base_area_of_effect_radius": 70,
+     "_base_multiplier": 11000
+    },
+    "22": {
+     "active_skill_base_area_of_effect_radius": 72,
+     "_base_multiplier": 11800
+    },
+    "23": {
+     "active_skill_base_area_of_effect_radius": 73,
+     "_base_multiplier": 12800
+    },
+    "24": {
+     "active_skill_base_area_of_effect_radius": 75,
+     "_base_multiplier": 13700
+    },
+    "25": {
+     "active_skill_base_area_of_effect_radius": 76,
+     "_base_multiplier": 14800
+    },
+    "26": {
+     "active_skill_base_area_of_effect_radius": 78,
+     "_base_multiplier": 16000
+    },
+    "27": {
+     "active_skill_base_area_of_effect_radius": 79,
+     "_base_multiplier": 17200
+    },
+    "28": {
+     "active_skill_base_area_of_effect_radius": 81,
+     "_base_multiplier": 18500
+    },
+    "29": {
+     "active_skill_base_area_of_effect_radius": 82,
+     "_base_multiplier": 19900
+    },
+    "30": {
+     "active_skill_base_area_of_effect_radius": 84,
+     "_base_multiplier": 21500
+    },
+    "31": {
+     "active_skill_base_area_of_effect_radius": 85,
+     "_base_multiplier": 23200
+    },
+    "32": {
+     "active_skill_base_area_of_effect_radius": 87,
+     "_base_multiplier": 24900
+    },
+    "33": {
+     "active_skill_base_area_of_effect_radius": 88,
+     "_base_multiplier": 26900
+    },
+    "34": {
+     "active_skill_base_area_of_effect_radius": 90,
+     "_base_multiplier": 28900
+    },
+    "35": {
+     "active_skill_base_area_of_effect_radius": 91,
+     "_base_multiplier": 31200
+    },
+    "36": {
+     "active_skill_base_area_of_effect_radius": 93,
+     "_base_multiplier": 33600
+    },
+    "37": {
+     "active_skill_base_area_of_effect_radius": 94,
+     "_base_multiplier": 36200
+    },
+    "38": {
+     "active_skill_base_area_of_effect_radius": 96,
+     "_base_multiplier": 39000
+    },
+    "39": {
+     "active_skill_base_area_of_effect_radius": 97,
+     "_base_multiplier": 42000
+    },
+    "40": {
+     "active_skill_base_area_of_effect_radius": 99,
+     "_base_multiplier": 45200
+    }
+   },
+   "radius": {
+    "1": 40,
+    "2": 42,
+    "3": 43,
+    "4": 45,
+    "5": 46,
+    "6": 48,
+    "7": 49,
+    "8": 51,
+    "9": 52,
+    "10": 54,
+    "11": 55,
+    "12": 57,
+    "13": 58,
+    "14": 60,
+    "15": 61,
+    "16": 63,
+    "17": 64,
+    "18": 66,
+    "19": 67,
+    "20": 69,
+    "21": 70,
+    "22": 72,
+    "23": 73,
+    "24": 75,
+    "25": 76,
+    "26": 78,
+    "27": 79,
+    "28": 81,
+    "29": 82,
+    "30": 84,
+    "31": 85,
+    "32": 87,
+    "33": 88,
+    "34": 90,
+    "35": 91,
+    "36": 93,
+    "37": 94,
+    "38": 96,
+    "39": 97,
+    "40": 99
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 10000,
+   "projectile_collision": null,
+   "weapons": [
+    "One Hand Swords",
+    "Two Hand Swords",
+    "One Hand Axes",
+    "Two Hand Axes",
+    "One Hand Maces",
+    "Two Hand Maces",
+    "Quarterstaves",
+    "Claws",
+    "Daggers",
+    "Spears",
+    "Bows",
+    "Flails",
+    "Crossbows",
+    "",
+    "Talismans",
+    "Traps"
+   ],
+   "hit": {
+    "label": "Explosion",
+    "label_es": "Explosión",
+    "label_pt": "Explosão",
+    "label_fr": "Explosion",
+    "label_de": "Explosion",
+    "label_ru": "Взрыв",
+    "label_ja": "爆発",
+    "label_ko": "폭파",
+    "label_th": "ระเบิด",
+    "label_zh": "爆炸",
+    "label_tr": "Patlama",
+    "types": [
+     "Attack",
+     "Hit",
+     "Area",
+     "Melee",
+     "Sustained",
+     "Hazard",
+     "Duration",
+     "AttackInPlace",
+     "Physical"
+    ],
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/bonespear_field/statset_1.csd"
+   },
+   "tab": {
+    "label": "Bonespear Field",
+    "label_es": "Campo de lanzas de hueso",
+    "label_pt": "Campo de Lanças Ósseas",
+    "label_fr": "Champ de lances d'os",
+    "label_de": "Knochenspeerfeld",
+    "label_ru": "Поле костяных копий",
+    "label_ja": "ボーンスピアフィールド",
+    "label_ko": "뼈창의 장",
+    "label_th": "สนามหอกกระดูก",
+    "label_zh": "骨矛陣",
+    "label_tr": "Kemik Mızrağı Sahası",
+    "types": [
+     "Attack",
+     "Hit",
+     "Area",
+     "Melee",
+     "Sustained",
+     "Hazard",
+     "Duration",
+     "AttackInPlace",
+     "Physical"
+    ],
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/bonespear_field/statset_0.csd"
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/bonespear_field/statset_0.csd"
   },
   "Galvanic Field": {
    "quality": {
@@ -71849,6 +77682,281 @@
    },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/leech_bearer.csd"
+  },
+  "Serpent Bearer": {
+   "quality": {
+    "active_skill_poison_effect_+%_final": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "active_skill_base_area_of_effect_radius": 15,
+    "plague_bearer_nova_area_+%_final_per_incubation_%": 6,
+    "active_skill_hit_damage_stun_multiplier_+%_final": -50,
+    "base_chance_to_poison_on_hit_%": 100,
+    "skill_desired_amount_override": 1
+   },
+   "levels": {
+    "1": {
+     "serpent_bearer_gains_venom_per_minute": 600,
+     "serpent_bearer_maximum_stored_poison_damage": 22
+    },
+    "2": {
+     "serpent_bearer_gains_venom_per_minute": 600,
+     "serpent_bearer_maximum_stored_poison_damage": 39
+    },
+    "3": {
+     "serpent_bearer_gains_venom_per_minute": 1200,
+     "serpent_bearer_maximum_stored_poison_damage": 65
+    },
+    "4": {
+     "serpent_bearer_gains_venom_per_minute": 1200,
+     "serpent_bearer_maximum_stored_poison_damage": 99
+    },
+    "5": {
+     "serpent_bearer_gains_venom_per_minute": 1800,
+     "serpent_bearer_maximum_stored_poison_damage": 144
+    },
+    "6": {
+     "serpent_bearer_gains_venom_per_minute": 3000,
+     "serpent_bearer_maximum_stored_poison_damage": 201
+    },
+    "7": {
+     "serpent_bearer_gains_venom_per_minute": 3600,
+     "serpent_bearer_maximum_stored_poison_damage": 276
+    },
+    "8": {
+     "serpent_bearer_gains_venom_per_minute": 4800,
+     "serpent_bearer_maximum_stored_poison_damage": 375
+    },
+    "9": {
+     "serpent_bearer_gains_venom_per_minute": 6000,
+     "serpent_bearer_maximum_stored_poison_damage": 499
+    },
+    "10": {
+     "serpent_bearer_gains_venom_per_minute": 8400,
+     "serpent_bearer_maximum_stored_poison_damage": 660
+    },
+    "11": {
+     "serpent_bearer_gains_venom_per_minute": 10800,
+     "serpent_bearer_maximum_stored_poison_damage": 863
+    },
+    "12": {
+     "serpent_bearer_gains_venom_per_minute": 13800,
+     "serpent_bearer_maximum_stored_poison_damage": 1120
+    },
+    "13": {
+     "serpent_bearer_gains_venom_per_minute": 17400,
+     "serpent_bearer_maximum_stored_poison_damage": 1445
+    },
+    "14": {
+     "serpent_bearer_gains_venom_per_minute": 22800,
+     "serpent_bearer_maximum_stored_poison_damage": 1852
+    },
+    "15": {
+     "serpent_bearer_gains_venom_per_minute": 28800,
+     "serpent_bearer_maximum_stored_poison_damage": 2364
+    },
+    "16": {
+     "serpent_bearer_gains_venom_per_minute": 36600,
+     "serpent_bearer_maximum_stored_poison_damage": 3010
+    },
+    "17": {
+     "serpent_bearer_gains_venom_per_minute": 46200,
+     "serpent_bearer_maximum_stored_poison_damage": 3817
+    },
+    "18": {
+     "serpent_bearer_gains_venom_per_minute": 58200,
+     "serpent_bearer_maximum_stored_poison_damage": 4819
+    },
+    "19": {
+     "serpent_bearer_gains_venom_per_minute": 73200,
+     "serpent_bearer_maximum_stored_poison_damage": 6071
+    },
+    "20": {
+     "serpent_bearer_gains_venom_per_minute": 91800,
+     "serpent_bearer_maximum_stored_poison_damage": 7629
+    },
+    "21": {
+     "serpent_bearer_gains_venom_per_minute": 96000,
+     "serpent_bearer_maximum_stored_poison_damage": 7953
+    },
+    "22": {
+     "serpent_bearer_gains_venom_per_minute": 103800,
+     "serpent_bearer_maximum_stored_poison_damage": 8623
+    },
+    "23": {
+     "serpent_bearer_gains_venom_per_minute": 118200,
+     "serpent_bearer_maximum_stored_poison_damage": 9827
+    },
+    "24": {
+     "serpent_bearer_gains_venom_per_minute": 136200,
+     "serpent_bearer_maximum_stored_poison_damage": 11317
+    },
+    "25": {
+     "serpent_bearer_gains_venom_per_minute": 158400,
+     "serpent_bearer_maximum_stored_poison_damage": 13160
+    },
+    "26": {
+     "serpent_bearer_gains_venom_per_minute": 166200,
+     "serpent_bearer_maximum_stored_poison_damage": 13818
+    },
+    "27": {
+     "serpent_bearer_gains_venom_per_minute": 174600,
+     "serpent_bearer_maximum_stored_poison_damage": 14509
+    },
+    "28": {
+     "serpent_bearer_gains_venom_per_minute": 183000,
+     "serpent_bearer_maximum_stored_poison_damage": 15234
+    },
+    "29": {
+     "serpent_bearer_gains_venom_per_minute": 192000,
+     "serpent_bearer_maximum_stored_poison_damage": 15996
+    },
+    "30": {
+     "serpent_bearer_gains_venom_per_minute": 201600,
+     "serpent_bearer_maximum_stored_poison_damage": 16796
+    },
+    "31": {
+     "serpent_bearer_gains_venom_per_minute": 211800,
+     "serpent_bearer_maximum_stored_poison_damage": 17635
+    },
+    "32": {
+     "serpent_bearer_gains_venom_per_minute": 222600,
+     "serpent_bearer_maximum_stored_poison_damage": 18517
+    },
+    "33": {
+     "serpent_bearer_gains_venom_per_minute": 233400,
+     "serpent_bearer_maximum_stored_poison_damage": 19443
+    },
+    "34": {
+     "serpent_bearer_gains_venom_per_minute": 245400,
+     "serpent_bearer_maximum_stored_poison_damage": 20415
+    },
+    "35": {
+     "serpent_bearer_gains_venom_per_minute": 257400,
+     "serpent_bearer_maximum_stored_poison_damage": 21436
+    },
+    "36": {
+     "serpent_bearer_gains_venom_per_minute": 270600,
+     "serpent_bearer_maximum_stored_poison_damage": 22508
+    },
+    "37": {
+     "serpent_bearer_gains_venom_per_minute": 283800,
+     "serpent_bearer_maximum_stored_poison_damage": 23634
+    },
+    "38": {
+     "serpent_bearer_gains_venom_per_minute": 298200,
+     "serpent_bearer_maximum_stored_poison_damage": 24815
+    },
+    "39": {
+     "serpent_bearer_gains_venom_per_minute": 313200,
+     "serpent_bearer_maximum_stored_poison_damage": 26056
+    },
+    "40": {
+     "serpent_bearer_gains_venom_per_minute": 328800,
+     "serpent_bearer_maximum_stored_poison_damage": 27358
+    }
+   },
+   "radius": {
+    "1": 15,
+    "2": 15,
+    "3": 15,
+    "4": 15,
+    "5": 15,
+    "6": 15,
+    "7": 15,
+    "8": 15,
+    "9": 15,
+    "10": 15,
+    "11": 15,
+    "12": 15,
+    "13": 15,
+    "14": 15,
+    "15": 15,
+    "16": 15,
+    "17": 15,
+    "18": 15,
+    "19": 15,
+    "20": 15,
+    "21": 15,
+    "22": 15,
+    "23": 15,
+    "24": 15,
+    "25": 15,
+    "26": 15,
+    "27": 15,
+    "28": 15,
+    "29": 15,
+    "30": 15,
+    "31": 15,
+    "32": 15,
+    "33": 15,
+    "34": 15,
+    "35": 15,
+    "36": 15,
+    "37": 15,
+    "38": 15,
+    "39": 15,
+    "40": 15
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "hit": {
+    "label": "Serpent Bearer",
+    "label_es": "Portador de la serpiente",
+    "label_pt": "Porta-serpentes",
+    "label_fr": "Porte-serpent",
+    "label_de": "Schlangenträger",
+    "label_ru": "Змееносец",
+    "label_ja": "サーペントベアラー",
+    "label_ko": "독사 운반자",
+    "label_th": "พาหะอสรพิษ",
+    "label_zh": "懷蛇之難",
+    "label_tr": "Yılan Taşıyıcısı",
+    "types": [
+     "Area",
+     "UsableWhileMoving",
+     "Nova",
+     "Physical",
+     "Chaos",
+     "Hit",
+     "UsableWhileShapeshifted",
+     "Triggered",
+     "InbuiltTrigger",
+     "Triggerable"
+    ],
+    "cast_time_ms": 1000,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/serpent_bearer_nova.csd",
+    "radius": 15
+   },
+   "tab": {
+    "label": "Serpent Bearer",
+    "label_es": "Portador de la serpiente",
+    "label_pt": "Porta-serpentes",
+    "label_fr": "Porte-serpent",
+    "label_de": "Schlangenträger",
+    "label_ru": "Змееносец",
+    "label_ja": "サーペントベアラー",
+    "label_ko": "독사 운반자",
+    "label_th": "พาหะอสรพิษ",
+    "label_zh": "懷蛇之難",
+    "label_tr": "Yılan Taşıyıcısı",
+    "types": [
+     "Buff",
+     "OngoingSkill",
+     "HasReservation",
+     "Persistent",
+     "AttackInPlace"
+    ],
+    "cast_time_ms": 0,
+    "csd": "data/statdescriptions/specific_skill_stat_descriptions/serpent_bearer.csd"
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/serpent_bearer.csd"
   },
   "Zarokh's Revolt": {
    "cast_time_ms": 0,
@@ -73658,6 +79766,266 @@
    "weapons": null,
    "meta_support": null
   },
+  "Warmth": {
+   "quality": {
+    "base_skill_buff_recoup_speed_%_to_apply": 500
+   },
+   "cast_time_ms": 0,
+   "constant": {
+    "skill_desired_amount_override": 1
+   },
+   "levels": {
+    "1": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 120,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 20,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 10,
+     "base_skill_buff_recoup_speed_%_to_apply": 12
+    },
+    "2": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 240,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 21,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 10,
+     "base_skill_buff_recoup_speed_%_to_apply": 14
+    },
+    "3": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 360,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 21,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 10,
+     "base_skill_buff_recoup_speed_%_to_apply": 16
+    },
+    "4": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 480,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 22,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 11,
+     "base_skill_buff_recoup_speed_%_to_apply": 18
+    },
+    "5": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 600,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 22,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 11,
+     "base_skill_buff_recoup_speed_%_to_apply": 20
+    },
+    "6": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 720,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 23,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 11,
+     "base_skill_buff_recoup_speed_%_to_apply": 22
+    },
+    "7": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 840,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 23,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 11,
+     "base_skill_buff_recoup_speed_%_to_apply": 24
+    },
+    "8": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 960,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 24,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 12,
+     "base_skill_buff_recoup_speed_%_to_apply": 26
+    },
+    "9": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1080,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 24,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 12,
+     "base_skill_buff_recoup_speed_%_to_apply": 28
+    },
+    "10": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1200,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 25,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 12,
+     "base_skill_buff_recoup_speed_%_to_apply": 30
+    },
+    "11": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1320,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 25,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 12,
+     "base_skill_buff_recoup_speed_%_to_apply": 32
+    },
+    "12": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1440,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 26,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 13,
+     "base_skill_buff_recoup_speed_%_to_apply": 34
+    },
+    "13": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1560,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 26,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 13,
+     "base_skill_buff_recoup_speed_%_to_apply": 36
+    },
+    "14": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1680,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 27,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 13,
+     "base_skill_buff_recoup_speed_%_to_apply": 38
+    },
+    "15": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1800,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 27,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 13,
+     "base_skill_buff_recoup_speed_%_to_apply": 40
+    },
+    "16": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 1920,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 28,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 14,
+     "base_skill_buff_recoup_speed_%_to_apply": 42
+    },
+    "17": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2040,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 28,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 14,
+     "base_skill_buff_recoup_speed_%_to_apply": 44
+    },
+    "18": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2160,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 29,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 14,
+     "base_skill_buff_recoup_speed_%_to_apply": 46
+    },
+    "19": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2280,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 29,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 14,
+     "base_skill_buff_recoup_speed_%_to_apply": 48
+    },
+    "20": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2400,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 30,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 15,
+     "base_skill_buff_recoup_speed_%_to_apply": 50
+    },
+    "21": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2520,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 30,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 15,
+     "base_skill_buff_recoup_speed_%_to_apply": 52
+    },
+    "22": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2640,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 31,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 15,
+     "base_skill_buff_recoup_speed_%_to_apply": 54
+    },
+    "23": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2760,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 31,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 15,
+     "base_skill_buff_recoup_speed_%_to_apply": 56
+    },
+    "24": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 2880,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 32,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 16,
+     "base_skill_buff_recoup_speed_%_to_apply": 58
+    },
+    "25": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 3000,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 32,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 16,
+     "base_skill_buff_recoup_speed_%_to_apply": 60
+    },
+    "26": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 3120,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 33,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 16,
+     "base_skill_buff_recoup_speed_%_to_apply": 62
+    },
+    "27": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 3240,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 33,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 16,
+     "base_skill_buff_recoup_speed_%_to_apply": 64
+    },
+    "28": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 3360,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 34,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 17,
+     "base_skill_buff_recoup_speed_%_to_apply": 66
+    },
+    "29": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 3480,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 34,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 17,
+     "base_skill_buff_recoup_speed_%_to_apply": 68
+    },
+    "30": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 3600,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 35,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 17,
+     "base_skill_buff_recoup_speed_%_to_apply": 70
+    },
+    "31": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 3720,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 35,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 17,
+     "base_skill_buff_recoup_speed_%_to_apply": 72
+    },
+    "32": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 3840,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 36,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 18,
+     "base_skill_buff_recoup_speed_%_to_apply": 74
+    },
+    "33": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 3960,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 36,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 18,
+     "base_skill_buff_recoup_speed_%_to_apply": 76
+    },
+    "34": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 4080,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 37,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 18,
+     "base_skill_buff_recoup_speed_%_to_apply": 78
+    },
+    "35": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 4200,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 37,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 18,
+     "base_skill_buff_recoup_speed_%_to_apply": 80
+    },
+    "36": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 4320,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 38,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 19,
+     "base_skill_buff_recoup_speed_%_to_apply": 82
+    },
+    "37": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 4440,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 38,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 9,
+     "base_skill_buff_recoup_speed_%_to_apply": 84
+    },
+    "38": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 4560,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 39,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 19,
+     "base_skill_buff_recoup_speed_%_to_apply": 86
+    },
+    "39": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 4680,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 39,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 19,
+     "base_skill_buff_recoup_speed_%_to_apply": 88
+    },
+    "40": {
+     "base_skill_buff_life_regeneration_rate_per_minute_to_apply": 4800,
+     "base_skill_buff_damage_taken_goes_to_life_%_to_apply": 40,
+     "base_skill_buff_damage_taken_goes_to_mana_%_to_apply": 20,
+     "base_skill_buff_recoup_speed_%_to_apply": 90
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/warmth.csd"
+  },
   "Transience": {
    "quality": {
     "base_skill_aura_buff_cooldown_recovery_speed_+%_to_apply": 250
@@ -74414,6 +80782,402 @@
    "projectile_collision": null,
    "weapons": null,
    "meta_support": null
+  },
+  "Candlemaker's Incinerate": {
+   "quality": {
+    "incinerate_maximum_stages": 100
+   },
+   "cast_time_ms": 250,
+   "constant": {
+    "active_skill_cone_angle": 20,
+    "active_skill_base_area_of_effect_radius": 45,
+    "incinerate_maximum_stages": 8,
+    "base_minimum_channel_time_ms": 600,
+    "movement_speed_+%_final_while_performing_action": -70,
+    "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
+    "active_skill_override_turn_duration_ms": 360,
+    "incinerate_damage_+%_final_per_stage": 30,
+    "active_skill_energy_generated_+%_final": -98,
+    "incinerate_gain_stage_every_x_ms": 250,
+    "active_skill_ignite_effect_+%_final": 0,
+    "main_channelling_action_sustains_every_%_of_cast_time": 500,
+    "incinerate_channel_consume_fire_infusion_per_X_ms": 8000,
+    "incinerate_base_area_of_effect_radius_+%_if_consumed_fire_infusion": 100,
+    "incinerate_applies_%_exposure_if_consumed_fire_infusion": 30,
+    "_spell_crit": 600
+   },
+   "levels": {
+    "1": {
+     "spell_minimum_base_fire_damage": 17,
+     "spell_maximum_base_fire_damage": 25,
+     "base_fire_damage_to_deal_per_minute": 699,
+     "_cost": {
+      "ManaPerSecond": 7.2
+     }
+    },
+    "2": {
+     "spell_minimum_base_fire_damage": 23,
+     "spell_maximum_base_fire_damage": 34,
+     "base_fire_damage_to_deal_per_minute": 941,
+     "_cost": {
+      "ManaPerSecond": 8.3
+     }
+    },
+    "3": {
+     "spell_minimum_base_fire_damage": 31,
+     "spell_maximum_base_fire_damage": 46,
+     "base_fire_damage_to_deal_per_minute": 1283,
+     "_cost": {
+      "ManaPerSecond": 9.6
+     }
+    },
+    "4": {
+     "spell_minimum_base_fire_damage": 40,
+     "spell_maximum_base_fire_damage": 60,
+     "base_fire_damage_to_deal_per_minute": 1668,
+     "_cost": {
+      "ManaPerSecond": 10.8
+     }
+    },
+    "5": {
+     "spell_minimum_base_fire_damage": 50,
+     "spell_maximum_base_fire_damage": 76,
+     "base_fire_damage_to_deal_per_minute": 2101,
+     "_cost": {
+      "ManaPerSecond": 12.2
+     }
+    },
+    "6": {
+     "spell_minimum_base_fire_damage": 62,
+     "spell_maximum_base_fire_damage": 93,
+     "base_fire_damage_to_deal_per_minute": 2588,
+     "_cost": {
+      "ManaPerSecond": 13.7
+     }
+    },
+    "7": {
+     "spell_minimum_base_fire_damage": 75,
+     "spell_maximum_base_fire_damage": 113,
+     "base_fire_damage_to_deal_per_minute": 3135,
+     "_cost": {
+      "ManaPerSecond": 15.3
+     }
+    },
+    "8": {
+     "spell_minimum_base_fire_damage": 90,
+     "spell_maximum_base_fire_damage": 135,
+     "base_fire_damage_to_deal_per_minute": 3749,
+     "_cost": {
+      "ManaPerSecond": 17.0
+     }
+    },
+    "9": {
+     "spell_minimum_base_fire_damage": 107,
+     "spell_maximum_base_fire_damage": 160,
+     "base_fire_damage_to_deal_per_minute": 4439,
+     "_cost": {
+      "ManaPerSecond": 18.8
+     }
+    },
+    "10": {
+     "spell_minimum_base_fire_damage": 125,
+     "spell_maximum_base_fire_damage": 188,
+     "base_fire_damage_to_deal_per_minute": 5215,
+     "_cost": {
+      "ManaPerSecond": 20.8
+     }
+    },
+    "11": {
+     "spell_minimum_base_fire_damage": 146,
+     "spell_maximum_base_fire_damage": 219,
+     "base_fire_damage_to_deal_per_minute": 6085,
+     "_cost": {
+      "ManaPerSecond": 22.9
+     }
+    },
+    "12": {
+     "spell_minimum_base_fire_damage": 170,
+     "spell_maximum_base_fire_damage": 254,
+     "base_fire_damage_to_deal_per_minute": 7064,
+     "_cost": {
+      "ManaPerSecond": 25.1
+     }
+    },
+    "13": {
+     "spell_minimum_base_fire_damage": 196,
+     "spell_maximum_base_fire_damage": 294,
+     "base_fire_damage_to_deal_per_minute": 8164,
+     "_cost": {
+      "ManaPerSecond": 27.4
+     }
+    },
+    "14": {
+     "spell_minimum_base_fire_damage": 226,
+     "spell_maximum_base_fire_damage": 338,
+     "base_fire_damage_to_deal_per_minute": 9401,
+     "_cost": {
+      "ManaPerSecond": 29.9
+     }
+    },
+    "15": {
+     "spell_minimum_base_fire_damage": 259,
+     "spell_maximum_base_fire_damage": 389,
+     "base_fire_damage_to_deal_per_minute": 10793,
+     "_cost": {
+      "ManaPerSecond": 32.6
+     }
+    },
+    "16": {
+     "spell_minimum_base_fire_damage": 297,
+     "spell_maximum_base_fire_damage": 445,
+     "base_fire_damage_to_deal_per_minute": 12361,
+     "_cost": {
+      "ManaPerSecond": 35.4
+     }
+    },
+    "17": {
+     "spell_minimum_base_fire_damage": 339,
+     "spell_maximum_base_fire_damage": 509,
+     "base_fire_damage_to_deal_per_minute": 14127,
+     "_cost": {
+      "ManaPerSecond": 38.4
+     }
+    },
+    "18": {
+     "spell_minimum_base_fire_damage": 387,
+     "spell_maximum_base_fire_damage": 580,
+     "base_fire_damage_to_deal_per_minute": 16119,
+     "_cost": {
+      "ManaPerSecond": 41.6
+     }
+    },
+    "19": {
+     "spell_minimum_base_fire_damage": 441,
+     "spell_maximum_base_fire_damage": 661,
+     "base_fire_damage_to_deal_per_minute": 18367,
+     "_cost": {
+      "ManaPerSecond": 45.1
+     }
+    },
+    "20": {
+     "spell_minimum_base_fire_damage": 502,
+     "spell_maximum_base_fire_damage": 753,
+     "base_fire_damage_to_deal_per_minute": 20906,
+     "_cost": {
+      "ManaPerSecond": 48.7
+     }
+    },
+    "21": {
+     "spell_minimum_base_fire_damage": 571,
+     "spell_maximum_base_fire_damage": 856,
+     "base_fire_damage_to_deal_per_minute": 23775,
+     "_cost": {
+      "ManaPerSecond": 52.5
+     }
+    },
+    "22": {
+     "spell_minimum_base_fire_damage": 649,
+     "spell_maximum_base_fire_damage": 973,
+     "base_fire_damage_to_deal_per_minute": 27022,
+     "_cost": {
+      "ManaPerSecond": 56.6
+     }
+    },
+    "23": {
+     "spell_minimum_base_fire_damage": 737,
+     "spell_maximum_base_fire_damage": 1105,
+     "base_fire_damage_to_deal_per_minute": 30698,
+     "_cost": {
+      "ManaPerSecond": 61.0
+     }
+    },
+    "24": {
+     "spell_minimum_base_fire_damage": 837,
+     "spell_maximum_base_fire_damage": 1255,
+     "base_fire_damage_to_deal_per_minute": 34864,
+     "_cost": {
+      "ManaPerSecond": 65.6
+     }
+    },
+    "25": {
+     "spell_minimum_base_fire_damage": 950,
+     "spell_maximum_base_fire_damage": 1425,
+     "base_fire_damage_to_deal_per_minute": 39591,
+     "_cost": {
+      "ManaPerSecond": 70.5
+     }
+    },
+    "26": {
+     "spell_minimum_base_fire_damage": 1079,
+     "spell_maximum_base_fire_damage": 1618,
+     "base_fire_damage_to_deal_per_minute": 44958,
+     "_cost": {
+      "ManaPerSecond": 75.6
+     }
+    },
+    "27": {
+     "spell_minimum_base_fire_damage": 1225,
+     "spell_maximum_base_fire_damage": 1838,
+     "base_fire_damage_to_deal_per_minute": 51058,
+     "_cost": {
+      "ManaPerSecond": 81.1
+     }
+    },
+    "28": {
+     "spell_minimum_base_fire_damage": 1392,
+     "spell_maximum_base_fire_damage": 2088,
+     "base_fire_damage_to_deal_per_minute": 57999,
+     "_cost": {
+      "ManaPerSecond": 86.9
+     }
+    },
+    "29": {
+     "spell_minimum_base_fire_damage": 1582,
+     "spell_maximum_base_fire_damage": 2373,
+     "base_fire_damage_to_deal_per_minute": 65904,
+     "_cost": {
+      "ManaPerSecond": 93.1
+     }
+    },
+    "30": {
+     "spell_minimum_base_fire_damage": 1798,
+     "spell_maximum_base_fire_damage": 2697,
+     "base_fire_damage_to_deal_per_minute": 74917,
+     "_cost": {
+      "ManaPerSecond": 99.6
+     }
+    },
+    "31": {
+     "spell_minimum_base_fire_damage": 2045,
+     "spell_maximum_base_fire_damage": 3067,
+     "base_fire_damage_to_deal_per_minute": 85204,
+     "_cost": {
+      "ManaPerSecond": 106.5
+     }
+    },
+    "32": {
+     "spell_minimum_base_fire_damage": 2327,
+     "spell_maximum_base_fire_damage": 3490,
+     "base_fire_damage_to_deal_per_minute": 96958,
+     "_cost": {
+      "ManaPerSecond": 113.8
+     }
+    },
+    "33": {
+     "spell_minimum_base_fire_damage": 2650,
+     "spell_maximum_base_fire_damage": 3974,
+     "base_fire_damage_to_deal_per_minute": 110403,
+     "_cost": {
+      "ManaPerSecond": 121.6
+     }
+    },
+    "34": {
+     "spell_minimum_base_fire_damage": 3019,
+     "spell_maximum_base_fire_damage": 4529,
+     "base_fire_damage_to_deal_per_minute": 125798,
+     "_cost": {
+      "ManaPerSecond": 129.8
+     }
+    },
+    "35": {
+     "spell_minimum_base_fire_damage": 3443,
+     "spell_maximum_base_fire_damage": 5164,
+     "base_fire_damage_to_deal_per_minute": 143448,
+     "_cost": {
+      "ManaPerSecond": 138.4
+     }
+    },
+    "36": {
+     "spell_minimum_base_fire_damage": 3929,
+     "spell_maximum_base_fire_damage": 5893,
+     "base_fire_damage_to_deal_per_minute": 163704,
+     "_cost": {
+      "ManaPerSecond": 147.6
+     }
+    },
+    "37": {
+     "spell_minimum_base_fire_damage": 4488,
+     "spell_maximum_base_fire_damage": 6731,
+     "base_fire_damage_to_deal_per_minute": 186980,
+     "_cost": {
+      "ManaPerSecond": 157.3
+     }
+    },
+    "38": {
+     "spell_minimum_base_fire_damage": 5130,
+     "spell_maximum_base_fire_damage": 7695,
+     "base_fire_damage_to_deal_per_minute": 213757,
+     "_cost": {
+      "ManaPerSecond": 167.6
+     }
+    },
+    "39": {
+     "spell_minimum_base_fire_damage": 5870,
+     "spell_maximum_base_fire_damage": 8805,
+     "base_fire_damage_to_deal_per_minute": 244597,
+     "_cost": {
+      "ManaPerSecond": 178.4
+     }
+    },
+    "40": {
+     "spell_minimum_base_fire_damage": 6724,
+     "spell_maximum_base_fire_damage": 10086,
+     "base_fire_damage_to_deal_per_minute": 280160,
+     "_cost": {
+      "ManaPerSecond": 189.8
+     }
+    }
+   },
+   "radius": {
+    "1": 45,
+    "2": 45,
+    "3": 45,
+    "4": 45,
+    "5": 45,
+    "6": 45,
+    "7": 45,
+    "8": 45,
+    "9": 45,
+    "10": 45,
+    "11": 45,
+    "12": 45,
+    "13": 45,
+    "14": 45,
+    "15": 45,
+    "16": 45,
+    "17": 45,
+    "18": 45,
+    "19": 45,
+    "20": 45,
+    "21": 45,
+    "22": 45,
+    "23": 45,
+    "24": 45,
+    "25": 45,
+    "26": 45,
+    "27": 45,
+    "28": 45,
+    "29": 45,
+    "30": 45,
+    "31": 45,
+    "32": 45,
+    "33": 45,
+    "34": 45,
+    "35": 45,
+    "36": 45,
+    "37": 45,
+    "38": 45,
+    "39": 45,
+    "40": 45
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/candlemakers_incinerate_player/statset_0.csd"
   },
   "Elemental Penetration": {
    "cast_time_ms": 0,
@@ -136127,7 +142891,7 @@
   },
   "Explosive Shot": {
    "quality": {
-    "dummy_stat_display_nothing": 1
+    "active_skill_reload_speed_+%_final": 1000
    },
    "alt_quality": {
     "base_number_of_crossbow_bolts": 100
@@ -140070,6 +146834,7 @@
    "constant": {
     "base_skill_effect_duration": 15000,
     "active_skill_base_area_of_effect_radius": 25,
+    "active_skill_base_secondary_area_of_effect_radius": 20,
     "living_bomb_base_number_of_bombs_allowed": 1,
     "movement_speed_+%_final_while_performing_action": -70,
     "movement_speed_acceleration_+%_per_second_while_performing_action": 160,

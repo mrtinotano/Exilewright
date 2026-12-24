@@ -80,8 +80,8 @@ def pool_mod(line):   # the game's unique modifier a list line is: its text's st
         if len(order) != len(vals):
             continue
         for m in unique_by_stats.get(frozenset(order), []):
-            got = {stats[m[f'Stat{k}']]['Id']: tuple(map(abs, m[f'Stat{k}Value'])) for k in range(1, 9) if m[f'Stat{k}'] is not None}
-            if all(got[st] == tuple(abs(round(x * f)) for x in v) for st, v, f in zip(order, vals, scale)):
+            got = {stats[m[f'Stat{k}']]['Id']: tuple(sorted(map(abs, m[f'Stat{k}Value']))) for k in range(1, 9) if m[f'Stat{k}'] is not None}
+            if all(got[st] == tuple(sorted(abs(round(x * f)) for x in v)) for st, v, f in zip(order, vals, scale)):
                 hits.append(m)
     return hits[0] if hits and len({json.dumps(mod_stats(h)) for h in hits}) == 1 else None
 
@@ -122,7 +122,7 @@ for page, name, _ in entries:
         want = {}
         for li in re.findall(r'<li>(.*?)</li>', row.get('Stats', ''), re.S):
             nums = [int(n) for n in re.findall(r'-?\d+', text(re.search(r'<span class="badge bg-primary">(.*?)</span>\s*(?:<span class="badge bg-secondary"|$)', li, re.S).group(1)))]
-            if (nums[0], nums[-1]) != (0, 0):
+            if (nums[0], nums[-1]) != (0, 0) and not norm(text(li.split('<span')[0])).endswith('keystone hash'):   # From Nothing's keystone is the player's pick: 0 in the game's row, 1 on the page
                 want[norm(text(li.split('<span')[0]))] = (nums[0], nums[-1])
         fam = text(row.get('Family', ''))   # a modifier of two families is listed as "Strength, Intelligence"
         family = by_family.get(fam) or [m for f in fam.split(', ') for m in by_family.get(f, [])]
@@ -151,7 +151,7 @@ for page, name, _ in entries:
     # tab lists them by their text alone, each matched to the game's unique modifier of that text and those values (pool)
     pool, tab = [], re.search(r'id="\w+Modifiers" class="tab-pane[^"]*">(.*?)</table>', doc, re.S)
     for li in re.findall(r'<tr><td>(.*?)</td></tr>', tab.group(1) if tab else '', re.S):
-        line = text(re.sub(r'<span class="badge.*', '', li, flags=re.S)); af = re.match(r'(Prefix|Suffix)', line); line = line[af.end():] if af else line   # Heart of the Well's: its affix first
+        line = text(re.sub(r'<span\s+class="(?:badge|float-end).*', '', li, flags=re.S)); af = re.match(r'(Prefix|Suffix)', line); line = line[af.end():] if af else line   # Heart of the Well's: its affix first
         if not line:
             continue
         m = pool_mod(line)

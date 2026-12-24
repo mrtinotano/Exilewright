@@ -9832,30 +9832,6 @@
  },
  {
   "stats": [
-   "trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "當總[Affinity|親和]超過250時，增加{0}%[SkillSpeed|技能速度]",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "當總[Affinity|親和]超過250時，減少{0}%[SkillSpeed|技能速度]",
-    "h": [
-     "negate",
-     "1"
-    ]
-   }
-  ]
- },
- {
-  "stats": [
    "skill_unusable_until_moved_X_distance"
   ],
   "rows": [
@@ -9892,6 +9868,27 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "skill_werewolf_pack_size"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "召喚{0}名狼人",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "召喚{0}名狼人",
+    "h": []
    }
   ]
  },
@@ -25204,6 +25201,30 @@
     ],
     "t": "[Shade|幽影]擁有{0}最大生命",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "當總[Affinity|親和]超過250時，增加{0}%[SkillSpeed|技能速度]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "當總[Affinity|親和]超過250時，減少{0}%[SkillSpeed|技能速度]",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -41311,6 +41332,22 @@
      "#"
     ],
     "t": "造成{0}至{1}[Physical|物理]傷害",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "造成{0}至{1}[Fire|火焰]傷害",
     "h": []
    }
   ]
@@ -64462,6 +64499,20 @@
  },
  {
   "stats": [
+   "arcane_surge_effect_on_self_+%_per_10%_missing_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "每損失10%魔力，增加{0}%你身上的[ArcaneSurge|秘能波動][BuffEffect|效果]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "arcane_surge_mana_regen_modifier_on_you_applies_to_life_regen_instead"
   ],
   "rows": [
@@ -64650,6 +64701,22 @@
      "#"
     ],
     "t": "極地裝甲沒有保留",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_minimum_added_cold_damage_per_stage",
+   "arctic_tomb_maximum_added_cold_damage_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "每層造成{0}至{1}[Cold|冰冷]傷害",
     "h": []
    }
   ]
@@ -65463,6 +65530,30 @@
     ],
     "t": "你所裝備的手套在裝備時會將其[BaseType|基底]轉化為[HandWraps|磐石之拳]，且其\\n其固定詞綴會轉化為更加強大的相關詞綴",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "原先不會消耗[Charges|暴擊球]的[Spell|法術]若允許，則會消耗一顆[Charges|暴擊球]並造成{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "原先不會消耗[Charges|暴擊球]的[Spell|法術]若允許，則會消耗一顆[Charges|暴擊球]並造成{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -72921,6 +73012,20 @@
  },
  {
   "stats": [
+   "critical_chance_vs_self_is_unlucky"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "敵人對你的[Critical|暴擊率][Unlucky|不幸]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "critical_damage_bonus_+_against_enemies_on_high_alert"
   ],
   "rows": [
@@ -77584,6 +77689,20 @@
      "100|#"
     ],
     "t": "[Evasion|閃避值]也會賦予[ElementalDamage|元素傷害]減免",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "elemental_damage_removed_from_mana_before_life_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "承受的{0}%[ElementalDamage|元素傷害]在減少生命之前會先減少魔力",
     "h": []
    }
   ]
@@ -109191,6 +109310,20 @@
  },
  {
   "stats": [
+   "poison_on_ambushing_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Ambushing] [Hit|Hits] inflict [Poison]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "poison_on_critical_strike"
   ],
   "rows": [
@@ -110527,18 +110660,15 @@
  },
  {
   "stats": [
-   "recover_4_life_per_x_life_regeneration_per_minute_every_4_seconds"
+   "recover_4_life_per_30_life_regeneration_per_minute_every_4_seconds"
   ],
   "rows": [
    {
     "c": [
      "1|#"
     ],
-    "t": "每4秒，根據每{0}每秒回復的生命恢復4生命",
-    "h": [
-     "per_minute_to_per_second",
-     "1"
-    ]
+    "t": "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+    "h": []
    }
   ]
  },
@@ -120476,20 +120606,6 @@
  },
  {
   "stats": [
-   "arcane_surge_effect_on_self_+%_per_10%_missing_mana"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "每損失10%魔力，增加{0}%你身上的[ArcaneSurge|秘能波動][BuffEffect|效果]",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
    "armour_from_equipped_boots_+%_final_while_totem_active"
   ],
   "rows": [
@@ -120617,30 +120733,6 @@
     ],
     "t": "由[Detonator|引爆器]所引爆的技能會造成{0}%更多傷害",
     "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "原先不會消耗[Charges|暴擊球]的[Spell|法術]若允許，則會消耗一顆[Charges|暴擊球]並造成{0}%更多傷害",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "原先不會消耗[Charges|暴擊球]的[Spell|法術]若允許，則會消耗一顆[Charges|暴擊球]並造成{0}%更少傷害",
-    "h": [
-     "negate",
-     "1"
-    ]
    }
   ]
  },
@@ -121027,20 +121119,6 @@
  },
  {
   "stats": [
-   "critical_chance_vs_self_is_unlucky"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "敵人對你的[Critical|暴擊率][Unlucky|不幸]",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
    "crushing_blow"
   ],
   "rows": [
@@ -121105,20 +121183,6 @@
      "1"
     ],
     "t": "你發現了馬雷葛蘿的作坊並竊取了黑色毒液，獲得了：",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "elemental_damage_removed_from_mana_before_life_%"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "承受的{0}%[ElementalDamage|元素傷害]在減少生命之前會先減少魔力",
     "h": []
    }
   ]
@@ -123657,6 +123721,82 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "quality_display_active_skill_base_area_of_effect_radius_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "0"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Anchor Drop"
+  ]
+ },
+ {
+  "stats": [
+   "skill_unscalable_fall_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "錨落延遲@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Anchor Drop"
+  ]
+ },
+ {
+  "stats": [
    "base_remnant_duration_ms"
   ],
   "rows": [
@@ -124608,6 +124748,97 @@
  },
  {
   "stats": [
+   "arctic_tomb_maximum_number_of_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "最大疊層@{0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_stages_gained_every_x_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "疊層獲得間隔@{0}",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "疊層獲得間隔@{0}",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_armour_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "每層有更多[Armour|護甲]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "每層{0:+d}%更多[Armour|護甲]",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "每層有{0}%更多[Armour|護甲]\\n被敵人[Hit|擊中]時失去所有疊層，[Trigger|觸發]極寒憾破",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "每層有{0}%更少[Armour|護甲]\\n被敵人[Hit|擊中]時失去所有疊層，[Trigger|觸發]極寒憾破",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
    "armour_breaker_armour_break_amount_+%_final"
   ],
   "rows": [
@@ -125371,6 +125602,113 @@
  },
  {
   "stats": [
+   "base_skill_buff_life_regeneration_rate_per_minute_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "光輝壁壘賦予每秒回復{0}生命",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_movement_speed_+%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "光輝壁壘賦予增加{0}%移動速度",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "光輝壁壘賦予減少{0}%移動速度",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Buff|增益]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|增益]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
+   "bastion_of_light_consecrated_ground_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[ConsecratedGround|奉獻地面]的範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ConsecratedGround|奉獻地面]的範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
    "batwing_brume_batstorm_hit_interval_ms"
   ],
   "rows": [
@@ -125638,6 +125976,118 @@
   ],
   "skill": [
    "Rampage"
+  ]
+ },
+ {
+  "stats": [
+   "maximum_beetle_swarm_beetles_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "gem_quality"
+    ],
+    "t": "最大甲蟲數量{0:+d}隻",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "gem_quality"
+    ],
+    "t": "最大甲蟲數量{0:+d}隻",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "最多{0}隻",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "最多{0}隻",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
+  ]
+ },
+ {
+  "stats": [
+   "base_secondary_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "召喚甲蟲之間的間隔為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "消耗[Corpse|屍體]的間隔為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "每具[Corpse|屍體]甲蟲數量@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "每具消耗的[Corpse|屍體]召喚{0}隻甲蟲",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "每具消耗的[Corpse|屍體]召喚{0}隻甲蟲",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
   ]
  },
  {
@@ -127457,6 +127907,96 @@
   "rows": [
    {
     "c": [
+     "#"
+    ],
+    "t": "[Knockback|擊退]{0}公尺內的敵人",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blessing of Lunaris"
+  ]
+ },
+ {
+  "stats": [
+   "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "gem_quality"
+    ],
+    "t": "[Buff|增益]賦予[Gain|獲得]等同於{0:+d}%[Spell|法術]傷害的額外[Cold|冰冷]傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Buff|增益]賦予[Gain|獲得]等同於{0}%[Spell|法術]傷害的額外[Cold|冰冷]傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blessing of Lunaris"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration",
+   "skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Buff|增益效果]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "#"
+    ],
+    "t": "[Buff|增益效果]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Buff|增益效果]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blessing of Lunaris"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "扇形長度為{0}公尺",
@@ -127679,6 +128219,61 @@
   ],
   "skill": [
    "Blood Boil"
+  ]
+ },
+ {
+  "stats": [
+   "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[BloodHarvest|鮮血收割]所需的血償@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "若允許，會失去{0}血償以獲得[BloodHarvest|鮮血收割]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Feasting Blade"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[BloodHarvest|鮮血收割]的持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[BloodHarvest|鮮血收割]的持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Feasting Blade"
   ]
  },
  {
@@ -128554,6 +129149,168 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "骨矛會在{0}公尺長度的扇形內顯現",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "骨矛持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "骨矛持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "bonespear_field_maximum_active_spears"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "最多同時存在骨矛數量@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "生效的骨矛上限為{0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "spear_wall_cm_per_spear"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "半徑範圍每{0}公尺，即創造1把骨矛",
+    "h": [
+     "divide_by_one_hundred_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "半徑範圍每{0}公尺，即創造1把骨矛",
+    "h": [
+     "divide_by_one_hundred_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_impale_magnitude_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}%更多[Impale|穿刺][BuffMagnitude|幅度]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}%更少[Impale|穿刺][BuffMagnitude|幅度]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
    "base_number_of_allowed_bone_storm_projectiles"
   ],
   "rows": [
@@ -129124,6 +129881,316 @@
   ],
   "skill": [
    "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "archon_of_chayula_tornado_attack_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "龍卷風每{0}秒造成一次傷害",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "龍卷風每{0}秒造成一次傷害",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Storm Caster",
+   "Storm Caster"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "龍捲風的半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "龍捲風的半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Storm Caster",
+   "Storm Caster"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "龍捲風的持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "龍捲風的持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "龍捲風的持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "龍捲風的持續{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Storm Caster",
+   "Storm Caster"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "扇形長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "扇形長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "base_fire_damage_to_deal_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "每秒造成{0}[Fire|火焰]傷害",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "spell_minimum_base_fire_damage",
+   "spell_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Ignite|點燃]每0.075秒造成{0}to{1}[Fire|火焰]傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_gain_stage_every_x_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "引導施放時，每 {0} 秒獲得 1 層",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_damage_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每層{0}%更多傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_maximum_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "至多{0}層",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_channel_consume_fire_infusion_per_X_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Channelling|引導]期間每秒消耗一個\\n[ElementalInfusion|火焰灌注]以維持[ElementalInfusion|灌注]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Channelling|引導]期間每{0}秒消耗一個\\n[ElementalInfusion|火焰灌注]以維持[ElementalInfusion|灌注]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_base_area_of_effect_radius_+%_if_consumed_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "來自[ElementalInfusion|灌注]更多錐形長度@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ElementalInfusion|灌注]會賦予{0}%更多錐形範圍長度",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_applies_%_exposure_if_consumed_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ElementalInfusion|火焰灌注]會賦予一個施加[Exposure|曝曬]的錐形範圍",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
   ]
  },
  {
@@ -131956,6 +133023,77 @@
    }
   ],
   "skill": [
+   "Shadow Illusion"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Shade|幽影]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Shade|幽影]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shadow Illusion"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "爆炸範圍{0:+d}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Void Illusion"
   ]
  },
@@ -133000,6 +134138,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133017,6 +134156,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133042,6 +134182,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133091,6 +134232,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133132,6 +134274,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133162,6 +134305,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133192,6 +134336,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133216,6 +134361,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133246,6 +134392,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133284,6 +134431,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -135523,6 +136671,53 @@
     "c": [
      "1000"
     ],
+    "t": "[Buff|增益]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|增益]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Empower Medallion"
+  ]
+ },
+ {
+  "stats": [
+   "empowered_medallion_amulet_effect_of_bonuses_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每一階段[Buff|增益]賦予增加{0}%來自已[Equipped|已裝備]項鍊的加成",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Empower Medallion"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
     "t": "[Guard|守護]持續時間為{0}秒",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
@@ -136349,6 +137544,26 @@
  },
  {
   "stats": [
+   "active_skill_damage_tick_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每{0}秒[Hit|擊中]受影響的敵人，直到受影響的[Pinned|釘身]消逝",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Eternal Screams"
+  ]
+ },
+ {
+  "stats": [
    "inflict_impale_X_times_on_hit"
   ],
   "rows": [
@@ -136412,74 +137627,11 @@
   "rows": [
    {
     "c": [
-     "1",
-     "1",
-     "1"
-    ],
-    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
-    "h": []
-   },
-   {
-    "c": [
-     "1",
-     "1",
-     "#"
-    ],
-    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
-    "h": []
-   },
-   {
-    "c": [
-     "1",
-     "#",
-     "#"
-    ],
-    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
-    "h": []
-   },
-   {
-    "c": [
-     "#",
-     "1",
-     "1"
-    ],
-    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
-    "h": []
-   },
-   {
-    "c": [
-     "#",
-     "1",
-     "#"
-    ],
-    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
-    "h": []
-   },
-   {
-    "c": [
-     "#",
-     "#",
-     "1"
-    ],
-    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
-    "h": []
-   },
-   {
-    "c": [
-     "1",
-     "#",
-     "1"
-    ],
-    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
-    "h": []
-   },
-   {
-    "c": [
      "#",
      "#",
      "#"
     ],
-    "t": "[Rarity|普通]怪物會賦予{0}次額外[Strike|打擊]\\n[Rarity|魔法]怪物會賦予{1}次額外[Strike|打擊]\\n[Rarity|稀有和傳奇]怪物會賦予{2}次額外[Strike|打擊]",
+    "t": "[KillingBlow|Killing Blows] grant [EviscerateAdditionalStrikes|Additional Strikes]",
     "h": []
    }
   ],
@@ -138878,6 +140030,88 @@
  },
  {
   "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "移動時留下[IgnitedGround|點燃地面]，會施加持續6秒並視同於造成{0}至{1}[Fire|火焰]傷害的[Ignite|點燃]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Flamewalker"
+  ]
+ },
+ {
+  "stats": [
+   "flamewalker_ignite_proliferation_radius",
+   "active_skill_ignite_proliferation_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "1000"
+    ],
+    "t": "以此技能所施加的[Ignite|點燃]會[AilmentSpread|擴散]至位於{0}公尺內的敵人，持續{1}秒",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "以此技能所施加的[Ignite|點燃]會[AilmentSpread|擴散]至位於{0}公尺內的敵人，持續{1}秒",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "1000"
+    ],
+    "t": "以此技能所施加的[Ignite|點燃]會[AilmentSpread|擴散]至位於{0}公尺內的敵人，持續{1}秒",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "以此技能所施加的[Ignite|點燃]會[AilmentSpread|擴散]至位於{0}公尺內的敵人，持續{1}秒",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Flamewalker"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -140516,6 +141750,7 @@
    }
   ],
   "skill": [
+   "Frostflame",
    "Frostflame Nova"
   ]
  },
@@ -140536,6 +141771,7 @@
    }
   ],
   "skill": [
+   "Frostflame",
    "Frostflame Nova"
   ]
  },
@@ -140553,6 +141789,7 @@
    }
   ],
   "skill": [
+   "Frostflame",
    "Frostflame Nova"
   ]
  },
@@ -140778,6 +142015,212 @@
   ],
   "skill": [
    "Fulmination"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "蘑菇持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "蘑菇持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_maximum_mushrooms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "最大蘑菇@{0:+d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "最大{0}朵蘑菇",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_number_of_mushrooms_per_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每次使用技能時培育{0}個蘑菇",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_tertiary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "孢子雲範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "孢子雲範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "base_secondary_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "孢子雲持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "孢子雲持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_hinder_on_hit_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "[Hit|擊中]時有{0}%機率[Hinder|阻礙]敵人",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "[Hit|擊中]時[Hinder|阻礙]敵人",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_spore_cloud_physical_damage_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "孢子雲會每秒造成{0}[Physical|物理]傷害",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
   ]
  },
  {
@@ -141350,6 +142793,66 @@
   ],
   "skill": [
    "Gelid Palm"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "噴泉半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "噴泉半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Geyser"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "噴泉持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "噴泉持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Geyser"
   ]
  },
  {
@@ -142414,6 +143917,119 @@
   ],
   "skill": [
    "Grim Pillars"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "quality_display_active_skill_base_area_of_effect_radius_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "0"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Guillotine"
+  ]
+ },
+ {
+  "stats": [
+   "gain_executioner_buff_chance_%_per_monster_power_on_killing_blow"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "敵人每一[Power|強度]有{0}%機率於[KillingBlow|致命一擊]時獲得[Executioner|處刑者]，持續20秒",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Guillotine"
+  ]
+ },
+ {
+  "stats": [
+   "skill_unscalable_fall_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "斷頭台墜落延遲@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "斷頭台墜落延遲為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "斷頭台墜落延遲為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Guillotine"
   ]
  },
  {
@@ -144771,6 +146387,82 @@
   ],
   "skill": [
    "Icestorm"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "每{0}秒出現一個傀儡",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每{0}秒出現一個傀儡",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Idle Hands"
+  ]
+ },
+ {
+  "stats": [
+   "spellflux_frequency_+%_final_per_socketed_valid_spell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "手偶每能施放一種[Spell|法術]，即擁有{0}%更多生成頻率",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "手偶每能施放一種[Spell|法術]，即擁有{0}%更少生成頻率",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Idle Hands"
+  ]
+ },
+ {
+  "stats": [
+   "skill_speed_+%_from_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone",
+   "gain_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "你的魁儡在過去{1}秒內每施放一種不同的[Spell|法術]，你就會增加{0}%技能速度",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Idle Hands"
   ]
  },
  {
@@ -148663,6 +150355,122 @@
  },
  {
   "stats": [
+   "skill_leylines_all_damage_%_to_gain_as_fire"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "額外[Fire|火焰]傷害@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "位於橡木炎道上時會[Gain|獲得]等同於{0}%傷害的額外[Fire|火焰]傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "橡木炎道的半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "橡木炎道的半徑為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_lifetime_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "橡木炎道會在站立於其中{0}秒後消散",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_respawn_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "橡木炎道再次出現時間@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "橡木炎道會於消散一秒後再次出現",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "橡木炎道會於消散{0}秒後再次出現",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -151118,6 +152926,97 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "注能靈脈的範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "注能靈脈的範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Power Leylines"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_lifetime_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "注能靈脈會於站立於其中{0}秒後消逝",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Power Leylines"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_respawn_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "注能靈脈再次出現所需時間@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "注能靈脈會於消逝一秒後再次出現",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "注能靈脈會於消逝{0}秒後再次出現",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Power Leylines"
+  ]
+ },
+ {
+  "stats": [
    "chance_to_gain_1_more_charge_%"
   ],
   "rows": [
@@ -151522,6 +153421,55 @@
   ],
   "skill": [
    "Queen's Procession"
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Ignite|點燃]造成等同於{0}至{1}[Fire|火焰]傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Radiance"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "點燃範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "點燃範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Radiance"
   ]
  },
  {
@@ -154965,6 +156913,152 @@
  },
  {
   "stats": [
+   "self_sacrifice_%_of_maximum_life_to_sacrifice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "獻祭{0}%最大生命",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Self Sacrifice"
+  ]
+ },
+ {
+  "stats": [
+   "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield",
+   "self_sacrifice_energy_shield_recovery_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "能量護盾恢復持續時間@{1}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "在{1} 秒內恢復等同於{0}%獻祭生命的[EnergyShield|能量護盾]",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Self Sacrifice"
+  ]
+ },
+ {
+  "stats": [
+   "serpent_bearer_gains_venom_per_minute",
+   "serpent_bearer_maximum_stored_poison_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#",
+     "table_only"
+    ],
+    "t": "每秒儲存的毒液（上限）@{0} ({1})",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "[Sprint|衝刺]時每秒儲存{0}毒液，至多{1}\\n造成等同於儲存毒液的[Physical|物理]傷害",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Serpent Bearer"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "新星範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "新星範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Serpent Bearer"
+  ]
+ },
+ {
+  "stats": [
+   "plague_bearer_nova_area_+%_final_per_incubation_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "儲存的毒液賦予最大更多範圍效果@{0}%",
+    "h": [
+     "multiply_by_one_hundred",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "儲存的毒液賦予至多{0}%更多範圍效果",
+    "h": [
+     "multiply_by_one_hundred",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Serpent Bearer"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -156600,6 +158694,87 @@
   ],
   "skill": [
    "Siphoning Strike"
+  ]
+ },
+ {
+  "stats": [
+   "skill_mana_degeneration_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "每秒吸取魔力@{0}",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每秒吸取{0}魔力",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siren's Scales"
+  ]
+ },
+ {
+  "stats": [
+   "skill_cold_damage_taken_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "承受[Hit|擊中][Cold|冰冷]傷害@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} 承受[Hit|擊中][Cold|冰冷]傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Siren's Scales"
+  ]
+ },
+ {
+  "stats": [
+   "skill_physical_damage_taken_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "承受[Hit|擊中][Physical|物理]傷害@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} 承受[Hit|擊中][Physical|物理]傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Siren's Scales"
   ]
  },
  {
@@ -158486,6 +160661,64 @@
   ],
   "skill": [
    "Stomping Ground"
+  ]
+ },
+ {
+  "stats": [
+   "stone_ward_gains_%_of_mitigated_physical_damage_as_guard",
+   "stone_ward_maximum_stored_mitigated_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "儲存的已減免[Physical|物理]傷害(上限)@{0}%({1})",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "儲存{0}%以減免的[Physical|物理]傷害，至多{1}\\n獲得等同於儲存已減免傷害的[Guard|守護]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stone Ward"
+  ]
+ },
+ {
+  "stats": [
+   "stone_ward_guard_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Guard|守護]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Guard|守護]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stone Ward"
   ]
  },
  {
@@ -162817,6 +165050,96 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "quality_display_active_skill_base_area_of_effect_radius_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "0"
+    ],
+    "t": "爆炸範圍{0:+d}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "爆炸範圍增加{0:+d}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "爆炸範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_area_of_effect_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "每失去一層有更多效果範圍@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "每失去一層，有{0}%更多效果範圍",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "每失去一層，有{0}%更少效果範圍",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -166637,6 +168960,77 @@
  },
  {
   "stats": [
+   "base_skill_buff_life_regeneration_rate_per_minute_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura|光環]賦予{0}每秒生命回復",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_damage_taken_goes_to_life_%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura|光環]賦予{0}%承受傷害[Recoup|補償]為生命",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_damage_taken_goes_to_mana_%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura|光環]賦予{0}%承受傷害[Recoup|補償]為魔力",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_recoup_speed_%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura|光環]增加{0}%[Recoup|補償]效果速度",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -168088,6 +170482,7 @@
    }
   ],
   "skill": [
+   "Blessing of Lunaris",
    "Lunar Blessing"
   ]
  },
@@ -168152,6 +170547,7 @@
    }
   ],
   "skill": [
+   "Blessing of Lunaris",
    "Lunar Blessing"
   ]
  },

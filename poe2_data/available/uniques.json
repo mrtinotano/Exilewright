@@ -2618,6 +2618,20 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Goldshaper",
+  "name_es": "Forjador de oro",
+  "name_pt": "Aurimante",
+  "name_fr": "Façonne-or",
+  "name_de": "Goldformer",
+  "name_ru": "Златотворец",
+  "name_ja": "ゴールドシェイパー",
+  "name_ko": "금을 빚는 자",
+  "name_th": "Goldshaper",
+  "name_zh": "塑金者",
+  "name_tr": "Altınbiçen",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Goregirdle",
   "name_es": "Faja sangrienta",
   "name_pt": "Sanguicinto",
@@ -6745,7 +6759,7 @@
   "name_th": "Thunderstep",
   "name_zh": "雷霆步伐",
   "name_tr": "Yıldırım Adımı",
-  "hidden_in_stash_tab": true
+  "hidden_in_stash_tab": false
  },
  {
   "name": "Tidebreaker",

@@ -9832,30 +9832,6 @@
  },
  {
   "stats": [
-   "trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "เพิ่ม[SkillSpeed|ความเร็วในการใช้สกิล] {0}% ขณะที่มี[Affinity|การสั่นพ้อง]รวมกันเกิน 250 ระดับ",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "ลด[SkillSpeed|ความเร็วในการใช้สกิล] {0}% ขณะที่มี[Affinity|การสั่นพ้อง]รวมกันเกิน 250 ระดับ",
-    "h": [
-     "negate",
-     "1"
-    ]
-   }
-  ]
- },
- {
-  "stats": [
    "skill_unusable_until_moved_X_distance"
   ],
   "rows": [
@@ -9892,6 +9868,27 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "skill_werewolf_pack_size"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "อัญเชิญมนุษย์หมาป่า {0} ตัว",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "อัญเชิญมนุษย์หมาป่า {0} ตัว",
+    "h": []
    }
   ]
  },
@@ -25203,6 +25200,30 @@
     ],
     "t": "[Shade|ร่างแฝง] มีพลังชีวิตสูงสุด {0}",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่ม[SkillSpeed|ความเร็วในการใช้สกิล] {0}% ขณะที่มี[Affinity|การสั่นพ้อง]รวมกันเกิน 250 ระดับ",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลด[SkillSpeed|ความเร็วในการใช้สกิล] {0}% ขณะที่มี[Affinity|การสั่นพ้อง]รวมกันเกิน 250 ระดับ",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -41310,6 +41331,22 @@
      "#"
     ],
     "t": "สร้างความเสียหาย [Physical|กายภาพ] {0} ถึง {1}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "สร้างความเสียหาย [Fire|ไฟ] {0} ถึง {1}",
     "h": []
    }
   ]
@@ -64461,6 +64498,20 @@
  },
  {
   "stats": [
+   "arcane_surge_effect_on_self_+%_per_10%_missing_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่ม[BuffEffect|ผล]ของสถานะ [ArcaneSurge|กระแสอาคม] ที่คุณมี {0}% ต่อ มานาสิบเปอร์เซ็นต์ที่หายไป",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "arcane_surge_mana_regen_modifier_on_you_applies_to_life_regen_instead"
   ],
   "rows": [
@@ -64649,6 +64700,22 @@
      "#"
     ],
     "t": "เกราะน้ำแข็ง (Arctic Armour) ไม่มีค่าสำรอง",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_minimum_added_cold_damage_per_stage",
+   "arctic_tomb_maximum_added_cold_damage_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "สร้างความเสียหาย [Cold|น้ำแข็ง] {0} ถึง {1} ต่อจำนวนสเตจ",
     "h": []
    }
   ]
@@ -65452,6 +65519,30 @@
     ],
     "t": "ถุงมือที่คุณสวมใส่ จะแปรสภาพ[BaseType|เบสไอเทม]เป็น [HandWraps|Fists of Stone] เมื่อสวมใส่\\nและ ม็อดหลัก ของไอเทมนั้นจะแปรสภาพเป็นม็อดทรงพลังที่มีลักษณะเดียวกัน",
     "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Spell|เวท]ที่ไม่กลืนกิน [Charges|Power Charge] ตั้งแต่แรกจะกลืนกิน [Charges|Power Charge] เพื่อสร้างความเสียหาย เพิ่มขึ้น อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Spell|เวท]ที่ไม่กลืนกิน [Charges|Power Charge] ตั้งแต่แรกจะกลืนกิน [Charges|Power Charge] เพื่อสร้างความเสียหาย ลดลง อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
    }
   ]
  },
@@ -72910,6 +73001,20 @@
  },
  {
   "stats": [
+   "critical_chance_vs_self_is_unlucky"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ศัตรู [Unlucky|โชคร้าย] ในการคำนวณ [Critical|โอกาสปะทะคริติคอล] ต่อตัวคุณ",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "critical_damage_bonus_+_against_enemies_on_high_alert"
   ],
   "rows": [
@@ -77573,6 +77678,20 @@
      "100|#"
     ],
     "t": "[Evasion|อัตราการหลบหลีก] ให้ [ElementalDamage|ค่าป้องกันธาตุ] เช่นกัน",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "elemental_damage_removed_from_mana_before_life_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "รับ[ElementalDamage|ความเสียหาย ธาตุ] {0}% ด้วย มานา ก่อน พลังชีวิต",
     "h": []
    }
   ]
@@ -109183,6 +109302,20 @@
  },
  {
   "stats": [
+   "poison_on_ambushing_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Ambushing] [Hit|Hits] inflict [Poison]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "poison_on_critical_strike"
   ],
   "rows": [
@@ -110519,18 +110652,15 @@
  },
  {
   "stats": [
-   "recover_4_life_per_x_life_regeneration_per_minute_every_4_seconds"
+   "recover_4_life_per_30_life_regeneration_per_minute_every_4_seconds"
   ],
   "rows": [
    {
     "c": [
      "1|#"
     ],
-    "t": "ทุก 4 วินาที เติมพลังชีวิต 4 ต่อการเติมพลังชีวิตจากการฟื้นฟู {0} ต่อวินาที",
-    "h": [
-     "per_minute_to_per_second",
-     "1"
-    ]
+    "t": "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+    "h": []
    }
   ]
  },
@@ -120458,20 +120588,6 @@
  },
  {
   "stats": [
-   "arcane_surge_effect_on_self_+%_per_10%_missing_mana"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "เพิ่ม[BuffEffect|ผล]ของสถานะ [ArcaneSurge|กระแสอาคม] ที่คุณมี {0}% ต่อ มานาสิบเปอร์เซ็นต์ที่หายไป",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
    "armour_from_equipped_boots_+%_final_while_totem_active"
   ],
   "rows": [
@@ -120599,30 +120715,6 @@
     ],
     "t": "สกิล ที่ระเบิดด้วย[Detonator|สกิลจุดระเบิด] สร้างความเสียหาย เพิ่มขึ้น อีก {0}%",
     "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "[Spell|เวท]ที่ไม่กลืนกิน [Charges|Power Charge] ตั้งแต่แรกจะกลืนกิน [Charges|Power Charge] เพื่อสร้างความเสียหาย เพิ่มขึ้น อีก {0}%",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "[Spell|เวท]ที่ไม่กลืนกิน [Charges|Power Charge] ตั้งแต่แรกจะกลืนกิน [Charges|Power Charge] เพื่อสร้างความเสียหาย ลดลง อีก {0}%",
-    "h": [
-     "negate",
-     "1"
-    ]
    }
   ]
  },
@@ -121009,20 +121101,6 @@
  },
  {
   "stats": [
-   "critical_chance_vs_self_is_unlucky"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "ศัตรู [Unlucky|โชคร้าย] ในการคำนวณ [Critical|โอกาสปะทะคริติคอล] ต่อตัวคุณ",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
    "crushing_blow"
   ],
   "rows": [
@@ -121087,20 +121165,6 @@
      "1"
     ],
     "t": "คุณค้นพบห้องทำงานมาลิกาโรแล้วขโมยพิษสีดำ ทำให้:",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "elemental_damage_removed_from_mana_before_life_%"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "รับ[ElementalDamage|ความเสียหาย ธาตุ] {0}% ด้วย มานา ก่อน พลังชีวิต",
     "h": []
    }
   ]
@@ -123639,6 +123703,82 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "quality_display_active_skill_base_area_of_effect_radius_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "0"
+    ],
+    "t": "รัศมีจุดกระทบ {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "รัศมีจุดกระทบ {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Anchor Drop"
+  ]
+ },
+ {
+  "stats": [
+   "skill_unscalable_fall_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ช่วงเวลารอร่วงหล่น ของสมอ@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Anchor Drop"
+  ]
+ },
+ {
+  "stats": [
    "base_remnant_duration_ms"
   ],
   "rows": [
@@ -124590,6 +124730,97 @@
  },
  {
   "stats": [
+   "arctic_tomb_maximum_number_of_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "สูงสุด {0} สเตจ",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_stages_gained_every_x_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "ช่วงเวลาระหว่างการรับสเตจ@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ได้รับ 1 สเตจทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_armour_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Armour|ค่าเกราะ] ที่เพิ่มขึ้น อีก ต่อจำนวนสเตจ@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "เพิ่ม[Armour|ค่าเกราะ] อีก {0:+d}% ต่อจำนวนสเตจ",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่ม[Armour|ค่าเกราะ] อีก {0}% ต่อจำนวนสเตจ\\nสูญเสียสเตจทั้งหมดเมื่อถูกศัตรู[Hit|ปะทะ]เพื่อ[Trigger|ทริกเกอร์] พลังเยือกแข็ง (Arctic Force)",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลด[Armour|ค่าเกราะ] อีก {0}% ต่อจำนวนสเตจ\\nสูญเสียสเตจทั้งหมดเมื่อถูกศัตรู[Hit|ปะทะ]เพื่อ[Trigger|ทริกเกอร์] พลังเยือกแข็ง (Arctic Force)",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
    "armour_breaker_armour_break_amount_+%_final"
   ],
   "rows": [
@@ -125353,6 +125584,113 @@
  },
  {
   "stats": [
+   "base_skill_buff_life_regeneration_rate_per_minute_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ป้อมปราการแสง มอบม็อด: ฟื้นฟูพลังชีวิต {0} ต่อวินาที",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_movement_speed_+%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ป้อมปราการแสง มอบม็อด: เพิ่มความเร็วในการเคลื่อนที่ {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ป้อมปราการแสง มอบม็อด: ลดความเร็วในการเคลื่อนที่ {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Buff|บัฟ] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|บัฟ] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
+   "bastion_of_light_consecrated_ground_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[ConsecratedGround|พื้นศักดิ์สิทธิ์] มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ConsecratedGround|พื้นศักดิ์สิทธิ์] มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bastion of Light"
+  ]
+ },
+ {
+  "stats": [
    "batwing_brume_batstorm_hit_interval_ms"
   ],
   "rows": [
@@ -125620,6 +125958,118 @@
   ],
   "skill": [
    "Rampage"
+  ]
+ },
+ {
+  "stats": [
+   "maximum_beetle_swarm_beetles_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1",
+     "gem_quality"
+    ],
+    "t": "จำนวนด้วงสูงสุด {0:+d} ตัว",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#",
+     "gem_quality"
+    ],
+    "t": "จำนวนด้วงสูงสุด {0:+d} ตัว",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "ด้วง มีจำนวนสูงสุด {0} ตัว",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "ด้วง มีจำนวนสูงสุด {0} ตัว",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
+  ]
+ },
+ {
+  "stats": [
+   "base_secondary_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "มีระยะเวลา {0} วินาที ระหว่างการอัญเชิญด้วง",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "มีระยะเวลา {0} วินาทีระหว่าง การกลืนกิน[Corpse|ศพ]แต่ละครั้ง",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "จำนวนด้วง ต่อจำนวนศพ[Corpse|ศพ]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "อัญเชิญด้วง {0} ตัว ต่อจำนวน[Corpse|ศพ]ที่กลืนกิน",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "อัญเชิญด้วง {0} ตัว ต่อจำนวน[Corpse|ศพ]ที่กลืนกิน",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Beetle Swarm"
   ]
  },
  {
@@ -127441,6 +127891,96 @@
   "rows": [
    {
     "c": [
+     "#"
+    ],
+    "t": "[Knockback|ผลัก]ศัตรูออกไป ในรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blessing of Lunaris"
+  ]
+ },
+ {
+  "stats": [
+   "blessing_of_lunaris_spell_damage_%_to_gain_as_cold_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "gem_quality"
+    ],
+    "t": "[Buff|บัฟ]มอบม็อด: นำความเสียหาย [Spell|เวท] {0:+d}% ไป[Gain|เสริม]เป็น [Cold|น้ำแข็ง]",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Buff|บัฟ]มอบม็อด: นำความเสียหาย [Spell|เวท] {0}% ไป[Gain|เสริม]เป็น [Cold|น้ำแข็ง]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blessing of Lunaris"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration",
+   "skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "ระยะเวลา ของ[Buff|บัฟ]@{1} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1000",
+     "#"
+    ],
+    "t": "[Buff|บัฟ] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "[Buff|บัฟ] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blessing of Lunaris"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
      "10"
     ],
     "t": "ทรงกรวย มีความยาว {0} เมตร",
@@ -127663,6 +128203,61 @@
   ],
   "skill": [
    "Blood Boil"
+  ]
+ },
+ {
+  "stats": [
+   "skill_grants_lose_all_blood_tithe_when_at_x_to_gain_blood_harvest"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "โลหิตบรรณาการ ที่ต้องใช้ในการรับสถานะ [BloodHarvest|เก็บเกี่ยวโลหิต]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สูญเสียโลหิตบรรณาการ {0} หากเป็นไปได้เพื่อรับสถานะ [BloodHarvest|เก็บเกี่ยวโลหิต]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Feasting Blade"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "สถานะ [BloodHarvest|เก็บเกี่ยวโลหิต] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สถานะ [BloodHarvest|เก็บเกี่ยวโลหิต] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Feasting Blade"
   ]
  },
  {
@@ -128538,6 +129133,168 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "หอกกระดูก ทิ่มออกมาเป็นทรงกรวยยาว {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "หอกกระดูก มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "หอกกระดูก มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "bonespear_field_maximum_active_spears"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "จำนวนสูงสุด ของหอกกระดูกที่ทำงาน@{0} เล่ม",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "มี หอกกระดูกที่ทำงาน ได้สูงสุด {0} เล่ม",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "spear_wall_cm_per_spear"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "สร้างหอกกระดูก 1 เล่ม ต่อรัศมี {0} เมตร",
+    "h": [
+     "divide_by_one_hundred_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สร้างหอกกระดูก 1 เล่ม ต่อรัศมี {0} เมตร",
+    "h": [
+     "divide_by_one_hundred_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_impale_magnitude_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่ม[BuffMagnitude|จำนวนค่า]ของสถานะ [Impale|ทิ่มแทง] อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลด[BuffMagnitude|จำนวนค่า]ของสถานะ [Impale|ทิ่มแทง] อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Bonespear Field"
+  ]
+ },
+ {
+  "stats": [
    "base_number_of_allowed_bone_storm_projectiles"
   ],
   "rows": [
@@ -129108,6 +129865,316 @@
   ],
   "skill": [
    "Bunkerbuster"
+  ]
+ },
+ {
+  "stats": [
+   "archon_of_chayula_tornado_attack_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "พายุสลาตัน สร้างความเสียหาย ทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "พายุสลาตัน สร้างความเสียหาย ทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Storm Caster",
+   "Storm Caster"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "พายุสลาตัน มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "พายุสลาตัน มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Storm Caster",
+   "Storm Caster"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000",
+     "gem_quality"
+    ],
+    "t": "ระยะเวลาของพายุสลาตัน {0:+d} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "ระยะเวลาของพายุสลาตัน {0:+d} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "พายุสลาตัน มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "พายุสลาตัน มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Storm Caster",
+   "Storm Caster"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ทรงกรวย มีความยาว {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ทรงกรวย มีความยาว {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "base_fire_damage_to_deal_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "สร้างความเสียหาย [Fire|ไฟ] {0} ต่อวินาที",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "spell_minimum_base_fire_damage",
+   "spell_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "สร้างสถานะ [Ignite|ลุกไหม้] ราวกับสร้างความเสียหาย [Fire|ไฟ] {0} ถึง {1} ทุก 0.075 วินาที",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_gain_stage_every_x_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ได้รับ 1 สเตจ ทุก {0} วินาที ขณะแชนเนล",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_damage_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เพิ่มความเสียหาย อีก {0}% ต่อจำนวนสเตจ",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_maximum_stages"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สูงสุด {0} สเตจ",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_channel_consume_fire_infusion_per_X_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "กลืนกิน [ElementalInfusion|ชุบพลังไฟ] 1 หยาด ทุกวินาทีขณะ[Channelling|แชนเนล]\\nเพื่่อเก็บการ[ElementalInfusion|ชุบพลัง]เอาไว้",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "กลืนกิน [ElementalInfusion|ชุบพลังไฟ] 1 หยาด ทุก {0} วินาทีขณะ[Channelling|แชนเนล]\\nเพื่่อเก็บการ[ElementalInfusion|ชุบพลัง]เอาไว้",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_base_area_of_effect_radius_+%_if_consumed_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ความยาวทรงกรวย ที่เพิ่มขึ้น อีก จาก[ElementalInfusion|ชุบพลังไฟ]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ElementalInfusion|ชุบพลังไฟ] ทำให้ทรงกรวย มีความยาว เพิ่มขึ้น อีก {0}%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
+  ]
+ },
+ {
+  "stats": [
+   "incinerate_applies_%_exposure_if_consumed_fire_infusion"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ElementalInfusion|ชุบพลังไฟ] สร้างทรงกรวยที่สร้างสถานะ [Exposure|พ่ายแก่ธาตุ]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Candlemaker's Incinerate"
   ]
  },
  {
@@ -131940,6 +133007,77 @@
    }
   ],
   "skill": [
+   "Shadow Illusion"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Shade|ร่างแฝง] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Shade|ร่างแฝง] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shadow Illusion"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "รัศมีระเบิด {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
    "Void Illusion"
   ]
  },
@@ -132984,6 +134122,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133001,6 +134140,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133026,6 +134166,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133075,6 +134216,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133116,6 +134258,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133146,6 +134289,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133176,6 +134320,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133200,6 +134345,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133230,6 +134376,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -133268,6 +134415,7 @@
    }
   ],
   "skill": [
+   "Arctic Cyclone",
    "Cyclone"
   ]
  },
@@ -135509,6 +136657,53 @@
     "c": [
      "1000"
     ],
+    "t": "[Buff|บัฟ] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|บัฟ] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Empower Medallion"
+  ]
+ },
+ {
+  "stats": [
+   "empowered_medallion_amulet_effect_of_bonuses_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Buff|บัฟ]มอบม็อด: เพิ่มโบนัสที่ได้รับจาก สร้อยที่[Equipped|สวมใส่] {0}% ต่อจำนวนสเตจ",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Empower Medallion"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
     "t": "[Guard|พลังคุ้มกัน] มีระยะเวลา {0} วินาที",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
@@ -136339,6 +137534,26 @@
  },
  {
   "stats": [
+   "active_skill_damage_tick_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Hit|ปะทะ]ศัตรูที่ได้รับผลทุก {0} วินาที จนกว่าสถานะ [Pinned|ตรึง] ที่ได้รับผลจะหมดเวลา",
+    "h": [
+     "milliseconds_to_seconds_1dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Eternal Screams"
+  ]
+ },
+ {
+  "stats": [
    "inflict_impale_X_times_on_hit"
   ],
   "rows": [
@@ -136402,74 +137617,11 @@
   "rows": [
    {
     "c": [
-     "1",
-     "1",
-     "1"
-    ],
-    "t": "มอนสเตอร์[Rarity|ธรรมดา] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {0} ครั้ง\\nมอนสเตอร์[Rarity|เมจิก] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {1} ครั้ง\\nมอนสเตอร์[Rarity|แรร์และยูนิค] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {2} ครั้ง",
-    "h": []
-   },
-   {
-    "c": [
-     "1",
-     "1",
-     "#"
-    ],
-    "t": "มอนสเตอร์[Rarity|ธรรมดา] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {0} ครั้ง\\nมอนสเตอร์[Rarity|เมจิก] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {1} ครั้ง\\nมอนสเตอร์[Rarity|แรร์และยูนิค] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {2} ครั้ง",
-    "h": []
-   },
-   {
-    "c": [
-     "1",
-     "#",
-     "#"
-    ],
-    "t": "มอนสเตอร์[Rarity|ธรรมดา] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {0} ครั้ง\\nมอนสเตอร์[Rarity|เมจิก] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {1} ครั้ง\\nมอนสเตอร์[Rarity|แรร์และยูนิค] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {2} ครั้ง",
-    "h": []
-   },
-   {
-    "c": [
-     "#",
-     "1",
-     "1"
-    ],
-    "t": "มอนสเตอร์[Rarity|ธรรมดา] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {0} ครั้ง\\nมอนสเตอร์[Rarity|เมจิก] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {1} ครั้ง\\nมอนสเตอร์[Rarity|แรร์และยูนิค] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {2} ครั้ง",
-    "h": []
-   },
-   {
-    "c": [
-     "#",
-     "1",
-     "#"
-    ],
-    "t": "มอนสเตอร์[Rarity|ธรรมดา] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {0} ครั้ง\\nมอนสเตอร์[Rarity|เมจิก] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {1} ครั้ง\\nมอนสเตอร์[Rarity|แรร์และยูนิค] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {2} ครั้ง",
-    "h": []
-   },
-   {
-    "c": [
-     "#",
-     "#",
-     "1"
-    ],
-    "t": "มอนสเตอร์[Rarity|ธรรมดา] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {0} ครั้ง\\nมอนสเตอร์[Rarity|เมจิก] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {1} ครั้ง\\nมอนสเตอร์[Rarity|แรร์และยูนิค] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {2} ครั้ง",
-    "h": []
-   },
-   {
-    "c": [
-     "1",
-     "#",
-     "1"
-    ],
-    "t": "มอนสเตอร์[Rarity|ธรรมดา] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {0} ครั้ง\\nมอนสเตอร์[Rarity|เมจิก] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {1} ครั้ง\\nมอนสเตอร์[Rarity|แรร์และยูนิค] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {2} ครั้ง",
-    "h": []
-   },
-   {
-    "c": [
      "#",
      "#",
      "#"
     ],
-    "t": "มอนสเตอร์[Rarity|ธรรมดา] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {0} ครั้ง\\nมอนสเตอร์[Rarity|เมจิก] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {1} ครั้ง\\nมอนสเตอร์[Rarity|แรร์และยูนิค] ทำให้[Strike|ฟาด]ได้ เพิ่มเติม {2} ครั้ง",
+    "t": "[KillingBlow|Killing Blows] grant [EviscerateAdditionalStrikes|Additional Strikes]",
     "h": []
    }
   ],
@@ -138868,6 +140020,88 @@
  },
  {
   "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "ทิ้ง[IgnitedGround|พื้นลุกไหม้] 6 วินาทีขณะเคลื่อนที่ ที่สร้างสถานะ [Ignite|ลุกไหม้] ราวกับสร้างความเสียหาย [Fire|ไฟ] {0} ถึง {1}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Flamewalker"
+  ]
+ },
+ {
+  "stats": [
+   "flamewalker_ignite_proliferation_radius",
+   "active_skill_ignite_proliferation_delay_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "1000"
+    ],
+    "t": "สถานะ [Ignite|ลุกไหม้] ที่สร้างด้วยสกิลนี้ [AilmentSpread|ลาม]ไปยังเป้าหมายอื่นที่อยู่ในระยะ {0} เมตร ครบ {1} วินาที",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "สถานะ [Ignite|ลุกไหม้] ที่สร้างด้วยสกิลนี้ [AilmentSpread|ลาม]ไปยังเป้าหมายอื่นที่อยู่ในระยะ {0} เมตร ครบ {1} วินาที",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "1000"
+    ],
+    "t": "สถานะ [Ignite|ลุกไหม้] ที่สร้างด้วยสกิลนี้ [AilmentSpread|ลาม]ไปยังเป้าหมายอื่นที่อยู่ในระยะ {0} เมตร ครบ {1} วินาที",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "#"
+    ],
+    "t": "สถานะ [Ignite|ลุกไหม้] ที่สร้างด้วยสกิลนี้ [AilmentSpread|ลาม]ไปยังเป้าหมายอื่นที่อยู่ในระยะ {0} เมตร ครบ {1} วินาที",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1",
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Flamewalker"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -140506,6 +141740,7 @@
    }
   ],
   "skill": [
+   "Frostflame",
    "Frostflame Nova"
   ]
  },
@@ -140526,6 +141761,7 @@
    }
   ],
   "skill": [
+   "Frostflame",
    "Frostflame Nova"
   ]
  },
@@ -140543,6 +141779,7 @@
    }
   ],
   "skill": [
+   "Frostflame",
    "Frostflame Nova"
   ]
  },
@@ -140768,6 +142005,212 @@
   ],
   "skill": [
    "Fulmination"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "เห็ด มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เห็ด มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_maximum_mushrooms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "จำนวนเห็ดสูงสุด@{0:+d}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เพาะเห็ดได้สูงสุด {0} ดอก",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_number_of_mushrooms_per_use"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เพาะเห็ด {0} ดอก ต่อจำนวนครั้งในการใช้สกิล",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_tertiary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "กลุ่มสปอร์ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "กลุ่มสปอร์ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "base_secondary_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "กลุ่มสปอร์ มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "กลุ่มสปอร์ มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_hinder_on_hit_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|99"
+    ],
+    "t": "มีโอกาสสร้างสถานะ [Hinder|ขัดขวาง] ต่อศัตรู {0}% เมื่อ[Hit|ปะทะ]",
+    "h": []
+   },
+   {
+    "c": [
+     "100|#"
+    ],
+    "t": "สร้างสถานะ [Hinder|ขัดขวาง] ต่อศัตรูเมื่อ[Hit|ปะทะ]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
+  ]
+ },
+ {
+  "stats": [
+   "fungal_terrain_spore_cloud_physical_damage_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "กลุ่มสปอร์ สร้างความเสียหาย [Physical|กายภาพ] {0} ต่อวินาที",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Fungal Terrain"
   ]
  },
  {
@@ -141340,6 +142783,66 @@
   ],
   "skill": [
    "Gelid Palm"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "น้ำพุพวยพุ่ง มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "น้ำพุพวยพุ่ง มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Geyser"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "น้ำพุพวยพุ่ง มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "น้ำพุพวยพุ่ง มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Geyser"
   ]
  },
  {
@@ -142404,6 +143907,119 @@
   ],
   "skill": [
    "Grim Pillars"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "quality_display_active_skill_base_area_of_effect_radius_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "0"
+    ],
+    "t": "รัศมีจุดกระทบ {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "รัศมีจุดกระทบ {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "จุดกระทบ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Guillotine"
+  ]
+ },
+ {
+  "stats": [
+   "gain_executioner_buff_chance_%_per_monster_power_on_killing_blow"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "มีโอกาสได้รับสถานะ [Executioner|เพชฌฆาต] 20 วินาที {0}% ต่อจำนวน[Power|พลัง]ศัตรู เมื่อ[KillingBlow|ลงมือสังหาร]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Guillotine"
+  ]
+ },
+ {
+  "stats": [
+   "skill_unscalable_fall_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ช่วงเวลารอร่วงหล่น ของกิโยตีน@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "การร่วงหล่นของกิโยตีน มีระยะเวลารอ {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การร่วงหล่นของกิโยตีน มีระยะเวลารอ {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Guillotine"
   ]
  },
  {
@@ -144761,6 +146377,82 @@
   ],
   "skill": [
    "Icestorm"
+  ]
+ },
+ {
+  "stats": [
+   "base_cooldown_modifiable_repeat_interval_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "สร้างหุ่นเชิด 1 ตัว ทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สร้างหุ่นเชิด 1 ตัว ทุก {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Idle Hands"
+  ]
+ },
+ {
+  "stats": [
+   "spellflux_frequency_+%_final_per_socketed_valid_spell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มความถี่ในการเรียกหุ่นเชิด อีก {0}% ต่อจำนวน[Spell|เวท]ที่หุ่นเชิดร่ายได้",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดความถี่ในการเรียกหุ่นเชิด อีก {0}% ต่อจำนวน[Spell|เวท]ที่หุ่นเชิดร่ายได้",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Idle Hands"
+  ]
+ },
+ {
+  "stats": [
+   "skill_speed_+%_from_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone",
+   "gain_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "คุณ มีความเร็วในการใช้สกิล เพิ่มขึ้น {0}% ต่อจำนวน [Spell|เวท]ที่แตกต่างกัน ที่หุ่นเชิดของคุณร่ายใน {1} วินาทีที่ผ่านมา",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Idle Hands"
   ]
  },
  {
@@ -148653,6 +150345,122 @@
  },
  {
   "stats": [
+   "skill_leylines_all_damage_%_to_gain_as_fire"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "ความเสียหายที่เสริมเป็น [Fire|ไฟ]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "นำความเสียหาย {0}% ไป[Gain|เสริม]เป็น [Fire|ไฟ] ขณะที่อยู่บนเส้นทางโอ๊กสวอร์น",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "เส้นทางโอ๊กสวอร์น มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เส้นทางโอ๊กสวอร์น มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_lifetime_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เส้นทางโอ๊กสวอร์น สลายตัวหลังจากที่ยืนบนเส้นทางนั้น {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_respawn_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "เวลาปรากฏใหม่ ของเส้นทางโอ๊กสวอร์น@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "เส้นทางโอ๊กสวอร์น ปรากฏใหม่ใน 1 วินาที หลังจากที่สลายตัว",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เส้นทางโอ๊กสวอร์น ปรากฏใหม่ใน {0} วินาที หลังจากที่สลายตัว",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Oaksworn Flame"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -151108,6 +152916,97 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "เส้นพลังปฐพี มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เส้นพลังปฐพี มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Power Leylines"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_lifetime_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เส้นพลังปฐพี สลายตัว\\nหลังจากที่ยืนบนเส้นนั้น {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Power Leylines"
+  ]
+ },
+ {
+  "stats": [
+   "skill_leylines_respawn_time_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "เวลาปรากฏใหม่ ของเส้นพลังปฐพี@{0} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "เส้นพลังปฐพี ปรากฏใหม่ใน 1 วินาที หลังจากที่สลายตัว",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เส้นพลังปฐพี ปรากฏใหม่ใน {0} วินาที หลังจากที่สลายตัว",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Power Leylines"
+  ]
+ },
+ {
+  "stats": [
    "chance_to_gain_1_more_charge_%"
   ],
   "rows": [
@@ -151512,6 +153411,55 @@
   ],
   "skill": [
    "Queen's Procession"
+  ]
+ },
+ {
+  "stats": [
+   "secondary_minimum_base_fire_damage",
+   "secondary_maximum_base_fire_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "สร้างสถานะ [Ignite|ลุกไหม้] ราวกับสร้างความเสียหาย [Fire|ไฟ] {0} ถึง {1}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Radiance"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "สถานะ ลุกไหม้ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สถานะ ลุกไหม้ มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Radiance"
   ]
  },
  {
@@ -154955,6 +156903,152 @@
  },
  {
   "stats": [
+   "self_sacrifice_%_of_maximum_life_to_sacrifice"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สละพลังชีวิต {0}%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Self Sacrifice"
+  ]
+ },
+ {
+  "stats": [
+   "self_sacrifice_recover_%_of_sacrificed_life_as_energy_shield",
+   "self_sacrifice_energy_shield_recovery_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "ระยะเวลาของการ เติมโล่พลังงาน@{1} วิ",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "เติม[EnergyShield|โล่พลังงาน] เท่ากับ {0}% ของ พลังชีวิตที่สละ ในเวลา {1} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Self Sacrifice"
+  ]
+ },
+ {
+  "stats": [
+   "serpent_bearer_gains_venom_per_minute",
+   "serpent_bearer_maximum_stored_poison_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "1|#",
+     "table_only"
+    ],
+    "t": "น้ำพิษที่เก็บไว้ต่อวินาที (สูงสุด)@{0} ({1})",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#",
+     "1|#"
+    ],
+    "t": "กักเก็บน้ำพิษ {0} ต่อวินาทีขณะที่[Sprint|วิ่ง] สูงสุด {1}\\nสร้างความเสียหาย [Physical|กายภาพ] เท่ากับน้ำพิษที่กักเก็บไว้",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Serpent Bearer"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "พลังกระจาย มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "พลังกระจาย มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Serpent Bearer"
+  ]
+ },
+ {
+  "stats": [
+   "plague_bearer_nova_area_+%_final_per_incubation_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "พื้นที่ส่งผล ที่เพิ่มขึ้น อีก สูงสุด จากอสรพิษที่กักเก็บไว้@{0}%",
+    "h": [
+     "multiply_by_one_hundred",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "อสรพิษที่กักเก็บไว้ มอบม็อด: เพิ่มพื้นที่ส่งผล อีก สูงสุด {0}%",
+    "h": [
+     "multiply_by_one_hundred",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Serpent Bearer"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -156590,6 +158684,87 @@
   ],
   "skill": [
    "Siphoning Strike"
+  ]
+ },
+ {
+  "stats": [
+   "skill_mana_degeneration_per_minute"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "มานาที่สูญเสียต่อวินาที@{0}",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สูญเสียมานา {0} ต่อวินาที",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Siren's Scales"
+  ]
+ },
+ {
+  "stats": [
+   "skill_cold_damage_taken_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ความเสียหาย [Cold|น้ำแข็ง] ที่ได้รับจากการ[Hit|ปะทะ]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ได้รับความเสียหาย [Cold|น้ำแข็ง] จากการ[Hit|ปะทะ] {0:+d}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Siren's Scales"
+  ]
+ },
+ {
+  "stats": [
+   "skill_physical_damage_taken_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ความเสียหาย [Physical|กายภาพ] ที่ได้รับจากการ[Hit|ปะทะ]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ได้รับความเสียหาย [Physical|กายภาพ] จากการ[Hit|ปะทะ] {0:+d}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Siren's Scales"
   ]
  },
  {
@@ -158476,6 +160651,64 @@
   ],
   "skill": [
    "Stomping Ground"
+  ]
+ },
+ {
+  "stats": [
+   "stone_ward_gains_%_of_mitigated_physical_damage_as_guard",
+   "stone_ward_maximum_stored_mitigated_physical_damage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "ความเสียหาย [Physical|กายภาพ] ที่บรรเทาได้ที่กักเก็บ (สูงสุด)@{0}% ({1})",
+    "h": []
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "กักเก็บ {0}% ของ ความเสียหาย [Physical|กายภาพ] ที่บรรเทาได้ สูงสุด {1}\\nได้รับ[Guard|พลังคุ้มกัน] เท่ากับ ความเสียหายที่บรรเทาได้ที่กักเก็บไว้",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stone Ward"
+  ]
+ },
+ {
+  "stats": [
+   "stone_ward_guard_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Guard|พลังคุ้มกัน] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Guard|พลังคุ้มกัน] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stone Ward"
   ]
  },
  {
@@ -162801,6 +165034,96 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius",
+   "quality_display_active_skill_base_area_of_effect_radius_is_gem"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "0"
+    ],
+    "t": "รัศมีระเบิด {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "0"
+    ],
+    "t": "รัศมีระเบิด {0:+d} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10",
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "ระเบิด มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
+   "arctic_tomb_area_of_effect_+%_final_per_stage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "พื้นที่ส่งผล ที่เพิ่มขึ้น อีก ต่อจำนวนสเตจที่สูญเสีย@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มพื้นที่ส่งผล อีก {0}% ต่อจำนวนสเตจที่สูญเสีย",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดพื้นที่ส่งผล อีก {0}% ต่อจำนวนสเตจที่สูญเสีย",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Arctic Tomb"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -166621,6 +168944,77 @@
  },
  {
   "stats": [
+   "base_skill_buff_life_regeneration_rate_per_minute_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura|ออร่า]มอบม็อด: ฟื้นฟูพลังชีวิต {0} ต่อวินาที",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_damage_taken_goes_to_life_%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura|ออร่า]มอบม็อด: ความเสียหายที่ได้รับ {0}% ถูก[Recoup|เยียวยา]เป็น พลังชีวิต",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_damage_taken_goes_to_mana_%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura|ออร่า]มอบม็อด: ความเสียหายที่ได้รับ {0}% ถูก[Recoup|เยียวยา]เป็น มานา",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_buff_recoup_speed_%_to_apply"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Aura|ออร่า]มอบม็อด: เพิ่มความเร็วในการ[Recoup|เยียวยา] {0}%",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Warmth"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -168072,6 +170466,7 @@
    }
   ],
   "skill": [
+   "Blessing of Lunaris",
    "Lunar Blessing"
   ]
  },
@@ -168136,6 +170531,7 @@
    }
   ],
   "skill": [
+   "Blessing of Lunaris",
    "Lunar Blessing"
   ]
  },

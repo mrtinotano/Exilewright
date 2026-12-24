@@ -16,11 +16,16 @@ URL = 'https://raw.githubusercontent.com/PathOfBuildingCommunity/PathOfBuilding-
 os.makedirs(CACHE, exist_ok=True)
 
 
+# Path of Building 2 dropped its list of the campaign's rewards on 2026-12-19: read as it last was
+AT = {'QuestRewards.lua': '053105e8227a01a31fc5b9f552bf0aa508afe440'}
+
+
 def get(path):
     f = os.path.join(CACHE, path.replace('../', '').replace('/', '_'))
     if not os.path.exists(f) or time.time() - os.path.getmtime(f) > 7 * 86400:  # re-read after a week: patches change gems and modifiers
-        req = urllib.request.Request(URL + path, headers={'User-Agent': 'Mozilla/5.0 (personal build planner)'})
-        open(f, 'wb').write(urllib.request.urlopen(req, timeout=60).read())
+        req = urllib.request.Request(URL.replace('/dev/', f'/{AT[path]}/') + path if path in AT else URL + path, headers={'User-Agent': 'Mozilla/5.0 (personal build planner)'})
+        d = urllib.request.urlopen(req, timeout=60).read()   # before the file is opened: a failed download keeps the one there
+        open(f, 'wb').write(d)
     return open(f, encoding='utf8').read()
 
 

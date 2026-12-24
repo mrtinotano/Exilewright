@@ -41763,54 +41763,6 @@
    }
   },
   {
-   "name": "Runemastered Torment Jacket",
-   "name_es": "Chaqueta de tormento perfeccionada con runas",
-   "name_pt": "Jaqueta do Tormento Runimor",
-   "name_fr": "Runemastered Torment Jacket",
-   "name_de": "Runenveredelter Folterrock",
-   "name_ru": "Рунномастерский плащ мучителя",
-   "name_ja": "ルーンマスターの苦痛のジャケット",
-   "name_ko": "룬숙련 고통 재킷",
-   "name_th": "Runemastered Torment Jacket",
-   "name_zh": "符煉苦難外衣",
-   "name_tr": "Rün Ustalığı İşkence Ceketi",
-   "class": "Body Armours",
-   "slots": [
-    "body"
-   ],
-   "level": 65,
-   "domain": 1,
-   "tags": [
-    "armour",
-    "body_armour",
-    "default",
-    "dex_int_armour",
-    "runeforged"
-   ],
-   "implicits": [
-    "BodyArmourImplictTailwindOnStealth1"
-   ],
-   "armour": {
-    "armour": 0,
-    "evasion": 223,
-    "energy_shield": 68,
-    "movement_speed_%": -300,
-    "ward": 150
-   },
-   "img": "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt11.dds",
-   "size": [
-    2,
-    3
-   ],
-   "flask": null,
-   "weapon": null,
-   "spirit": null,
-   "req": {
-    "dex": 67,
-    "int": 67
-   }
-  },
-  {
    "name": "Runemastered Grand Regalia",
    "name_es": "Vestimenta grandiosa perfeccionada con runas",
    "name_pt": "Paramentos Grandiosos Runimor",
@@ -50966,6 +50918,56 @@
    "req": {
     "dex": 44,
     "int": 44
+   }
+  },
+  {
+   "name": "Runeforged Array Buckler",
+   "name_es": "Broquel con diseño forjado con runas",
+   "name_pt": "Broquel Decorado Runiforjado",
+   "name_fr": "Bocle en arceaux runeforgé",
+   "name_de": "Runengeschmiedeter Geschmückter Faustschild",
+   "name_ru": "Руннокованый колющий баклер",
+   "name_ja": "ルーンフォージの整列のフォーカス",
+   "name_ko": "룬벼림 배열 버클러",
+   "name_th": "Runeforged Array Buckler",
+   "name_zh": "符鍛排列輕盾",
+   "name_tr": "<if:possessive>{Ründövümlü Sıralı Küçük Kalkanı}<else>{Ründövümlü Sıralı Küçük Kalkan}",
+   "class": "Bucklers",
+   "slots": [
+    "offhand"
+   ],
+   "level": 59,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "buckler",
+    "default",
+    "dex_armour",
+    "dex_shield",
+    "runeforged",
+    "shield"
+   ],
+   "implicits": [
+    "BucklerImplicitDisplayParry1"
+   ],
+   "armour": {
+    "armour": 0,
+    "evasion": 122,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 52
+   },
+   "block": 20,
+   "img": "Art/2DItems/Offhand/Shields/Buckler12.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 83
    }
   },
   {
@@ -66869,6 +66871,52 @@
    }
   },
   {
+   "name": "Runemastered Studded Boots",
+   "name_es": "Botas reforzadas perfeccionadas con runas",
+   "name_pt": "Botas Cravejadas Runimor",
+   "name_fr": "Bottes cloutées runomaîtrisées",
+   "name_de": "Runenveredelte Nietenstiefel",
+   "name_ru": "Рунномастерские клёпаные сапоги",
+   "name_ja": "ルーンマスターのスタッドブーツ",
+   "name_ko": "룬숙련 징 박힌 장화",
+   "name_th": "Runemastered Studded Boots",
+   "name_zh": "符煉鉚釘長靴",
+   "name_tr": "<if:possessive>{Rün Ustalığı Çivili Çizmesi}<else>{Rün Ustalığı Çivili Çizme}",
+   "class": "Boots",
+   "slots": [
+    "boots"
+   ],
+   "level": 48,
+   "domain": 1,
+   "tags": [
+    "armour",
+    "boots",
+    "default",
+    "dex_armour",
+    "maraketh_basetype",
+    "runeforged"
+   ],
+   "implicits": [],
+   "armour": {
+    "armour": 0,
+    "evasion": 133,
+    "energy_shield": 0,
+    "movement_speed_%": 0,
+    "ward": 33
+   },
+   "img": "Art/2DItems/Armours/Boots/Basetypes/BootsDex04.dds",
+   "size": [
+    2,
+    2
+   ],
+   "flask": null,
+   "weapon": null,
+   "spirit": null,
+   "req": {
+    "dex": 65
+   }
+  },
+  {
    "name": "Runemastered Omen Crest Shield",
    "name_es": "Escudo heráldico de augurio perfeccionado con runas",
    "name_pt": "Escudo-brasão do Agouro Runimor",
@@ -76081,6 +76129,59 @@
     "max": 75,
     "range": 120,
     "reload_ms": 850
+   },
+   "spirit": null,
+   "req": {
+    "str": 39,
+    "dex": 39
+   }
+  },
+  {
+   "name": "Runeforged Sturdy Crossbow",
+   "name_es": "Ballesta maciza forjada con runas",
+   "name_pt": "Besta Firme Runiforjada",
+   "name_fr": "Arbalète solide runeforgée",
+   "name_de": "Runengeschmiedete Stabile Armbrust",
+   "name_ru": "Руннокованый прочный самострел",
+   "name_ja": "ルーンフォージの頑丈なクロスボウ",
+   "name_ko": "룬벼림 튼튼한 석궁",
+   "name_th": "Runeforged Sturdy Crossbow",
+   "name_zh": "符鍛堅固十字弓",
+   "name_tr": "<if:possessive>{Ründövümlü Sağlam Arbaleti}<else>{Ründövümlü Sağlam Arbalet}",
+   "class": "Crossbows",
+   "slots": [
+    "weapon"
+   ],
+   "level": 38,
+   "domain": 1,
+   "tags": [
+    "crossbow",
+    "default",
+    "ezomyte_basetype",
+    "ranged",
+    "runeforged",
+    "two_hand_weapon",
+    "twohand",
+    "weapon"
+   ],
+   "implicits": [
+    "CrossbowImplicitLightningDamageUnique1",
+    "GatecrasherVerisiumImplicitLocalLightningConvert1"
+   ],
+   "armour": null,
+   "img": "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow03.dds",
+   "size": [
+    2,
+    4
+   ],
+   "flask": null,
+   "weapon": {
+    "crit": 5.0,
+    "attack_time_ms": 667,
+    "min": 30,
+    "max": 271,
+    "range": 120,
+    "reload_ms": 750
    },
    "spirit": null,
    "req": {
@@ -102444,6 +102545,13 @@
     50
    ]
   ],
+  "GatecrasherVerisiumImplicitLocalLightningConvert1": [
+   [
+    "local_weapon_implicit_hidden_%_base_damage_is_lightning",
+    85,
+    85
+   ]
+  ],
   "HyssegsClawVerisiumImplicitMinionDamageUpgraded1": [
    [
     "minion_damage_+%",
@@ -104567,18 +104675,18 @@
     20
    ]
   ],
-  "AllResistancesImplictHelmetDemigods1": [
-   [
-    "base_resist_all_elements_%",
-    8,
-    16
-   ]
-  ],
   "CrossbowImplicitBoltSpeed1": [
    [
     "projectile_speed_+%_with_crossbow_skills",
     20,
     30
+   ]
+  ],
+  "AllResistancesImplictHelmetDemigods1": [
+   [
+    "base_resist_all_elements_%",
+    8,
+    16
    ]
   ],
   "CrossbowImplicitAdditionalAmmo1": [
@@ -104633,6 +104741,18 @@
     "local_weapon_implicit_hidden_%_base_damage_is_cold",
     45,
     45
+   ]
+  ],
+  "CrossbowImplicitLightningDamageUnique1": [
+   [
+    "local_weapon_implicit_hidden_added_minimum_lightning_damage",
+    0,
+    0
+   ],
+   [
+    "local_weapon_implicit_hidden_added_maximum_lightning_damage",
+    67,
+    67
    ]
   ],
   "CrossbowImplicitMovementSpeedPenalty1": [
@@ -210430,8 +210550,8 @@
    "stats": [
     [
      "movement_speed_penalty_+%_while_performing_ready_stance",
-     14,
-     22
+     -22,
+     -14
     ]
    ],
    "spawn": [
@@ -210988,8 +211108,8 @@
    "stats": [
     [
      "movement_speed_penalty_+%_while_performing_ready_stance",
-     20,
-     30
+     -30,
+     -20
     ]
    ],
    "spawn": [
@@ -226425,8 +226545,8 @@
    "stats": [
     [
      "base_life_leech_from_physical_attack_damage_permyriad_on_opening_strike",
-     100,
-     100
+     3000,
+     3000
     ]
    ],
    "spawn": [

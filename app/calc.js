@@ -2,7 +2,7 @@
 // The numbers are the game's own (class base life/mana, skill damage per level: skills.json / ascendancies.json,
 // regenerated with poe2_data/_tool after each patch); what the data does not have is null and shown as "—".
 import { t, tn, fmt, cap, lang, termOf } from './i18n.js';
-import { weaponStats, statsOf, classOf, isShield, SLOTS, gearStats, rowReader, flaskRecovery, armourItems, pieceDef, wornItems, newItem, swapSet, grantedSkills, martial } from './items.js';
+import { weaponStats, statsOf, classOf, isShield, SLOTS, gearStats, rowReader, flaskRecovery, armourItems, pieceDef, wornItems, newItem, swapSet, grantedSkills, martial, isMelee } from './items.js';
 import { SK } from './skilldata.js';
 import { statLinesEn, tableLine } from './stats.js';
 import { enemy, spectreOf, spectreSpirit, attackOf, attacksOf, spectreAttacks, monSkill, ENEMIES, deflection, playerHitChance, K as MON_K } from './enemies.js';
@@ -821,7 +821,7 @@ export function recovery(c, sum) {
     frozenTaken: v(sum, 'frozen_monsters_take_increased_damage'), noEleAil: !!sum.cannot_inflict_elemental_ailments,   // Taryn's Shiver; Plaguefinger
     blindPoison: !!sum.blind_on_poison_inflicted, flaskUnbleed: !!sum.remove_bleed_on_life_flask_use,   // Murkshaft; Zerphi's Genesis
     poisonKill: v(sum, 'recover_permyriad_maximum_life_per_poison_on_enemy_on_kill') / 100, killTwice: !!sum.on_kill_effects_occur_twice,   // Snakebite; Killjoy
-    regenPulse: sum.life_recovery_from_regeneration_is_not_applied ? v(sum, 'recover_4_life_per_x_life_regeneration_per_minute_every_4_seconds') / 4 || Infinity : 0,   // Igniferis
+    regenPulse: sum.life_recovery_from_regeneration_is_not_applied ? sum.recover_4_life_per_30_life_regeneration_per_minute_every_4_seconds ? 30 / 4 : Infinity : 0,   // Igniferis
     manaRegenOnly: !!sum.cannot_recover_mana_except_regeneration,   // Indigon
     // Guiding Palms: their Guided Shrine's Daemon; Palm of the Dreamer: Dreaming Gloom Shrine (enemies you kill explode)
     daemons: ['fire', 'cold', 'lightning'].filter(e => sum[`has_unique_${e}_shrine_effect`]), gloom: !!sum.has_unique_chaos_shrine_effect,
@@ -987,7 +987,7 @@ export function recovery(c, sum) {
     zerphi: { toFlask: v(sum, 'charm_charges_used_%_granted_to_life_flasks'), toCharm: v(sum, 'life_flask_charges_used_%_granted_to_charms') },   // Zerphi's Genesis: charges spent passed on
     // Liminal Coil: curses at zero magnitude, spells gaining as extra chaos / physical per curse on the target; Heatshiver: cold as extra fire per 1% Chill
     coil: sum['coil_of_undoing_curse_magnitude_+%_final'] || sum['spells_gain_%_of_damage_as_extra_chaos_per_curse_on_target'] ? { zero: v(sum, 'coil_of_undoing_curse_magnitude_+%_final'), chaos: v(sum, 'spells_gain_%_of_damage_as_extra_chaos_per_curse_on_target'), phys: v(sum, 'spells_gain_%_of_damage_as_extra_phys_per_curse_on_target') } : null,
-    enemyChaos: v(sum, 'enemies_in_presence_non_skill_base_all_damage_%_to_gain_as_chaos'), redblade: v(sum, 'unique_redblade_banner_enemies_in_presence_monster_power_+%_final'), mwt3: v(sum, 'tempest_of_the_mutewind_create_three_tempests'), mwtNova: v(sum, 'tempest_of_the_mutewind_projectile_destroyed_tempests_release_snowball_nova'),   /* Myriad Flurry, Avalanche (Tempest of the Snowy Peaks) */ rbErupt: v(sum, 'titan_hand_eruption_%_chance_to_grant_redblade_forge_stack_on_hit'), rbMirage: v(sum, 'redblade_forge_stack_consumption_creates_forged_mirage'),   /* Forged in Pain, Heat Mirage */ br2: v(sum, 'create_2_brinerot_conduits'), brChains: v(sum, 'brinerot_conduit_additional_arcing_lightning_chains'), brStrike: v(sum, 'brinerot_conduit_arcs_on_owner_strike'),   /* Deadly Current, Lightning Strikes */ bloodPrice: v(sum, 'unique_blood_price_enemies_in_presence_have_at_least_%_life_reserved'), diadem: v(sum, 'consume_nearby_corpse_every_3_seconds_to_recover_%_maximum_life'), perfectWin: v(sum, 'perfect_timing_window_ms_+%'), griefIgnite: v(sum, 'ignite_as_though_dealing_X_damage_in_your_presence'),
+    enemyChaos: v(sum, 'enemies_in_presence_non_skill_base_all_damage_%_to_gain_as_chaos'), redblade: sum.enemies_in_presence_have_double_monster_power ? 100 : 0, mwt3: v(sum, 'tempest_of_the_mutewind_create_three_tempests'), mwtNova: v(sum, 'tempest_of_the_mutewind_projectile_destroyed_tempests_release_snowball_nova'),   /* Myriad Flurry, Avalanche (Tempest of the Snowy Peaks) */ rbErupt: v(sum, 'titan_hand_eruption_%_chance_to_grant_redblade_forge_stack_on_hit'), rbMirage: v(sum, 'redblade_forge_stack_consumption_creates_forged_mirage'),   /* Forged in Pain, Heat Mirage */ br2: v(sum, 'create_2_brinerot_conduits'), brChains: v(sum, 'brinerot_conduit_additional_arcing_lightning_chains'), brStrike: v(sum, 'brinerot_conduit_arcs_on_owner_strike'),   /* Deadly Current, Lightning Strikes */ bloodPrice: v(sum, 'unique_blood_price_enemies_in_presence_have_at_least_%_life_reserved'), diadem: v(sum, 'consume_nearby_corpse_every_3_seconds_to_recover_%_maximum_life'), perfectWin: v(sum, 'perfect_timing_window_ms_+%'), griefIgnite: v(sum, 'ignite_as_though_dealing_X_damage_in_your_presence'),
     heatshiver: v(sum, 'non_skill_cold_damage_%_to_gain_as_fire_per_1%_chill_effect_on_enemy'),
     // Zerphi's Serape (Soul Eater), The Master's Reach (a Soul on hitting an enemy with an Open Weakness), Horror's Flight (Fear Incarnate on culling)
     uEv: { soulEater: !!sum.unique_gain_soul_eater, soulHit: !!sum.gain_soul_eater_when_hitting_a_rare_or_unique_enemy_that_has_open_weakness, fearCull: v(sum, 'grant_fear_incarnate_stack_on_culling_enemies'),
@@ -1378,7 +1378,7 @@ export function withSupports(g, sum, wset) {
     // raw: what they give a minion skill's minion, the game's stats as they are (minionOf reads no mods of PoB2's), but those under a condition
     const when = new Set((p?.mods || []).filter(m => m[4] && !plainText(m[5])).map(m => m[5]));
     for (const [k, val] of Object.entries(game)) if (!k.startsWith('_') && typeof val === 'number' && !when.has(k) && !k.startsWith('branching_fissure_') && (!k.endsWith('_final') || k === HEFT || plainMore(k, n) || plainText(k) || (p?.mods || []).some(m => m[5] === k && !m[4] && m[1] === 'MORE' && /^(?!Max).*Damage$|^Speed$/.test(m[0])))) raw[k] = (raw[k] || 0) + val;
-    for (const [k, val] of Object.entries({ ...game, ...(p?.stats || {}) })) {
+    for (const [k, val] of Object.entries({ ...(p?.stats || {}), ...game })) {   // the game's number first: PoB2's file has the first level's
       if (read.has(k) || k.startsWith('_') || typeof val !== 'number') continue;
       if (!k.endsWith('_final')) { all[k] = (all[k] || 0) + val; if (k.includes('_final')) twice.add(k); }
       else if (!k.startsWith('branching_fissure_') && (plainMore(k, n) || plainText(k))) fin[k] = (fin[k] || 0) + val;   // Branching Fissures: its Branched Fissures' alone (scene.js)
@@ -1808,7 +1808,13 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const incOf = (t, dot = false) => incAll + (spell && sum['spell_damage_+%_while_wielding_martial_weapon'] && b.items?.weapon && martial(b.items.weapon) ? sum['spell_damage_+%_while_wielding_martial_weapon'] : 0) + rath * v(sum, 'spell_damage_+%_per_100_max_life_with_non_channelling_skills') + (tags.includes('bow') && sum.arrow_speed_additive_modifiers_also_apply_to_bow_damage ? v(sum, 'base_projectile_speed_+%') : 0) + (tags.includes('projectile') && sum.projectile_speed_additive_modifiers_also_apply_to_projectile_damage ? projInc : 0) + compInc + borrowed + perTotem + perAttr + trigSpell + (spell && out.lifeCost > 0 ? v(sum, 'spell_damage_+%_with_spells_that_cost_life') : 0) + (attack && isShield(classOf(b.items?.offhand)) ? v(sum, 'attack_skills_damage_+%_while_holding_shield') : 0) + (dual ? v(sum, 'damage_while_dual_wielding_+%') : 0) + (spell && (weaponStats(b.items)?.tags || []).includes('weapon') && !weaponStats(b.items).tags.includes('ranged') ? v(sum, 'spell_damage_+%_while_wielding_melee_weapon') : 0) + v(sum, `${t}_damage_+%`) + inc(typed[t], 'damage_+%', dmgTags) + (t !== 'physical' && t !== 'chaos' ? v(sum, 'elemental_damage_+%') + (attack ? v(sum, 'elemental_damage_with_attack_skills_+%') : 0) : 0) + mod(mods, 'INC', dmgMods(t), has(dot));
   const dual = w && weaponStats({ weapon: b.items?.offhand });   // a weapon in each hand
   const scale = (t, dot = false) => (1 + v(st, 'active_skill_damage_+%_final') / 100) * (1 + v(st, `active_skill_${t}_damage_+%_final`) / 100) * (1 + (dual ? v(st, 'active_skill_damage_+%_final_while_dual_wielding') : 0) / 100) * more(fin, 'damage_+%', tags, t, dot) * mod(mods, 'MORE', dmgMods(t), has(dot)) * metaDmg * measured * (1 + perX('str', 'unique_facebreaker_unarmed_attack_damage_+1%_final_per_X_strength') / 100) * (wild ? 1.5 : 1) * (1 + rage * (100 + rageEffect) / 1e4)
-    * (1 + incOf(t, dot) / 100) * (dot ? more(fin, 'damage_over_time_+%', tags, t) : 1);
+    * (1 + incOf(t, dot) / 100) * (dot ? more(fin, 'damage_over_time_+%', tags, t) : 1) * (spell ? spellMore(t) : 1);
+  // "more Spell Damage" of wands, staves and foci (1.0): each kind of item its own factor, all types or one; and the
+  // Abyssal ones for spells with a life cost, Invocated spells and with a melee weapon in the main hand
+  const spellMore = t => ['wand', 'staff', 'foci'].reduce((m, k) => m * (1 + v(sum, `${k}_mod_all_spell_damage_+%_final`) / 100) * (1 + v(sum, `${k}_mod_${t}_spell_damage_+%_final`) / 100),
+    (1 + (out.lifeCost > 0 ? v(sum, 'abyss_mod_spell_damage_+%_final_with_spells_that_cost_life') : 0) / 100)
+    * (1 + (tags.includes('invocation') ? v(sum, 'abyss_mod_damage_+%_final_with_invocated_spells') : 0) / 100)
+    * (1 + (isMelee(b.items?.weapon) ? v(sum, 'abyss_mod_spell_damage_+%_final_while_wielding_melee_weapon') : 0) / 100));
   const noEl = !!sum.deal_no_elemental_damage;   // Splinter of Lorrata
   for (const t of DMG) {
     const [lo, hi] = noEl && ['fire', 'cold', 'lightning'].includes(t) ? [0, 0] : base[t];
@@ -1906,7 +1912,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   out.staffPower = attack && tags.includes('quarterstaff') ? v(sum, 'quarterstaff_skills_that_consume_power_charges_count_as_consuming_x_additional_power_charges') : 0;   // One with the Storm
   out.when = sp.flatMap(n => (SK.supports?.[n]?.mods || []).map(m => [m, SK.skills[n]?.constant || {}, n]))
     .filter(([[name, kind, , fl, cond, stat]]) => Array.isArray(cond) && /^(?:(?:Physical|Elemental)?Damage|CritChance|CritMultiplier)$/.test(name) && /^(?:MORE|INC)$/.test(kind)
-      && fl.every(hit) && !/consume_enemy_|damage_\+%_final_(?:vs|against)_\w+_enemies$/.test(stat))
+      && fl.every(hit) && !(stat in GAME_WHEN) && !/consume_enemy_|damage_\+%_final_(?:vs|against)_\w+_enemies$/.test(stat))
     .map(([[name, kind, val, , cond0, stat], c, gem]) => {
       const secs = +stat.match(/past_(\d+)_seconds/)?.[1] || undefined, cond = cond0.map(x => ({ ...x, secs }));   // Pursuit III: "in the past 2 seconds"
       const types = name === 'PhysicalDamage' ? ['physical'] : name === 'ElementalDamage' ? ['fire', 'cold', 'lightning'] : DMG;
@@ -2941,6 +2947,12 @@ console.assert(attributes({ base_strength: 100, 'strength_and_dexterity_+%': 10 
   // Spiral Volley: two chains per frenzy charge (1.0); Rain of Arrows: 150% more arrows per one, as the scene rounds them
   const C = (name, n) => skill({ name, level: 20, supports: [] }, { gems: [], items: {}, conds: n ? { '#FrenzyChargesConsumed': n } : null }, {}).shape;
   console.assert(C('Spiral Volley', 3).chains === C('Spiral Volley').chains + 6 && C('Rain of Arrows', 3).projectiles === Math.round(C('Rain of Arrows').projectiles * 5.5), 'chains and arrows per frenzy charge'); }
+// self-check: the "more Spell Damage" of wands and foci (one factor each), a type's only for it, with a melee weapon only
+// with one, and none of it for an attack
+{ const avg = (name, sum, weapon) => skill({ name, level: 20, supports: [] }, { gems: [], items: weapon ? { weapon: newItem(weapon) } : {}, conds: null }, sum).avg, R = (n, s, w) => avg(n, s, w) / avg(n, {}, w), near = (x, y) => Math.abs(x - y) < .01;
+  console.assert(near(R('Fireball', { 'wand_mod_all_spell_damage_+%_final': 50, 'foci_mod_all_spell_damage_+%_final': 20 }), 1.8) && near(R('Fireball', { 'staff_mod_fire_spell_damage_+%_final': 50, 'staff_mod_physical_spell_damage_+%_final': 90 }), 1.5)
+    && near(R('Fireball', { 'abyss_mod_spell_damage_+%_final_while_wielding_melee_weapon': 25 }), 1) && near(R('Fireball', { 'abyss_mod_spell_damage_+%_final_while_wielding_melee_weapon': 25 }, 'Felled Greatclub'), 1.25)
+    && near(R('Boneshatter', { 'staff_mod_all_spell_damage_+%_final': 50 }, 'Felled Greatclub'), 1), 'more Spell Damage of weapons'); }
 // self-check: the cast time of the skill window with cast speed, a gem past its table's last level, the tree's spell damage
 // with a martial weapon and its damage after consuming a Frenzy Charge
 { const g = { name: 'Fireball', level: 20, supports: [] }, b = { level: 90, gems: [g], items: {}, nodes: [], ascNodes: [] }, w = { ...b, items: { weapon: newItem('Wrapped Quarterstaff') } }, dmg = (y, s, L = 20) => skill({ ...g, level: L }, y, s).avg;

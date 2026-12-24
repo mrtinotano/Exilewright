@@ -364,6 +364,20 @@
   "name_tr": "Şifreli Anahtar"
  },
  {
+  "id": "mark-of-silas",
+  "name": "Mark of Silas",
+  "name_es": "Emblema de Silas",
+  "name_pt": "Marca de Silas",
+  "name_fr": "Mark of Silas",
+  "name_de": "Mal von Silas",
+  "name_ru": "Метка Сайласа",
+  "name_ja": "サイラスの印",
+  "name_ko": "실라스의 징표",
+  "name_th": "รอยประทับแห่งไซลัส",
+  "name_zh": "賽拉斯之印",
+  "name_tr": "Mark of Silas"
+ },
+ {
   "id": "lesser-jewellers-orb",
   "name": "Lesser Jeweller's Orb",
   "name_es": "Orbe de joyero menor",
@@ -742,6 +756,20 @@
   "name_tr": "Köken Beşiği"
  },
  {
+  "id": "ravens-reflection",
+  "name": "Raven's Reflection",
+  "name_es": "Reflejo del Cuervo",
+  "name_pt": "Reflexão do Corvo",
+  "name_fr": "Reflet du Corbeau",
+  "name_de": "Reflexion des Rabens",
+  "name_ru": "Отражение Ворона",
+  "name_ja": "鴉の鏡像",
+  "name_ko": "큰까마귀의 투영",
+  "name_th": "ภาพสะท้อนของเรเวน",
+  "name_zh": "渡鴉之映",
+  "name_tr": "Kuzgunun Yansıması"
+ },
+ {
   "id": "origin-core",
   "name": "Origin Core",
   "name_es": "Núcleo del origen",
@@ -754,6 +782,34 @@
   "name_th": "แกนต้นกำเนิด",
   "name_zh": "原初核心",
   "name_tr": "Köken Çekirdeği"
+ },
+ {
+  "id": "shattered-triskelion",
+  "name": "Shattered Triskelion",
+  "name_es": "Trisquel roto",
+  "name_pt": "Triskelion Destruída",
+  "name_fr": "Triskèle brisé",
+  "name_de": "Zerschmettertes Triskelion",
+  "name_ru": "Расколовшийся Трискелион",
+  "name_ja": "砕けたトリスケリオン",
+  "name_ko": "산산이 조각난 트리스켈리온",
+  "name_th": "เศษทริสเกียลที่แตกสลาย",
+  "name_zh": "破碎三曲",
+  "name_tr": "<if:possessive>{Parçalanmış Triskelesi}<else>{Parçalanmış Triskele}"
+ },
+ {
+  "id": "the-triskelion-reforged",
+  "name": "The Triskelion Reforged",
+  "name_es": "El trisquel reforjado",
+  "name_pt": "A Triskelion Reforjada",
+  "name_fr": "Le Triskèle reforgé",
+  "name_de": "Das neu geschmiedete Triskelion",
+  "name_ru": "Трискелион Перекованный",
+  "name_ja": "再鍛造されたトリスケリオン",
+  "name_ko": "재련된 트리스켈리온",
+  "name_th": "ทริสเกียลหลอมใหม่",
+  "name_zh": "再鑄三曲",
+  "name_tr": "<if:possessive>{Yeniden Dövülmüş Triskelesi}<else>{Yeniden Dövülmüş Triskele}"
  },
  {
   "id": "seviras-first-signet",
@@ -1022,8 +1078,8 @@
   "name_tr": "Egemen Demir"
  },
  {
-  "id": "crimson-copper",
-  "name": "Crimson Copper",
+  "id": "sanguar-resin",
+  "name": "Sanguar Resin",
   "name_es": "Cobre carmesí",
   "name_pt": "Cobre Carmesim",
   "name_fr": "Cuivre cramoisi",
@@ -1033,7 +1089,7 @@
   "name_ko": "진홍 구리",
   "name_th": "ทองแดงเลือดนก",
   "name_zh": "腥紅銅錠",
-  "name_tr": "Crimson Copper"
+  "name_tr": "Sanguar Resin"
  },
  {
   "id": "scarlet-hide",
@@ -1078,8 +1134,8 @@
   "name_tr": "Çürümez Post"
  },
  {
-  "id": "crimson-leather",
-  "name": "Crimson Leather",
+  "id": "sanguar-thread",
+  "name": "Sanguar Thread",
   "name_es": "Cuero carmesí",
   "name_pt": "Couro Carmesim",
   "name_fr": "Cuir cramoisi",
@@ -1089,7 +1145,7 @@
   "name_ko": "진홍 가죽",
   "name_th": "หนังเลือดนก",
   "name_zh": "腥紅皮革",
-  "name_tr": "Crimson Leather"
+  "name_tr": "Sanguar Thread"
  },
  {
   "id": "vermilion-gold",
@@ -1134,8 +1190,8 @@
   "name_tr": "Ebedî Altın"
  },
  {
-  "id": "crimson-silver",
-  "name": "Crimson Silver",
+  "id": "sanguar-oil",
+  "name": "Sanguar Oil",
   "name_es": "Plata carmesí",
   "name_pt": "Prata Carmesim",
   "name_fr": "Argent cramoisi",
@@ -1145,7 +1201,7 @@
   "name_ko": "진홍 은",
   "name_th": "เงินเลือดนก",
   "name_zh": "腥紅銀錠",
-  "name_tr": "Crimson Silver"
+  "name_tr": "Sanguar Oil"
  },
  {
   "id": "raw-bloodstone",
@@ -6634,6 +6690,48 @@
   "name_th": "เทวรูปกระต่าย",
   "name_zh": "狡兔魔偶",
   "name_tr": "Tavşan İdolü"
+ },
+ {
+  "id": "panther-idol",
+  "name": "Panther Idol",
+  "name_es": "Ídolo de la pantera",
+  "name_pt": "Ídolo da Pantera",
+  "name_fr": "Idole-panthère",
+  "name_de": "Panther-Götze",
+  "name_ru": "Идол пантеры",
+  "name_ja": "ヒョウのアイドル",
+  "name_ko": "흑표 우상",
+  "name_th": "เทวรูปเสือดำ",
+  "name_zh": "花豹魔偶",
+  "name_tr": "Panter İdolü"
+ },
+ {
+  "id": "hawk-idol",
+  "name": "Hawk Idol",
+  "name_es": "Ídolo del halcón",
+  "name_pt": "Ídolo do Falcão",
+  "name_fr": "Idole-faucon",
+  "name_de": "Adler-Götze",
+  "name_ru": "Идол ястреба",
+  "name_ja": "タカのアイドル",
+  "name_ko": "매 우상",
+  "name_th": "เทวรูปเหยี่ยว",
+  "name_zh": "翔鷹魔偶",
+  "name_tr": "Şahin İdolü"
+ },
+ {
+  "id": "stoat-idol",
+  "name": "Stoat Idol",
+  "name_es": "Ídolo del armiño",
+  "name_pt": "Ídolo da Fuinha",
+  "name_fr": "Idole-hermine",
+  "name_de": "Hermelin-Götze",
+  "name_ru": "Идол горностая",
+  "name_ja": "オコジョのアイドル",
+  "name_ko": "담비 우상",
+  "name_th": "เทวรูปสโตต",
+  "name_zh": "白鼬魔偶",
+  "name_tr": "Kakım İdolü"
  },
  {
   "id": "idol-of-sirrius",

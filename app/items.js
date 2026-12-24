@@ -775,8 +775,15 @@ export function wear(b, slot, it, giant, staffFocus) {
 // ...; and a unique with the skill it grants itself (the data once gave every such unique The Covenant's Life Remnants)
 export function known(it) {
   if (!baseOf(it)) return false;
-  it.mods = (Array.isArray(it.mods) ? it.mods : []).filter(m => AFFIX[m?.id] && Array.isArray(m.values));
-  const G = D.mod_grants || {}, u = UNIQ[it.unique], own = u ? [...u.mods, ...u.mutated || []].map(m => m.id) : [], free = own.filter(id => G[id] && !it.mods.some(m => m.id === id));
+  const u = UNIQ[it.unique], L = (Array.isArray(it.mods) ? it.mods : []).filter(m => typeof m?.id === 'string' && Array.isArray(m.values));
+  // a unique's modifiers as they are now: one it lacks takes the place of the one it was (the same id but for its number, or
+  // the same stats), its roll within the new range; or comes at its best
+  if (u) { const has = id => L.some(m => m.id === id), mine = new Set([...u.mods, ...u.mutated || [], ...u.pool || []].map(m => m.id)), stem = id => id.replace(/\d+$/, ''), of = s => s?.map(x => x[0]).join();
+    for (const n of u.mods) if (n.id !== it.mutatedFrom && !has(n.id) && !formsOf(n.id).some(f => has(f.id))) {
+      const o = L.find(m => !mine.has(m.id) && (stem(m.id) === stem(n.id) || of(AFFIX[m.id]?.stats) === of(n.stats))), now = { id: n.id, values: fixVals(n.stats, o?.values) };
+      if (o) Object.assign(o, now); else L.push(now); } }
+  it.mods = L.filter(m => AFFIX[m.id]);
+  const G = D.mod_grants || {}, own = u ? [...u.mods, ...u.mutated || []].map(m => m.id) : [], free = own.filter(id => G[id] && !it.mods.some(m => m.id === id));
   if (u) it.mods = it.mods.flatMap(m => !G[m.id] || own.includes(m.id) ? [m] : free.length ? [{ id: free[0], values: fixVals(AFFIX[free.shift()].stats) }] : []);
   return true;
 }
@@ -784,6 +791,12 @@ export function known(it) {
   console.assert(known(it) && it.mods.length === 1 && !known({ base: 'gone' }) && !known(null), 'known');
   const ice = make('The Whispering Ice'), g = ice?.mods.findIndex(m => D.mod_grants[m.id]);
   if (ice) { ice.mods[g] = { id: 'UniqueGrantsLifeRemnants1', values: [1] }; console.assert(known(ice) && /Icestorm$/.test(grantedSkills({ weapon: ice }).map(x => x[0])), 'known: the skill a unique grants', ice.mods[g]); }
+  // a unique saved before a patch: its modifier of now in place of the one it had, once, the rest as they were (Chober Chaber's +1 -> +2-3)
+  const cc = make('Chober Chaber'), ci = cc?.mods.findIndex(m => m.id === 'UniqueGlobalMinionSpellSkillGemLevel3');
+  if (ci >= 0) { const n = cc.mods.length; cc.mods[ci] = { id: 'UniqueGlobalMinionSpellSkillGemLevel2', values: [1] }; cc.mods[0].values = [7];
+    console.assert(known(cc) && cc.mods.length === n && cc.mods[ci].id === 'UniqueGlobalMinionSpellSkillGemLevel3' && cc.mods[ci].values[0] === 2 && cc.mods[0].values[0] === 7, 'known: a unique the patch changed', cc.mods);
+    const r = parseItem('Item Class: Two Hand Maces\nRarity: Unique\nChober Chaber\nLeaden Greathammer\n--------\nItem Level: 80\n--------\n+3(2-3) to Level of all Minion Skills');
+    console.assert(r?.item.mods.find(m => m.id === 'UniqueGlobalMinionSpellSkillGemLevel3')?.values[0] === 3, 'Chober Chaber copied from the game', r?.item.mods); }
   // Way of the Stonefist: Facebreaker as Fists of Stone grants Smash to Smithereens and has 3 evasion and 1 energy shield per 2 levels
   const fb = make('Facebreaker'), W = fb && wornItems({ level: 50, items: { gloves: fb } }, { ascendancy_hand_wraps: 1 }), L = W && local(W.gloves);
   if (fb) console.assert(!fb.fists && String(grantedSkills(W).map(x => x[0])) === 'Smash to Smithereens' && L.evasion === 75 && L.energy_shield === 25 && !L.armour && !grantedSkills({ gloves: fb }).length && local(fb).armour > 0, 'Fists of Stone', L);
@@ -983,8 +996,11 @@ export function tradeItem({ name, base: baseName, lines, runes = [] }) {
 }
 
 // ---------- UI (laid out like the in-game item tooltip)
-const range = (stats, vals, path) => stats.map(([id, lo, hi], k) => pickKind(id) ? namePick(id, vals?.[k], path, k) : lo === hi ? '' :
+// was: each number it has now, its range reaching it (a roll read from the item can be off the table's: before a patch, or the table behind the game)
+const reach = (stats, was) => stats.map(([id, lo, hi], k) => was?.[k] == null || pickKind(id) ? [id, lo, hi] : [id, Math.min(lo, hi, was[k]), Math.max(lo, hi, was[k])]);
+const range = (stats, vals, path) => reach(stats, vals).map(([id, lo, hi], k) => pickKind(id) ? namePick(id, vals?.[k], path, k) : lo === hi ? '' :
   `<input type="number" min="${Math.min(lo, hi)}" max="${Math.max(lo, hi)}" value="${vals?.[k] ?? hi}" data-path="${path}" data-k="${k}" title="${id}: ${lo}–${hi}">`).join('');
+console.assert(range([['minion_skill_gem_level_+', 1, 1]], [1], 'p') === '' && /min="1" max="3" value="3"/.test(range([['minion_skill_gem_level_+', 1, 1]], [3], 'p')) && fixVals(reach([['x', 1, 1]], [3]), [2])[0] === 2, 'a roll off its range is shown and can be changed');
 // a modifier's numbers as the item has them: one rolled before a patch can be off its tier's range now
 const filled = (stats, vals) => stats.map(([, , hi], k) => vals?.[k] ?? hi);
 function fixVals(stats, vals) { return stats.map(([id, lo, hi], k) => pickKind(id) ? vals?.[k] ?? 0 : Math.min(Math.max(vals?.[k] ?? hi, Math.min(lo, hi)), Math.max(lo, hi))); }   // hoisted: parseItem can run before this line is reached (an import cycle)
@@ -1161,7 +1177,7 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
     const normal = slot === 'body' && without?.normalBody && rarity !== 'normal' ? `<div class="ddn">${esc(statLines({ cannot_use_non_normal_body_armour: 1 }).join(' '))}</div>` : '';   // Smith's Masterwork
     const impl = base.implicits.map((id, i) => !radiusOnly(D.implicits[id]) && !text(D.implicits[id], fixVals(D.implicits[id])) ? '' : `<div class="mod">${radiusOnly(D.implicits[id]) ? esc(t('Radius: {0}', t(radiusName(D.implicits[id])))) : text(D.implicits[id], fixVals(D.implicits[id], it.implicits?.[i]))} ${range(D.implicits[id], it.implicits?.[i], `${slot}.i.${i}`)}</div>`).join('');
     const expl = mods.map((m, i) => { const a = AFFIX[m.id], forms = uniq ? formsOf(m.id) : [];   // a modifier of several forms: a list to pick its form from
-      return `<div class="mod">${forms.length ? `<select data-slot="${slot}" data-i="${i}" data-act="form">${forms.map(f => `<option value="${f.id}"${f.id === m.id ? ' selected' : ''}>${text(f.stats, fixVals(f.stats))}</option>`).join('')}</select>` : radLines(a, [text(a.stats, fixVals(a.stats, m.values))]).join('')} ${range(a.stats, m.values, `${slot}.m.${i}`)}${uniq ? a.historic ? `<button data-slot="${slot}" data-i="${i}" data-act="del">✕</button>` : '' : `<small title="${t(a.affix === 'prefix' ? 'Prefix level {0}' : 'Suffix level {0}', a.level)}">${a.affix === 'prefix' ? 'P' : 'S'}${a.level}</small><button data-slot="${slot}" data-i="${i}" data-act="del">✕</button>`}</div>`; }).join('')
+      return `<div class="mod">${forms.length ? `<select data-slot="${slot}" data-i="${i}" data-act="form">${forms.map(f => `<option value="${f.id}"${f.id === m.id ? ' selected' : ''}>${text(f.stats, fixVals(f.stats))}</option>`).join('')}</select>` : radLines(a, [text(a.stats, filled(a.stats, m.values))]).join('')} ${range(a.stats, m.values, `${slot}.m.${i}`)}${uniq ? a.historic ? `<button data-slot="${slot}" data-i="${i}" data-act="del">✕</button>` : '' : `<small title="${t(a.affix === 'prefix' ? 'Prefix level {0}' : 'Suffix level {0}', a.level)}">${a.affix === 'prefix' ? 'P' : 'S'}${a.level}</small><button data-slot="${slot}" data-i="${i}" data-act="del">✕</button>`}</div>`; }).join('')
       // an Architect's Orb's Vaal modifier (poe2db's per unique: mutated.py) in place of one of its replaceable ones
       + (uniq?.mutated?.length ? `<div class="mod"><select data-slot="${slot}" data-act="mutate" title="${esc(t("Architect's Orb: one of the unique's modifiers replaced by a Vaal modifier"))}"><option value="">${t('No Vaal modifier')}</option>${uniq.replaceable.flatMap(from => uniq.mutated.map(m => {
           const say = x => statLines(Object.fromEntries(AFFIX[x].stats.map(([id, , hi]) => [id, hi]))).join(' / ');
@@ -1341,9 +1357,9 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
     } else if (t.dataset.path) {
       const [s, kind, i] = t.dataset.path.split('.'), it = items[s];
       const stats = kind === 'i' ? D.implicits[baseOf(it).implicits[i]] : AFFIX[it.mods[i].id].stats;
-      const arr = kind === 'i' ? it.implicits[i] : it.mods[i].values;
-      arr[+t.dataset.k] = +t.value;
-      if (kind === 'i') it.implicits[i] = fixVals(stats, arr); else it.mods[i].values = fixVals(stats, arr);
+      const old = kind === 'i' ? it.implicits[i] : it.mods[i].values, arr = [...old]; arr[+t.dataset.k] = +t.value;
+      const now = fixVals(reach(stats, old), arr);
+      if (kind === 'i') it.implicits[i] = now; else it.mods[i].values = now;
     } else return;
     changed(); render();
   });

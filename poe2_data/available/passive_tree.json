@@ -8051,6 +8051,10 @@
    6661
   ],
   [
+   16511,
+   6771
+  ],
+  [
    16579,
    6893
   ],
@@ -8065,6 +8069,10 @@
   [
    16583,
    6520
+  ],
+  [
+   16647,
+   6772
   ],
   [
    16768,
@@ -47484,7 +47492,6 @@
    "icon": "Art/2DArt/SkillIcons/passives/2handeddamage.dds",
    "links": [
     29997,
-    37084,
     37258
    ],
    "x": -4937,
@@ -47576,7 +47583,6 @@
    "grants_skill": null,
    "icon": "Art/2DArt/SkillIcons/passives/2handeddamage.dds",
    "links": [
-    58815,
     10048,
     57292
    ],
@@ -77776,7 +77782,8 @@
    "links": [
     13397,
     46325,
-    47175
+    47175,
+    57253
    ],
    "x": -1526,
    "y": 733,
@@ -78900,7 +78907,8 @@
    "links": [
     23570,
     1913,
-    47175
+    47175,
+    57253
    ],
    "x": -1398,
    "y": 957,
@@ -87660,7 +87668,8 @@
    "links": [
     54447,
     56216,
-    30346
+    30346,
+    12795
    ],
    "x": 137,
    "y": -1696,
@@ -90416,7 +90425,8 @@
    "links": [
     18845,
     22419,
-    54447
+    54447,
+    12795
    ],
    "x": -139,
    "y": -1695,
@@ -162573,7 +162583,7 @@
    "name_pt": "Peçonha Letal",
    "name_fr": "Venin mortel",
    "name_de": "Tödliches Gift",
-   "name_ru": "DNT-UNUSED Shadow1Notable3",
+   "name_ru": "Lethal Venom",
    "name_ja": "致死の毒",
    "name_ko": "치명적인 독액",
    "name_th": "Lethal Venom",
@@ -162726,7 +162736,7 @@
    "name_pt": "Marca da Morte",
    "name_fr": "Marqué pour la Mort",
    "name_de": "Dem Tod geweiht",
-   "name_ru": "DNT-UNUSED Shadow1Notable4",
+   "name_ru": "Marked for Death",
    "name_ja": "死の印",
    "name_ko": "죽음의 징표",
    "name_th": "Marked for Death",
@@ -162753,7 +162763,7 @@
    "name_pt": "Primeiro Ferimento",
    "name_fr": "Premier sang",
    "name_de": "Erstes Blutvergießen",
-   "name_ru": "DNT-UNUSED Shadow1Notable6",
+   "name_ru": "First Blood",
    "name_ja": "最初の流血",
    "name_ko": "첫 출혈",
    "name_th": "First Blood",
@@ -164968,6 +164978,39 @@
    "group": 1999,
    "orbit": 0
   },
+  "57253": {
+   "name": "Path of the Warrior",
+   "name_es": "Camino del guerrero",
+   "name_pt": "Caminho da Guerreira",
+   "name_fr": "Voie du Guerrier",
+   "name_de": "Weg des Kriegers",
+   "name_ru": "Путь воина",
+   "name_ja": "ウォーリアーの道",
+   "name_ko": "워리어의 길",
+   "name_th": "Path of the Warrior",
+   "name_zh": "戰士之道",
+   "name_tr": "Savaşçının Yolu",
+   "id": "AscendancyRanger3Notable8_3",
+   "type": "small",
+   "ascendancy": "Pathfinder",
+   "ascendancy_start": false,
+   "option": true,
+   "points": 4,
+   "stats": {
+    "display_can_take_character_start_point": 1
+   },
+   "grants_skill": null,
+   "icon": "Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds",
+   "links": [
+    38646,
+    3936,
+    16433
+   ],
+   "x": 16511,
+   "y": 6771,
+   "group": 2000,
+   "orbit": 0
+  },
   "16433": {
    "name": "Path Seeker",
    "name_es": "Buscador de caminos",
@@ -164989,13 +165032,13 @@
    "icon": "Art/2DArt/SkillIcons/passives/PathFinder/PathfinderMultichoicePath.dds",
    "links": [
     36676,
-    12183,
+    57253,
     12795,
-    57253
+    12183
    ],
    "x": 16579,
    "y": 6893,
-   "group": 2000,
+   "group": 2001,
    "orbit": 0
   },
   "12183": {
@@ -165024,7 +165067,7 @@
    ],
    "x": 16579,
    "y": 7175,
-   "group": 2001,
+   "group": 2002,
    "orbit": 0
   },
   "46454": {
@@ -165053,7 +165096,7 @@
    ],
    "x": 16583,
    "y": 6188,
-   "group": 2002,
+   "group": 2003,
    "orbit": 0
   },
   "36676": {
@@ -165082,7 +165125,40 @@
    ],
    "x": 16583,
    "y": 6520,
-   "group": 2003,
+   "group": 2004,
+   "orbit": 0
+  },
+  "12795": {
+   "name": "Path of the Sorceress",
+   "name_es": "Camino de la hechicera",
+   "name_pt": "Caminho da Feiticeira",
+   "name_fr": "Voie de la Magicienne",
+   "name_de": "Weg der Zauberin",
+   "name_ru": "Путь чародейки",
+   "name_ja": "ソーサレスの道",
+   "name_ko": "소서리스의 길",
+   "name_th": "Path of the Sorceress",
+   "name_zh": "女術者之道",
+   "name_tr": "Büyücünün Yolu",
+   "id": "AscendancyRanger3Notable8_1",
+   "type": "small",
+   "ascendancy": "Pathfinder",
+   "ascendancy_start": false,
+   "option": true,
+   "points": 4,
+   "stats": {
+    "display_can_take_character_start_point": 3
+   },
+   "grants_skill": null,
+   "icon": "Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds",
+   "links": [
+    4739,
+    44871,
+    16433
+   ],
+   "x": 16647,
+   "y": 6772,
+   "group": 2005,
    "orbit": 0
   },
   "40": {
@@ -165111,7 +165187,7 @@
    ],
    "x": 16768,
    "y": 6660,
-   "group": 2004,
+   "group": 2006,
    "orbit": 0
   },
   "39292": {
@@ -165141,7 +165217,7 @@
    ],
    "x": 16832,
    "y": 6900,
-   "group": 2005,
+   "group": 2007,
    "orbit": 0
   },
   "35187": {
@@ -165171,7 +165247,7 @@
    ],
    "x": 17068,
    "y": 5003,
-   "group": 2006,
+   "group": 2008,
    "orbit": 0
   },
   "18826": {
@@ -165199,7 +165275,7 @@
    ],
    "x": 18311,
    "y": -4139,
-   "group": 2007,
+   "group": 2009,
    "orbit": 9
   },
   "34567": {
@@ -165226,7 +165302,7 @@
    ],
    "x": 16479,
    "y": -5818,
-   "group": 2007,
+   "group": 2009,
    "orbit": 9
   },
   "3781": {
@@ -165257,7 +165333,7 @@
    ],
    "x": 17782,
    "y": -4160,
-   "group": 2007,
+   "group": 2009,
    "orbit": 6
   },
   "25781": {
@@ -165286,7 +165362,7 @@
    ],
    "x": 17236,
    "y": -5478,
-   "group": 2007,
+   "group": 2009,
    "orbit": 6
   },
   "59759": {
@@ -165318,7 +165394,7 @@
    ],
    "x": 17459,
    "y": -5660,
-   "group": 2007,
+   "group": 2009,
    "orbit": 8
   },
   "50098": {
@@ -165347,7 +165423,7 @@
    ],
    "x": 17741,
    "y": -4760,
-   "group": 2007,
+   "group": 2009,
    "orbit": 5
   },
   "52395": {
@@ -165380,7 +165456,7 @@
    ],
    "x": 17515,
    "y": -4138,
-   "group": 2007,
+   "group": 2009,
    "orbit": 5
   },
   "41076": {
@@ -165411,7 +165487,7 @@
    ],
    "x": 17541,
    "y": -3403,
-   "group": 2007,
+   "group": 2009,
    "orbit": 9
   },
   "31116": {
@@ -165438,7 +165514,7 @@
    ],
    "x": 18132,
    "y": -4366,
-   "group": 2007,
+   "group": 2009,
    "orbit": 8
   },
   "34817": {
@@ -165466,7 +165542,7 @@
    ],
    "x": 17541,
    "y": -5887,
-   "group": 2007,
+   "group": 2009,
    "orbit": 9
   },
   "17923": {
@@ -165496,7 +165572,7 @@
    ],
    "x": 18406,
    "y": -4760,
-   "group": 2007,
+   "group": 2009,
    "orbit": 9
   },
   "60251": {
@@ -165527,7 +165603,7 @@
    ],
    "x": 16974,
    "y": -5962,
-   "group": 2007,
+   "group": 2009,
    "orbit": 9
   },
   "47344": {
@@ -165557,7 +165633,7 @@
    ],
    "x": 17922,
    "y": -4498,
-   "group": 2007,
+   "group": 2009,
    "orbit": 6
   },
   "36788": {
@@ -165588,7 +165664,7 @@
    ],
    "x": 17633,
    "y": -5293,
-   "group": 2007,
+   "group": 2009,
    "orbit": 6
   },
   "24475": {
@@ -165618,7 +165694,7 @@
    ],
    "x": 17783,
    "y": -5472,
-   "group": 2007,
+   "group": 2009,
    "orbit": 8
   },
   "1347": {
@@ -165648,7 +165724,7 @@
    ],
    "x": 17822,
    "y": -5068,
-   "group": 2007,
+   "group": 2009,
    "orbit": 6
   },
   "11771": {
@@ -165678,7 +165754,7 @@
    ],
    "x": 17711,
    "y": -4419,
-   "group": 2007,
+   "group": 2009,
    "orbit": 5
   },
   "25779": {
@@ -165708,7 +165784,7 @@
    ],
    "x": 17982,
    "y": -3670,
-   "group": 2007,
+   "group": 2009,
    "orbit": 9
   },
   "25885": {
@@ -165738,7 +165814,7 @@
    ],
    "x": 18153,
    "y": -4833,
-   "group": 2007,
+   "group": 2009,
    "orbit": 8
   },
   "32771": {
@@ -165768,7 +165844,7 @@
    ],
    "x": 17939,
    "y": -5658,
-   "group": 2007,
+   "group": 2009,
    "orbit": 9
   },
   "74": {
@@ -165801,7 +165877,7 @@
    ],
    "x": 18234,
    "y": -5306,
-   "group": 2007,
+   "group": 2009,
    "orbit": 9
   },
   "41008": {
@@ -165830,7 +165906,7 @@
    ],
    "x": 17403,
    "y": 5239,
-   "group": 2008,
+   "group": 2010,
    "orbit": 0
   },
   "42441": {
@@ -165861,7 +165937,7 @@
    ],
    "x": 17473,
    "y": 4969,
-   "group": 2009,
+   "group": 2011,
    "orbit": 0
   },
   "43095": {
@@ -165891,7 +165967,7 @@
    ],
    "x": 17635,
    "y": 5155,
-   "group": 2010,
+   "group": 2012,
    "orbit": 0
   },
   "528": {
@@ -165921,7 +165997,7 @@
    ],
    "x": 17870,
    "y": 5441,
-   "group": 2011,
+   "group": 2013,
    "orbit": 0
   },
   "19233": {
@@ -165951,7 +166027,7 @@
    ],
    "x": 17979,
    "y": 5032,
-   "group": 2012,
+   "group": 2014,
    "orbit": 0
   },
   "41401": {
@@ -165982,7 +166058,7 @@
    ],
    "x": 18298,
    "y": 7535,
-   "group": 2013,
+   "group": 2015,
    "orbit": 4
   },
   "27773": {
@@ -166013,7 +166089,7 @@
    ],
    "x": 17725,
    "y": 7299,
-   "group": 2013,
+   "group": 2015,
    "orbit": 3
   },
   "62743": {
@@ -166041,7 +166117,7 @@
    ],
    "x": 18162,
    "y": 7964,
-   "group": 2013,
+   "group": 2015,
    "orbit": 6
   },
   "765": {
@@ -166070,7 +166146,7 @@
    ],
    "x": 17282,
    "y": 7554,
-   "group": 2013,
+   "group": 2015,
    "orbit": 6
   },
   "46070": {
@@ -166100,7 +166176,7 @@
    ],
    "x": 17900,
    "y": 7783,
-   "group": 2013,
+   "group": 2015,
    "orbit": 5
   },
   "4367": {
@@ -166131,7 +166207,7 @@
    ],
    "x": 17353,
    "y": 7131,
-   "group": 2013,
+   "group": 2015,
    "orbit": 5
   },
   "39887": {
@@ -166164,7 +166240,7 @@
    ],
    "x": 18500,
    "y": 6438,
-   "group": 2013,
+   "group": 2015,
    "orbit": 6
   },
   "56489": {
@@ -166195,7 +166271,7 @@
    ],
    "x": 18574,
    "y": 5933,
-   "group": 2013,
+   "group": 2015,
    "orbit": 9
   },
   "28254": {
@@ -166233,7 +166309,7 @@
    ],
    "x": 18339,
    "y": 7044,
-   "group": 2013,
+   "group": 2015,
    "orbit": 3
   },
   "26294": {
@@ -166263,7 +166339,7 @@
    ],
    "x": 18637,
    "y": 7358,
-   "group": 2013,
+   "group": 2015,
    "orbit": 5
   },
   "62702": {
@@ -166293,7 +166369,7 @@
    ],
    "x": 17929,
    "y": 7617,
-   "group": 2013,
+   "group": 2015,
    "orbit": 4
   },
   "37769": {
@@ -166324,7 +166400,7 @@
    ],
    "x": 18613,
    "y": 7729,
-   "group": 2013,
+   "group": 2015,
    "orbit": 6
   },
   "21519": {
@@ -166355,7 +166431,7 @@
    ],
    "x": 17657,
    "y": 7898,
-   "group": 2013,
+   "group": 2015,
    "orbit": 6
   },
   "62424": {
@@ -166385,7 +166461,7 @@
    ],
    "x": 18395,
    "y": 7673,
-   "group": 2013,
+   "group": 2015,
    "orbit": 5
   },
   "41085": {
@@ -166415,7 +166491,7 @@
    ],
    "x": 17508,
    "y": 7557,
-   "group": 2013,
+   "group": 2015,
    "orbit": 5
   },
   "45228": {
@@ -166446,7 +166522,7 @@
    ],
    "x": 19030,
    "y": 6762,
-   "group": 2013,
+   "group": 2015,
    "orbit": 8
   },
   "5733": {
@@ -166476,7 +166552,7 @@
    ],
    "x": 19188,
    "y": 6521,
-   "group": 2013,
+   "group": 2015,
    "orbit": 9
   },
   "63493": {
@@ -166509,7 +166585,7 @@
    ],
    "x": 19058,
    "y": 7411,
-   "group": 2013,
+   "group": 2015,
    "orbit": 8
   },
   "55796": {
@@ -166540,7 +166616,7 @@
    ],
    "x": 18202,
    "y": 5307,
-   "group": 2014,
+   "group": 2016,
    "orbit": 0
   },
   "9294": {
@@ -166570,7 +166646,7 @@
    ],
    "x": 18386,
    "y": 5659,
-   "group": 2015,
+   "group": 2017,
    "orbit": 0
   },
   "7979": {
@@ -166602,7 +166678,7 @@
    ],
    "x": 18537,
    "y": 5093,
-   "group": 2016,
+   "group": 2018,
    "orbit": 0
   },
   "46071": {
@@ -166632,7 +166708,7 @@
    ],
    "x": 18743,
    "y": 5659,
-   "group": 2017,
+   "group": 2019,
    "orbit": 0
   },
   "35033": {
@@ -166662,7 +166738,7 @@
    ],
    "x": 18769,
    "y": 5459,
-   "group": 2018,
+   "group": 2020,
    "orbit": 0
   },
   "60662": {
@@ -166692,7 +166768,7 @@
    ],
    "x": 18847,
    "y": 5272,
-   "group": 2019,
+   "group": 2021,
    "orbit": 0
   },
   "41736": {
@@ -166725,7 +166801,7 @@
    ],
    "x": 19522,
    "y": 5664,
-   "group": 2020,
+   "group": 2022,
    "orbit": 6
   },
   "2702": {
@@ -166755,7 +166831,7 @@
    ],
    "x": 19245,
    "y": 5153,
-   "group": 2021,
+   "group": 2023,
    "orbit": 0
   },
   "7068": {
@@ -166784,7 +166860,7 @@
    ],
    "x": 19301,
    "y": 7558,
-   "group": 2022,
+   "group": 2024,
    "orbit": 0
   },
   "3065": {
@@ -166813,7 +166889,7 @@
    ],
    "x": 19423,
    "y": 4802,
-   "group": 2023,
+   "group": 2025,
    "orbit": 0
   },
   "63254": {
@@ -166843,7 +166919,7 @@
    ],
    "x": 19517,
    "y": 5153,
-   "group": 2024,
+   "group": 2026,
    "orbit": 0
   },
   "6109": {
@@ -166873,7 +166949,7 @@
    ],
    "x": 19517,
    "y": 5383,
-   "group": 2025,
+   "group": 2027,
    "orbit": 0
   },
   "47312": {
@@ -166902,7 +166978,7 @@
    ],
    "x": 19611,
    "y": 4802,
-   "group": 2026,
+   "group": 2028,
    "orbit": 0
   },
   "3223": {
@@ -166932,7 +167008,7 @@
    ],
    "x": 19684,
    "y": 7893,
-   "group": 2027,
+   "group": 2029,
    "orbit": 0
   },
   "5563": {
@@ -166962,7 +167038,7 @@
    ],
    "x": 19779,
    "y": 5153,
-   "group": 2028,
+   "group": 2030,
    "orbit": 0
   },
   "34785": {
@@ -166994,7 +167070,7 @@
    ],
    "x": 20236,
    "y": 7966,
-   "group": 2029,
+   "group": 2031,
    "orbit": 0
   },
   "18280": {
@@ -167023,7 +167099,7 @@
    ],
    "x": 20732,
    "y": 7069,
-   "group": 2030,
+   "group": 2032,
    "orbit": 0
   },
   "62804": {
@@ -167054,7 +167130,7 @@
    ],
    "x": 20952,
    "y": 7487,
-   "group": 2031,
+   "group": 2033,
    "orbit": 0
   },
   "17058": {
@@ -167084,7 +167160,7 @@
    ],
    "x": 20967,
    "y": 7709,
-   "group": 2032,
+   "group": 2034,
    "orbit": 0
   },
   "42017": {
@@ -167114,7 +167190,7 @@
    ],
    "x": 20967,
    "y": 7966,
-   "group": 2033,
+   "group": 2035,
    "orbit": 0
   },
   "58574": {
@@ -167144,7 +167220,7 @@
    ],
    "x": 20967,
    "y": 8223,
-   "group": 2034,
+   "group": 2036,
    "orbit": 0
   },
   "37972": {
@@ -167174,7 +167250,7 @@
    ],
    "x": 21034,
    "y": 7112,
-   "group": 2035,
+   "group": 2037,
    "orbit": 0
   },
   "38813": {
@@ -167201,7 +167277,7 @@
    ],
    "x": 21042,
    "y": 6773,
-   "group": 2036,
+   "group": 2038,
    "orbit": 0
   },
   "36365": {
@@ -167235,7 +167311,7 @@
    ],
    "x": 21704,
    "y": 7971,
-   "group": 2037,
+   "group": 2039,
    "orbit": 6
   },
   "4891": {
@@ -167266,7 +167342,7 @@
    ],
    "x": 21268,
    "y": 7258,
-   "group": 2038,
+   "group": 2040,
    "orbit": 0
   },
   "30100": {
@@ -167296,7 +167372,7 @@
    ],
    "x": 21304,
    "y": 6898,
-   "group": 2039,
+   "group": 2041,
    "orbit": 0
   },
   "58149": {
@@ -167326,7 +167402,7 @@
    ],
    "x": 21311,
    "y": 7622,
-   "group": 2040,
+   "group": 2042,
    "orbit": 0
   },
   "37046": {
@@ -167355,7 +167431,7 @@
    ],
    "x": 21360,
    "y": 6509,
-   "group": 2041,
+   "group": 2043,
    "orbit": 0
   },
   "60859": {
@@ -167385,7 +167461,7 @@
    ],
    "x": 21492,
    "y": 7498,
-   "group": 2042,
+   "group": 2044,
    "orbit": 0
   },
   "30233": {
@@ -167415,7 +167491,7 @@
    ],
    "x": 21533,
    "y": 7094,
-   "group": 2043,
+   "group": 2045,
    "orbit": 0
   },
   "22661": {
@@ -167445,7 +167521,7 @@
    ],
    "x": 21669,
    "y": 7438,
-   "group": 2044,
+   "group": 2046,
    "orbit": 0
   },
   "11776": {
@@ -167475,7 +167551,7 @@
    ],
    "x": 21814,
    "y": 7039,
-   "group": 2045,
+   "group": 2047,
    "orbit": 0
   },
   "32952": {
@@ -168633,70 +168709,6 @@
    ],
    "x": 15924,
    "y": 6361,
-   "group": null,
-   "orbit": 0
-  },
-  "12795": {
-   "name": "Path of the Sorceress",
-   "name_es": "Camino de la hechicera",
-   "name_pt": "Caminho da Feiticeira",
-   "name_fr": "Voie de la Magicienne",
-   "name_de": "Weg der Zauberin",
-   "name_ru": "Путь чародейки",
-   "name_ja": "ソーサレスの道",
-   "name_ko": "소서리스의 길",
-   "name_th": "Path of the Sorceress",
-   "name_zh": "女術者之道",
-   "name_tr": "Büyücünün Yolu",
-   "id": "AscendancyRanger3Notable8_1",
-   "type": "notable",
-   "ascendancy": "Pathfinder",
-   "ascendancy_start": false,
-   "points": 4,
-   "stats": {
-    "display_can_take_character_start_point": 3
-   },
-   "grants_skill": null,
-   "icon": "Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheSorceress.dds",
-   "option": true,
-   "of": 16433,
-   "links": [
-    16433
-   ],
-   "x": 16579,
-   "y": 6767,
-   "group": null,
-   "orbit": 0
-  },
-  "57253": {
-   "name": "Path of the Warrior",
-   "name_es": "Camino del guerrero",
-   "name_pt": "Caminho da Guerreira",
-   "name_fr": "Voie du Guerrier",
-   "name_de": "Weg des Kriegers",
-   "name_ru": "Путь воина",
-   "name_ja": "ウォーリアーの道",
-   "name_ko": "워리어의 길",
-   "name_th": "Path of the Warrior",
-   "name_zh": "戰士之道",
-   "name_tr": "Savaşçının Yolu",
-   "id": "AscendancyRanger3Notable8_3",
-   "type": "notable",
-   "ascendancy": "Pathfinder",
-   "ascendancy_start": false,
-   "points": 4,
-   "stats": {
-    "display_can_take_character_start_point": 1
-   },
-   "grants_skill": null,
-   "icon": "Art/2DArt/SkillIcons/passives/PathFinder/PathfinderPathoftheWarrior.dds",
-   "option": true,
-   "of": 16433,
-   "links": [
-    16433
-   ],
-   "x": 16579,
-   "y": 7019,
    "group": null,
    "orbit": 0
   },
