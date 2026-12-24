@@ -17258,7 +17258,8 @@ export function initScene(el, api) {
       let { cost, life } = costOf(S, o.held);
       if (P.channel && !S.dmg?.costPerSecond && chan0[S.name]?.t < time) cost = life = 0;   // an upfront cost (Flame Breath, Rampage: Mana, then Rage a second) paid as the channelling starts only
       if (sheet().divCost) { me.div ??= sheet().divinity || 0; if (cost + life > me.div) { toast(t('Not enough Divinity for {0}', S.label) + ` (${Math.ceil(cost + life)})`); return false; } me.div -= cost + life; cost = life = 0; }   // Immaculate Adherence: skills cost Divinity instead of mana or life
-      if (cost > me.mana && !sheet().flame && !(sheet().ef.swordDry && S.dmg?.weapon?.includes('sword'))) { stats.dry++; toast(t('Not enough mana for {0}', S.label) + ` (${Math.ceil(cost)})`); return false; }
+      if (cost > me.mana && !sheet().flame && sheet().ef.swordDry && S.dmg?.weapon?.includes('sword')) cost = me.mana;   // Bluetongue: a sword skill without the mana for it takes what is left
+      if (cost > me.mana && !sheet().flame) { stats.dry++; toast(t('Not enough mana for {0}', S.label) + ` (${Math.ceil(cost)})`); return false; }
       // a Runic Ward cost (Conductive Runes); Scouring Flame, Runic Extraction, Olroth's Conviction: its share of the life
       // and mana cost as Runic Ward too; Olroth's Hubris: its share of your maximum Ward more, added physical and
       // cold damage of their shares of it (its physical counts for freeze: afflict). note: added as they are, not scaled by the skill's modifiers
