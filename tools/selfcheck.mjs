@@ -17,7 +17,7 @@ globalThis.addEventListener = globalThis.removeEventListener = () => {};
 globalThis.document = { documentElement: {}, querySelectorAll: () => [], addEventListener() {} };
 
 // the page's modules with self-checks (app.js and scene.js need the page itself)
-for (const m of ['calc.js', 'items.js', 'enemies.js', 'trade.js', 'filter.js', 'optimize.js']) {
+for (const m of ['calc.js', 'items.js', 'enemies.js', 'trade.js', 'filter.js', 'optimize.js', 'share.js']) {
   try { await import(new URL('app/' + m, root)); }
   catch (e) { failed++; console.error('FAIL', m, e); }
 }
@@ -35,6 +35,18 @@ const list = new URL('tools/gone_stats.txt', root);
 if (process.argv.includes('--gone')) await writeFile(list, [...gone].sort().join('\n') + '\n');
 const known = new Set((await readFile(list, 'utf8')).split(/\r?\n/)), fresh = [...gone].filter(k => !known.has(k));
 if (fresh.length) { failed++; console.error('FAIL stat ids the data no longer has:', fresh.join(', ')); }
+// a module's function used by another file that does not import it (the Skills tab stopped so on 2026-12-23: uniqueBeast):
+// names exported by one, called or read in another as a free name. note: by the text, so a local or a word of a text with
+// that name anywhere in the file hides it; it is for the names long enough to be nobody else's
+ran++;
+const code = new Map(), exporter = new Map();
+for (const f of await readdir(new URL('app/', root))) if (f.endsWith('.js')) {
+  const s = (await readFile(new URL('app/' + f, root), 'utf8')).replace(/(^|\s)\/\/.*$/gm, ''); code.set(f, s);
+  for (const m of s.matchAll(/^export (?:async )?(?:const|let|function\*?|class) (\w{6,})/gm)) exporter.set(m[1], f);
+}
+const loose = [];
+for (const [f, s] of code) for (const [n, from] of exporter) if (f !== from && new RegExp(`(?<![\\w$.'"\`-])${n}\\(`).test(s) && !new RegExp(`(import|const|let|function|class)\\b[^;=()]*\\b${n}\\b|[,{(]\\s*${n}\\s*[,})=]|as ${n}\\b`).test(s)) loose.push(`${n} (${from}) in ${f}`);
+if (loose.length) { failed++; console.error('FAIL used without importing it:', loose.join(', ')); }
 console.log(failed ? `${failed} failed` : `${ran} self-checks passed`);
 if (!ran) failed = 1;   // none ran: the check itself is broken
 process.exit(failed ? 1 : 0);

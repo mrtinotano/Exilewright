@@ -2,10 +2,11 @@
 // A code is base64url( zlib deflate( <PathOfBuilding2> XML ) ), see PoB's src/Classes/ImportTab.lua.
 import { itemText, itemNote, parseItem, swapSet } from './items.js';
 import { usedBy, manyOf, minionCount } from './calc.js';
-import { enemy } from './enemies.js';
+import { enemy, spectreOf, ENEMIES } from './enemies.js';
 import { t } from './i18n.js';
 
-// Path of Building's own ids (its tree 0_5 "classes" list): not game data, only needed to talk to PoB
+// Path of Building's own ids (its tree's "classes" list): not game data, only needed to talk to PoB
+const POB_TREE = '1_0';   // its folder of the live game's tree (TreeData): with an older one its new passives and classes are lost
 const POB_CLASS = { Ranger: 2, Duelist: 3, Shadow: 4, Huntress: 8, Warrior: 6, Mercenary: 9, Druid: 11, Witch: 1, Sorceress: 7, Monk: 10 };
 const POB_ASC = { Deadeye: 'Ranger1', Pathfinder: 'Ranger3', Amazon: 'Huntress1', 'Spirit Walker': 'Huntress2', Ritualist: 'Huntress3',
   Titan: 'Warrior1', Warbringer: 'Warrior2', 'Smith of Kitava': 'Warrior3', Tactician: 'Mercenary1', Witchhunter: 'Mercenary2',
@@ -52,18 +53,23 @@ export function toXML(b, ctx) {
   const items = [...inHand, ...Object.entries(b.swap || {}).map(([s, it]) => [hand ? s : 'swap:' + s, it])].map(([slot, it]) => [slot, itemText(it)]).filter(([, txt]) => txt);
   const iid = Object.fromEntries(items.map(([slot], i) => [slot, i + 1]));
   const byName = Object.fromEntries(ctx.gems.map(g => [g.name, g]));
-  const gem = (name, level, quality = 0, count = 1, who = '') => `<Gem nameSpec="${x(name)}"${byName[name] ? ` gemId="${x(byName[name].id)}"` : ''} level="${level}" quality="${quality}" count="${count}"${who ? ` skillMinion="${x(who)}"` : ''} enabled="true"/>`;   // who: the monster a Spectre or a tamed Beast is
+  // The monsters of its Spectres and tamed Beasts: Path of Building keeps a list of each in <Build> and gives the gem none
+  // that is not there. It knows a monster by its Spectre variety's id, and only some of those with one name: all of the name
+  // are listed, the gem's own first (it leaves out the ids it does not know, and takes the first when the gem's is not there)
+  const herd = [['Spectre: {0}', 'Spectre'], ['Companion: {0}', 'BeastCompanion']].flatMap(([n, tag]) => { const own = b.gems.filter(g => g.name === n).map(g => spectreOf(g.spectre)).filter(Boolean);
+    return [...new Set([...own, ...ENEMIES.filter(m => own.some(o => o.en === m.en))].map(m => m.id))].map(id => `<${tag} id="${x(id)}"/>`); }).join('');
+  const gem = (name, level, quality = 0, count = 1, who = '') => `<Gem nameSpec="${x(who ? name.replace('{0}', enemy(who)?.en) : name)}"${byName[name] ? ` gemId="${x(byName[name].id)}"` : ''} level="${level}" quality="${quality}" count="${count}"${who ? ` skillMinion="${x(who)}"` : ''} enabled="true"/>`;   // who: the monster a Spectre or a tamed Beast is
   const jewels = items.filter(([s]) => s.startsWith('jewel:'));
   return `<?xml version="1.0" encoding="UTF-8"?>
 <PathOfBuilding2>
-<Build level="${b.level}" targetVersion="0_1" className="${x(cls)}" ascendClassName="${x(b.asc === cls ? 'None' : b.asc)}" mainSocketGroup="1" viewMode="TREE">${playerStats(ctx.stats?.(b))}</Build>
-<Tree activeSpec="1"><Spec title="${x(b.name)}" treeVersion="0_5" classInternalId="${POB_CLASS[cls] ?? ''}" ascendancyInternalId="${POB_ASC[b.asc] ?? ''}" nodes="${nodes.join(',')}" masteryEffects="">
+<Build level="${b.level}" targetVersion="0_1" className="${x(cls)}" ascendClassName="${x(b.asc === cls ? 'None' : b.asc)}" mainSocketGroup="1" viewMode="TREE">${playerStats(ctx.stats?.(b))}${herd}</Build>
+<Tree activeSpec="1"><Spec title="${x(b.name)}" treeVersion="${POB_TREE}" classInternalId="${POB_CLASS[cls] ?? ''}" ascendancyInternalId="${POB_ASC[b.asc] ?? ''}" nodes="${nodes.join(',')}" masteryEffects="">
 ${[[1, set1], [2, set2]].filter(([, s]) => s.length).map(([k, s]) => `<WeaponSet${k} nodes="${s.join(',')}"/>`).join('')}
 <Sockets>${jewels.map(([s]) => `<Socket nodeId="${s.slice(6)}" itemId="${iid[s]}"/>`).join('')}</Sockets>
 <Overrides><AttributeOverride strNodes="${attr('str')}" dexNodes="${attr('dex')}" intNodes="${attr('int')}"/></Overrides>
 </Spec></Tree>
 <Skills activeSkillSet="1"><SkillSet id="1">
-${b.gems.map((g, i) => usedBy(b, i) ? null : `<Skill enabled="${g.enabled !== false}" slot="" mainActiveSkill="1">${gem(g.name, g.level ?? 20, g.quality, manyOf(g) ? minionCount(g) : 1, g.spectre)}${
+${b.gems.map((g, i) => usedBy(b, i) ? null : `<Skill enabled="${g.enabled !== false}" slot="" mainActiveSkill="1">${gem(g.name, g.level ?? 20, g.quality, manyOf(g) ? minionCount(g) : 1, spectreOf(g.spectre)?.id)}${
    b.gems.filter((x, k) => usedBy(b, k) === g).map(x => gem(x.name, x.level ?? 20, x.quality)).join('')}${(g.supports || []).filter(Boolean).map(s => gem(s, 1)).join('')}</Skill>`).filter(Boolean).join('\n')}
 </SkillSet></Skills>
 <Items activeItemSet="1">
@@ -77,6 +83,10 @@ ${items.map(([s, txt]) => `<Item id="${iid[s]}">${x(txt)}</Item>`).join('\n')}
   }).join('')}</ConfigSet></Config>
 </PathOfBuilding2>`;
 }
+
+// self-check: a tamed Beast's code lists its monster for Path of Building by its Spectre variety's id, and names it
+{ const z = ENEMIES.find(m => m.en === 'Zekoa, the Headcrusher' && m.spectre_of), s = z && toXML({ name: '', asc: '', level: 1, nodes: [], ascNodes: [], items: {}, gems: [{ name: 'Companion: {0}', spectre: z.id }] }, { clsOf: () => '', ascStart: () => null, gems: [] });
+  console.assert(!z || s.includes(`<BeastCompanion id="${z.spectre_of}"/>`) && s.includes(`nameSpec="Companion: ${z.en}"`) && s.includes(`skillMinion="${z.spectre_of}"`), 'a Beast in a Path of Building code', s); }
 
 // -> { build, warn: [what could not be read], specs: [each tree's title], active: the open one's index }; at: the tree to
 // read (an index of specs), else the one Path of Building had open

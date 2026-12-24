@@ -130,13 +130,14 @@ const OVER = new WeakMap();   // build -> its skills past its Spirit (overSpirit
 const live = (b, g) => isOn(g) && onSet(b, g) && !OVER.get(b)?.has(g);   // on, of the weapon set in hand, and in the Spirit there is
 // the skills that reserve Spirit past what the build has, the last ones of the Skills tab first: the game cannot have them
 // on, so nothing they grant counts (sum: the build's stats before their buffs). The reservation still counts them all,
-// for the character panel to say it
+// for the character panel to say it. The Companions past your limit likewise (out.herd)
 export function overSpirit(b, sum) {
-  const out = new Set(); OVER.set(b, out);
+  const out = new Set(); OVER.set(b, out); out.herd = new Set();
   if (!(b.gems || []).some(g => isOn(g) && reservation(g, sum, b, false, { spirit: 100 }) > 0)) return out;
   const c = character(b, sum);
-  let used = 0;
-  for (const g of b.gems) { const r = isOn(g) ? reservation(g, sum, b, false, c) : 0; if (r > 0 && used + r > c.spirit) out.add(g); else used += r; }
+  let used = 0, room = companionLimit(sum);
+  for (const g of b.gems) { const C = isOn(g) && onSet(b, g) && isCompanion(g.name); if (C && room < 1) { out.add(g); out.herd.add(g); continue; }
+    const r = isOn(g) ? reservation(g, sum, b, false, c) : 0; if (r > 0 && used + r > c.spirit) out.add(g); else { used += r; if (C) room--; } }
   return out;
 }
 export const overOf = b => OVER.get(b) || new Set();
@@ -292,6 +293,7 @@ export function spectreDps(L) {
 export const TAMED = 'Companion: {0}', tamedShare = id => { const m = enemy(id); return m ? Math.floor(Math.sqrt(m.xp ?? 1) * 100 + 1e-9) * .003 : 0; };
 // how many Companions you can have at once, each of another type (KeywordPopups Companion: one; Trusted Kinship: two;
 // Sylvan's Effigy: any number). Wild Protector is not one of them (its text)
+export const isCompanion = n => n !== 'Wild Protector' && !!GEM[n]?.types?.includes('CreatesCompanion');
 export const companionLimit = (sum = {}) => sum.can_have_unlimited_companions ? Infinity : sum.keystone_2_companions ? 2 : 1;
 // Target: Cadigan's Forge's skill to choose: no Reservation, cheaper Runic Ward cost (in skill())
 export const STOLEN = new Set(['Leylines', 'Remnants of Kalguur', 'Conductive Runes', 'Fragments Of The Past']);
@@ -1043,13 +1045,14 @@ export function ailmentDefence(c, sum) {
 // and quality counted); berserk: its "increased Rage effect" and the life it costs per Rage per second while Rage is not
 // being lost; gain: Rage the build gains on hit / on attack or melee hit / on kill / when hit / on skill use
 const RAGE_GAIN = { hit: ['gain_x_rage_on_hit', 'base_gain_x_rage_on_hit'], attack: ['gain_x_rage_on_attack_hit'], melee: ['gain_x_rage_on_melee_hit'], kill: ['gain_rage_on_kill'], hurt: ['gain_x_rage_when_hit'], use: ['gain_x_rage_on_skill_use'] };
+const rageIsTheirs = n => { const T = GEM[n]?.types || []; return T.includes('minion:Melee') && !T.includes('Melee'); };   // a skill whose melee hits are its minions': a support's Rage is theirs, not yours
 export function rageOf(b, sum) {
   const find = k => (b.gems || []).find(x => live(b, x) && (Object.values(SK.skills[x.name]?.levels || {})[0]?.[k] != null || SK.skills[x.name]?.constant?.[k] != null));
   const rg = find('ceaseless_rage_base_rage_regeneration_per_minute'), bz = find('skill_base_rage_effect_+%_to_apply');
   const bs = bz ? gemStats(bz, sum) : {};
   const gain = Object.fromEntries(Object.entries(RAGE_GAIN).map(([k, ids]) => [k, v(sum, ...ids)]));
   const W = weaponStats(b.items); if (W && weaponTags(W).includes('axe')) gain.hit += v(sum, 'gain_x_rage_on_hit_with_axes');   // with an axe in hand
-  const fromSupport = (b.gems || []).some(x => (x.supports || []).some(n => ['gain_x_rage_on_melee_hit', 'support_medveds_felling_gain_x%_of_maximum_rage_on_melee_hit'].some(k => SK.skills[n]?.constant?.[k])));   // Rage I-III, Medved's
+  const fromSupport = (b.gems || []).some(x => !rageIsTheirs(x.name) && (x.supports || []).some(n => ['gain_x_rage_on_melee_hit', 'support_medveds_felling_gain_x%_of_maximum_rage_on_melee_hit'].some(k => SK.skills[n]?.constant?.[k])));   // Rage I-III, Medved's
   // Shaman's Furious Wellspring: more maximum Rage, its % of maximum Rage regenerated a second (with your mana regeneration
   // rate's modifiers) and its Rage cost on every skill; Druidic Champion: more spell damage per 2 Rage
   const regenPct = v(sum, 'base_rage_regeneration_rate_per_minute_%') / 6000 * (sum.mana_regeneration_rate_modifiers_apply_to_rage_regeneration ? 1 + v(sum, 'mana_regeneration_rate_+%') / 100 : 1);
@@ -2208,7 +2211,10 @@ export function skill(g, b, treeGear, foeOnly = false) {
   }
   // Skeletal Reaver: its Rage as a character's (character.ot: its maximum, its loss per minute after its delay), its
   // gem's attack speed per Rage and its Rage's increased effect (its quality: "Minions have increased effect of Rage")
-  if (g.name === 'Skeletal Reaver' && mn) out.reaver = { max: CHAR.base_maximum_rage || 0, loss: (CHAR.rage_loss_per_minute || 0) / 60, delay: (CHAR.rage_loss_delay_ms || 0) / 1000, aspd: st['attack_speed_+%_per_rage'] || 0,
+  // Any minion with a melee attack gains a Rage support's Rage itself (gain_x_rage_on_melee_hit is raw on its skill), and
+  // Rage III's attack speed while not at its maximum (poe.ninja: on 65% of the Wolf Pack characters)
+  const RG = mn?.melee ? sup('gain_x_rage_on_melee_hit') : 0;
+  if (mn && (RG || g.name === 'Skeletal Reaver')) out.ownRage = { gain: RG, notMax: RG ? sup('support_rage_attack_speed_+%_while_not_at_maximum_rage') : 0, max: CHAR.base_maximum_rage || 0, loss: (CHAR.rage_loss_per_minute || 0) / 60, delay: (CHAR.rage_loss_delay_ms || 0) / 1000, aspd: st['attack_speed_+%_per_rage'] || 0,
     eff: (st['minion_rage_effect_+%'] ?? st._mods?.['minion_rage_effect_+%'] ?? 0) + v(sum, 'minion_rage_effect_+%') };
   // Skeletal Sniper: the Gas Arrow its gem Commands, each part its own (its Impact, its Poison Cloud, its fire Explosion)
   if (g.name === 'Skeletal Sniper' && mn) {
@@ -2260,6 +2266,9 @@ export function skill(g, b, treeGear, foeOnly = false) {
   out.minionUndead = !!mid && enemy(mid)?.category === 'Undead';   // monsters.json category (Kulemak's Sovereignty)
   if (mn && msum !== sum && sum['companion_chance_to_poison_on_hit_%']) out.ail = { ...out.ail, poison: (out.ail.poison || 0) + sum['companion_chance_to_poison_on_hit_%'] };   // the tree's Companions' chance to Poison
   if (mn) {
+    // its own Rage: kept at its maximum by hits closer together than its loss delay. The scene (conds: null) counts it hit by hit
+    const O = b?.conds !== null && RG && mn.speed * out.ownRage.delay > 1 ? out.ownRage : null;
+    if (O) { out.rage = Math.round(O.max * (100 + O.eff) / 100); mn.hits = Object.fromEntries(Object.entries(mn.hits).map(([e, h]) => [e, h.map(x => Math.round(x * (1 + out.rage / 100)))])); mn.speed *= 1 + O.aspd * O.max / 100; }
     const ty = Object.values(mn.hits);
     Object.assign(out, { hits: mn.hits, speed: mn.speed, crit: mn.crit, critBonus: mn.critBonus + (DJ ? v(mst, 'base_critical_strike_multiplier_+') : 0) /* a djinn's gem's own (Kelari) */, reason: null, avg: ty.length ? ty.reduce((t, [lo, hi]) => t + (lo + hi) / 2, 0) : null });
   }
@@ -2714,7 +2723,7 @@ function minionOf(st, sum, fin, id, at = {}, wAdd = null, key0 = null, si = 0) {
   // what keeps it alive, for the scene: life regenerated a minute and damage taken Recouped (both %, with its life
   // recovery rate), its share of life as extra energy shield; its Stun buildup and Armour Break
   const rec = 1 + v(ms, 'life_recovery_rate_+%') / 100;
-  return { name: m.name, level, hits, dot, res, ail: a.ail,   // its attack's own chances (Ravenous Swarm's Poison on Hit)
+  return { name: m.name, level, melee: tags.includes('melee') && a.attack, hits, dot, res, ail: a.ail,   // its attack's own chances (Ravenous Swarm's Poison on Hit)
     gigantic: !!ms.is_gigantic, regen: v(ms, 'life_regeneration_rate_per_minute_%') * rec, recoup: v(ms, 'damage_taken_goes_to_life_over_4_seconds_%') * rec,
     es: v(ms, 'maximum_life_%_to_gain_as_maximum_energy_shield'), stun: v(ms, 'hit_damage_stun_multiplier_+%'), breakPct: v(ms, 'armour_break_physical_damage_%_dealt_as_armour_break'),
     speed: Math.min(period ? speed / period : a.cooldown ? Infinity : 0, a.cooldown ? (1 + v(ms, 'base_cooldown_speed_+%') / 100) / a.cooldown : Infinity),
@@ -2740,6 +2749,13 @@ if (SK.minions['Raise Zombie']) {
   const X = (name, sup, ...more) => skill({ name, level: 20, supports: sup }, { gems: [{ name, supports: sup }, ...more.map(n => ({ name: n }))], items: {} }, {}), near = (x, y) => Math.abs(x - y) < .01, wp = X('Wolf Pack', []), sm = X('Skeletal Storm Mage', []);
   console.assert(near(X('Wolf Pack', ['Rapid Attacks II']).speed / wp.speed, 1.2) && X('Skeletal Storm Mage', ['Rapid Attacks II']).dps === sm.dps && X('Skeletal Storm Mage', ['Elemental Penetration']).pen.lightning === sm.pen.lightning + 30
     && X('Skeletal Brute', ['Heft']).hits.physical.join() === '342,827' && near(X('Skeletal Brute', ['Muster'], 'Skeletal Reaver').dps / X('Skeletal Brute', []).dps, 1.14) && !fitsGem(GEM['Rapid Attacks II'], typeSets('Skeletal Storm Mage')), 'supports on the minions', wp, sm);
+  // a Rage support on them: their own 30 Rage, 30% more damage (the scene, conds: null, counts it by their hits), and none for you; not on a minion that shoots
+  const RW = X('Wolf Pack', ['Rage III']), RS = skill({ name: 'Wolf Pack', level: 20, supports: ['Rage III'] }, { gems: [], items: {}, conds: null }, {}), rb = n => ({ gems: [{ name: n, supports: ['Rage III'] }] });
+  console.assert(near(RW.dps / wp.dps, 1.3) && RW.rage === 30 && RW.ownRage.gain === 5 && RW.ownRage.notMax === 10 && near(RS.dps / wp.dps, 1) && RS.ownRage.max === 30 && !X('Skeletal Sniper', ['Rage III']).ownRage
+    && !rageOf(rb('Wolf Pack'), {}).base && rageOf(rb('Boneshatter'), {}).base === 30, "minions' Rage", RW, wp.dps);
+  // one Companion at a time, the first of the list; two with Trusted Kinship; the Bear Spirit apart, one turned off not counted
+  const CP = ['Wolf Pack', 'Wild Protector', 'Azmerian Wolf', 'Mist Raven'].map(name => ({ name, level: 1, supports: [] })), cp = (s, G = CP) => [...overSpirit({ level: 90, gems: G, items: {} }, { base_spirit: 5000, ...s }).herd].map(g => g.name).join();
+  console.assert(cp({}) === 'Azmerian Wolf,Mist Raven' && cp({ keystone_2_companions: 1 }) === 'Mist Raven' && cp({ can_have_unlimited_companions: 1 }) === '' && cp({}, [{ ...CP[0], enabled: false }, CP[2]]) === '', 'companion limit', cp({}));
   // life: a level 2 zombie (gem level 1) has floor(83 x 0.7) = 58, as PoB2's (RaisedZombie life 0.7); 50% increased: 87
   const l = n => skill({ name: 'Raise Zombie', level: 1, supports: [] }, { gems: [], items: {} }, n ? { 'minion_maximum_life_+%': n } : {}).minionLife;
   console.assert(l() === 58 && l(50) === 87, 'minion life', l(), l(50));

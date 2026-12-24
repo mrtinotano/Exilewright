@@ -1260,5 +1260,7 @@
  "Keep casting {0} near the enemies, with {1} on: each use also summons them, about {2} at once.": "Continue conjurando {0} perto dos inimigos, com {1} ativo: cada uso também os evoca, cerca de {2} ao mesmo tempo.",
  "Ride it: use {0} again once it is out, and shoot on the move. The test does not count the Heavy Stun from being hit while mounted: the game's tables do not say how much.": "Monte: use {0} de novo depois que ele surgir e atire em movimento. O teste não conta o Atordoamento Total dos golpes recebidos montado: as tabelas do jogo não dizem quanto é.",
  "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "Dispare {0} nos inimigos e depois {1} através do tornado, que copia os projéteis.",
- "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "Morria nesse teste, então as passivas e o equipamento foram escolhidos de novo com mais peso na robustez: agora morre menos."
+ "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "Morria nesse teste, então as passivas e o equipamento foram escolhidos de novo com mais peso na robustez: agora morre menos.",
+ "Companion limit": "Limite de Companheiros",
+ "You already have as many Companions as you can have at once: in the game this one cannot be on, and the planner counts nothing of it.": "Você já tem todos os Companheiros que pode ter ao mesmo tempo: no jogo este não pode ficar ativo, e o planejador não conta nada dele."
 }

@@ -21,7 +21,7 @@ import { settings, keyName, slotKeys, slotName, stored as readKey, put as writeK
 import { armourItems, weaponStats } from './items.js';
 import { statLines } from './stats.js';
 import { SK } from './skilldata.js';
-import { onSet, accLoss, moteMax, moteStats, ATTRS, rampAt, STOLEN } from './calc.js';
+import { onSet, isCompanion, companionLimit, accLoss, moteMax, moteStats, ATTRS, rampAt, STOLEN } from './calc.js';
 
 const TAU = Math.PI * 2, rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
@@ -8405,9 +8405,10 @@ export function initScene(el, api) {
       }
     });
   }
-  function rvRage(e, R) {   // an attack hit of an Enraged Reaver
-    if (!R || time - (e.ragedAt ?? -9) < .5) return;
-    e.ragedAt = time; e.rage = Math.min(R.max, (e.rage || 0) + RVE().gain_x_rage_on_attack_hit);
+  function rvRage(e, R) {   // an attack hit of an Enraged Reaver, or of a minion with a Rage support (calc.js ownRage)
+    const n = R ? (R.gain || 0) + (e.enraged ? RVE().gain_x_rage_on_attack_hit : 0) : 0;
+    if (!n || time - (e.ragedAt ?? -9) < .5) return;
+    e.ragedAt = time; e.rage = Math.min(R.max, (e.rage || 0) + n);
   }
   function rvTick(e, R, dt) {
     if (!R) return; const X = RVE(), q = e.segs?.[0];
@@ -8698,7 +8699,7 @@ export function initScene(el, api) {
         if (e.regen) { const q = e.segs[0]; if (q.life > 0) q.life = Math.min(q.max, q.life + q.max * e.regen / 6000 * dt); }
         if (time < e.heal?.until) { const q = e.segs[0]; if (q.life > 0) q.life = Math.min(q.max, q.life + e.heal.per / 60 * dt); }   // a Skeletal Cleric's Heal
         if (time < e.rime?.until && Math.random() < dt * 6) fmRime(e);   // its Ice Armour
-        rvTick(e, S.dmg?.reaver, dt);   // a Skeletal Reaver's Rage and Enrage
+        rvTick(e, S.dmg?.ownRage, dt);   // a minion's own Rage, a Skeletal Reaver's Enrage
         if (e.rc?.length) { const q = e.segs[0]; for (const r of e.rc) { const x = Math.min(r.left, r.rate * dt); r.left -= x; if (q.life > 0) q.life = Math.min(q.max, q.life + x); } e.rc = e.rc.filter(r => r.left > 1e-6); }
         const SA = sheet(), q0 = e.segs?.[0], AR = (SA.allyRegen || 0) * me.maxL + (SA.allyRegenOwn || 0) * (q0?.max || 0) + (SA.allyRegenBase || 0) * 100; if (AR && q0?.life > 0 && inSight(pp, e.pos) && dist(e.pos, pp) <= SA.overgrow.r) q0.life = Math.min(q0.max, q0.life + AR / 6000 * dt);   // the tree's, in your Presence
         // Infernal Hound: it Ignites the enemies within its radius as though dealt its % of its maximum life as base fire
@@ -8730,8 +8731,8 @@ export function initScene(el, api) {
         else if (d && wait <= 0 && !S.dmg?.cmd) {   // (a djinn acts only on Command: djinnCast)
           // Upwelling's increased damage while you are not on full mana (as more here); Crazed Minions: more if it Revived Recently
           const UW = (me.mana < me.maxM ? sheet().upwell || 0 : 0) + (sheet().twoOffers && ['pain', 'soul', 'bone'].filter(k => objs.some(o => o[k] && !o.dead)).length > 1 ? sheet().twoOffers : 0);   // and Lust for Sacrifice's with two kinds of Offering out
-          const PO = painOn(e), NC = (1 + (S.dmg?.finals?.['support_minion_damage_with_non_command_skills_+%_final'] || 0) / 100) * (time - (e.revAt ?? -99) <= RECENT ? 1 + (S.dmg?.finals?.['support_crazed_minions_minion_damage_+%_final_if_revived_recently'] || 0) / 100 : 1) * (1 + UW / 100) * (1 + ((sheet().minionRage?.dmg || 0) * me.rage + (meIs.HitRecently() ? sheet().minionRage?.hit || 0 : 0)) / 100), MX = PO || NC !== 1 ? { ...MS, mult: MS.mult * (PO ? 1 + PO['pain_offering_damage_+%'] * PO._x / 100 : 1) * NC } : MS;   // Commandment: no damage with its own attacks
-          wait = (real && S.dmg.speed ? 1 / S.dmg.speed : ranged ? 1.5 : 1.1) / (1 + (PO?.['pain_offering_attack_and_cast_speed_+%'] || 0) * (PO?._x || 1) / 100) / (ON ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + PUPPET.speed * pup() / 100) / (1 + (e.lg || 0) / 100) / (1 + (sheet().minionRage?.speed5 || 0) * Math.floor(me.rage / 5) / 100) / (1 + (e.rage || 0) * (S.dmg.reaver?.aspd || 0) / 100); sw = 1;   // a Skeletal Reaver's attack speed per Rage   // Tecrod's Revenge: faster while undying
+          const RO = S.dmg?.ownRage, PO = painOn(e), NC = (1 + (RO ? (e.rage || 0) * (100 + RO.eff) / 1e4 : 0)) * (1 + (S.dmg?.finals?.['support_minion_damage_with_non_command_skills_+%_final'] || 0) / 100) * (time - (e.revAt ?? -99) <= RECENT ? 1 + (S.dmg?.finals?.['support_crazed_minions_minion_damage_+%_final_if_revived_recently'] || 0) / 100 : 1) * (1 + UW / 100) * (1 + ((sheet().minionRage?.dmg || 0) * me.rage + (meIs.HitRecently() ? sheet().minionRage?.hit || 0 : 0)) / 100), MX = PO || NC !== 1 ? { ...MS, mult: MS.mult * (PO ? 1 + PO['pain_offering_damage_+%'] * PO._x / 100 : 1) * NC } : MS;   // Commandment: no damage with its own attacks
+          wait = (real && S.dmg.speed ? 1 / S.dmg.speed : ranged ? 1.5 : 1.1) / (1 + (PO?.['pain_offering_attack_and_cast_speed_+%'] || 0) * (PO?._x || 1) / 100) / (ON ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + PUPPET.speed * pup() / 100) / (1 + (e.lg || 0) / 100) / (1 + (sheet().minionRage?.speed5 || 0) * Math.floor(me.rage / 5) / 100) / (1 + (RO ? (e.rage || 0) * RO.aspd + ((e.rage || 0) < RO.max ? RO.notMax : 0) : 0) / 100); sw = 1;   // a Skeletal Reaver's attack speed per Rage   // Tecrod's Revenge: faster while undying
           const hitAt = SG && SKEL_CONTACT[S.name], at = f => hitAt ? later(hitAt * wait, () => { if (!e.dead && !d.dead) f(); }) : f();   // its blow or spell at its animation's contact, not as the move starts
           SG?.G.act(SG.move, hitAt ? wait : Math.min(wait, 1), hitAt);   // a skeleton's move with its weapon (skelBody)
           if (SP) { const w = SP.blow(e, d, MX, k); if (w) wait = w; }
@@ -8741,7 +8742,8 @@ export function initScene(el, api) {
           else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; at(() => brStrike(e, d, MX)); }
           else if (o.chains) at(() => chain(V(e.pos.x, 1, e.pos.z), d, { ...MX, arcBeam: o.arc }, o.chains));   // arc: a Skeletal Storm Mage's Arc
           else if (ranged) at(() => { const k = dist(d.pos, e.pos) || 1; shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 }); });
-          else at(() => { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, bones ? SKL.trail : S.el, .16, { a: .7 }); hit(d, o.more || e.rage ? { ...MX, mult: MX.mult * (o.more ? o.more(d) : 1) * (1 + (e.rage || 0) * (100 + (S.dmg.reaver?.eff || 0)) / 1e4) } : MX); if (e.enraged) rvRage(e, S.dmg.reaver); });   // Rage: 1% more attack damage per Rage (keywords.json); bones: a Skeleton's swing its melee_trail
+          else at(() => { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, bones ? SKL.trail : S.el, .16, { a: .7 }); hit(d, o.more ? { ...MX, mult: MX.mult * o.more(d) } : MX); });   // bones: a Skeleton's swing its melee_trail
+          if (RO) at(() => rvRage(e, RO));   // Rage: 1% more attack damage per Rage (keywords.json; NC above)
           if (o.attacks && --o.attacks <= 0) e.dead = true;
         }
       },
@@ -18057,12 +18059,13 @@ export function initScene(el, api) {
   function drawHud() {
     const gems = api.build().gems, names = gems.map(g => g.name);
     for (const k in tog) if (!names.includes(k)) untoggle(k);
-    let free = sheet().spirit ?? Infinity, sum = null;
+    let free = sheet().spirit ?? Infinity, sum = null, room;
     gems.forEach((g, i) => {
       if (!always(g)) return;
       if (g.enabled === false || !onSet(api.build(), g)) { untoggle(g.name); return; }   // turned off in the Skills tab, or of the other weapon set
       if (tog[g.name] && tog[g.name].count !== g.count) { cache.delete(i); untoggle(g.name); }   // another number of minions chosen: out again
-      const r = api.reserve(g, sum ||= api.sum()), fits = r <= free;
+      const r = api.reserve(g, sum ||= api.sum()), fits = r <= free, C = fits && isCompanion(g.name); room ??= companionLimit(sum);
+      if (C && room-- < 1) { if (!unpaid.has(g.name)) { unpaid.add(g.name); untoggle(g.name); say(`${api.info(g).label}: ${t('Companion limit')}`, 'dust'); } return; }
       if (fits) { free -= r; unpaid.delete(g.name); if (!tog[g.name]) { const S = mk(i); if (S?.dmg?.noUse) { if (!unpaid.has(g.name + '#weapon')) { unpaid.add(g.name + '#weapon'); say(`${S.label}: ${t(S.dmg.reason)}`, 'dust'); } } else if (S) { unpaid.delete(g.name + '#weapon'); K.toggle(S); } } }   // one the weapon in hand cannot use stays off (a Soul Crystal without His Grave Command), as use(); said once
       else if (!unpaid.has(g.name)) { unpaid.add(g.name); untoggle(g.name); say(t('{0} stays off: it reserves {1} Spirit and {2} is left', api.info(g).label, r, free), 'dust'); }
     });

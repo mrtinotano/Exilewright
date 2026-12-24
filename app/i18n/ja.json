@@ -1260,5 +1260,7 @@
  "Keep casting {0} near the enemies, with {1} on: each use also summons them, about {2} at once.": "{1}を有効にして、敵の近くで{0}を使い続ける：使うたびにそれも召喚され、同時に約{2}体になる。",
  "Ride it: use {0} again once it is out, and shoot on the move. The test does not count the Heavy Stun from being hit while mounted: the game's tables do not say how much.": "騎乗する：出したあともう一度{0}を使い、動きながら撃つ。騎乗中に受けたヒットによるヘビースタンはテストに含まれない：ゲームのデータに数値がないため。",
  "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "敵に{0}を放ち、その竜巻に向けて{1}を撃ち込んでください：竜巻が投射物をコピーします。",
- "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "このテストで死亡したため、耐久力をより重視してパッシブと装備を選び直しました：死亡回数が減りました。"
+ "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "このテストで死亡したため、耐久力をより重視してパッシブと装備を選び直しました：死亡回数が減りました。",
+ "Companion limit": "コンパニオンの上限",
+ "You already have as many Companions as you can have at once: in the game this one cannot be on, and the planner counts nothing of it.": "同時に連れられるコンパニオンの数に達しています。ゲーム内ではこれを有効にできず、プランナーもその効果を計算しません。"
 }

@@ -7,7 +7,7 @@ import { t, esc, tn, fmt, termOf } from './i18n.js';
 import { OBJECTIVES, score, toughness, leeched, PACK, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, GEMS, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules, condKey, rageOf, perId, manyOf, minionCount, gemName as labelOf, companionLimit, TAMED, tamedShare, spectreDps } from './calc.js';
+import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules, condKey, rageOf, perId, manyOf, minionCount, gemName as labelOf, companionLimit, isCompanion, TAMED, tamedShare, spectreDps } from './calc.js';
 import { BINDABLE, BEASTS, uniqueBeast } from './enemies.js';
 import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, itemNeeds, haveFor, uniquesFor, flaskRecovery, SOCKETABLES, gearStats, grantedSkills } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
@@ -549,7 +549,7 @@ export function initOpt(el, ctx) {
     for (const m of BEASTS) { const boss = uniqueBeast(m), key = m.en + boss, h = { ...gemOf(TAMED), spectre: m.id }, k = at(h) / all; if (k > 0 && isFinite(k) && !(L.get(key)?.k >= k)) L.set(key, { h, k, boss, en: m.en, share: tamedShare(m.id) }); }
     const S = [...L.values()].sort((x, y) => y.k / y.share - x.k / x.share); return [...S.filter(x => x.boss).slice(0, 1), ...S.filter(x => !x.boss).slice(0, 6)].sort((x, y) => y.k / y.share - x.k / x.share); };
   const beside = (z, sum, c = character(z, sum)) => { const out = [];
-    let room = companionLimit(sum) - z.gems.filter(x => x.name !== 'Wild Protector' && GEM[x.name]?.types?.includes('CreatesCompanion')).length, left = c.spirit - z.gems.reduce((s, x) => s + reservation(x, sum, z, false, c), 0);
+    let room = companionLimit(sum) - z.gems.filter(x => isCompanion(x.name)).length, left = c.spirit - z.gems.reduce((s, x) => s + reservation(x, sum, z, false, c), 0);
     for (const x of team) { if (room < 1 || left <= 0) break; if (x.boss ? !sum.tame_beast_can_target_unique_beasts : out.some(([y]) => y.en === x.en)) continue;
       const r = reservation(x.h, sum, z, false, c); out.push([x, r > 0 ? Math.min(1, left / r) : 1]); left -= r; room--; }
     return out; };
