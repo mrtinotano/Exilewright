@@ -20361,6 +20361,429 @@
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/perfect_draw/statset_0.csd"
   },
+  "Thunderous Impact": {
+   "quality": {
+    "active_skill_damage_+%_final": 500
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "active_skill_base_area_of_effect_radius": 22,
+    "base_skill_effect_duration": 8000,
+    "_spell_crit": 900
+   },
+   "levels": {
+    "1": {
+     "slam_aftershocks_+_if_sprinted_recently": 1,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 32,
+     "main_hand_weapon_minimum_physical_damage": 5,
+     "main_hand_weapon_maximum_physical_damage": 8,
+     "main_hand_weapon_minimum_lightning_damage": 1,
+     "main_hand_weapon_maximum_lightning_damage": 26,
+     "_base_multiplier": 10000
+    },
+    "2": {
+     "slam_aftershocks_+_if_sprinted_recently": 1,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 34,
+     "main_hand_weapon_minimum_physical_damage": 9,
+     "main_hand_weapon_maximum_physical_damage": 14,
+     "main_hand_weapon_minimum_lightning_damage": 2,
+     "main_hand_weapon_maximum_lightning_damage": 43,
+     "_base_multiplier": 11000
+    },
+    "3": {
+     "slam_aftershocks_+_if_sprinted_recently": 1,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 36,
+     "main_hand_weapon_minimum_physical_damage": 14,
+     "main_hand_weapon_maximum_physical_damage": 21,
+     "main_hand_weapon_minimum_lightning_damage": 4,
+     "main_hand_weapon_maximum_lightning_damage": 67,
+     "_base_multiplier": 12100
+    },
+    "4": {
+     "slam_aftershocks_+_if_sprinted_recently": 1,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 38,
+     "main_hand_weapon_minimum_physical_damage": 19,
+     "main_hand_weapon_maximum_physical_damage": 29,
+     "main_hand_weapon_minimum_lightning_damage": 5,
+     "main_hand_weapon_maximum_lightning_damage": 92,
+     "_base_multiplier": 13300
+    },
+    "5": {
+     "slam_aftershocks_+_if_sprinted_recently": 1,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 40,
+     "main_hand_weapon_minimum_physical_damage": 25,
+     "main_hand_weapon_maximum_physical_damage": 37,
+     "main_hand_weapon_minimum_lightning_damage": 6,
+     "main_hand_weapon_maximum_lightning_damage": 118,
+     "_base_multiplier": 14500
+    },
+    "6": {
+     "slam_aftershocks_+_if_sprinted_recently": 1,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 42,
+     "main_hand_weapon_minimum_physical_damage": 31,
+     "main_hand_weapon_maximum_physical_damage": 46,
+     "main_hand_weapon_minimum_lightning_damage": 8,
+     "main_hand_weapon_maximum_lightning_damage": 146,
+     "_base_multiplier": 15700
+    },
+    "7": {
+     "slam_aftershocks_+_if_sprinted_recently": 1,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 44,
+     "main_hand_weapon_minimum_physical_damage": 37,
+     "main_hand_weapon_maximum_physical_damage": 56,
+     "main_hand_weapon_minimum_lightning_damage": 9,
+     "main_hand_weapon_maximum_lightning_damage": 176,
+     "_base_multiplier": 17000
+    },
+    "8": {
+     "slam_aftershocks_+_if_sprinted_recently": 1,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 46,
+     "main_hand_weapon_minimum_physical_damage": 44,
+     "main_hand_weapon_maximum_physical_damage": 66,
+     "main_hand_weapon_minimum_lightning_damage": 11,
+     "main_hand_weapon_maximum_lightning_damage": 208,
+     "_base_multiplier": 18400
+    },
+    "9": {
+     "slam_aftershocks_+_if_sprinted_recently": 1,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 48,
+     "main_hand_weapon_minimum_physical_damage": 51,
+     "main_hand_weapon_maximum_physical_damage": 76,
+     "main_hand_weapon_minimum_lightning_damage": 13,
+     "main_hand_weapon_maximum_lightning_damage": 241,
+     "_base_multiplier": 19600
+    },
+    "10": {
+     "slam_aftershocks_+_if_sprinted_recently": 1,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 50,
+     "main_hand_weapon_minimum_physical_damage": 58,
+     "main_hand_weapon_maximum_physical_damage": 87,
+     "main_hand_weapon_minimum_lightning_damage": 14,
+     "main_hand_weapon_maximum_lightning_damage": 275,
+     "_base_multiplier": 21000
+    },
+    "11": {
+     "slam_aftershocks_+_if_sprinted_recently": 2,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 52,
+     "main_hand_weapon_minimum_physical_damage": 66,
+     "main_hand_weapon_maximum_physical_damage": 98,
+     "main_hand_weapon_minimum_lightning_damage": 16,
+     "main_hand_weapon_maximum_lightning_damage": 311,
+     "_base_multiplier": 22600
+    },
+    "12": {
+     "slam_aftershocks_+_if_sprinted_recently": 2,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 54,
+     "main_hand_weapon_minimum_physical_damage": 74,
+     "main_hand_weapon_maximum_physical_damage": 110,
+     "main_hand_weapon_minimum_lightning_damage": 18,
+     "main_hand_weapon_maximum_lightning_damage": 349,
+     "_base_multiplier": 24400
+    },
+    "13": {
+     "slam_aftershocks_+_if_sprinted_recently": 2,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 56,
+     "main_hand_weapon_minimum_physical_damage": 82,
+     "main_hand_weapon_maximum_physical_damage": 123,
+     "main_hand_weapon_minimum_lightning_damage": 20,
+     "main_hand_weapon_maximum_lightning_damage": 389,
+     "_base_multiplier": 26300
+    },
+    "14": {
+     "slam_aftershocks_+_if_sprinted_recently": 2,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 58,
+     "main_hand_weapon_minimum_physical_damage": 90,
+     "main_hand_weapon_maximum_physical_damage": 136,
+     "main_hand_weapon_minimum_lightning_damage": 23,
+     "main_hand_weapon_maximum_lightning_damage": 430,
+     "_base_multiplier": 28500
+    },
+    "15": {
+     "slam_aftershocks_+_if_sprinted_recently": 2,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 60,
+     "main_hand_weapon_minimum_physical_damage": 99,
+     "main_hand_weapon_maximum_physical_damage": 149,
+     "main_hand_weapon_minimum_lightning_damage": 25,
+     "main_hand_weapon_maximum_lightning_damage": 472,
+     "_base_multiplier": 31000
+    },
+    "16": {
+     "slam_aftershocks_+_if_sprinted_recently": 2,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 62,
+     "main_hand_weapon_minimum_physical_damage": 109,
+     "main_hand_weapon_maximum_physical_damage": 163,
+     "main_hand_weapon_minimum_lightning_damage": 27,
+     "main_hand_weapon_maximum_lightning_damage": 516,
+     "_base_multiplier": 33800
+    },
+    "17": {
+     "slam_aftershocks_+_if_sprinted_recently": 2,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 64,
+     "main_hand_weapon_minimum_physical_damage": 118,
+     "main_hand_weapon_maximum_physical_damage": 178,
+     "main_hand_weapon_minimum_lightning_damage": 30,
+     "main_hand_weapon_maximum_lightning_damage": 562,
+     "_base_multiplier": 36900
+    },
+    "18": {
+     "slam_aftershocks_+_if_sprinted_recently": 2,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 66,
+     "main_hand_weapon_minimum_physical_damage": 128,
+     "main_hand_weapon_maximum_physical_damage": 193,
+     "main_hand_weapon_minimum_lightning_damage": 32,
+     "main_hand_weapon_maximum_lightning_damage": 610,
+     "_base_multiplier": 40300
+    },
+    "19": {
+     "slam_aftershocks_+_if_sprinted_recently": 2,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 68,
+     "main_hand_weapon_minimum_physical_damage": 139,
+     "main_hand_weapon_maximum_physical_damage": 208,
+     "main_hand_weapon_minimum_lightning_damage": 35,
+     "main_hand_weapon_maximum_lightning_damage": 659,
+     "_base_multiplier": 44300
+    },
+    "20": {
+     "slam_aftershocks_+_if_sprinted_recently": 2,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 70,
+     "main_hand_weapon_minimum_physical_damage": 149,
+     "main_hand_weapon_maximum_physical_damage": 224,
+     "main_hand_weapon_minimum_lightning_damage": 37,
+     "main_hand_weapon_maximum_lightning_damage": 709,
+     "_base_multiplier": 48700
+    },
+    "21": {
+     "slam_aftershocks_+_if_sprinted_recently": 3,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 72,
+     "main_hand_weapon_minimum_physical_damage": 160,
+     "main_hand_weapon_maximum_physical_damage": 240,
+     "main_hand_weapon_minimum_lightning_damage": 40,
+     "main_hand_weapon_maximum_lightning_damage": 761,
+     "_base_multiplier": 53600
+    },
+    "22": {
+     "slam_aftershocks_+_if_sprinted_recently": 3,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 74,
+     "main_hand_weapon_minimum_physical_damage": 172,
+     "main_hand_weapon_maximum_physical_damage": 257,
+     "main_hand_weapon_minimum_lightning_damage": 43,
+     "main_hand_weapon_maximum_lightning_damage": 815,
+     "_base_multiplier": 58900
+    },
+    "23": {
+     "slam_aftershocks_+_if_sprinted_recently": 3,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 76,
+     "main_hand_weapon_minimum_physical_damage": 183,
+     "main_hand_weapon_maximum_physical_damage": 275,
+     "main_hand_weapon_minimum_lightning_damage": 46,
+     "main_hand_weapon_maximum_lightning_damage": 870,
+     "_base_multiplier": 64800
+    },
+    "24": {
+     "slam_aftershocks_+_if_sprinted_recently": 3,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 78,
+     "main_hand_weapon_minimum_physical_damage": 195,
+     "main_hand_weapon_maximum_physical_damage": 293,
+     "main_hand_weapon_minimum_lightning_damage": 49,
+     "main_hand_weapon_maximum_lightning_damage": 927,
+     "_base_multiplier": 71300
+    },
+    "25": {
+     "slam_aftershocks_+_if_sprinted_recently": 3,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 80,
+     "main_hand_weapon_minimum_physical_damage": 208,
+     "main_hand_weapon_maximum_physical_damage": 311,
+     "main_hand_weapon_minimum_lightning_damage": 52,
+     "main_hand_weapon_maximum_lightning_damage": 986,
+     "_base_multiplier": 78400
+    },
+    "26": {
+     "slam_aftershocks_+_if_sprinted_recently": 3,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 82,
+     "main_hand_weapon_minimum_physical_damage": 220,
+     "main_hand_weapon_maximum_physical_damage": 330,
+     "main_hand_weapon_minimum_lightning_damage": 55,
+     "main_hand_weapon_maximum_lightning_damage": 1046,
+     "_base_multiplier": 86200
+    },
+    "27": {
+     "slam_aftershocks_+_if_sprinted_recently": 3,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 84,
+     "main_hand_weapon_minimum_physical_damage": 233,
+     "main_hand_weapon_maximum_physical_damage": 350,
+     "main_hand_weapon_minimum_lightning_damage": 58,
+     "main_hand_weapon_maximum_lightning_damage": 1108,
+     "_base_multiplier": 94900
+    },
+    "28": {
+     "slam_aftershocks_+_if_sprinted_recently": 3,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 86,
+     "main_hand_weapon_minimum_physical_damage": 247,
+     "main_hand_weapon_maximum_physical_damage": 370,
+     "main_hand_weapon_minimum_lightning_damage": 62,
+     "main_hand_weapon_maximum_lightning_damage": 1171,
+     "_base_multiplier": 104400
+    },
+    "29": {
+     "slam_aftershocks_+_if_sprinted_recently": 3,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 88,
+     "main_hand_weapon_minimum_physical_damage": 260,
+     "main_hand_weapon_maximum_physical_damage": 390,
+     "main_hand_weapon_minimum_lightning_damage": 65,
+     "main_hand_weapon_maximum_lightning_damage": 1236,
+     "_base_multiplier": 114800
+    },
+    "30": {
+     "slam_aftershocks_+_if_sprinted_recently": 3,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 90,
+     "main_hand_weapon_minimum_physical_damage": 274,
+     "main_hand_weapon_maximum_physical_damage": 411,
+     "main_hand_weapon_minimum_lightning_damage": 69,
+     "main_hand_weapon_maximum_lightning_damage": 1303,
+     "_base_multiplier": 126300
+    },
+    "31": {
+     "slam_aftershocks_+_if_sprinted_recently": 4,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 92,
+     "main_hand_weapon_minimum_physical_damage": 289,
+     "main_hand_weapon_maximum_physical_damage": 433,
+     "main_hand_weapon_minimum_lightning_damage": 72,
+     "main_hand_weapon_maximum_lightning_damage": 1371,
+     "_base_multiplier": 138900
+    },
+    "32": {
+     "slam_aftershocks_+_if_sprinted_recently": 4,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 94,
+     "main_hand_weapon_minimum_physical_damage": 303,
+     "main_hand_weapon_maximum_physical_damage": 455,
+     "main_hand_weapon_minimum_lightning_damage": 76,
+     "main_hand_weapon_maximum_lightning_damage": 1441,
+     "_base_multiplier": 152800
+    },
+    "33": {
+     "slam_aftershocks_+_if_sprinted_recently": 4,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 96,
+     "main_hand_weapon_minimum_physical_damage": 318,
+     "main_hand_weapon_maximum_physical_damage": 477,
+     "main_hand_weapon_minimum_lightning_damage": 80,
+     "main_hand_weapon_maximum_lightning_damage": 1512,
+     "_base_multiplier": 168100
+    },
+    "34": {
+     "slam_aftershocks_+_if_sprinted_recently": 4,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 98,
+     "main_hand_weapon_minimum_physical_damage": 334,
+     "main_hand_weapon_maximum_physical_damage": 500,
+     "main_hand_weapon_minimum_lightning_damage": 83,
+     "main_hand_weapon_maximum_lightning_damage": 1585,
+     "_base_multiplier": 184900
+    },
+    "35": {
+     "slam_aftershocks_+_if_sprinted_recently": 4,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 100,
+     "main_hand_weapon_minimum_physical_damage": 349,
+     "main_hand_weapon_maximum_physical_damage": 524,
+     "main_hand_weapon_minimum_lightning_damage": 87,
+     "main_hand_weapon_maximum_lightning_damage": 1659,
+     "_base_multiplier": 203400
+    },
+    "36": {
+     "slam_aftershocks_+_if_sprinted_recently": 5,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 102,
+     "main_hand_weapon_minimum_physical_damage": 365,
+     "main_hand_weapon_maximum_physical_damage": 548,
+     "main_hand_weapon_minimum_lightning_damage": 91,
+     "main_hand_weapon_maximum_lightning_damage": 1736,
+     "_base_multiplier": 223700
+    },
+    "37": {
+     "slam_aftershocks_+_if_sprinted_recently": 5,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 104,
+     "main_hand_weapon_minimum_physical_damage": 382,
+     "main_hand_weapon_maximum_physical_damage": 573,
+     "main_hand_weapon_minimum_lightning_damage": 95,
+     "main_hand_weapon_maximum_lightning_damage": 1813,
+     "_base_multiplier": 246100
+    },
+    "38": {
+     "slam_aftershocks_+_if_sprinted_recently": 5,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 106,
+     "main_hand_weapon_minimum_physical_damage": 398,
+     "main_hand_weapon_maximum_physical_damage": 598,
+     "main_hand_weapon_minimum_lightning_damage": 100,
+     "main_hand_weapon_maximum_lightning_damage": 1893,
+     "_base_multiplier": 270700
+    },
+    "39": {
+     "slam_aftershocks_+_if_sprinted_recently": 5,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 108,
+     "main_hand_weapon_minimum_physical_damage": 415,
+     "main_hand_weapon_maximum_physical_damage": 623,
+     "main_hand_weapon_minimum_lightning_damage": 104,
+     "main_hand_weapon_maximum_lightning_damage": 1973,
+     "_base_multiplier": 297800
+    },
+    "40": {
+     "slam_aftershocks_+_if_sprinted_recently": 6,
+     "skill_area_of_effect_+%_final_if_sprinted_recently": 110,
+     "main_hand_weapon_minimum_physical_damage": 433,
+     "main_hand_weapon_maximum_physical_damage": 649,
+     "main_hand_weapon_minimum_lightning_damage": 108,
+     "main_hand_weapon_maximum_lightning_damage": 2056,
+     "_base_multiplier": 327500
+    }
+   },
+   "radius": {
+    "1": 22,
+    "2": 22,
+    "3": 22,
+    "4": 22,
+    "5": 22,
+    "6": 22,
+    "7": 22,
+    "8": 22,
+    "9": 22,
+    "10": 22,
+    "11": 22,
+    "12": 22,
+    "13": 22,
+    "14": 22,
+    "15": 22,
+    "16": 22,
+    "17": 22,
+    "18": 22,
+    "19": 22,
+    "20": 22,
+    "21": 22,
+    "22": 22,
+    "23": 22,
+    "24": 22,
+    "25": 22,
+    "26": 22,
+    "27": 22,
+    "28": 22,
+    "29": 22,
+    "30": 22,
+    "31": 22,
+    "32": 22,
+    "33": 22,
+    "34": 22,
+    "35": 22,
+    "36": 22,
+    "37": 22,
+    "38": 22,
+    "39": 22,
+    "40": 22
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": 8000,
+   "projectile_collision": null,
+   "weapons": null,
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/triggered_thunderous_impact.csd"
+  },
   "Perfect Squall": {
    "quality": {
     "base_projectile_speed_+%": 1000
@@ -34327,6 +34750,207 @@
    "projectile_collision": null,
    "weapons": null,
    "meta_support": null
+  },
+  "Kinetic Overload": {
+   "quality": {
+    "active_skill_area_of_effect_+%_final": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "movement_speed_+%_final_while_performing_action": -50,
+    "movement_speed_acceleration_+%_per_second_while_performing_action": 160,
+    "movement_speed_while_performing_action_locked_duration_%": 50,
+    "channel_skill_end_animation_duration_override_ms": 35,
+    "active_block_light_stun_threshold_+%_final": 50,
+    "active_skill_heavy_stun_decay_after_action_delay_ms": 2000,
+    "skill_animation_duration_multiplier_override": 4,
+    "base_minimum_channel_time_ms": 250,
+    "raise_shield_base_retaliation_duration_ms": 1000,
+    "active_skill_hit_damage_stun_multiplier_+%_final": 300,
+    "melee_strike_bonus_attack_distance": 14,
+    "active_skill_override_turn_duration_ms": 100,
+    "active_skill_base_secondary_area_of_effect_radius": 30,
+    "hazardous_holdout_cone_angle": 60,
+    "damage_+%_final_per_5%_heavy_stun_threshold_buildup": 10
+   },
+   "levels": {
+    "1": {
+     "_base_multiplier": 10000
+    },
+    "2": {
+     "_base_multiplier": 11000
+    },
+    "3": {
+     "_base_multiplier": 12200
+    },
+    "4": {
+     "_base_multiplier": 13300
+    },
+    "5": {
+     "_base_multiplier": 14500
+    },
+    "6": {
+     "_base_multiplier": 15700
+    },
+    "7": {
+     "_base_multiplier": 17000
+    },
+    "8": {
+     "_base_multiplier": 18200
+    },
+    "9": {
+     "_base_multiplier": 19300
+    },
+    "10": {
+     "_base_multiplier": 20500
+    },
+    "11": {
+     "_base_multiplier": 21900
+    },
+    "12": {
+     "_base_multiplier": 23300
+    },
+    "13": {
+     "_base_multiplier": 24900
+    },
+    "14": {
+     "_base_multiplier": 26600
+    },
+    "15": {
+     "_base_multiplier": 28500
+    },
+    "16": {
+     "_base_multiplier": 30500
+    },
+    "17": {
+     "_base_multiplier": 32800
+    },
+    "18": {
+     "_base_multiplier": 35200
+    },
+    "19": {
+     "_base_multiplier": 37900
+    },
+    "20": {
+     "_base_multiplier": 40800
+    },
+    "21": {
+     "_base_multiplier": 44000
+    },
+    "22": {
+     "_base_multiplier": 47400
+    },
+    "23": {
+     "_base_multiplier": 51000
+    },
+    "24": {
+     "_base_multiplier": 55000
+    },
+    "25": {
+     "_base_multiplier": 59200
+    },
+    "26": {
+     "_base_multiplier": 63800
+    },
+    "27": {
+     "_base_multiplier": 68800
+    },
+    "28": {
+     "_base_multiplier": 74100
+    },
+    "29": {
+     "_base_multiplier": 79800
+    },
+    "30": {
+     "_base_multiplier": 86000
+    },
+    "31": {
+     "_base_multiplier": 92600
+    },
+    "32": {
+     "_base_multiplier": 99800
+    },
+    "33": {
+     "_base_multiplier": 107500
+    },
+    "34": {
+     "_base_multiplier": 115800
+    },
+    "35": {
+     "_base_multiplier": 124700
+    },
+    "36": {
+     "_base_multiplier": 134400
+    },
+    "37": {
+     "_base_multiplier": 144800
+    },
+    "38": {
+     "_base_multiplier": 155900
+    },
+    "39": {
+     "_base_multiplier": 168000
+    },
+    "40": {
+     "_base_multiplier": 181000
+    }
+   },
+   "radius": {
+    "1": 30,
+    "2": 30,
+    "3": 30,
+    "4": 30,
+    "5": 30,
+    "6": 30,
+    "7": 30,
+    "8": 30,
+    "9": 30,
+    "10": 30,
+    "11": 30,
+    "12": 30,
+    "13": 30,
+    "14": 30,
+    "15": 30,
+    "16": 30,
+    "17": 30,
+    "18": 30,
+    "19": 30,
+    "20": 30,
+    "21": 30,
+    "22": 30,
+    "23": 30,
+    "24": 30,
+    "25": 30,
+    "26": 30,
+    "27": 30,
+    "28": 30,
+    "29": 30,
+    "30": 30,
+    "31": 30,
+    "32": 30,
+    "33": 30,
+    "34": 30,
+    "35": 30,
+    "36": 30,
+    "37": 30,
+    "38": 30,
+    "39": 30,
+    "40": 30
+   },
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": [
+    "Crossbows"
+   ],
+   "flags": [
+    "always_light_stun",
+    "global_always_hit"
+   ],
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/kinetic_overload.csd"
   },
   "Fangs of Agnar": {
    "quality": {
@@ -71791,6 +72415,437 @@
    ],
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/shield_block.csd"
+  },
+  "Stormhunt": {
+   "quality": {
+    "base_cooldown_speed_+%": 1000
+   },
+   "cast_time_ms": 1000,
+   "constant": {
+    "perfect_strike_timing_window_base_ms": 300,
+    "active_skill_base_physical_damage_%_to_convert_to_lightning": 70,
+    "active_skill_override_turn_duration_ms": 360,
+    "channel_start_lock_cancelling_of_attack_time_%": 50,
+    "channel_end_duration_as_%_of_use_time": 100,
+    "skill_specific_stat_description_mode": 1,
+    "_cooldown_ms": 8000,
+    "_stored_uses": 1
+   },
+   "levels": {
+    "1": {
+     "_base_multiplier": 11000,
+     "_cost": {
+      "ManaPerSecond": 6.2
+     }
+    },
+    "2": {
+     "_base_multiplier": 12100,
+     "_cost": {
+      "ManaPerSecond": 7.2
+     }
+    },
+    "3": {
+     "_base_multiplier": 13300,
+     "_cost": {
+      "ManaPerSecond": 8.2
+     }
+    },
+    "4": {
+     "_base_multiplier": 14500,
+     "_cost": {
+      "ManaPerSecond": 9.3
+     }
+    },
+    "5": {
+     "_base_multiplier": 15700,
+     "_cost": {
+      "ManaPerSecond": 10.5
+     }
+    },
+    "6": {
+     "_base_multiplier": 16800,
+     "_cost": {
+      "ManaPerSecond": 11.8
+     }
+    },
+    "7": {
+     "_base_multiplier": 18000,
+     "_cost": {
+      "ManaPerSecond": 13.2
+     }
+    },
+    "8": {
+     "_base_multiplier": 19100,
+     "_cost": {
+      "ManaPerSecond": 14.7
+     }
+    },
+    "9": {
+     "_base_multiplier": 20100,
+     "_cost": {
+      "ManaPerSecond": 16.2
+     }
+    },
+    "10": {
+     "_base_multiplier": 21100,
+     "_cost": {
+      "ManaPerSecond": 17.9
+     }
+    },
+    "11": {
+     "_base_multiplier": 22100,
+     "_cost": {
+      "ManaPerSecond": 19.7
+     }
+    },
+    "12": {
+     "_base_multiplier": 23200,
+     "_cost": {
+      "ManaPerSecond": 21.6
+     }
+    },
+    "13": {
+     "_base_multiplier": 24400,
+     "_cost": {
+      "ManaPerSecond": 23.6
+     }
+    },
+    "14": {
+     "_base_multiplier": 25600,
+     "_cost": {
+      "ManaPerSecond": 25.8
+     }
+    },
+    "15": {
+     "_base_multiplier": 26900,
+     "_cost": {
+      "ManaPerSecond": 28.1
+     }
+    },
+    "16": {
+     "_base_multiplier": 28200,
+     "_cost": {
+      "ManaPerSecond": 30.5
+     }
+    },
+    "17": {
+     "_base_multiplier": 29600,
+     "_cost": {
+      "ManaPerSecond": 33.1
+     }
+    },
+    "18": {
+     "_base_multiplier": 31100,
+     "_cost": {
+      "ManaPerSecond": 35.9
+     }
+    },
+    "19": {
+     "_base_multiplier": 32700,
+     "_cost": {
+      "ManaPerSecond": 38.8
+     }
+    },
+    "20": {
+     "_base_multiplier": 34300,
+     "_cost": {
+      "ManaPerSecond": 41.9
+     }
+    },
+    "21": {
+     "_base_multiplier": 36000,
+     "_cost": {
+      "ManaPerSecond": 45.2
+     }
+    },
+    "22": {
+     "_base_multiplier": 37800,
+     "_cost": {
+      "ManaPerSecond": 48.8
+     }
+    },
+    "23": {
+     "_base_multiplier": 39700,
+     "_cost": {
+      "ManaPerSecond": 52.5
+     }
+    },
+    "24": {
+     "_base_multiplier": 41700,
+     "_cost": {
+      "ManaPerSecond": 56.5
+     }
+    },
+    "25": {
+     "_base_multiplier": 43800,
+     "_cost": {
+      "ManaPerSecond": 60.7
+     }
+    },
+    "26": {
+     "_base_multiplier": 46000,
+     "_cost": {
+      "ManaPerSecond": 65.1
+     }
+    },
+    "27": {
+     "_base_multiplier": 48300,
+     "_cost": {
+      "ManaPerSecond": 69.8
+     }
+    },
+    "28": {
+     "_base_multiplier": 50700,
+     "_cost": {
+      "ManaPerSecond": 74.8
+     }
+    },
+    "29": {
+     "_base_multiplier": 53200,
+     "_cost": {
+      "ManaPerSecond": 80.2
+     }
+    },
+    "30": {
+     "_base_multiplier": 55900,
+     "_cost": {
+      "ManaPerSecond": 85.8
+     }
+    },
+    "31": {
+     "_base_multiplier": 58700,
+     "_cost": {
+      "ManaPerSecond": 91.7
+     }
+    },
+    "32": {
+     "_base_multiplier": 61600,
+     "_cost": {
+      "ManaPerSecond": 98.0
+     }
+    },
+    "33": {
+     "_base_multiplier": 64700,
+     "_cost": {
+      "ManaPerSecond": 104.7
+     }
+    },
+    "34": {
+     "_base_multiplier": 67900,
+     "_cost": {
+      "ManaPerSecond": 111.8
+     }
+    },
+    "35": {
+     "_base_multiplier": 71300,
+     "_cost": {
+      "ManaPerSecond": 119.2
+     }
+    },
+    "36": {
+     "_base_multiplier": 74900,
+     "_cost": {
+      "ManaPerSecond": 127.1
+     }
+    },
+    "37": {
+     "_base_multiplier": 78600,
+     "_cost": {
+      "ManaPerSecond": 135.4
+     }
+    },
+    "38": {
+     "_base_multiplier": 82600,
+     "_cost": {
+      "ManaPerSecond": 144.2
+     }
+    },
+    "39": {
+     "_base_multiplier": 86700,
+     "_cost": {
+      "ManaPerSecond": 153.6
+     }
+    },
+    "40": {
+     "_base_multiplier": 91000,
+     "_cost": {
+      "ManaPerSecond": 163.4
+     }
+    }
+   },
+   "radius": null,
+   "projectile": false,
+   "projectile_speed": null,
+   "projectile_range": null,
+   "duration_ms": null,
+   "projectile_collision": null,
+   "weapons": [
+    "Talismans"
+   ],
+   "parts": {
+    "StormshroudPlayer": {
+     "constant": {
+      "active_skill_base_area_of_effect_radius": 32,
+      "active_skill_base_secondary_area_of_effect_radius": 10,
+      "base_skill_effect_duration": 8000,
+      "lightning_storm_hit_frequency_ms": 350,
+      "lightning_storm_hit_prevention_duration_ms": 500,
+      "stormhunt_maximum_number_of_storms_allowed": 2,
+      "physical_damage_taken_%_as_lightning": 30,
+      "hit_damage_electrocute_multiplier_+%_final_granted_while_within_stormshroud": 30,
+      "active_skill_base_physical_damage_%_to_convert_to_lightning": 100
+     },
+     "levels": {
+      "1": {
+       "_base_multiplier": 8000
+      },
+      "2": {
+       "_base_multiplier": 8800
+      },
+      "3": {
+       "_base_multiplier": 9700
+      },
+      "4": {
+       "_base_multiplier": 10600
+      },
+      "5": {
+       "_base_multiplier": 11400
+      },
+      "6": {
+       "_base_multiplier": 12200
+      },
+      "7": {
+       "_base_multiplier": 13100
+      },
+      "8": {
+       "_base_multiplier": 13900
+      },
+      "9": {
+       "_base_multiplier": 14600
+      },
+      "10": {
+       "_base_multiplier": 15300
+      },
+      "11": {
+       "_base_multiplier": 16100
+      },
+      "12": {
+       "_base_multiplier": 16900
+      },
+      "13": {
+       "_base_multiplier": 17700
+      },
+      "14": {
+       "_base_multiplier": 18600
+      },
+      "15": {
+       "_base_multiplier": 19600
+      },
+      "16": {
+       "_base_multiplier": 20500
+      },
+      "17": {
+       "_base_multiplier": 21600
+      },
+      "18": {
+       "_base_multiplier": 22600
+      },
+      "19": {
+       "_base_multiplier": 23800
+      },
+      "20": {
+       "_base_multiplier": 25000
+      },
+      "21": {
+       "_base_multiplier": 26200
+      },
+      "22": {
+       "_base_multiplier": 27500
+      },
+      "23": {
+       "_base_multiplier": 28900
+      },
+      "24": {
+       "_base_multiplier": 30300
+      },
+      "25": {
+       "_base_multiplier": 31800
+      },
+      "26": {
+       "_base_multiplier": 33400
+      },
+      "27": {
+       "_base_multiplier": 35100
+      },
+      "28": {
+       "_base_multiplier": 36900
+      },
+      "29": {
+       "_base_multiplier": 38700
+      },
+      "30": {
+       "_base_multiplier": 40600
+      },
+      "31": {
+       "_base_multiplier": 42700
+      },
+      "32": {
+       "_base_multiplier": 44800
+      },
+      "33": {
+       "_base_multiplier": 47000
+      },
+      "34": {
+       "_base_multiplier": 49400
+      },
+      "35": {
+       "_base_multiplier": 51900
+      },
+      "36": {
+       "_base_multiplier": 54500
+      },
+      "37": {
+       "_base_multiplier": 57200
+      },
+      "38": {
+       "_base_multiplier": 60000
+      },
+      "39": {
+       "_base_multiplier": 63100
+      },
+      "40": {
+       "_base_multiplier": 66200
+      }
+     },
+     "label": "Stormshroud",
+     "label_es": "Velo de tormentas",
+     "label_pt": "Manto de Tempestade",
+     "label_fr": "Stormshroud",
+     "label_de": "Sturmhülle",
+     "label_ru": "Грозовой покров",
+     "label_ja": "ストームシュラウド",
+     "label_ko": "폭풍연막",
+     "label_th": "ม่านพายุ",
+     "label_zh": "風暴籠罩",
+     "label_tr": "Stormshroud",
+     "types": [
+      "Attack",
+      "Hit",
+      "Area",
+      "Lightning",
+      "Duration",
+      "Sustained",
+      "Storm",
+      "Triggerable",
+      "Triggered",
+      "InbuiltTrigger"
+     ],
+     "cast_time_ms": 1000,
+     "csd": "data/statdescriptions/specific_skill_stat_descriptions/stormshroud.csd"
+    }
+   },
+   "meta_support": null,
+   "csd": "data/statdescriptions/specific_skill_stat_descriptions/stormhunt.csd"
   },
   "Geyser": {
    "quality": {

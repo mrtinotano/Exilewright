@@ -1709,11 +1709,14 @@ export function initScene(el, api) {
   const AWE = 0xff5757, awed = d => onS('Overwhelming Presence') && inSight(pp, d.pos) && dist(d.pos, pp) <= sheet().overgrow.r;
   const awe = (d, k) => { const D = onS('Overwhelming Presence')?.dmg, st = D?.stats; return st && awed(d) ? 1 + st[`skill_overwhelming_pressure_aura_enemy_${k}_threshold_+%`] * (1 + (D.sum['aura_effect_+%'] || 0) / 100) / 100 : 1; };   // its magnitude with the build's aura effect
   // Daze: for its time the enemy takes more stun buildup
+  // Stormhunt's Stormshroud, while you stand in it. note: for the hits of your allies too, wherever they stand
+  const inShroud = () => objs.find(o => o.shroud && !o.dead && dist(o.stormAt, pp) <= o.stormR)?.shroud;
   const hinder = (d, S) => { const s = HINDER.time * (sheet().hinderTime || 1); d.slows.push({ until: time + s, pct: -HINDER.slow * slowK(S) }); if (sheet().ef.hinderDaze) daze(d, s, S); };
   const daze = (d, s, S) => { if (!(s > 0) || S && [S.name, ...(S.g?.supports || [])].some(n => flagOf(n, 'cannot_daze'))) return;   /* S: the skill that would Daze: not Vaulting Impact, nor one with Dazzle */ if (d.riven?.hits) return; if (!(d.dazed > time)) fx.text(over(d), t('Daze'), css('gold'), .3); d.dazed = Math.max(d.dazed || 0, time + s); };
   function build(d, a, n, S, A) {
     if (!(n > 0) || d.st[a] > 0 || d.imm[a] > 0) return;
     if (a === 'stun' && d.dazed > time) n *= 1 + DAZE.stun * (sheet().dazeMag || 1) / 100;
+    if (a === 'electrocute') n *= 1 + (inShroud()?.['hit_damage_electrocute_multiplier_+%_final_granted_while_within_stormshroud'] || 0) / 100;
     if (IMMOB.includes(a)) n *= (1 + (d.mark?.S.dmg?.stats?.['skill_buff_grants_enemy_immobilisation_buildup_+%'] || 0) / 100) * (S?.immobK || 1) * (S?.ambush ? 1 + (sheet().ef.ambImmob || 0) / 100 : 1) * (a === 'stun' && /^totem/.test(S?.src) ? 1 + (sheet().ef.totemStun || 0) * me.rage / 100 : 1);   // Assassin's Mark: more Immobilisation buildup on the marked enemy
     const G = BAR[a], hard = d.lock[a] > 0 ? 1 + GC[G + 'ThresholdModifier'] / 100 : 1;
     d.bar[a] = (d.bar[a] || 0) + n / (Math.max(1, (a === 'stun' ? d.stat.poise : d.stat.ailPoise) * awe(d, a === 'stun' ? 'stun' : 'ailment')) * hard) * 100; d.calm = 0;
@@ -10159,7 +10162,9 @@ export function initScene(el, api) {
   // Landing a jump: Xibaqua's Rending sets off the corpses within its secondary radius (up to its most) after its delay, each
   // for that share of its life as fire in its area; Crater opens its fissures, a hit of its own each (their length and
   // spread the slam's: the data gives none) that last its duration
+  const sprinted = () => time - (me.sprintAt ?? -99) <= RECENT;
   function landed(S, c) {
+    if (!S.src && sheet().ef.thunderstep) { const j = byName('Thunderous Impact'), T = j >= 0 && base(j); if (T?.dmg) use(j, { at: { x: c.x, z: c.z }, src: 'meta', A: T.A * Math.sqrt(1 + (sprinted() ? T.dmg.stats['skill_area_of_effect_+%_final_if_sprinted_recently'] : 0) / 100) }); }   // Thunderstep
     if (sheet().ef.agile) me.agile = sheet().ef.agile / 10;   // Surefooted Sigil's Agility (KeywordPopups): as if you were Sprinting for the metres you move next
     const HD = S.dmg?.sum?.support_holy_descent_consecrated_ground_on_landing_radius;   // Holy Descent: Consecrated Ground where you land
     if (HD) ground('consecrated', c, HD / 10, S.dmg.sum.support_holy_descent_consecrated_ground_base_duration_ms / 1000, S);
@@ -11917,6 +11922,7 @@ export function initScene(el, api) {
       if (S.name === 'Rampage') return rampage(S);
       if (S.name === 'Cyclone') return cycSpin(S);
       if (S.name === 'Gathering Storm') return gStorm(S);
+      if (S.name === 'Perfect Draw') return perfDraw(S);
       if (S.name === 'Shield Charge') return S.sq ? sqCharge(S) : shcCharge(S);
       if (S.nfAt) return nfFall(S);   // Soaring Midnight: Embrace the Fall (use)
       if (S.name === 'Soaring Midnight') return nfThrow(S);
@@ -11932,6 +11938,7 @@ export function initScene(el, api) {
         if (P.ground) ground(P.ground, at, S.A, P.dur, S);
         if (P.slams) slammed(S, at, S.A);
         if (P.jump) landed(S, at);
+        if (S.perfect && S.dmg?.parts?.StormshroudPlayer) K.storm({ ...partOf(S, 'StormshroudPlayer'), name: 'Stormshroud', at, src: 'trigger' });   // Stormhunt
         // Molten Crash: its Molten Fissures (its part, up to its limit, lasting its duration), one more for the Rage it
         // consumes on landing if you have it, then its second slam setting them off (0.113 s after: moltencrash.atl)
         // note: two fissures without Rage, three with it (the user's video of the game; the data gives only the one more
@@ -12083,7 +12090,9 @@ export function initScene(el, api) {
         const TR = !S.src && S.dmg?.sum, RV = TR ? 1 + (TR['chance_to_aftershock_+%_per_250_ms_attack_time'] || 0) * Math.floor((S.dmg.useTime || 0) / .25) / 100 : 1, n = TR ? [['support_slam_chance_for_one_additional_aftershock_%', 1], ['support_slam_chance_for_two_additional_aftershocks_%', 2], ['support_slam_chance_for_three_additional_aftershocks_%', 3], ['your_slam_aftershock_chance_%', 1], ...S.empd ? [['empowered_slam_aftershock_chance_%', 1]] : []].reduce((n, [w, k]) => n + (Math.random() * 100 < (TR[w] || 0) * RV ? k : 0), 0) + (Math.random() * 100 < (sh(S).aftershock || 0) * RV ? 1 : 0) : 0;
         // the tree's increased Aftershock area of the Slams you use yourself
         const AR = TR ? Math.sqrt(1 + (TR['your_aftershock_area_of_effect_+%'] || 0) / 100) : 1;
-        for (let k = 1; k <= n; k++) later(.42 * k, () => { say(t('Aftershock of {0}', S.label), S.el); boom(c, R * AR, S); });
+        const TI = S.name === 'Thunderous Impact' && sprinted() ? S.dmg.stats['slam_aftershocks_+_if_sprinted_recently'] : 0;   // its own, set off as it is
+        for (let k = 1; k <= n + TI; k++) later(.42 * k, () => { say(t('Aftershock of {0}', S.label), S.el); boom(c, R * AR, S); });
+        if (S.name === 'Thunderous Impact') ground('shocked', c, R, durOf(S), S);
         // Titan's Mountain Splitter: every third Slam you use yourself that doesn't create Fissures, its Aftershocks ahead and to
         // each side of the slam (one each). note: their delay is not in its data: at once, the slam's damage and area
         const MS = S.slamN && S.slamN % 3 === 0 && S.dmg?.sum?.num_cascade_aftershocks_every_third_slam && !Object.keys(S.dmg.stats).some(k => k.includes('fissure'));
@@ -12289,7 +12298,7 @@ export function initScene(el, api) {
         if (d.st.chill > 0) { clear(d, 'chill'); imp += st.firestorm_improved_bolts_per_chill_consumed; }
       }
       let tk = 0; const GL = galer(S);
-      thing(holder(c), dur, { stormOf: S.name, name: S.name, stormAt: c, stormR: Z,
+      thing(holder(c), dur, { stormOf: S.name, name: S.name, stormAt: c, stormR: Z, shroud: S.name === 'Stormshroud' && st,
         tick(dt, e) { GL(dt, c);   // impacts scattered over the area for as long as it lasts; plants in it Overgrow (its description)
           if (MV) { const l = dist(c, to), v = Math.min(l, MV * dt); if (l > .01) { c.x += (to.x - c.x) / l * v; c.z += (to.z - c.z) / l * v; out.move(c); cloud?.move(c); } }
           if (TS) { fx.emit(Math.ceil(dt * Z * Z * 40), { p: { x: c.x, y: 5, z: c.z }, r: Z, dir: { x: .6, y: -16, z: .3 }, life: .32, size: .05, grow: 1, c: TSTM.rain, k: 1.2, a: .6 }); for (const d of dummies) if (d.wet?.until > time && !d.dead && Math.random() < dt * 8) fx.emit(1, { p: { x: d.pos.x, y: 1.2, z: d.pos.z }, r: .3, h: .8, v: .2, life: rnd(1, 2), size: .04, c: TSTM.rain, k: .9, g: 6, a: .7 }); }
@@ -14298,6 +14307,17 @@ export function initScene(el, api) {
     for (let i = 0; i < 10; i++) { const a = rnd(0, 6.283); fx.bolt(q, V(c.x + Math.cos(a) * R * rnd(.6, 1), rnd(.1, 1.2), c.z + Math.sin(a) * R * rnd(.6, 1)), GST.bolt, rnd(.085, .25), .04, .3); }
     fx.emit(40, { p: q, r: .2, v: R * 4, life: .2, size: .04, c: GST.spark, c2: 'white', k: 2.4, drag: 3 });
     fx.emit(8, { p: q, r: .3, v: 1.2, up: 1, life: 1.2, size: .07, c: GST.ember, c2: 'white', k: 2, drag: 1 });
+  }
+  // Perfect Draw (Makoto's): a dash through the enemies in its width, at least its minimum range; with Perfect Timing its
+  // Perfect Dash, farther, and the draw: a slash at the nearest enemy within reach where it ends
+  function perfDraw(S) {
+    const st = S.dmg.stats, PD = S.perfect && partOf(S, 'PerfectDrawSlashPlayer'), D = PD && { ...PD, mult: S.mult }, r = k => (k || 0) / 10;
+    const from = { x: pp.x, z: pp.z }, l = clamp(dist(from, S.at), r(st.perfect_draw_minimum_dash_range), r((D || S).dmg.stats.base_melee_dash_range)), to = { x: from.x + S.dx * l, z: from.z + S.dz * l };
+    if (D) fx.text({ x: pp.x, y: 2.6, z: pp.z }, t('Perfect timing!'), css('gold'));
+    move = { from, to, k: 0, dur: .22, h: 0, seen: new Set(), land() {
+      for (const d of dummies) if (!d.dead && inSight(from, d.pos) && segDist(d.pos, from, to) <= S.A / 2 + SIM.body) hit(d, S);
+      const d = D && near(pp, strikeR(D) + SIM.body); if (d) { fx.sector(pp, S.dx, S.dz, strikeR(D), 1.1, D.el, .3, { grow: true, a: .7 }); hit(d, D); }
+    } };
   }
   function gStorm(S) {
     const own = P => P && { ...P, mult: S.mult }, PD = S.perfect && own(partOf(S, 'GatheringStormPerfectPlayer')), D = PD || S, st = S.dmg.stats;
@@ -17420,7 +17440,7 @@ export function initScene(el, api) {
     }
     // Explosive Rhythm: its increased cooldown recovery of Grenade skills, with the skill's own increased
     const RH = S.kind === 'grenade' && me.rhythm ? RHYTHM.cd * me.rhythm / Math.max(1, 100 + (S.dmg?.cdInc || 0)) : 0;
-    if (C && !BY && !RG && S.name !== 'Demon Form') ready.push(time + C / 1000 / (1 + RH + (uarch() && isCmd(S) ? UARCHON.cd * sheet().overgrow.archonEffect / 100 : 0)));   // Archon of Undeath: increased command cooldown recovery
+    if (C && !BY && !RG && S.name !== 'Demon Form' && !(S.perfect && /Failing to \[PerfectTiming/.test(gi?.description))) ready.push(time + C / 1000 / (1 + RH + (uarch() && isCmd(S) ? UARCHON.cd * sheet().overgrow.archonEffect / 100 : 0)));   // Archon of Undeath: increased command cooldown recovery
     // Redemption: an Explosive Rhythm every that many Grenade skills you use (none in Explosive Fervour); at their most they are all removed for it
     const RD = !auto && S.kind === 'grenade' && !(time < me.fervour) && S.dmg?.sum?.gain_stack_of_disorderly_conduct_every_x_grenade_skills_used;
     if (RD && (me.gren = (me.gren || 0) + 1) % RD === 0 && (me.rhythm = (me.rhythm || 0) + 1) >= RHYTHM.max) { me.rhythm = 0; me.fervour = time + FERVOUR.time; }
@@ -17705,6 +17725,9 @@ export function initScene(el, api) {
   function release() {
     const c = charge; charge = null; held = null; player.grow(1);
     const RS = me.raised; me.raised = null;   // Raise Shield: its Shield Bash when released soon after a block
+    // Kinetic Overload, the Crossbow raised as a Shield: its blast in its cone instead, more damage per 5% of Heavy Stun built up on you
+    const KO = RS?.S.dmg.stats.hazardous_holdout_cone_angle;
+    if (KO) { if (time - (RS.blocked ?? -9) <= RS.S.dmg.stats.raise_shield_base_retaliation_duration_ms / 1000) K.sweep({ ...RS.S, P: { ...RS.S.P, channel: false }, R: RS.S.A, cone: KO, from: { x: pp.x, z: pp.z }, dx: Math.sin(facing), dz: Math.cos(facing), mult: (RS.S.mult || 1) * (1 + Math.floor((me.bar.stun || 0) / 5) * RS.S.dmg.stats['damage_+%_final_per_5%_heavy_stun_threshold_buildup'] / 100) }); return; }
     if (RS && time - (RS.blocked ?? -9) <= RS.S.dmg.stats.raise_shield_base_retaliation_duration_ms / 1000 && near(pp, meleeR(RS.S) + SIM.body)) shBash({ ...RS.S, from: { x: pp.x, z: pp.z }, own: true, parries: sheet().raiseParry && parriedFor({}, sheet().raiseParry * 1000) });   // Bastion of Light: Parried on Hit
     const P = c && base(c.i)?.P; if (!P) return;
     const PB = base(c.i).name === 'Plasma Blast' && plbAt(base(c.i)); if (PB && c.s < PB) return;   // Plasma Blast: only fully charged
@@ -19062,6 +19085,7 @@ export function initScene(el, api) {
   const wouldTake = (c, a) => Object.fromEntries(Object.entries(a.hits).map(([el, [lo, hi]]) => [el, playerTakes(c, el, lo + Math.random() * (hi - lo), true, true, a.pen)]));   // a hit's damage as it would be after your defences
   function activeBlock(d, a) {
     if (frozen() || me.st.stun > 0) return false;   // not while Stunned or Frozen (keywords.json Block)
+    if (charge && base(charge.i)?.name === 'Perfect Draw') { d.parried = parriedFor({}); blocked(d, true, a); const est = wouldTake(sheet(), a); ailed(d, est, est, 'heavy', base(charge.i)); return true; }   // Blocked while Channelling it, Parrying the enemy
     const P = time < me.parry?.until && me.parry.S, R = time < me.raised?.until && me.raised, RF = time < me.refute?.until && me.refute.st;
     if (RF) { weaken(d, sheet().uEv?.parryWeak || 0); me.parryAt = time; d.parried = parriedFor(RF); blocked(d, true, a); rfHit(d); const est = wouldTake(sheet(), a); ailed(d, est, est, 'heavy', me.refute.S); return true; }
     // Duplicity, within its reach: its Heavy Stun buildup, and the rest unless the hit Heavy Stuns you
@@ -19094,6 +19118,7 @@ export function initScene(el, api) {
     if (me.tail) c = { ...c, evasion: (c.evasion || 0) * (1 + me.tail * TAILWIND.evasion / 100 / (c.evasionInc || 1)), deflect: c.deflect && { ...c.deflect, less: 100 - (100 - c.deflect.less) * (1 - me.tail * TAILWIND.deflect / 100) } };   // Tailwind (its increased evasion added to yours)
     { const AA = arcticS()?.dmg.stats, AI = AA && Math.floor(me.arctic) * (AA['arctic_armour_armour_granted_+%_per_stage'] || 0); if (AI) c = { ...c, armour: (c.armour || 0) * (1 + AI / 100 / (c.armourInc || 1)) }; }   // Arctic Armour's quality: increased armour per stage
     { const V = 1 + valour() / 100; if (V > 1) c = { ...c, armour: (c.armour || 0) * V, evasion: (c.evasion || 0) * V }; }
+    { const SH = inShroud()?.['physical_damage_taken_%_as_lightning'], T = c.takenAs; if (SH) c = { ...c, takenAs: { ...T, hit: { ...T?.hit, physical: { ...T?.hit?.physical, lightning: (T?.hit?.physical?.lightning || 0) + SH } } } }; }
     if (time < me.blind) c = { ...c, evasion: (c.evasion || 0) * (1 - BLIND.less / 100) };   // Sand in the Eyes: the Blind of your hits on you as well
     if (c.ef.stolen && meIs.BlindNear()) c = { ...c, evasion: (c.evasion || 0) * 1.2 };   // Stolen Sight (KeywordPopups): 20% more evasion
     if (c.ef.altDef) { const A = Math.floor(time / 5) % 2 === 0, k = A ? 'armour' : 'evasion'; c = { ...c, [k]: (c[k] || 0) * (1 + c.ef.altDef / 100 / (c[k + 'Inc'] || 1)) }; }   // The Knight-errant: by turns every 5 s
@@ -20024,7 +20049,7 @@ export function initScene(el, api) {
     const far = Math.hypot(pp.x, pp.z); if (far > ROOM) { pp.x *= ROOM / far; pp.z *= ROOM / far; }   // the room's wall
     unwall(pp, SIM.body);   // and yours
     const step = Math.hypot(pp.x - (me.lastX ?? pp.x), pp.z - (me.lastZ ?? pp.z)); me.lastX = pp.x; me.lastZ = pp.z;
-    if (step > 1e-4) { me.walked = (me.walked || 0) + step; me.trav += step; me.movedAt = time; if (me.agile > 0) me.agile -= step; if (sheet().ef.valMove) gainValour(sheet().ef.valMove * step); }
+    if (step > 1e-4) { me.walked = (me.walked || 0) + step; me.trav += step; me.movedAt = time; if (me.sprint || me.agile > 0) me.sprintAt = time; if (me.agile > 0) me.agile -= step; if (sheet().ef.valMove) gainValour(sheet().ef.valMove * step); }
     kaomStep(me.kaom, step, pp);
     // Corpsewade: Decompose (the build's, as the boots grant it) triggered every its distance travelled, on a corpse near
     // you. note: how near is not in the data: the scene's targeting reach around you

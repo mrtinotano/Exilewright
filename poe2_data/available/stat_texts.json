@@ -147491,6 +147491,53 @@
  },
  {
   "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Cone length is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Cone length is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Kinetic Overload"
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_final_per_5%_heavy_stun_threshold_buildup"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Deals {0}% more Damage per 5% [HeavyStunPlayer|Heavy Stun] buildup on you",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Kinetic Overload"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -161305,6 +161352,275 @@
  },
  {
   "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Trigger|Triggers] Stormshroud when used with [PerfectTiming|Perfect Timing]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Storm radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Storm radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metre to Impact radius",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} metres to Impact radius",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Impact radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Impact radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Storm duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Storm duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "lightning_storm_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Hit interval@{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Hits one target every {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Hits one target every {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "lightning_storm_hit_prevention_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Target re-[Hit] interval @{0}s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Can Hit each enemy only once every {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Can Hit each enemy only once every {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "stormhunt_maximum_number_of_storms_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Limit] {0} Stormshroud",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Limit] {0} Stormshrouds",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "physical_damage_taken_%_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "You and [Allies] take {0}% of [Physical] damage from [Hit|Hits] as [Lightning] damage while in the [Storm]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "hit_damage_electrocute_multiplier_+%_final_granted_while_within_stormshroud"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "You and [Allies] inflict {0}% more [Electrocute] buildup while in the [Storm]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_minion_mana_cost_+%_final"
   ],
   "rows": [
@@ -165958,6 +166274,117 @@
   ],
   "skill": [
    "Sand of the Dunes"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Impact radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Impact radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[ShockedGround|Shocked Ground] duration is {0} second",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ShockedGround|Shocked Ground] duration is {0} seconds",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "skill_area_of_effect_+%_final_if_sprinted_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% more Area of Effect if you've [Sprint|Sprinted] [Recently]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% less Area of Effect if you've [Sprint|Sprinted] [Recently]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "slam_aftershocks_+_if_sprinted_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Causes {0} additional [Aftershock] if you've [Sprint|Sprinted] [Recently]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Causes {0} additional [Aftershock|Aftershocks] if you've [Sprint|Sprinted] [Recently]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
   ]
  },
  {

@@ -147480,6 +147480,53 @@
  },
  {
   "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Длина конуса равна {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длина конуса равна {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Kinetic Overload"
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_final_per_5%_heavy_stun_threshold_buildup"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Наносит на {0}% больше урона за каждые 5% шкалы [HeavyStunPlayer|сильного оглушения] на вас",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Kinetic Overload"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -161293,6 +161340,275 @@
  },
  {
   "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Trigger|Вызывает срабатывание] Покрова бури при использовании в [PerfectTiming|идеальный момент]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус бури - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус бури - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "{0:+d} м к радиусу воздействия",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "{0:+d} м к радиусу воздействия",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус удара - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус удара - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность бури - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность бури - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "lightning_storm_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Интервал нанесения ударов@{0} с",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Наносит удар по одной цели каждую {0} секунду",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Наносит удар по одной цели каждые {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "lightning_storm_hit_prevention_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Интервал повторного нанесения [Hit|удара] по цели@{0} с",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Может наносить удар по каждому врагу только каждую {0} секунду",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Может наносить удар по каждому врагу только каждые {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "stormhunt_maximum_number_of_storms_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Limit|Лимит] Покровов бури: {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "[Limit|Лимит] Покровов бури: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "physical_damage_taken_%_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Вы и [Allies|союзники] получаете {0}% от [Physical|физического] урона от [Hit|ударов] в виде урона от [Lightning|молнии], пока вы находитесь в [Storm|буре]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "hit_damage_electrocute_multiplier_+%_final_granted_while_within_stormshroud"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Вы и [Allies|союзники] накапливаете на {0}% больше шкалы [Electrocute|электризации], пока вы находитесь в [Storm|буре]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_minion_mana_cost_+%_final"
   ],
   "rows": [
@@ -165940,6 +166256,117 @@
   ],
   "skill": [
    "Sand of the Dunes"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус удара - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус удара - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность [ShockedGround|заряженной земли] - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность [ShockedGround|заряженной земли] - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "skill_area_of_effect_+%_final_if_sprinted_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "На {0}% больше области действия, если [Recently|недавно] вы бегали",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "На {0}% меньше области действия, если [Recently|недавно] вы бегали",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "slam_aftershocks_+_if_sprinted_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Вызывает дополнительных [Aftershock|остаточных волн], если вы [Recently|недавно] бегали: {0}",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Вызывает дополнительных [Aftershock|остаточных волн], если вы [Recently|недавно] бегали: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
   ]
  },
  {

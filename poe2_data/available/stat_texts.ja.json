@@ -147490,6 +147490,53 @@
  },
  {
   "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "コーンの長さは{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "コーンの長さは{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Kinetic Overload"
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_final_per_5%_heavy_stun_threshold_buildup"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "プレイヤーが持つ[HeavyStunPlayer|ヘビースタン]蓄積5%ごとにダメージが{0}%上昇する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Kinetic Overload"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -161303,6 +161350,275 @@
  },
  {
   "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[PerfectTiming|完璧なタイミング]で使用した時にストームシュラウドを[Trigger|トリガー]する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "ストームの半径は{0}秒",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ストームの半径は{0}秒",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "衝撃の半径 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "衝撃の半径 {0:+d}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "衝撃の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝撃の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "ストームの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ストームの持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "lightning_storm_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ヒット間隔@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}秒ごとに1体の対象にヒットする",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}秒ごとに1体の対象にヒットする",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "lightning_storm_hit_prevention_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "対象に対する再[Hit|ヒット]間隔@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "{0}秒に一度だけそれぞれの敵にヒットする",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}秒に一度だけそれぞれの敵にヒットする",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "stormhunt_maximum_number_of_storms_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "ストームシュラウドの[Limit|上限]は{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "ストームシュラウドの[Limit|上限]は{0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "physical_damage_taken_%_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Storm|ストーム]の中にいる間、プレイヤーと[Allies|味方]は[Hit|ヒット]による[Physical|物理]ダメージの{0}%を[Lightning|雷]ダメージとして受ける",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "hit_damage_electrocute_multiplier_+%_final_granted_while_within_stormshroud"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "プレイヤーと[Allies|味方]は[Storm|ストーム]の中にいる間、[Electrocute|麻痺]蓄積が{0}%上昇する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_minion_mana_cost_+%_final"
   ],
   "rows": [
@@ -165974,6 +166290,117 @@
   ],
   "skill": [
    "Sand of the Dunes"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "衝撃の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝撃の半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[ShockedGround|感電領域]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ShockedGround|感電領域]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "skill_area_of_effect_+%_final_if_sprinted_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Recently|直近][Sprint|スプリント]していれば効果範囲が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Recently|直近][Sprint|スプリント]していれば効果範囲が{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "slam_aftershocks_+_if_sprinted_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Recently|直近][Sprint|スプリント]していれば[Aftershock|余震]を追加で{0}回引き起こす",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Recently|直近][Sprint|スプリント]していれば[Aftershock|余震]を追加で{0}回引き起こす",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
   ]
  },
  {

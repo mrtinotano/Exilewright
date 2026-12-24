@@ -147500,6 +147500,53 @@
  },
  {
   "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "扇形長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "扇形長度為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Kinetic Overload"
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_final_per_5%_heavy_stun_threshold_buildup"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "你身上每有5%[HeavyStunPlayer|沉重暈眩]累積，造成{0}%更多傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Kinetic Overload"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -161314,6 +161361,275 @@
  },
  {
   "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "以[PerfectTiming|完美時機]使用時[Trigger|觸發]風暴壟罩",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "風暴範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "風暴範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "衝擊範圍{0:+d}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "衝擊範圍{0:+d}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "風暴持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "風暴持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "lightning_storm_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "每{0}秒擊中一個目標",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "每{0}秒擊中一個目標",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每{0}秒擊中一個目標",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "lightning_storm_hit_prevention_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "再度[Hit|擊中]目標間隔@{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "每{0}秒只能擊中各個敵人一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "每{0}秒只能擊中各個敵人一次",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "stormhunt_maximum_number_of_storms_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "風暴壟罩[Limit|上限]為{0}個",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "風暴壟罩[Limit|上限]為{0}個",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "physical_damage_taken_%_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "你和[Allies|友方]位於[Storm|風暴]中時會將{0}%的[Physical|物理][Hit|擊中]傷害承受為[Lightning|閃電]傷害",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "hit_damage_electrocute_multiplier_+%_final_granted_while_within_stormshroud"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "你和[Allies|友方]位於[Storm|風暴]中時會施加{0}%更多[Electrocute|觸電]累積",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_minion_mana_cost_+%_final"
   ],
   "rows": [
@@ -165972,6 +166288,117 @@
   ],
   "skill": [
    "Sand of the Dunes"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝擊範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[ShockedGround|感電地面]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ShockedGround|感電地面]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "skill_area_of_effect_+%_final_if_sprinted_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "若你[Recently|近期]衝刺過，擁有{0}%更多範圍效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "若你[Recently|近期]衝刺過，擁有{0}%更少範圍效果",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "slam_aftershocks_+_if_sprinted_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "若你[Recently|近期]衝刺過，造成{0}次額外[Aftershock|餘震]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "若你[Recently|近期]衝刺過，造成{0}次額外[Aftershock|餘震]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
   ]
  },
  {

@@ -147463,6 +147463,53 @@
  },
  {
   "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "부채꼴 길이 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "부채꼴 길이 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Kinetic Overload"
+  ]
+ },
+ {
+  "stats": [
+   "damage_+%_final_per_5%_heavy_stun_threshold_buildup"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "플레이어에게 축적된 [HeavyStunPlayer|강력 기절] 5%당 주는 피해 {0}% 증폭",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Kinetic Overload"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -161266,6 +161313,274 @@
  },
  {
   "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[PerfectTiming|완벽한 타이밍]으로 사용 시 폭풍연막 [Trigger|발동]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "폭풍 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭풍 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_secondary_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10",
+     "gem_quality"
+    ],
+    "t": "충격 반경 {0:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "gem_quality"
+    ],
+    "t": "충격 반경 {0:+d}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "10"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "폭풍 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "폭풍 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "lightning_storm_hit_frequency_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "{0}초마다 대상 하나 명중",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}초마다 대상 하나 명중",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}초마다 대상 하나 명중",
+    "h": [
+     "milliseconds_to_seconds_2dp",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "lightning_storm_hit_prevention_duration_ms"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "대상 재-[Hit|명중] 간격@{0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "각 적을 {0}초마다 한 번만 명중 가능",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "각 적을 {0}초마다 한 번만 명중 가능",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "stormhunt_maximum_number_of_storms_allowed"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "폭풍연막 {0}개로 [Limit|제한]",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "폭풍연막 {0}개로 [Limit|제한]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "physical_damage_taken_%_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "플레이어와 [Allies|동료들]이 [Storm|폭풍] 속에 있는 동안 [Hit|명중]으로 받는 [Physical|물리] 피해의 {0}%를 [Lightning|번개] 피해로 받음",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
+   "hit_damage_electrocute_multiplier_+%_final_granted_while_within_stormshroud"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "플레이어와 [Allies|동료들]이 [Storm|폭풍] 속에 있는 동안 유발하는 [Electrocute|전기 처형] 축적 {0}% 증폭",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Stormhunt"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_minion_mana_cost_+%_final"
   ],
   "rows": [
@@ -165921,6 +166236,117 @@
   ],
   "skill": [
    "Sand of the Dunes"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "충격 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "base_skill_effect_duration"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[ShockedGround|감전 지대] 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[ShockedGround|감전 지대] 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "skill_area_of_effect_+%_final_if_sprinted_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Recently|최근 4초 이내] 달린 경우 효과 범위 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Recently|최근 4초 이내] 달린 경우 효과 범위 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
+  ]
+ },
+ {
+  "stats": [
+   "slam_aftershocks_+_if_sprinted_recently"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Recently|최근 4초 이내] 달린 경우 추가 [Aftershock|여진] {0}개 유발",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Recently|최근 4초 이내] 달린 경우 추가 [Aftershock|여진] {0}개 유발",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Thunderous Impact"
   ]
  },
  {

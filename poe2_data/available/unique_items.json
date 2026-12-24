@@ -1240,7 +1240,7 @@
   "name_th": "Runeseeker's Call",
   "name_zh": "符文探求者之喚",
   "name_tr": "Rünarayan Çağrısı",
-  "base": "Runemastered Runic Fork",
+  "base": "Runic Fork",
   "mods": [
    {
     "id": "UniqueTheStarsAnswerSkill1",
@@ -9146,11 +9146,25 @@
       1
      ]
     ]
+   },
+   {
+    "id": "UniqueKineticOverloadSkill1",
+    "text": "unique hazardous holdout shield block effect [1]",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ],
+     [
+      "unique_hazardous_holdout_shield_block_effect",
+      1,
+      1
+     ]
+    ]
    }
   ],
-  "unmatched": [
-   "unique hazardous holdout shield block effect [1]"
-  ]
+  "unmatched": []
  },
  {
   "name": "Double Vision",
@@ -24647,6 +24661,22 @@
   "base": "Primal Markings",
   "mods": [
    {
+    "id": "UniqueSpiritVesselSkill1",
+    "text": "enable ancient order task [1]",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ],
+     [
+      "enable_ancient_order_task",
+      1,
+      1
+     ]
+    ]
+   },
+   {
     "id": "UniqueDeflectionRatingPerMissingEnergyShield1",
     "text": "+(70—100) to Deflection Rating per 50 missing Energy Shield",
     "stats": [
@@ -24702,9 +24732,7 @@
     ]
    }
   ],
-  "unmatched": [
-   "enable ancient order task [1]"
-  ]
+  "unmatched": []
  },
  {
   "name": "Hyrri's Ire",

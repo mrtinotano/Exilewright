@@ -3,7 +3,7 @@ link (server side), so that link comes from poe2db.tw pages; each mod is then ma
 family + stats + value ranges. Anything that doesn't match exactly is listed as unmatched, never guessed.
 Pages are cached in ../poe2db_cache so re-runs don't hit the site. Writes ../available/unique_items.json
 Usage: python -I uniques.py"""
-import html, json, os, re, time, urllib.request
+import html, json, os, re, subprocess, sys, time, urllib.request
 
 ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..')
 CACHE = os.path.join(ROOT, 'poe2db_cache')
@@ -127,7 +127,7 @@ for page, name, _ in entries:
         fam = text(row.get('Family', ''))   # a modifier of two families is listed as "Strength, Intelligence"
         family = by_family.get(fam) or [m for f in fam.split(', ') for m in by_family.get(f, [])]
         cands = [m for m in family if mod_stats(m) == want]
-        if not want:
+        if not want or not cands:   # or the page has a stat of its own for it (Gatecrasher's Kinetic Overload)
             # "Grants Skill: Level 17 Icestorm" (its only stat is not shown): the modifier of that family that grants a skill
             # the page names and is not on this form of the item yet, its Fists of Stone one on that form (uniques.json stonefist)
             skills = re.findall(r'Grants Skill:\s*Level [^<]*<a[^>]*>([^<]+)</a>', doc)
@@ -135,7 +135,7 @@ for page, name, _ in entries:
             have = {f['id'] for f in found[fist or 0:]}
             pool = [m for m in family if granted.get(m['Id']) in skills and m['Id'] not in have]
             pool = sorted([m for m in pool if m['Id'].startswith('HandWraps') == (fist is not None)] or pool, key=lambda m: skills.index(granted[m['Id']]))
-            if not pool and not text(header):   # one with no text and no skill named (1.0's DisplayOnlyCharacterSkill on shields): nothing to match, never guessed
+            if not pool and not want and not text(header):   # one with no text and no skill named (1.0's DisplayOnlyCharacterSkill on shields): nothing to match, never guessed
                 total -= 1; continue
             cands = pool[:1] or [m for m in cands if m['Id'] not in granted]
         if len(cands) >= 1 and len({json.dumps(mod_stats(c)) for c in cands}) == 1:  # same stats/values: any of them is the same mod
@@ -169,3 +169,8 @@ for page, name, _ in entries:
 with open(os.path.join(ROOT, 'available', 'unique_items.json'), 'w', encoding='utf8') as f:
     json.dump(out, f, ensure_ascii=False, indent=1)
 print(f'{len(out)} uniques, {matched}/{total} mods matched to game data')
+
+# available.py read the uniques of the patch before: it leaves out the skills only a new one grants (1.0's Stormhunt,
+# Thunderous Impact and Kinetic Overload were missing until 2026-12-24), so it runs again when there are any
+if {granted[m['id']] for u in out for m in u['mods'] if m['id'] in granted} - {g['name'] for g in json.load(open(os.path.join(ROOT, 'available', 'gems.json'), encoding='utf8'))}:
+    subprocess.run([sys.executable, '-I', os.path.join(ROOT, '_tool', 'available.py')], check=True)
