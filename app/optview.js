@@ -667,11 +667,13 @@ export function initOpt(el, ctx) {
   const resShort = z => { const s = ctx.sumOf(z), R = character(z, s).res || {};
     return Object.fromEntries(Object.entries(RES_AT).filter(([k]) => k !== 'chaos' || !s.keystone_chaos_inoculation).map(([k, n]) => [k, Math.max(0, Math.min(n, R[k]?.max ?? n) - (R[k]?.capped ?? 0))]).filter(x => x[1] > 0)); };
   const resLack = z => Object.values(resShort(z)).reduce((a, d) => a + d, 0);
-  const metOf = (z, sum) => { const A = attributes(sum, z.asc), N = {}; for (const h of z.gems) for (const [k, n] of Object.entries(gemReq(h))) N[k] = Math.max(N[k] || 0, n);
+  // Adaptive Capability: your highest attribute meets the requirements of gems
+  const forGems = (sum, asc) => { const A = attributes(sum, asc), m = Math.max(A.str, A.dex, A.int); return sum.gem_requirements_can_be_satisfied_by_highest_attribute ? { ...A, str: m, dex: m, int: m } : A; };
+  const metOf = (z, sum) => { const A = forGems(sum, z.asc), N = {}; for (const h of z.gems) for (const [k, n] of Object.entries(gemReq(h))) N[k] = Math.max(N[k] || 0, n);
     const need = Object.values(N).reduce((s, n) => s + n, 0); return need ? 1 - Object.entries(N).reduce((s, [k, n]) => s + Math.max(0, n - (A[k] || 0)), 0) / need : 1; };
   // a buff or a curse at the highest level whose attribute requirements the build meets, as a player keeps one of another
   // attribute at the level they can use (Berserk on a Dexterity archer)
-  const fitted = (z, h, sum = ctx.sumOf(z)) => { const A = attributes(sum, z.asc);
+  const fitted = (z, h, sum = ctx.sumOf(z)) => { const A = forGems(sum, z.asc);
     for (let L = h.level; L > 1; L--) { const y = { ...h, level: L }; if (Object.entries(gemReq(y)).every(([k, n]) => (A[k] || 0) >= n)) return y; } return { ...h, level: 1 }; };
   // the class's own attributes (Characters) against those of the skill gem and its weapon: how close its start is (cosine)
   const closeness = (a, want) => { const K = ['str', 'dex', 'int'], x = K.map(k => a.attrs?.[k] || 0), y = K.map(k => want[k] || 0);
