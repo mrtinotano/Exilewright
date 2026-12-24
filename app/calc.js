@@ -414,6 +414,23 @@ function perAttr(attr) {
 // 97/90/71%, both 63% less at 9 m), so all of it at 12 m. note: its Accuracy text says all of it past 9 m
 export const accLoss = m => Math.min(1, Math.max(0, (m - 2) / 10));
 
+// what the scene does on an event, by a short name of its own: sheet().ef holds the ones the build has
+const EFFECTS = { impMax: 'number_of_additional_maximum_impale_stacks', impOut: 'surpassing_chance_%_to_extract_up_to_an_additional_impale_stack', impEmp: 'empowered_attacks_inflict_impale_X_times_on_hit',
+  impRecent: 'impale_magnitude_+%_per_impale_extracted_last_8_seconds_up_to_40%', impPin: 'pinned_enemies_have_impale_magnitude_on_self_+%', impSpectral: 'impales_are_spectral',
+  knockArea: 'area_skill_knockback_chance_%', knockBleed: 'knockback_chance_%_against_bleeding_enemies_with_hits', knockCrit: 'knockback_on_crit_with_quarterstaff', knockSunder: 'inflict_sundered_armour_on_knock_back',
+  dazeFull: 'daze_on_hit_vs_enemies_at_full_life', ambPoison: 'poison_on_ambushing_hit', ambImmob: 'ambushing_skill_immobilisation_buildup_+%', ambWither: 'withered_on_hit_%_chance_with_ambushing_dagger_skills',
+  darkHit: 'gain_X_darkness_on_hit_with_chaos_skills', leechOpen: 'base_life_leech_from_physical_attack_damage_permyriad_on_opening_strike', leechIgnited: 'base_life_leech_from_physical_attack_damage_permyriad_vs_ignited_enemies',
+  leechFull: 'weaponmaster_life_leech_+%_final_while_at_or_above_maximum_life', pinArmour: 'hits_ignore_enemy_monster_physical_damage_reduction_against_pinned_enemies', shockedElectro: 'all_lightning_damage_to_enemies_on_shocked_ground_can_electrocute',
+  bleedAte: 'bleeding_magnitude_+%_if_consumed_bleeding_recently', stunCrush: 'enemies_you_heavy_stun_are_permanently_crushed', stunShield: 'fully_break_enemies_armour_on_heavy_stun_with_shield_skills', pinPacify: 'enemies_you_pin_are_pacified',
+  hinderDaze: 'enemies_you_hinder_are_dazed', immobIntim: 'enemies_intimidated_x_seconds_when_immobilised', critKillMana: 'recover_X_mana_on_killing_blows_which_are_critical_hits', gloryNear: 'gain_X_glory_every_2_seconds_per_rare_unique_monster_in_presence',
+  gloryCap: 'skills_maximum_glory_is_double_required_glory', gloryFlask: 'glory_skills_generate_x_glory_per_second_if_you_have_used_a_life_flask_recently', channelNoStun: 'cannot_be_light_stunned_while_channelling', channelStun: 'avoid_stun_%_while_channelling',
+  altDef: 'has_alternating_armour_and_evasion_+%', deflCharge: 'lose_X_endurance_charges_when_damaged_by_deflected_hit', deflStealth: 'deflected_hits_do_not_break_stealth', blockTaken: 'block_%_damage_taken_while_active_blocking',
+  fragTwice: 'ice_fragment_%_chance_to_explode_twice', groundArea: 'ground_surface_area_of_effect_+%_final', comboTail: 'gain_tailwind_per_x_combo_lost_using_skills_with_global_persistent_remainder', verisium: 'gain_1_verisium_infusion_every_X_seconds',
+  freezeEat: 'freeze_consumptions_+', freezeEatPow: 'surpassing_chance_%_per_monster_power_for_freeze_consumptions_+', pinEat: 'pinned_consumptions_+_vs_rare_or_unique_enemies', soulUnique: 'gain_soul_eater_stack_on_hit_vs_unique_cooldown_ms',
+  ravenous: 'totems_apply_ravenous_on_hit_ms', totemOns: 'totems_grant_onslaught_to_allies_in_presence_after_X_ms', totemStun: 'totem_stun_buildup_+%_per_rage', totemBoom: 'enemies_killed_by_your_melee_totems_explode_for_25%_of_their_maximum_life_as_fire_chance_%',
+  regenOver: 'life_regeneration_can_overcap_life', ferocity: 'unique_shield_redblade_banner_ferocity_duration_ms', ferocityPow: 'unique_shield_redblade_banner_warcry_power_threshold', stormRes: 'enemies_in_your_storms_have_resist_all_elements_%',
+  noShock: 'lightning_damage_cannot_shock' };
+
 // "<type> damage (from hits / hit and dot) taken as <type>": { hit: { physical: { fire: 10 } }, dot: {...} }
 function takenAs(sum) {
   const out = { hit: {}, dot: {} };
@@ -562,6 +579,7 @@ export function character(b, sum) {
     charges: Object.fromEntries(['frenzy', 'power', 'endurance'].map(c => [c, (CHAR[`max_${c}_charges`] || 0) + v(sum, `max_${c}_charges`)])),
     // how long each lasts (times the base) and the chance to gain one more when you gain one
     chargeTime: Object.fromEntries(['frenzy', 'power', 'endurance'].map(c => [c, 1 + v(sum, 'charge_duration_+%', `${c}_charge_duration_+%`, `base_${c}_charge_duration_+%`) / 100])),
+    ef: Object.fromEntries(Object.entries(EFFECTS).filter(([, s]) => sum[s]).map(([k, s]) => [k, sum[s]])),
     delayHit: { less: v(sum, 'chronomancer_damage_taken_+%_final'), later: v(sum, 'chronomancer_take_%_of_hit_damage_4_seconds_after_being_hit') },   // Chronomancer
     chargeMore: Object.fromEntries(['frenzy', 'power', 'endurance'].map(c => [c, v(sum, `chance_to_gain_1_more_${c}_charge_%`)])),
     chargeFill: Object.fromEntries(['frenzy', 'power', 'endurance'].map(c => [c, v(sum, `gain_maximum_${c}_charges_on_${c}_charge_gained_%_chance`)])),   // the chance to gain the most of that kind
@@ -998,7 +1016,7 @@ export function recovery(c, sum) {
       bypass: v(sum, 'hit_damage_bypass_energy_shield_%_when_below_half_energy_shield'), deflMissing: v(sum, '+_deflection_rating_per_50_missing_maximum_energy_shield'), doubt: v(sum, 'unique_body_armour_black_doubt_drain_%_mana_to_recover_life_until_full_and_dot_bypasses_es'),
       recvBleed: v(sum, 'receive_bleeding_chance_%_when_hit'), recvPoison: v(sum, 'chance_to_be_poisoned_%'), recvAil: 1 + v(sum, 'chance_to_be_inflicted_with_an_ailment_+%') / 100, resPower: v(sum, 'resist_all_elements_%_per_power_charge'), manaHurt: v(sum, 'skills_deal_you_x%_of_mana_cost_as_physical_damage'), rollFresh: v(sum, 'dodge_roll_travel_distance_+_if_not_dodge_rolled_recently') / 10, rollAgain: v(sum, 'dodge_roll_travel_distance_+_if_dodge_rolled_recently') / 10,
       rollSpeed: v(sum, 'dodge_roll_speed_+%'), rollDist: v(sum, 'dodge_roll_base_travel_distance') / 10, minionDeath: v(sum, 'physical_damage_taken_on_minion_death'), indigon: v(sum, 'spell_damage_+%_per_200_mana_spent_recently'), indigonCost: v(sum, 'mana_cost_+%_per_200_mana_spent_recently'), allEmp: !!sum.all_attacks_count_as_exerted, noWarcry: !!sum.cannot_use_warcries, glory2: v(sum, 'skill_glory_gain_per_2_seconds'), rollGuard: v(sum, 'gain_guard_equal_to_%_of_your_missing_energy_shield_for_4_seconds_on_dodge_roll'), esKill: v(sum, 'energy_shield_recharges_on_kill_%'), wardKill: v(sum, 'ward_%_gained_on_kill'),
-      beforeHit: v(sum, 'missing_life_%_gained_as_life_before_hit'), alt: v(sum, 'has_trickster_alternating_damage_taken_+%_final'), fireLow: v(sum, 'fire_damage_resistance_%_when_on_low_life'), evaLow: v(sum, 'evasion_rating_+_when_on_low_life'),
+      beforeHit: v(sum, 'missing_life_%_gained_as_life_before_hit'), alt: v(sum, 'has_trickster_alternating_damage_taken_+%_final'), influx: !!sum['has_alternating_damage_taken_+%_final'], fireLow: v(sum, 'fire_damage_resistance_%_when_on_low_life'), evaLow: v(sum, 'evasion_rating_+_when_on_low_life'),
       esArmour: v(sum, 'armour_+%_final_vs_hits_per_1%_current_energy_shield'), spellLeech: v(sum, 'life_leech_%_maximum_life_on_spell_cast'), wardenDefl: v(sum, 'companion_takes_%_damage_from_deflected_hits_before_you'), spellES: v(sum, 'sacrifice_%_maximum_life_to_gain_as_es_on_spell_cast'),
       attackWard: v(sum, 'sacrifice_%_maximum_life_to_gain_half_as_much_ward_on_attack'), flaskGuard: v(sum, 'using_mana_flask_grants_%_recovery_amount_as_guard_for_4s'), yoke: v(sum, 'elemental_ailment_types_apply_damage_taken_+%') },
     // uniques on an event: Critical Weakness from spell critical hits and on parrying, Volatility on critical hits, your
@@ -1780,7 +1798,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // added damage per 15 (5) of the shield's armour / evasion (whole steps, PoB2's PerStat); a shield has no attack time,
   // so the skill's own, and its own critical chance
   const SH = { armour: 'armour', evasion: 'evasion', evasion_rating: 'evasion', armour_and_evasion_rating: 'both' };
-  const shield = attack && d.weapons?.some(x => isShield(x)) && d.weapons.includes(classOf(b.items?.offhand)) && armourItems({ offhand: b.items?.offhand });
+  const shield = attack && d.weapons?.some(x => isShield(x)) && d.weapons.includes(classOf(b.items?.offhand)) && armourItems({ offhand: b.items?.offhand }); out.shield = !!shield;   // a Shield Skill
   const shieldAdd = (t, i) => Object.entries(st).reduce((n, [k, x]) => {
     const m = k.match(new RegExp(`^off_hand_${i ? 'maximum' : 'minimum'}_added_${t}_damage_per_(\\d+)_shield_(\\w+)$`)), D = m && SH[m[2]];
     return D ? n + x * Math.floor((D === 'both' ? shield.armour + shield.evasion : shield[D]) / m[1]) : n; }, 0);
