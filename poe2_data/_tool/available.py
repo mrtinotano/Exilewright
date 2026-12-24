@@ -281,7 +281,7 @@ renamed_gems = _renames()
 KW = re.compile(r'\[([^\]|]+)(?:\|[^\]]*)?\]')
 used = {m for g in gems for k, v in g.items() if k.startswith('description') and v for m in KW.findall(v)}
 used |= {'Darkness', 'OpeningBlow'}   # the planner's conditions name these (skills.js condRows)
-used |= {'Valour', 'ReapersTouch', 'Killstreak', 'Defiler', 'DeathsChords', 'BloodGladiator', 'SandGladiator', 'MasterGladiator', 'HolyflameBoost'}   # and the simulator's own these
+used |= {'Valour', 'ReapersTouch', 'Killstreak', 'Defiler', 'DeathsChords', 'BloodGladiator', 'SandGladiator', 'MasterGladiator', 'HolyflameBoost', 'Satiated'}   # and the simulator's own these
 kw_langs = load_langs('KeywordPopups')
 save('keywords.json', {k['Id']: {'term': plain(k['Term']), 'def': plain(k['Definition']), **tr(kw_langs, i, 'Term', 'term'), **tr(kw_langs, i, 'Definition', 'def')}
                        for i, k in enumerate(load('KeywordPopups')) if k['Id'] in used})

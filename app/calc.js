@@ -440,7 +440,10 @@ const EFFECTS = { impMax: 'number_of_additional_maximum_impale_stacks', impOut: 
   bones: 'consume_nearby_corpse_every_3_seconds_to_gain_bones_buff', bonesTaken: 'bones_buff_physical_damage_taken_+', bonesLose: 'lose_x_bones_buff_when_hit_with_physical_damage', bonesCrit: 'skill_consume_bones_buff_to_gain_critical_strike_chance_+%',
   champBlood: 'gain_bloodthirsty_gladiator_for_x_ms_when_enterring_blood_stance', champSand: 'gain_skilled_gladiator_for_x_ms_when_enterring_sand_stance', champBoth: 'gain_gladiators_prowess_for_x_ms_when_you_have_both_bloodthirsty_gladiator_and_skilled_gladiator',
   sprig: 'overgrow_next_plant_skill_after_spending_200_mana', rePoison: 'non_necrotic_poison_%_chance_to_reapply_on_expiry', onePoison: 'cannot_poison_enemies_poisoned_by_non_necrotic_poison', boostIntimFx: 'effect_of_initimidate_applied_by_boosted_skills_+%',
-  heatFire: 'non_skill_all_damage_%_as_fire_if_heat_is_consumed', shatterBleed: 'shatter_on_kill_vs_bleeding_enemies', elecFrozen: 'skills_treat_electrocuted_targets_as_frozen', neuro: 'your_impale_explosions_apply_paralysis' };
+  heatFire: 'non_skill_all_damage_%_as_fire_if_heat_is_consumed', shatterBleed: 'shatter_on_kill_vs_bleeding_enemies', elecFrozen: 'skills_treat_electrocuted_targets_as_frozen', neuro: 'your_impale_explosions_apply_paralysis',
+  sated: 'gain_stack_of_satiated_every_X_ms_while_on_blood_ground', satedOns: 'gain_onslaught_while_at_maximum_stacks_of_satiated', bloodBoom: 'enemies_you_kill_affected_by_blood_ground_explode_for_10%_of_maximum_life_as_physical_damage_chance_%',
+  bloodFever: 'blood_ground_applies_%_target_max_life_as_corrupted_blood_per_minute', bloodBleed: 'bleeding_effect_+%_also_applies_to_blood_ground_physical_damage_over_time', swordEcho: 'sword_skills_used_from_readied_stance_gain_additional_echoing_strike_chance_%',
+  jewelBlind: 'apply_blind_on_hit_while_ruby_sapphire_socketed', jewelDebil: 'apply_debilitate_on_hit_while_emerald_sapphire_socketed', jewelExpo: 'apply_exposure_on_hit_while_ruby_emerald_socketed', restrain: 'lose_permilliage_of_life_per_rage_over_4_seconds_instead' };
 
 // "<type> damage (from hits / hit and dot) taken as <type>": { hit: { physical: { fire: 10 } }, dot: {...} }
 function takenAs(sum) {
@@ -1141,6 +1144,7 @@ export function rageOf(b, sum) {
     base: any ? base : 0, noEffect: !!sum.keystone_druidic_rage, gain, regenPct, cost: v(sum, 'natures_sustenance_added_rage_cost'), spellPer2: v(sum, 'ascendancy_shaman_spell_damage_+%_final_per_2_rage'), delay: (CHAR.rage_loss_delay_ms + v(sum, 'rage_loss_delay_ms_+')) / 1000 / (1 + v(sum, 'rage_loss_delay_recovery_rate_+%') / 100), loss: sum.no_inherent_rage_loss ? 0 : CHAR.rage_loss_per_minute / 60 * Math.max(0, 1 + v(sum, 'rage_decay_speed_+%') / 100),   // its loss faster or slower, and its start
     glory: v(sum, 'max_rage_+_if_glory_skill_used_in_last_20_seconds'), fill: v(sum, 'gain_max_rage_on_rage_gain_from_hit_%_chance'),   // the tree's
     regen: rg && { name: rg.name, perSec: (gemStats(rg, sum).ceaseless_rage_base_rage_regeneration_per_minute + v(sum, 'base_rage_regeneration_per_minute')) / 60 },
+    k: 1 + v(sum, 'master_at_arms_restraint_rage_effect_+%_final') / 100,   // Restraint: less effect of Rage
     berserk: bz && { name: bz.name, effect: bs['skill_base_rage_effect_+%_to_apply'] || 0, max: bs['berserk_maximum_rage_granted_+'] || 0, lifePerRage: (bs['skill_base_life_loss_%_per_minute_per_rage_while_not_losing_rage_to_apply'] || 0) / 60 },
   };
 }
@@ -1769,7 +1773,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // (the totem itself shows 0 maximum Rage)
   const rage = out.rage = attack && R.regen && !R.noEffect ?
     R.base + (R.berserk?.max || 0) + (tags.includes('shapeshift') ? v(sum, 'maximum_rage_+_while_shapeshifted') : 0) : 0;
-  const rageEffect = out.rageEffect = R.berserk?.effect || 0;
+  const rageEffect = out.rageEffect = (100 + (R.berserk?.effect || 0)) * R.k - 100;
   // mana per use (per second for a channelled skill), as Path of Building 2 works it out (CalcOffence): the gem's cost at
   // its level times its supports' cost multipliers (floored to 4 digits), plus flat cost, then increased / reduced (up
   // when reduced, down when increased), more / less the same way, over cost efficiency; an upfront cost is whole

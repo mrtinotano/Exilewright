@@ -242,6 +242,9 @@ function sumOf(b) {   // every stat of a build's passives (with the weapon set i
     for (const id of new Set([...b.nodes, ...setOf(b, b.wset || 1)])) { const k = radKind(id); if (k && j.in(id)) n[k]++; }
     for (const k of ['small', 'notable']) for (const [s, v] of Object.entries(j.R[k])) sum[s] = (sum[s] || 0) + v * n[k];
   }
+  // the jewels' "while you have a Ruby and a Sapphire socketed in your tree"
+  { const has = new Set(jewelsOf(b).map(j => /Ruby|Emerald|Sapphire/.exec(j.it.base)?.[0].toLowerCase()));
+    for (const [k, x, y] of [['apply_blind_on_hit_while_ruby_sapphire_socketed', 'ruby', 'sapphire'], ['apply_debilitate_on_hit_while_emerald_sapphire_socketed', 'emerald', 'sapphire'], ['apply_exposure_on_hit_while_ruby_emerald_socketed', 'ruby', 'emerald']]) if (!has.has(x) || !has.has(y)) delete sum[k]; }
   // Grand Spectrum: its increased life once for each Grand Spectrum socketed
   if (sum['maximum_life_+%_per_stackable_unique_jewel']) sum['maximum_life_+%'] = (sum['maximum_life_+%'] || 0) + sum['maximum_life_+%_per_stackable_unique_jewel'] * (sum.number_of_stackable_unique_jewels || 0);
   // Smith of Kitava: what the passives say the body armour grants, while one is worn; their hidden armour
