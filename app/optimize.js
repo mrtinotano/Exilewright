@@ -471,7 +471,7 @@ export async function bestSupports({ b, g, sum, rate: by, sockets = g.sockets ??
     }
     return out;
   };
-  const singles = (await rate(known.map(s => [s.name]))).map(x => ({ s: GEM[x.names[0]], name: x.names[0], value: x.value })).filter(x => x.value > base * (1 + 1e-9)).sort((x, y) => y.value - x.value);
+  const singles = (await rate(known.map(s => [s.name]))).map(x => ({ s: GEM[x.names[0]], name: x.names[0], value: x.value })).filter(x => x.value > base * (1 + 1e-9)).sort((x, y) => y.value - x.value || (y.s.tier || 0) - (x.s.tier || 0));   // a tie: the higher tier (Rage III reaches the same Rage sooner)
   // of a family (tiers I / II / III of one support) only the best can be used anyway
   const fams = new Set(), top = [];
   for (const x of singles) { const k = x.s.family.join() || x.name; if (!fams.has(k) && top.length < TOP) { fams.add(k); top.push(x); } }
