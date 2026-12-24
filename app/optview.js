@@ -1307,8 +1307,8 @@ export function initOpt(el, ctx) {
     // seconds over all they cleared in them, so a run that did not clear the map counts by what it did (one that left the boss
     // at 98% of its life came to 8,400 s and 236 deaths, and with it Engage, which killed Eviscerate's boss in 2 runs of 4, lost to
     // Blood Rage, which killed it in none)
-    const often = (r, ok) => { const R = [r], sum = f => R.reduce((t, x) => t + f(x), 0), part = k => sum(x => x.secs[k]) / Math.max(.01, sum(x => x.done[k])); let y = r;
-      for (let alt = 1; alt < 4 && ok(y); alt++) { const s = trialRun(alt); if (!s) break; R.push(s); const packs = part(0), boss = sum(x => x.secs[1]) ? part(1) : 0, map = packs + boss, died = sum(x => x.died);
+    const often = (r, ok, most = 4) => { const R = [r], sum = f => R.reduce((t, x) => t + f(x), 0), part = k => sum(x => x.secs[k]) / Math.max(.01, sum(x => x.done[k])); let y = r;
+      for (let alt = 1; alt < most && ok(y); alt++) { const s = trialRun(alt); if (!s) break; R.push(s); const packs = part(0), boss = sum(x => x.secs[1]) ? part(1) : 0, map = packs + boss, died = sum(x => x.died);
         y = { ...r, map, packs, boss: boss || map, deaths: died * map / Math.max(sum(x => x.t), 1e-9), died: died / R.length, cleared: R.every(x => x.cleared), done: [Math.min(...R.map(x => x.done[0]))], runs: R.length }; }
       return y; };
     if (rager) { const h = z.gems.find(x => x.name === rager), s = ctx.sumOf(z); while (h.level > 1 && gapOf(manaOf(z, s, h)) > 0) h.level--; }
@@ -1446,11 +1446,12 @@ export function initOpt(el, ctx) {
     // ponytail: white charms of the highest level the character can use; the slots its belt has. A build that
     // dies with a belt without any: the best belt with a slot (its implicit) and its charm tried, as Balanced does not weigh
     // ailments (the Whirling Blades Acolyte's Goregirdle doubled 335 armour, while a third of its damage came stunned or frozen)
+    const slotsOf = items => { const G = gearStats(items); return (G.local_charm_slots || 0) + (G.local_additional_charm_slots || 0) + (G.num_charm_slots || 0); };
+    // the charm against each ailment, from the one that cost it the most life
+    const charmsBy = r => { const of = x => { const a = x.charm?.buff?.match(/^utility_charm_(\w+)_immunity$/)?.[1]; return { bleeding: 'bleed', slow: 'maim' }[a] || a; };
+      return Object.entries(r.ail || {}).filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1]).map(([a]) => wearable('charm1').filter(x => of(x) === a).sort((p, q) => q.level - p.level)[0]).filter(Boolean); };
     if (r0 && !me.stop) {
-      const slotsOf = items => { const G = gearStats(items); return (G.local_charm_slots || 0) + (G.local_additional_charm_slots || 0) + (G.num_charm_slots || 0); };
-      const of = x => { const a = x.charm?.buff?.match(/^utility_charm_(\w+)_immunity$/)?.[1]; return { bleeding: 'bleed', slow: 'maim' }[a] || a; };
-      const charms = () => { const C = Object.entries(r0.ail || {}).filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1])
-        .map(([a]) => wearable('charm1').filter(x => of(x) === a).sort((p, q) => q.level - p.level)[0]).filter(Boolean).slice(0, slotsOf(z.items));
+      const charms = () => { const C = charmsBy(r0).slice(0, slotsOf(z.items));
         C.forEach((x, k) => z.items = { ...z.items, [`charm${k + 1}`]: newItem(x.name) }); return C.map(x => tn(x)); };
       const C = charms(), was = z.items;
       if (C.length) { why.charms = C; r0 = often(trialRun(), x => x); }
@@ -1599,6 +1600,26 @@ export function initOpt(el, ctx) {
       const r = lack(z) > 0 || roomOf(z) < 0 ? null : often(trialRun(), x => better(x, r0));
       if (better(r, r0)) { why.tough = r.deaths < r0.deaths; r0 = r; } else { Object.assign(z, was); z.gems.forEach((h, i) => { [h.supports, h.sockets] = G[i]; }); why.split = had[1]; }
       why.passes = had[0]; await breath(); }
+    // still dying as made: what costs its damage nothing, all at once, as each alone is lost in the luck of the runs. A belt with
+    // a slot (its modifiers kept; a unique one stays) and the charm against its worst ailment, a life flask that recovers part
+    // at once, and life in the rings for the prefix Balanced misses the least (not mana, which it does not count: without it
+    // Eviscerate stopped attacking and its boss lived). By 8 runs each, and one whose time ran out at the boss counts by what it
+    // did (Eviscerate: 4.3 deaths a run in 163 s, 2.1 in 170; the mean of 24, each alone: 2.7 to 2.9 from 4.2)
+    if (r0?.deaths >= .5 && !HERD) {
+      const was = z.items, now = [], put = (slot, it) => { z.items = { ...z.items, [slot]: it }; }, top = (L, v) => L.map(x => [x, v(x)]).sort((p, q) => q[1] - p[1])[0]?.[0];
+      const swap = (it, from, m) => ({ ...it, mods: it.mods.map(x => x.id === from ? { id: m.id, values: [...m.values] } : x) }), line = (it, m) => modsOf({ item: { base: it.base, mods: it.mods.filter(x => x.id === m.id) }, missed: [] }).at(-1);
+      if (!slotsOf(was) && was.belt && !was.belt.unique) { const B = top(wearable('belt').map(x => ({ ...was.belt, ...newItem(x.name), mods: was.belt.mods })).filter(it => slotsOf({ belt: it })), it => { put('belt', it); return f(); });
+        z.items = was; if (B) { put('belt', B); now.push([was.belt.base, B.base]); } }
+      const CH = !was.charm1 && slotsOf(z.items) && charmsBy(r0)[0]; if (CH) { put('charm1', newItem(CH.name)); now.push(['', CH.name]); }
+      const F1 = z.items.flask1, amount = F1?.mods?.find(m => /^FlaskIncreasedRecoveryAmount/.test(m.id)), IN = amount && rollable(F1.base).filter(m => /^FlaskPartialInstantRecovery/.test(m.id)).at(-1);
+      if (IN) { put('flask1', swap(F1, amount.id, IN)); now.push([line(F1, amount), line(z.items.flask1, IN)]); }
+      for (const s of ['ring1', 'ring2']) { const it = z.items[s], R = it?.mods && !it.unique ? rollable(it.base) : [], L = R.filter(m => /^IncreasedLife\d/.test(m.id)).at(-1), keep = z.items;
+        const M = L && !it.mods.some(m => /^IncreasedLife\d/.test(m.id)) && top(it.mods.filter(m => /prefix/i.test(R.find(x => x.id === m.id)?.affix) && !/Mana/.test(m.id)), m => { put(s, swap(it, m.id, L)); return f(); });
+        z.items = keep; if (M) { put(s, swap(it, M.id, L)); now.push([line(it, M), line(z.items[s], L)]); } }
+      const met = r => ({ ...r, cleared: r.done[0] >= 1 }), ok = now.length && lack(z) <= 0 && roomOf(z) >= 0, r = ok ? often(trialRun(), () => true, 8) : null, mine = z.items;
+      await breath(); if (me.stop) return null;
+      z.items = was; const o = r ? often(trialRun(), () => true, 8) : null;
+      if (r && better(met(r), met(o))) { z.items = mine; r0 = r; swaps.push(...now); if (CH) why.charms = [tn(CH)]; } else if (o) r0 = o; await breath(); }
     why.trial = r0 && { r: r0, swaps, free };
     why.ragers = rager && [rager, ragers(z, ctx.sumOf(z))]; fill(z, crowd()); herding = false;   // made: its minions in whole numbers
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
@@ -1616,7 +1637,7 @@ export function initOpt(el, ctx) {
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
   function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, cry = null, slayer = null, dropped = [], gains = null, charms = [], tough = false, herd: beside = [], ragers: raging = null }) {
-    const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n] || ctx.N[n] || baseOf({ base: n }));
+    const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n] || ctx.N[n] || baseOf({ base: n })) || n;
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
     const P = [t('How it plays')], W = [t('Why it was made this way')], dot = s => '• ' + s;
