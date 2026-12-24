@@ -1657,7 +1657,9 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const gi = (b.gems || []).indexOf(g), meta = usedBy(b, gi >= 0 ? gi : (b.gems || []).findIndex(x => x.name === g.name));
   const ML = meta && SK.skills[meta.name]?.meta_support_levels, MS = ML && (ML[meta.level || 1] || Object.values(ML).at(-1));
   for (const [k, x] of Object.entries(MS || {})) if (!k.endsWith('_final') && k !== 'active_skill_base_area_of_effect_radius') sum[k] = (sum[k] || 0) + x;
-  const st = { ...gemStats(g, sum, true), ...g.base };   // g.base: a triggered skill's base damage that comes from elsewhere (out.trig)
+  const st = { ...gemStats(g, sum, true), ...g.base };
+  // the Conquerors' Blood Nova: its base damage is the share of your life it consumes, here at full life (the scene has it as it is)
+  if (g.name === 'Blood Nova') st.spell_minimum_base_physical_damage = st.spell_maximum_base_physical_damage = (character(b, sum).life || 0) * st['support_blood_nova_%_of_current_life_consumed'] / 100;   // g.base: a triggered skill's base damage that comes from elsewhere (out.trig)
   for (const [k, x] of Object.entries(st._mods)) if (k.endsWith('_final')) { fin[k] = (fin[k] || 0) + x; finals[k] = (finals[k] || 0) + x; } else sum[k] = (sum[k] || 0) + x;   // its quality's modifiers
   // a totem that is not a meta gem uses the gem's own attack or spell itself (Shockwave Totem's quake, Artillery
   // Ballista's bolts, Dark Effigy's spell: available.py lays that part over the totem)

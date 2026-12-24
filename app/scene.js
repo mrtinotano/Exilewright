@@ -508,7 +508,7 @@ export function initScene(el, api) {
     : s === 'immobilised' ? ['freeze', 'stun', 'electrocute', 'pin'].some(k => d.st[k] > 0) : d.st[s] > 0;
   const markOff = d => { const M = d.mark; d.mark = null; trigger(M.S, 'mark', d); if (M.bomb) bombed(M, d.pos); };   // a Mark activated
   const uniqueMore = (d, pct) => d.stat.rarity === 'unique' ? 1 + (pct || 0) / 100 : 1;   // a "more if created from a Unique" stat
-  const consume = (d, S, s) => { clear(d, s); d.imm[s] = IMMUNE; pay(d, S, s, true); if (['freeze', 'shock', 'ignite', 'armour'].includes(s)) shardScav(); };   // a state consumed
+  const consume = (d, S, s) => { clear(d, s); d.imm[s] = IMMUNE; pay(d, S, s, true); if (s === 'ignite') ateIgnite(d, S); if (['freeze', 'shock', 'ignite', 'armour'].includes(s)) shardScav(); };   // a state consumed
   const clear = (d, s) => { if (s === 'curse') d.curse = d.hexes = null; else if (s === 'mark') d.mark = null; else d.st[s] = 0; };
   const chest = d => V(d.pos.x, 1.2 * d.sc, d.pos.z);
   const over = d => ({ x: d.pos.x, y: 2.05 * d.sc + 1.05, z: d.pos.z });   // above the name plate
@@ -694,7 +694,7 @@ export function initScene(el, api) {
     const WN = WS && d.st.ignite > 0 && Math.min(WF + (d.burn.ignite?.agg ? D.stats.unique_pillar_of_flame_X_additional_pillars_on_consuming_aggravated_ignite || 0 : 0), D.stats.flame_pillar_unique_maximum_pillars_per_skill_use - (S.pillars || 0));
     if (WN > 0) {
       const n = (d.burn.ignite?.dps || 0) * d.st.ignite * WS['unique_flame_pillar_fire_damage_equal_to_%_of_remaining_ignite_damage'] / 100, c = { x: d.pos.x, z: d.pos.z }, PR = WS.pillar_radius / 10;
-      S.pillars = (S.pillars || 0) + WN; clear(d, 'ignite');
+      S.pillars = (S.pillars || 0) + WN; clear(d, 'ignite'); ateIgnite(d, S);
       for (let k = 0; k < WN; k++) { const q = around(c, WS.pillar_spread / 10); hwfPillar(q, PR, WS.pillar_delay_ms / 1000, () => lifeBlast(q, PR, S, 'fire', n)); }
     }
     if (!o.noPay) {
@@ -820,7 +820,7 @@ export function initScene(el, api) {
           + (archmage(S)?.['archmage_all_damage_%_to_gain_as_lightning_to_grant_to_non_channelling_spells_per_100_max_mana'] * Math.floor(me.maxM / 100) || 0) + (S.ambrosia || 0) + (d.erod?.until > time ? d.erod.X : 0) }, { el: 'fire', pct: S.fireGain }, { el: ELEM[Math.floor(Math.random() * 3)], pct: FAERIE.pct * (d.ff?.filter(u => u > time).length || 0) }, { el: 'physical', pct: time < me.tides?.until ? me.tides.pct : 0 }, ...(S.gains || []), { el: 'cold', pct: time < me.verglas?.[S.name]?.until ? me.verglas[S.name].pct : 0 }, { el: 'fire', pct: S.heated && S.dmg.stats['active_skill_all_damage_%_as_fire_if_heat_is_consumed'] }];   // Detonating Arrow's stages
       const all = Object.values(raw).reduce((t, v) => t + v, 0); for (const b of G) if (b.pct) raw[b.el] = (raw[b.el] || 0) + all * b.pct / 100;
       if (crit) gainBuff(S, 'crit');
-      if (!S.src) { if (crit) trigger(S, 'crit', d); trigger(S, 'hit', d); harbinger(d, S, false); swarm(d, false); }
+      if (!S.src) { if (crit) trigger(S, 'crit', d); trigger(S, 'hit', d); itemHit(S, d); harbinger(d, S, false); swarm(d, false); }
       if (!S.src && has(d, 'ignite')) trigger(S, 'ignitedHit', d);
       // Impale: an attack hit extracts the strongest on the enemy, added to its physical damage; a hit may Impale (its
       // number of them) for a share of its physical damage times its magnitude, up to their most on the enemy
@@ -1238,7 +1238,7 @@ export function initScene(el, api) {
   }
   // Sevira's Devotion: the blood ground its Blood Nova leaves (its part), its damage over time to the enemies on it
   function bloodGround(T, X, c) {
-    const Y = T.parts?.TriggeredBloodNovaGroundPlayer; if (!Y) return;
+    const Y = T.parts?.TriggeredBloodNovaGroundPlayer || T.parts?.TriggeredBloodNovaGroundFromLifeFlaskPlayer; if (!Y) return;
     const G = asTrig(X, { ...Y, id: T.id }), R = Y.stats.active_skill_base_area_of_effect_radius / 10, D = fx.decal(c, R, 'patch', 'blood', { a: .5, dark: true }); let t = 0;
     thing(holder(c), Y.stats.base_skill_effect_duration / 1000, { off: () => D.remove(), tick(dt) { if ((t -= dt) <= 0) { t = .25; for (const e of inside(c, R)) dot(e, { ...G, P: { ...G.P, dur: .3 } }); } } });
   }
@@ -1694,6 +1694,7 @@ export function initScene(el, api) {
   }
   // what a Heavy Stun of yours sets off, whatever caused it (inflict: its buildup, Boneshatter, Crushing Blow...)
   function onHeavyStun(d, S) {
+    const IB = !S.src && itemX('Impaling Blade'); if (IB) { const c = { x: d.pos.x, z: d.pos.z }; say(IB.label, IB.el); impalingLook(c, IB.A); boom(c, IB.A, IB); }
     // Smash to Smithereens (its gem: InbuiltTrigger, trigger_on_heavy_stun_%): a hit of yours that Heavy Stuns sets it off
     // around the enemy, within its cooldown, as Molten Shower
     if (!S.src) { setOff('Smash to Smithereens', d.pos); if (sheet().trigAnchor && ['rare', 'unique'].includes(d.stat.rarity)) setOff('Anchor Drop', d.pos); }   // and Tidebreaker's
@@ -3015,6 +3016,7 @@ export function initScene(el, api) {
     if (S.P.gain && !S.P.corpse && (!S.src || S.sq) && !KG.length && !['aura', 'mark'].includes(S.P.kind)) chargeBy(S.P.gain, S);   // not on top of its own (Killing Palm's)
     event('kill', p, S); if (S?.P?.melee && !dot) event('melee_kill', p, S, d);   // Reaper's Invocation: per its Power
     if (!S?.src) remnantOn('kill', d);
+    const FC = !S?.src && itemX('Flesh Chunks'); if (FC) { say(FC.label, FC.el); chunks(FC, { x: d.pos.x, z: d.pos.z }, FC.dmg.shape.projectiles || 1, FC.A, FC.dmg.shape.detonate); }
     if (S?.mantra) { const M = S.mantra, n = Math.min(10, (time < me.purple?.until ? me.purple.n : 0) + 1); me.purple = { n, pct: M.flame, until: time + M.flameFor }; setBuff({ label: t('Purple Flame of Chayula'), name: 'purple', c: css('chaos'), s: M.flameFor }); }   // up to 10 (keywords.json)
     const RP = !S?.src && S?.P?.melee && d.st.bleed > 0 && S.dmg?.sum?.['create_life_remnant_on_melee_kill_bleeding_enemy_%'];
     if (RP && Math.random() * 100 < RP) remnant({ ...S, name: 'Rip' }, around(d.pos, S.dmg.sum.rip_support_life_remnant_creation_radius / 10));
@@ -4798,12 +4800,48 @@ export function initScene(el, api) {
     say(t('{0} detonates', U.X.label), 'poison');
     if (TD) { tdBurst(c, U.X.A + B.r); area(c, U.X.A + B.r, X); } else boom(c, U.X.A + B.r, X);
   }
+  // the skills the other Conquerors' modifiers grant and set off, each within its cooldown: Ice Fragments hitting a Frozen
+  // enemy; Moonbeams, for a Power Charge, on the enemy hit and its other targets within its radius of you, one each;
+  // Engulf in Darkness hitting with a Chaos skill. Below: Elemental Discharge as an Ignite is Consumed (fire only: its
+  // description), a slam's Crater for an Endurance Charge and Skittering Stones, a Life Flask's Blood Nova
+  function itemX(name, ok = true) {
+    const j = ok ? byName(name) : -1, X = j >= 0 && base(j), D = X?.dmg;
+    return D && spend({ id: name, cooldown: D.cooldown, uses: D.uses }) && { ...X, src: 'trigger', mult: 1, gm: 1, spent: 0 };
+  }
+  function itemHit(S, d) {
+    const IF = itemX('Ice Fragments', d.st.freeze > 0), c = { x: d.pos.x, z: d.pos.z };
+    if (IF) { const once = new Set(); say(IF.label, IF.el); for (let k = IF.dmg.shape.projectiles || 1; k > 0; k--) frag(flung(IF, c, rnd(TAU)), IF.A, IF.dmg.shape.detonate, at => area(at, IF.A, { ...IF, once })); }
+    const EG = itemX('Engulf in Darkness', S.g && !!api.info(S.g).gem?.tags?.includes('chaos') && !(d.engulf > time)); if (EG) engulf(d, EG);
+    const MB = itemX('Moonbeams', charges.power > 0); if (!MB) return;
+    charges.power--; chargesSpent(1, 'power'); say(MB.label, MB.el);
+    const st = MB.dmg.stats, wait = st.wolf_lunar_blessing_beam_attack_delay_ms / 1000, step = st.wolf_lunar_blessing_beam_attack_delay_between_beams_ms / 1000, R2 = radOf(MB);
+    [d, ...nearest(pp, st.wolf_lunar_blessing_beam_attack_extra_beams_to_trigger, e => e !== d && dist(e.pos, pp) <= R2)].forEach((e, k) => later(k * step, () => {
+      if (e.dead) return; const q = { x: e.pos.x, z: e.pos.z }; lbFall(q, wait); later(wait, () => { lbLand(q, MB.A); area(q, MB.A, MB); }); }));
+  }
+  function ateIgnite(d, S) {
+    const X = !S?.src && itemX('Elemental Discharge'), c = { x: d.pos.x, z: d.pos.z }; if (!X) return;
+    say(X.label, 'fire'); later(0, () => boom(c, X.A, { ...X, el: 'fire', els: ['fire'], ail: ailOf(['fire']), dmg: { ...X.dmg, hits: { fire: X.dmg.hits.fire } } }));
+  }
+  function drenched(d) {   // Accelerated Growth as an enemy becomes Drenched: its flower explodes there after its delay
+    const X = itemX('Accelerated Growth'), c = { x: d.pos.x, z: d.pos.z }; if (!X) return;
+    fx.ring(c, .2, X.A, 'poison', .5); later(X.dmg.stats.support_explosive_growth_explosion_delay_X_ms / 1000, () => boom(c, X.A, X));
+  }
+  function itemSlam(S, c) {
+    const X = itemX('Crater', charges.endurance > 0), SS = itemX('Skittering Stone');
+    if (X) { const st = X.dmg.stats, n = st.support_fissure_on_landing_create_X_fissures_on_impact, a0 = Math.atan2(S.dx, S.dz); charges.endurance--; chargesSpent(1, 'endurance'); say(X.label, X.el);
+      for (let j = 0; j < n; j++) fissure(X, c, a0 + (j - (n - 1) / 2) * .5, 5, X.A, 1, { dur: durOf(X), max: st.support_fissure_on_landing_maximum_fissure_count }); }
+    if (SS?.dmg.minion) stones(SS, SS.dmg.stats, durOf(SS), c);
+  }
+  function bloodFlask() {
+    const X = itemX('Blood Nova'), c = { x: pp.x, z: pp.z }; if (!X) return;
+    const f = me.life / me.maxL; me.life -= me.life * X.dmg.stats['support_blood_nova_%_of_current_life_consumed'] / 100; say(X.label, X.el);
+    bloodBurst(c, X.A); area(c, X.A, { ...X, dmg: { ...X.dmg, hits: scale(X.dmg.hits, f) } }); bloodGround({ ...X.dmg, id: X.name }, X, c);
+  }
   // Toxic Pustules (a Conquerors' modifier: "Trigger Toxic Pustule when you Poison an enemy", the skill it grants): within
   // its cooldown, your poisoning an enemy with none attaches one to it
   function toxicOn(d) {
-    const j = byName('Toxic Pustules'), X = j >= 0 && base(j), D = X?.dmg;
-    if (!D || !spend({ id: 'Toxic Pustules', cooldown: D.cooldown, uses: D.uses })) return;
-    d.pustule = { X: { ...X, src: 'trigger', mult: 1, gm: 1, spent: 0 }, st: D.stats, left: X.shape?.detonate ?? D.stats.base_skill_detonation_time / 1000, stored: 0 };
+    const X = itemX('Toxic Pustules'), D = X?.dmg; if (!D) return;
+    d.pustule = { X, st: D.stats, left: X.shape?.detonate ?? D.stats.base_skill_detonation_time / 1000, stored: 0 };
     say(X.label, 'poison');
   }
   // stores the poison per second pd for dt; returns the extra time it runs out (1% faster per its amount taken, the stat in millidamage)
@@ -5782,10 +5820,12 @@ export function initScene(el, api) {
   // game's monster), each for its duration, up to its most
   function hatch(o) {
     const T = o.earth.dmg?.trig?.find(T => /^TriggeredSkitteringStone/.test(T.id)); if (!T?.minion) return;
-    const at = o.a ? { x: (o.a.x + o.b.x) / 2, z: (o.a.z + o.b.z) / 2 } : { x: o.pos.x, z: o.pos.z }, X = asTrig(o.earth, T, T.minion.hits);
-    X.dmg = { ...X.dmg, ...T.minion }; X.P = { ...X.P, ranged: false }; pop(at, 1, 'dust');
-    const room = T.stats.maximum_hatching_elementals_allowed - objs.filter(x => x.kind === T.id && !x.dead).length;
-    for (let k = Math.min(T.stats.support_hatching_elementals_number_of_elementals_per_hatch, room); k > 0; k--) minion(X, around(at, 1), T.shape?.duration || T.stats.base_skill_effect_duration / 1000, { kind: T.id });
+    const at = o.a ? { x: (o.a.x + o.b.x) / 2, z: (o.a.z + o.b.z) / 2 } : { x: o.pos.x, z: o.pos.z }, X = asTrig(o.earth, T);   // its damage is its minion's already (calc.js)
+    stones(X, T.stats, T.shape?.duration || T.stats.base_skill_effect_duration / 1000, at);
+  }
+  function stones(X, st, dur, at) {
+    pop(at, 1, 'dust'); const Y = { ...X, P: { ...X.P, ranged: false } }, room = st.maximum_hatching_elementals_allowed - objs.filter(x => x.kind === X.name && !x.dead).length;
+    for (let k = Math.min(st.support_hatching_elementals_number_of_elementals_per_hatch, room); k > 0; k--) minion(Y, around(at, 1), dur, { kind: X.name });
   }
   // Artillery Ballista (its bolt: Rain, Area, ProjectileNoCollision; crossbow_ripwire_ballista): the totem looses its
   // salvo skyward with an orange flash, sparks and a puff of grey steam at its muzzle (muzzle_flash: cone 1 / 0.65 / 0.45,
@@ -6583,7 +6623,7 @@ export function initScene(el, api) {
   // A Slam reaching the ground: it sets off the Crater fissures it reaches; Brambleslam leaves its brambles in the slam's
   // area (where in it the data does not say), Hazards that arm and deal less if set off early, and Maim; its cooldown
   function slammed(S, c, R) {
-    quake(c, R, S); bbSlam(S, c, R);
+    quake(c, R, S); bbSlam(S, c, R); if (!S.src) itemSlam(S, c);
     for (const o of objs) if (o.volcano && !o.dead && inSight(c, o.pos) && dist(o.pos, c) <= R + o.r) o.volcano();   // a Volcano slammed sprays again
     if (!S.src) for (const o of objs) if (o.onSlam && !o.dead && inSight(c, o.pos) && dist(o.pos, c) <= R + o.r) o.onSlam();   // a thrown weapon's slammed (Master at Arms)
     const T = !S.src && S.dmg?.trig?.find(T => /^TriggeredBrambleslam/.test(T.id)), ts = T?.stats; if (!T) return;
@@ -12135,7 +12175,7 @@ export function initScene(el, api) {
           if (MV) { const l = dist(c, to), v = Math.min(l, MV * dt); if (l > .01) { c.x += (to.x - c.x) / l * v; c.z += (to.z - c.z) / l * v; out.move(c); cloud?.move(c); } }
           if (TS) { fx.emit(Math.ceil(dt * Z * Z * 40), { p: { x: c.x, y: 5, z: c.z }, r: Z, dir: { x: .6, y: -16, z: .3 }, life: .32, size: .05, grow: 1, c: TSTM.rain, k: 1.2, a: .6 }); for (const d of dummies) if (d.wet?.until > time && !d.dead && Math.random() < dt * 8) fx.emit(1, { p: { x: d.pos.x, y: 1.2, z: d.pos.z }, r: .3, h: .8, v: .2, life: rnd(1, 2), size: .04, c: TSTM.rain, k: .9, g: 6, a: .7 }); }
           for (const o of objs) if (o.plant && dist(o.c, c) <= Z) overgrow(o);
-          if (wet) for (const d of inside(c, Z)) if (!(d.level > (st.thunderstorm_wet_debuff_cannot_apply_to_targets_above_level || Infinity))) d.wet = { ...wet, until: time + (st.base_secondary_skill_effect_duration ?? 200) / 1000 };   // not above its level limit (none at 0); it lingers its secondary duration
+          if (wet) for (const d of inside(c, Z)) if (!(d.level > (st.thunderstorm_wet_debuff_cannot_apply_to_targets_above_level || Infinity))) { if (!(d.wet?.until > time)) drenched(d); d.wet = { ...wet, until: time + (st.base_secondary_skill_effect_duration ?? 200) / 1000 }; }   // not above its level limit (none at 0); it lingers its secondary duration
           if ((tk -= dt) > 0) return; tk = (every + rnd(-vary, vary)) / (fi ? 1 + (st['firestorm_bolt_frequency_+%_if_consumed_fire_infusion'] || 0) / 100 : 1);
           for (const X of extra) { const b = rnd(TAU), rb = Math.sqrt(rnd()) * Z, q2 = { x: c.x + Math.cos(b) * rb, z: c.z + Math.sin(b) * rb }; if (FS) fsFall(q2, X.inf); else fx.bolt(V(q2.x, 12, q2.z), V(q2.x, 0, q2.z), X.el, .18, .05, .4); later(fall, () => { if (FS) fsLand(q2, X.A, X.inf); else pop(q2, X.A, X.el); area(q2, X.A, { ...X, self: e }); }); }   // the extra bolts spread over the area as its fire bolts
           // Thunderstorm "Hits one target every" its interval: an enemy in it it can hit again, else anywhere in it
@@ -19192,6 +19232,7 @@ export function initScene(el, api) {
     const LL = (low ? 1 + f.lowMore / 100 : 1) * (1 + (f.inc + (f.k === 'life' && lowLife() ? sheet().lowFlask || 0 : 0) + (me.cu.some(Boolean) ? sheet().flaskCharm || 0 : 0)) / 100) / (1 + f.inc / 100);
     const OC = time < me.chalice && !f.es ? (1 + (f.inc + CHALICE.rec) / 100) / (1 + f.inc / 100) : 1;   // Overflowing Chalice's increased recovery
     me.drink[n] = { k: f.k, es: f.es, over: f.over, overLife: f.overLife, cup: n && low && FM.cup, rate: f.amount * LL * OC / f.time, s: f.time, ...f.nova && { m0: me.spentM || 0, nt: 3 } }; (me.drankAt ||= [])[n] = time; if (n) gainPct('life', recOn('manaFlask')); if (n && sheet().flaskUncurse) uncurse(); if (n && sheet().uDef?.flaskGuard) guardFor(f.amount * sheet().uDef.flaskGuard / 100, 4);   // Glowswarm
+    if (!n) bloodFlask();
     if (sheet().trigFlask) geyser(dummies.filter(d => !d.dead && inSight(pp, d.pos)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0]?.pos || pp);   // Keelhaul
     if (n && sheet().esOnManaFlask) me.esEarly = 1e9;   // Bitterbloom: a mana flask starts energy shield recharge
     if (FM.ons) me.onsUntil = Math.max(me.onsUntil || 0, time + FM.ons); for (const [k, a] of FM.cure || []) if (k === n) me.st[a] = 0;
