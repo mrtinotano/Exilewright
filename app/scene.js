@@ -4579,7 +4579,7 @@ export function initScene(el, api) {
   const REM = { cold: { core: 0xbce6ff, bit: 0xc8e7ff, mist: 0xf0f2ff, beam: 0xc4deff, surge: 0xcbe2ff },
     fire: { core: 0xffd48a, bit: 0xff9248, mist: 0xffc193, beam: 0xffc97c, surge: 0xffd782 },
     lightning: { core: 0x5c7bff, bit: 0xc8d5ff, mist: 0x636fff, beam: 0x8597ff, surge: 0x7189ff } };
-  const powerRem = p => Math.random() * 100 < (sheet().ef.powRem || 0) && (remnant({ name: 'Lingering Illusion', label: t('Boots'), dmg: { stats: {}, sum: {} } }, p, true), true);   // Powertread: its chance for a Remnant you create to be a Power Charge one instead
+  const powerRem = p => sheet().ef.powRem > 0 && Math.random() * 100 < sheet().ef.powRem && (remnant({ name: 'Lingering Illusion', label: t('Boots'), dmg: { stats: {}, sum: {} } }, p, true), true);   // Powertread: its chance for a Remnant you create to be a Power Charge one instead
   function infRemnant(el, p, o = {}) {   // o: its pickup range +% (Siphon Elements), its duration (Runic Extraction's)
     if (powerRem(p)) return;
     if (sheet().equilibrium) el = EQUILIBRIUM[el] || el;
