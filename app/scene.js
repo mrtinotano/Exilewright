@@ -946,7 +946,7 @@ export function initScene(el, api) {
     // a mark that grants a charge (Sniper's Mark) is consumed by your critical hit
     if (M?.gain && d.mark === M && crit && own) {
       d.mark = null; trigger(M.S, 'mark', d); if (M.name === "Sniper's Mark") smBreak(d); else fx.ring(d.pos, .3, 1.5, 'mark', .35);
-      say(t('{0} consumes {1}', S.label, M.label), 'mark'); gainCharge(M.gain, M.label);
+      say(t('{0} consumes {1}', S.label, M.label), 'mark'); for (let k = { rare: 2, unique: 3 }[d.stat.rarity] || 1; k > 0; k--) gainCharge(M.gain, M.label);   // more by its rarity. note: how many is poe2db's (1.0.0), not in the gem's data; the same as Cull the Weak's and Rending Dash's, which are
     }
     floatN(d, total, top, { sim: !real || Math.abs(m - 1) > .001, crit });
     if (!S.src) remnantOn('hit', d, crit);
