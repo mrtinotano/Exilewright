@@ -443,7 +443,8 @@ const EFFECTS = { impMax: 'number_of_additional_maximum_impale_stacks', impOut: 
   heatFire: 'non_skill_all_damage_%_as_fire_if_heat_is_consumed', shatterBleed: 'shatter_on_kill_vs_bleeding_enemies', elecFrozen: 'skills_treat_electrocuted_targets_as_frozen', neuro: 'your_impale_explosions_apply_paralysis',
   sated: 'gain_stack_of_satiated_every_X_ms_while_on_blood_ground', satedOns: 'gain_onslaught_while_at_maximum_stacks_of_satiated', bloodBoom: 'enemies_you_kill_affected_by_blood_ground_explode_for_10%_of_maximum_life_as_physical_damage_chance_%',
   bloodFever: 'blood_ground_applies_%_target_max_life_as_corrupted_blood_per_minute', bloodBleed: 'bleeding_effect_+%_also_applies_to_blood_ground_physical_damage_over_time', swordEcho: 'sword_skills_used_from_readied_stance_gain_additional_echoing_strike_chance_%',
-  jewelBlind: 'apply_blind_on_hit_while_ruby_sapphire_socketed', jewelDebil: 'apply_debilitate_on_hit_while_emerald_sapphire_socketed', jewelExpo: 'apply_exposure_on_hit_while_ruby_emerald_socketed', restrain: 'lose_permilliage_of_life_per_rage_over_4_seconds_instead' };
+  jewelBlind: 'apply_blind_on_hit_while_ruby_sapphire_socketed', jewelDebil: 'apply_debilitate_on_hit_while_emerald_sapphire_socketed', jewelExpo: 'apply_exposure_on_hit_while_ruby_emerald_socketed', restrain: 'lose_permilliage_of_life_per_rage_over_4_seconds_instead',
+  agile: 'grant_agility_for_X_units_travelled_on_landing', powRem: 'created_remnants_have_%_chance_to_be_power_charge_remnants', blindSelf: 'blind_reflected_to_self' };
 
 // "<type> damage (from hits / hit and dot) taken as <type>": { hit: { physical: { fire: 10 } }, dot: {...} }
 function takenAs(sum) {

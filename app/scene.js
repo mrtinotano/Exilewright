@@ -665,7 +665,7 @@ export function initScene(el, api) {
       // player attacks lose accuracy with distance (falloff), from you to the target; not your minions' and totems' own attacks
       // the tree's increased accuracy in a state and its accuracy against Bleeding enemies: your own attacks'
       const c = sheet(), mine = !/minion|totem/.test(S.src), far = mine ? falloff(d) : 0, accIn = mine ? (c.accWhen || []).reduce((t, w) => t + (condN(w.cond, d, S) ? w.val : 0), 0) : 0;
-      const acc = (c.accuracy + (mine && c.accBleed && has(d, 'bleed') ? c.accBleed : 0)) * (S.accX || 1) * (1 + (banner('banner_accuracy_+%') + (shifted()?.acc || 0) + (c.accCrit || 0) * (D?.crit || 0) / 100 + accIn) / 100 / (c.accuracyInc || 1)) * (1 - far * (c.accuracyFalloff || 0) / 100);
+      const acc = (mine && time < me.blind ? 1 - BLIND.less / 100 : 1) * (c.accuracy + (mine && c.accBleed && has(d, 'bleed') ? c.accBleed : 0)) * (S.accX || 1) * (1 + (banner('banner_accuracy_+%') + (shifted()?.acc || 0) + (c.accCrit || 0) * (D?.crit || 0) / 100 + accIn) / 100 / (c.accuracyInc || 1)) * (1 - far * (c.accuracyFalloff || 0) / 100);
       const evNow = d.stat.evasion * (d.st.maim > 0 ? 1 - MAIM.evasion / 100 : 1) * (d.st.blind > 0 ? 1 - blindLess() / 100 : 1) * (c.hazEvasion && time - (d.hazAt ?? -99) <= RECENT ? Math.max(0, 1 + c.hazEvasion / 100) : 1);   // Shredding Contraptions: of the enemies your Hazards affected recently
       if (acc > 0 && c.critFromHit) overHit = Math.max(0, hitRaw(acc, evNow) - 100) * c.critFromHit / 100;
       const DZ = d.dazed > time && S.g?.supports?.includes('Dazzle'); if (DZ) later(0, () => { d.dazed = 0; });   // Dazzle: it always hits a Dazed enemy, and Consumes the Daze
@@ -4486,7 +4486,8 @@ export function initScene(el, api) {
   const remnantSkills = () => api.build().gems.flatMap((g, i) => REMNANT[g.name] && tog[g.name] ? [base(i)] : []).filter(S => S?.dmg?.stats);
   // the gem's stats and, of the Remnant ones, what its supports, the tree and gear add (calc.js sum)
   const rstats = S => { const s = { ...S.dmg.stats }; for (const [k, x] of Object.entries(S.dmg.sum || {})) if (/remnant/.test(k) && typeof x === 'number') s[k] = (s[k] || 0) + x; return s; };
-  function remnant(S, p) {
+  function remnant(S, p, made) {
+    if (!made && powerRem(p)) return;
     const s = rstats(S), R = REMNANT[S.name], n = 1 + (Math.random() * 100 < (s['chance_%_to_create_additional_remnant'] || 0) ? 1 : 0);
     const reach = SIM.pickup * (1 + (s['remnant_pickup_range_+%'] || 0) / 100);
     const drop = (V, c, again) => { const m = V.kal ? kalRune() : V.bloom ? wwgFlower(V.bloom) : new THREE.Mesh(ORB, V.life ? new THREE.MeshStandardMaterial({ color: LREM.core, emissive: LREM.core, emissiveIntensity: .6, roughness: .12, metalness: .1 }) : new THREE.MeshBasicMaterial({ color: fx.color(V.fl || V.soul || V.orb || V.c, 2.2), fog: false }));
@@ -4574,7 +4575,9 @@ export function initScene(el, api) {
   const REM = { cold: { core: 0xbce6ff, bit: 0xc8e7ff, mist: 0xf0f2ff, beam: 0xc4deff, surge: 0xcbe2ff },
     fire: { core: 0xffd48a, bit: 0xff9248, mist: 0xffc193, beam: 0xffc97c, surge: 0xffd782 },
     lightning: { core: 0x5c7bff, bit: 0xc8d5ff, mist: 0x636fff, beam: 0x8597ff, surge: 0x7189ff } };
+  const powerRem = p => Math.random() * 100 < (sheet().ef.powRem || 0) && (remnant({ name: 'Lingering Illusion', label: t('Boots'), dmg: { stats: {}, sum: {} } }, p, true), true);   // Powertread: its chance for a Remnant you create to be a Power Charge one instead
   function infRemnant(el, p, o = {}) {   // o: its pickup range +% (Siphon Elements), its duration (Runic Extraction's)
+    if (powerRem(p)) return;
     if (sheet().equilibrium) el = EQUILIBRIUM[el] || el;
     const L = REM[el], c = { x: p.x, z: p.z }, m = new THREE.Mesh(ORB, new THREE.MeshBasicMaterial({ color: fx.color(L?.core ?? INF_C[el], el === 'lightning' ? 1.3 : 2.2), fog: false })), reach = SIM.pickup * (1 + (o.range || 0) / 100); m.position.set(c.x, .5, c.z);
     if (L) remSpawn(el, L, m.position);
@@ -10157,6 +10160,7 @@ export function initScene(el, api) {
   // for that share of its life as fire in its area; Crater opens its fissures, a hit of its own each (their length and
   // spread the slam's: the data gives none) that last its duration
   function landed(S, c) {
+    if (sheet().ef.agile) me.agile = sheet().ef.agile / 10;   // Surefooted Sigil's Agility (KeywordPopups): as if you were Sprinting for the metres you move next
     const HD = S.dmg?.sum?.support_holy_descent_consecrated_ground_on_landing_radius;   // Holy Descent: Consecrated Ground where you land
     if (HD) ground('consecrated', c, HD / 10, S.dmg.sum.support_holy_descent_consecrated_ground_base_duration_ms / 1000, S);
     for (const T of S.dmg?.trig || []) {
@@ -18407,7 +18411,7 @@ export function initScene(el, api) {
     const LV = st.poison > 0 && st.poison <= dt * TX && d.burn.poison;   // Lethal Venom: an expiring Poison inflicted again as Necrotic, for its text's 16 s
     if (LV && !LV.sim && Math.random() * 100 < (sheet().ef.rePoison || 0)) d.dots.push({ s: 16, name: 'Necrotic Poison', label: termOf('NecroticPoison'), S: d.by, el: 'chaos', dps: LV.dps });
     for (const k in st) if (st[k] > 0 && !(EK && k === 'expo')) st[k] -= dt * TX;
-    if (sheet().ef.hauntBlind) { if (st.blind > (d.blindWas || 0)) d.haunt = time + sheet().ef.hauntBlind / 1000; d.blindWas = st.blind; }
+    { const EF = sheet().ef; if (EF.hauntBlind || EF.blindSelf) { if (st.blind > (d.blindWas || 0)) { if (EF.hauntBlind) d.haunt = time + EF.hauntBlind / 1000; if (EF.blindSelf) me.blind = time + BLIND.time; } d.blindWas = st.blind; } }
     for (const k in d.lock) d.lock[k] -= dt;
     for (const k in d.imm) d.imm[k] -= dt;
     for (let i = d.flam.length - 1; i >= 0; i--) if ((d.flam[i].s -= dt) <= 0) d.flam.splice(i, 1);
@@ -19090,6 +19094,7 @@ export function initScene(el, api) {
     if (me.tail) c = { ...c, evasion: (c.evasion || 0) * (1 + me.tail * TAILWIND.evasion / 100 / (c.evasionInc || 1)), deflect: c.deflect && { ...c.deflect, less: 100 - (100 - c.deflect.less) * (1 - me.tail * TAILWIND.deflect / 100) } };   // Tailwind (its increased evasion added to yours)
     { const AA = arcticS()?.dmg.stats, AI = AA && Math.floor(me.arctic) * (AA['arctic_armour_armour_granted_+%_per_stage'] || 0); if (AI) c = { ...c, armour: (c.armour || 0) * (1 + AI / 100 / (c.armourInc || 1)) }; }   // Arctic Armour's quality: increased armour per stage
     { const V = 1 + valour() / 100; if (V > 1) c = { ...c, armour: (c.armour || 0) * V, evasion: (c.evasion || 0) * V }; }
+    if (time < me.blind) c = { ...c, evasion: (c.evasion || 0) * (1 - BLIND.less / 100) };   // Sand in the Eyes: the Blind of your hits on you as well
     if (c.ef.stolen && meIs.BlindNear()) c = { ...c, evasion: (c.evasion || 0) * 1.2 };   // Stolen Sight (KeywordPopups): 20% more evasion
     if (c.ef.altDef) { const A = Math.floor(time / 5) % 2 === 0, k = A ? 'armour' : 'evasion'; c = { ...c, [k]: (c[k] || 0) * (1 + c.ef.altDef / 100 / (c[k + 'Inc'] || 1)) }; }   // The Knight-errant: by turns every 5 s
     if (me.jade) c = { ...c, physDR: (c.physDR || 0) + me.jade * c.jade.dr };   // Jade: its additional physical damage reduction a stack
@@ -19456,7 +19461,7 @@ export function initScene(el, api) {
     ...Object.fromEntries(ELEM.map(e => [cap(e) + 'InfusionPast8', () => time - (me.infAt?.[e] ?? -99) <= 8])),
     ...Object.fromEntries([['burning', 'Ignited'], ['chilled', 'Chilled'], ['shocked', 'Shocked']].map(([k, n]) => [`On${n}Ground`, () => grounds.some(g => !g.dead && g.type === k && dist(g, pp) <= g.r)])), Still: () => !walk && !move, Bleeding: () => me.st.bleed > 0, Ignited: () => me.st.ignite > 0,
     Surrounded: () => inside(pp, SURROUNDED.r * Math.sqrt(1 + (sheet().surrArea || 0) / 100)).length >= SURROUNDED.n + (sheet().surrN || 0), Leeching: () => me.leech.life.left > 0 || me.leech.mana.left > 0, BeenHitRecently: () => time - me.hurt <= RECENT,
-    NotHitRecently: () => time - me.hurt > RECENT, Moving: () => walk || !!move, Sprinting: () => !!me.sprint, Channelling: () => !!(held && base(held.i)?.P.channel || charge),
+    NotHitRecently: () => time - me.hurt > RECENT, Moving: () => walk || !!move, Sprinting: () => !!me.sprint || me.agile > 0, Channelling: () => !!(held && base(held.i)?.P.channel || charge),
     HitRecently: () => time - (me.hitAt ?? -99) <= RECENT, HitMeleeRecently: () => time - (me.meleeHit ?? -99) <= RECENT, HaveEnergyShield: () => me.es > 0,
     ReadiedRecently: () => time - (me.readiedAt ?? -99) <= RECENT,   // a skill used from Ready Stance (the tree's Readied Stance Damage)
     DodgeRolledRecently: () => time - (me.rollAt ?? -99) <= RECENT, FullLife: () => me.life >= me.maxL, LowLife: lowLife,
@@ -19498,7 +19503,7 @@ export function initScene(el, api) {
     const MB = magma()?.dmg.stats['skill_igneous_shield_grants_block_chance_+%']; if (MB) c = { ...c, block: (c.block || 0) * (1 + MB / 100) };
     const BW = (c.blockWhile || []).reduce((t, w) => t + (meIs[w.cv]?.() ? w.val : 0), 0); if (BW) c = { ...c, block: (c.block || 0) * (1 + BW / 100 / (c.blockInc || 1)) };   // the tree's increased block chance while in a state
     { const U = c.uMinion, n = U && (U.block || U.armour) ? objs.filter(o => o.minion && o.undead && !o.dead).length : 0, m = U?.blockMana && me.maxM ? Math.floor(me.mana / me.maxM * 10 + 1e-9) * U.blockMana : 0;
-      if (n * (U?.block || 0) + m) c = { ...c, block: (c.block || 0) + (n * U.block + m) * (c.blockInc || 1) }; if (n && U.armour) c = { ...c, armour: (c.armour || 0) + n * U.armour * (c.armourInc || 1) }; if (U?.sprintEva && me.sprint) c = { ...c, evasion: (c.evasion || 0) * 2 }; }   // Bonemeld, Stone of Lazhwar, Gloomform
+      if (n * (U?.block || 0) + m) c = { ...c, block: (c.block || 0) + (n * U.block + m) * (c.blockInc || 1) }; if (n && U.armour) c = { ...c, armour: (c.armour || 0) + n * U.armour * (c.armourInc || 1) }; if (U?.sprintEva && meIs.Sprinting()) c = { ...c, evasion: (c.evasion || 0) * 2 }; }   // Bonemeld, Stone of Lazhwar, Gloomform
     const AE = banner('armour_evasion_+%_final'), PL = plates() * (plating()?.['scavenged_plating_armour_+%_final_per_stack'] || 0), MR = banner('additional_maximum_all_elemental_resistances_%'), BR = banner('resist_all_elements_%'), WE = Math.floor(me.wind) * (onS('Wind Dancer')?.dmg.stats['wind_dancer_evasion_rating_+%_final_per_stage'] || 0);
     const CR = regulate('endurance', 'charge_mastery_armour_evasion_energy_shield_+%_final_with_endurance_charges');
     const RA = banner('%_armour_to_apply_to_elemental_damage') + (shifted()?.armourEl || 0), RE = banner('deflection_rating_%_of_evasion_rating');   // Refractive Plating; the tree's while Shapeshifted
@@ -19972,6 +19977,7 @@ export function initScene(el, api) {
     cam.lookAt(camT.x, 1, camT.z); cam.updateMatrixWorld();
     for (const w of walls) w.m.material = crossAt(cam.position, pp, w.a, w.b) != null ? wallFade : wallMat;
   }
+  const nimble = () => me.agile > 0 ? 1 + (sheet().sprint?.speed || 0) / 100 : 1;   // Agility: Sprint's speed
   function step(dt) {
     if (me.stealth) for (const r of [cdReady, trigReady]) for (const k in r) r[k] = r[k].map(at => at > time - dt ? at + dt : at);   // Skill Cooldowns do not recover while in Stealth (KeywordPopups Stealth)
     // movement: a roll or a dash, else W A S D or the stick (not while a skill is being used: note: the game's own lock is
@@ -20009,16 +20015,16 @@ export function initScene(el, api) {
       }
     } else if (steer && (!charge || me.act != null) && !stuck()) {   // channelling: moving only if the skill lets you
       goal = null;
-      if (!acting() || me.act != null) { const v = spd() * slowed() * maimed() * (acting() ? me.act : 1) * dt; pp.x += steer.x * v; pp.z += steer.z * v; moving = true; if (time - castAt > .45) facing = Math.atan2(steer.x, steer.z); }
+      if (!acting() || me.act != null) { const v = spd() * nimble() * slowed() * maimed() * (acting() ? me.act : 1) * dt; pp.x += steer.x * v; pp.z += steer.z * v; moving = true; if (time - castAt > .45) facing = Math.atan2(steer.x, steer.z); }
     } else if (goal && !charge && !stuck()) {   // to the point clicked, following the cursor while the button is held
       if (walk) goal = { x: cursor.x, z: cursor.z };
-      const mx = goal.x - pp.x, mz = goal.z - pp.z, l = Math.hypot(mx, mz), v = Math.min(l, spd() * slowed() * maimed() * (acting() ? me.act ?? 0 : 1) * dt);
+      const mx = goal.x - pp.x, mz = goal.z - pp.z, l = Math.hypot(mx, mz), v = Math.min(l, spd() * nimble() * slowed() * maimed() * (acting() ? me.act ?? 0 : 1) * dt);
       if (l > .15) { pp.x += mx / l * v; pp.z += mz / l * v; moving = true; if (time - castAt > .45) facing = Math.atan2(mx, mz); } else if (!walk) goal = null;
     }
     const far = Math.hypot(pp.x, pp.z); if (far > ROOM) { pp.x *= ROOM / far; pp.z *= ROOM / far; }   // the room's wall
     unwall(pp, SIM.body);   // and yours
     const step = Math.hypot(pp.x - (me.lastX ?? pp.x), pp.z - (me.lastZ ?? pp.z)); me.lastX = pp.x; me.lastZ = pp.z;
-    if (step > 1e-4) { me.walked = (me.walked || 0) + step; me.trav += step; me.movedAt = time; if (sheet().ef.valMove) gainValour(sheet().ef.valMove * step); }
+    if (step > 1e-4) { me.walked = (me.walked || 0) + step; me.trav += step; me.movedAt = time; if (me.agile > 0) me.agile -= step; if (sheet().ef.valMove) gainValour(sheet().ef.valMove * step); }
     kaomStep(me.kaom, step, pp);
     // Corpsewade: Decompose (the build's, as the boots grant it) triggered every its distance travelled, on a corpse near
     // you. note: how near is not in the data: the scene's targeting reach around you
