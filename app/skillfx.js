@@ -63,7 +63,7 @@ export const CHARGE = { frenzy: 'Frenzy', power: 'Power', endurance: 'Endurance'
 // Iconic behaviour the tags and types do not carry.
 const NAMED = {
   'Comet': { kind: 'meteor' },
-  'Hammer of the Gods': { kind: 'meteor' },
+  'Hammer of the Gods': { kind: 'meteor' }, 'Guillotine': { kind: 'meteor' }, 'Anchor Drop': { kind: 'meteor' },
   'Lightning Bolt': { kind: 'meteor', delay: 0.05 },   // its impact 0.05 s after the bolt (lightning_lightningbolt/bolt.ao)
   'Hexblast': { kind: 'hexblast' },
   'Duplicity': { kind: 'dupe' }, 'Slicing Winds': { kind: 'cstaff' }, 'Blade Plunge': { kind: 'plunge' }, 'Worldcutter': { ownStages: true },   // scene.js dupe, K.cstaff, K.plunge, worldcut

@@ -267,6 +267,8 @@ export function initScene(el, api) {
     if (time < me.boonS?.until) SB['spell_damage_+%'] = (SB['spell_damage_+%'] || 0) + me.boonS.v;
     if (SH.poisonFrenzy && meIs.ConsumedFrenzyRecently()) SB['base_poison_duration_+%'] = SH.poisonFrenzy;
     const FZ = SH.durFrozen && (me.froze = (me.froze || []).filter(at => time - at <= 8)).length; if (FZ) SB['skill_effect_duration_+%'] = Math.min(40, SH.durFrozen * FZ);   // Blessing of the Moon: skill effect duration per enemy Frozen in the last 8 seconds, up to 40% (its text's)
+    const IH = me.idle && tog['Idle Hands'] && SK.skills['Idle Hands'].constant, IN = IH ? Object.values(me.idle).filter(at => time - at <= IH.gain_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone).length : 0;
+    if (IN) SB['skill_speed_+%'] = (SB['skill_speed_+%'] || 0) + IN * IH['skill_speed_+%_from_idle_hands_per_number_of_different_spells_used_in_last_x_seconds_by_clone'];
     // Hysseg's Claw: increased damage per minion of yours; The Dark Defiler: damage gained as chaos per Undead one
     const MN = (SH.perMinion || SH.chaosUndead) && objs.filter(o => o.minion && !o.dead);
     if (MN?.length && SH.perMinion) SB['damage_+%'] = (SB['damage_+%'] || 0) + SH.perMinion * MN.length;
@@ -12318,7 +12320,7 @@ export function initScene(el, api) {
     },
     meteor(S) {
       const CM = S.name === 'Comet', X = S.infs?.includes('fire') && infPart(S, 'fire'); if (X) S = X;   // Comet: a devastating blast of ice and fire
-      const P = S.P, R = S.A, fall = S.dmg?.stats?.comet_fall_time_ms, delay = fall ? fall / 1000 : P.delay ?? (P.dur && P.dur <= 4 ? P.dur : SIM.meteor);
+      const P = S.P, R = S.A, fall = S.dmg?.stats?.comet_fall_time_ms ?? S.dmg?.stats?.skill_unscalable_fall_time_ms, delay = fall ? fall / 1000 : P.delay ?? (P.dur && P.dur <= 4 ? P.dur : SIM.meteor);
       const d = P.attack ? near(S.at, SIM.snap) : null, c = d ? { x: d.pos.x, z: d.pos.z } : S.at;
       if (CM) return comet(c, R, S, delay, !!X);
       if (S.name === 'Hammer of the Gods') return hog(c, R, S, delay);
@@ -13927,18 +13929,21 @@ export function initScene(el, api) {
   const SPLINTER = 0x58c8ff, splinterCost = S => (S.dmg?.stats?.['meta_skill_base_costs_equals_%_total_base_costs_from_all_socketed_skills'] ?? 100) / 100
     * api.build().gems.reduce((n, _, j) => { const b = api.usedBy(j) === S.g && base(j); return n + (b ? (b.dmg?.cost || 0) + (b.dmg?.lifeCost || 0) : 0); }, 0);
   const FATE = 0x8fb4ff;   // Align Fate's blue (imageGlow_Skin.mat's RGB multiplier 0.94 / 1.28 / 2.5)
-  function fate() {
-    const F = onS('Align Fate'), st = F?.dmg?.stats; if (!st) return;
+  // Idle Hands (the unique gloves'): the same by Puppets of yours, no Spell Empowered but skill speed for each different one
+  // they cast in the last 20 s (base()). note: their look waits for its video: the visage's, in no colour
+  function fate(name = 'Align Fate') {
+    const F = onS(name), IH = name === 'Idle Hands', st = F?.dmg?.stats; if (!st) return;
     const ok = [...api.build().gems.keys()].filter(j => { const b = api.byHand(j) && base(j); return b && b.P.spell && !b.P.channel && !b.dmg?.cooldown && !NOHIT.has(b.kind); });
-    if (!ok.length || time < (me.fateAt ??= time)) return;
-    me.fateAt = time + st.base_cooldown_modifiable_repeat_interval_ms / 1000 / (1 + st['spellflux_frequency_+%_final_per_socketed_valid_spell'] * ok.length / 100) / (1 + (F.dmg.sum?.['cooldown_speed_+%'] || 0) / 100);
+    const at0 = (me.fateAt ||= {}); if (!ok.length || time < (at0[name] ??= time)) return;
+    at0[name] = time + st.base_cooldown_modifiable_repeat_interval_ms / 1000 / (1 + st['spellflux_frequency_+%_final_per_socketed_valid_spell'] * ok.length / 100) / (1 + (F.dmg.sum?.['cooldown_speed_+%'] || 0) / 100);
     const j = ok[Math.floor(rnd(ok.length))], b = base(j);
-    empower = empower.filter(e => e.type !== 'fate'); empower.push({ type: 'fate', spell: b.name, label: F.label, mult: 1 + st['spellflux_spell_damage_+%_final_if_matching_flux_cast'] / 100 });
+    if (IH) (me.idle ||= {})[b.name] = time; else empower = empower.filter(e => e.type !== 'fate');
+    if (!IH) empower.push({ type: 'fate', spell: b.name, label: F.label, mult: 1 + st['spellflux_spell_damage_+%_final_if_matching_flux_cast'] / 100 });
     // its visage (spell_flux_clone.epk): a pale blue see-through you (imageBase_Skin / imageGlow_Skin.mat's blue) that
     // appears in a shimmering wave and a flare (spellFlux_Spawn.pet: 0.4 s), casts and fades in blue wisps. note: where
     // it appears is not in the data: a random spot 1.5-2.5 m around you
     const d = near(pp, 30), a = rnd(TAU), r = rnd(1.5, 2.5), p = { x: pp.x + Math.cos(a) * r, z: pp.z + Math.sin(a) * r }, at = d ? { x: d.pos.x, z: d.pos.z } : { x: p.x + Math.cos(a), z: p.z + Math.sin(a) };
-    visage(p, at, { name: F.name, c: FATE, body: 0xa6c9ff, glow: .6, a: .5, back: { x: 0, z: 0 },
+    visage(p, at, IH ? { name, c: 'white', body: 0xc8c8c8, glow: .1, a: .8, back: { x: 0, z: 0 }, look: api.look?.() } : { name: F.name, c: FATE, body: 0xa6c9ff, glow: .6, a: .5, back: { x: 0, z: 0 },
       spawn: q => { fx.ball({ x: q.x, y: 1, z: q.z }, 1, FATE, .4, .5); fx.glow({ x: q.x, y: 1.3, z: q.z }, 1.8, FATE, .45, 1.8); fx.emit(30, { p: { x: q.x, y: .2, z: q.z }, r: .45, h: 1.6, v: .8, up: 1, life: .6, size: .16, c: FATE, c2: 'white', k: 1.8, drag: 2 }); } },
       () => use(j, { at, src: 'meta' }), b.P, b);
   }
@@ -19461,7 +19466,7 @@ export function initScene(el, api) {
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
     if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * (c.wardOn?.rate || 1) * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
-    leylines(dt); bells(dt); spgBuff(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); twLook(dt); trLook(); sfLook(dt); spLook(dt); scavLook(dt); shcTick(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
+    leylines(dt); bells(dt); spgBuff(dt); resonance(dt); withering(dt); mirrors(dt); fate(); fate('Idle Hands'); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); twLook(dt); trLook(); sfLook(dt); spLook(dt); scavLook(dt); shcTick(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
     const TRF = onS('Temporal Rift')?.dmg?.stats;
     if (TRF && time - (me.riftAt ?? -99) >= TRF.temporal_rift_snapshot_interval / 1000) {
