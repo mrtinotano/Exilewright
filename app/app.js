@@ -323,7 +323,7 @@ document.addEventListener('mouseover', e => { const x = e.target.closest?.('[dat
 function geo(g, sum0 = treeSum(), b0 = B()) {
   const d = SK.skills[g.name] || {}, gm = GEM[g.name], tags = [...gm?.tags || d.tags || [], ...g.name === 'Parry' ? ['parry'] : [], ...gm?.types?.includes('Offering') ? ['offering'] : []], T = { ...sum0 };   // Parry's hit area (parry_area_of_effect_+%)
   for (const [k, n] of Object.entries(g.add || {})) T[k] = (T[k] || 0) + n;   // a buff the scene has on (g.add)
-  const LR = T['light_radius_additive_modifiers_apply_to_area_%_value'];   // Cornathaum: increased Light Radius as area of effect at its share
+  const LR = g.name === 'Radiance' ? 100 : T['light_radius_additive_modifiers_apply_to_area_%_value'];   // Radiance's text; Cornathaum: increased Light Radius as area of effect at its share
   if (LR) T['base_skill_area_of_effect_+%'] = (T['base_skill_area_of_effect_+%'] || 0) + (T['light_radius_+%'] || 0) * LR / 100;
   const FX = T['unarmed_attack_area_of_effect_+1%_per_X_intelligence'];   // Facebreaker: unarmed attacks' area per X Intelligence
   if (FX && !b0.items?.weapon && tags.includes('attack')) T['attack_area_of_effect_+%'] = (T['attack_area_of_effect_+%'] || 0) + Math.floor((character(b0, T).attrs?.int || 0) / FX);

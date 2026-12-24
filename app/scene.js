@@ -642,8 +642,9 @@ export function initScene(el, api) {
       const q = M.get(d); if (q) q.n++; else M.set(d, { n: 1, o }); return true;
     }
     if (S.dmg?.moreHits && !o.again && !S.src) for (let k = 0; k < S.dmg.moreHits; k++) hit(d, S, { ...o, again: true });   // with a weapon in each hand (calc.js moreHits). ponytail: all at once, the game's a moment apart
-    const FF = S.dmg?.stats?.[FROSTFLAME];   // Frostflame Nova: its wave touches only the Ignited, and deals them no damage (afflict)
-    if (FF != null && !(d.st.ignite > 0)) return false;
+    // Frostflame Nova: its wave touches only the Ignited and deals no damage; their Ignite starts over and the ice latches onto them
+    const FF = S.dmg?.stats?.[FROSTFLAME];
+    if (FF != null && !S.ice) { if (!(d.st.ignite > 0)) return false; d.st.ignite = Math.max(d.st.ignite, d.full?.ignite || DUR.ignite); latch(d, S); return true; }
     if (S.dmg?.stats?.['time_rip_damage_share_%']) ripVisage(d, S);
     // Temper Weapon: an Empowered attack Combusts on its first hit (its chance): its own hit, fire, in its area around the enemy
     const CB = S.combust; if (CB && !CB.done && Math.random() * 100 < CB.T.dmg.stats['imbue_weapon_combust_trigger_chance_%']) { CB.done = true; const c = { x: d.pos.x, z: d.pos.z }; later(.05, () => { twBoom(c, CB.T.A); area(c, CB.T.A, CB.T); }); }
@@ -897,7 +898,7 @@ export function initScene(el, api) {
       const VD = !S.src && SK.skills[S.name]?.parts?.VaultingImpactDazedPlayer?.constant, BS = VD?.broken_stance_hit_limit;   // Vaulting Impact's Dazed stat set
       if (BS && d.dazed > time && !(d.riven?.until > time)) { d.riven = { until: time + VD.base_skill_effect_duration / 1000, hits: BS + (D.stats.broken_stance_hit_limit || 0), mag: (raw.physical || 0) * VD['exploit_debuff_attack_damage_to_convert_to_magnitude_%'] / 100 }; d.dazed = 0; fx.text(over(d), t('Broken Stance'), css('gold'), .3); }
       const EI = !S.src && has(d, 'immobilised') ? 1 + (shrineOn()?.['tactician_artillery_ballista_aura_damage_+%_final_vs_immobilised_enemies'] || 0) / 100 : 1;   // Siege Ballista's Embankment
-      for (const el in raw) { const got = dealt[el] = FF != null ? 0 : takes(d, el, raw[el], true, TIA ? 100 : D?.stats?.['enemy_phys_reduction_%_penalty_vs_hit'], W.pen[el], INV, ZR) * EI; total += got; if (el === 'chaos') chaosHit = got; if (got > best) { best = got; top = el; } }
+      for (const el in raw) { const got = dealt[el] = takes(d, el, raw[el], true, TIA ? 100 : D?.stats?.['enemy_phys_reduction_%_penalty_vs_hit'], W.pen[el], INV, ZR) * EI; total += got; if (el === 'chaos') chaosHit = got; if (got > best) { best = got; top = el; } }
       // Lightning Conduit consumes the shock it hit: the first consumed, its additional bolts fall among the enemies in its area
       if (LC && !S.src) clear(d, 'shock');
       const LX = LC && !S.src && !S.conduit && S.dmg.stats.lightning_conduit_x_additional_strikes_if_consumed_a_shock;
@@ -1345,7 +1346,16 @@ export function initScene(el, api) {
   // note: not chill, an ailment
   const madness = (d, n = 1) => { if (n > 0) d.gm = { n: Math.min(GRUEL.max, (d.gm?.n || 0) + n), at: time }; };
   const slowK = S => 1 + ((S?.dmg?.sum?.['base_debuff_slow_magnitude_+%'] || 0) + (S?.haz ? S.dmg.sum['hazard_base_debuff_slow_magnitude_+%'] || 0 : 0)) / 100;   // and a Hazard's
+  // Frostflame (Nova and Blueflame Bracers'): its ice on an Ignited enemy hits it every 0.5 s until that Ignite ends, and no
+  // other Ignite takes meanwhile
+  function latch(d, S) {
+    d.noIgn = time + d.st.ignite; if (d.ice) return; d.ice = true;
+    const X = { ...S, ice: true, src: 'trigger' }, on = () => { if (d.dead || !(d.st.ignite > 0)) return void (d.ice = false); hit(d, X); later(.5, on); }; on();
+  }
+  // a skill that only Ignites (Radiance, Flamewalker's ground): as its fire damage, with its magnitude
+  const igniter = S => { const n = Object.values(S.dmg.hits).reduce((t, [lo, hi]) => t + (lo + hi) / 2, 0); return { ...S, el: 'fire', els: ['fire'], ail: ['ignite'], src: 'ground', raw: { fire: n * (S.dmg.ail?.igniteEffect || 1) } }; };
   function inflict(d, a, S, k = 1, raw = null, o = null) {
+    if (a === 'ignite') { if (d.noIgn > time) return; const FI = !/minion|totem/.test(S?.src || '') && onS('Frostflame'); if (FI) later(0, () => { if (d.st.ignite > 0) latch(d, FI); }); }
     if (d.dead || d.imm[a] > 0 || sheet().noEleAil && !S.src && ['ignite', 'chill', 'freeze', 'shock'].includes(a)) return;   // Plaguefinger: no elemental ailments of yours
     if (sheet().noImmob && !/minion|totem/.test(S?.src || '') && ['freeze', 'stun', 'electrocute', 'pin'].includes(a)) return;   // The Prisoner's Manacles: cannot Immobilise
     if (a === 'stun') later(0, () => onHeavyStun(d, S));
@@ -1391,7 +1401,7 @@ export function initScene(el, api) {
     if (a === 'shock' && S.dmg?.sum?.['support_stormfire_targets_shocked_by_this_take_%_of_damage_from_ignite_as_lightning_damage']) d.stormfire = S.dmg.sum['support_stormfire_targets_shocked_by_this_take_%_of_damage_from_ignite_as_lightning_damage'];   // Stormfire
     // Wildfire: the ignite spreads to the enemies within its radius, never twice to one (keywords.json AilmentSpread)
     // note: at once, its delay is not in the data
-    const WF = a === 'ignite' && (S.dmg?.sum?.support_ignite_proliferation_radius || S.dmg?.stats?.active_skill_ignite_proliferation_radius || !S.src && S.dmg?.sum?.ignite_proliferation_radius_15 && 15);   // (The Searing Touch: your Ignites, within 1.5 metres)   // or the skill's own (Phantasmal Arrow's explosion)
+    const WF = a === 'ignite' && (S.dmg?.sum?.support_ignite_proliferation_radius || S.dmg?.stats?.active_skill_ignite_proliferation_radius || S.dmg?.stats?.flamewalker_ignite_proliferation_radius || !S.src && S.dmg?.sum?.ignite_proliferation_radius_15 && 15);   // (The Searing Touch: your Ignites, within 1.5 metres)   // or the skill's own (Phantasmal Arrow's explosion)
     if (WF) { const seen = o?.spread || new Set([d]); for (const e of dummies) if (!e.dead && !seen.has(e) && inSight(d.pos, e.pos) && dist(e.pos, d.pos) <= WF / 10) { seen.add(e); inflict(e, 'ignite', S, k, raw, { ...o, spread: seen }); } }
     const FX = a === 'freeze' && S.dmg?.sum?.chilling_ice_create_chilled_ground_on_freeze_base_duration_ms; if (FX) ground('chilled', { x: d.pos.x, z: d.pos.z }, S.dmg.sum.chilling_ice_freezing_area_base_radius / 10, FX / 1000, S);   // Frost Nexus
     const BV = a === 'freeze' && !S.src && S.dmg?.sum?.supported_skill_grants_shatter_fang_to_you_and_allies_in_presence_for_base_X_ms_on_freeze; if (BV) me.fang = { pct: Math.floor(me.rage / 2), until: time + BV / 1000 };   // Bhatair's Vengeance: 1% of damage as cold per 2 Rage you have then, for its time
@@ -1553,10 +1563,8 @@ export function initScene(el, api) {
       || a === 'electrocute' && S.P.attack && SU.all_attack_damage_can_electrocute
       || a === 'chill' && (SU.all_damage_to_bleeding_enemies_contributes_to_chill && has(d, 'bleed') || SU.all_damage_to_poisoned_enemies_contributes_to_chill && has(d, 'poison'));
     const adds = a => [...Object.entries(EXTRA).flatMap(([k, [as, es]]) => SU[k] && as.includes(a) ? es : []), ...a === 'ignite' && S.dmg.blackflame ? ['chaos'] : [], ...!S.src && a === unravel(SU) ? ['chaos'] : []], TD = SU.unique_fire_damage_shocks && { ignite: 'cold', shock: 'fire', freeze: 'lightning', chill: '-' }, xa = (a, e) => can(a) ? allD : [...new Set([TD?.[a] ?? e, ...adds(a)])].reduce((t, k) => t + x(k), 0);
-    // Frostflame Nova on an Ignited enemy: the Ignite's duration starts over, its Freeze buildup is more per 1% of the
-    // enemy's ailment threshold the Ignite deals a second, and no other Ignite takes until that one ends
+    // Frostflame's ice: its Freeze buildup is more per 1% of the enemy's ailment threshold the Ignite deals a second
     const FF = S.dmg.stats?.[FROSTFLAME], FFm = FF != null ? 1 + FF / 10000 * (d.burn.ignite?.dps || 0) / thr * 100 : 1;
-    if (FF != null) { d.st.ignite = Math.max(d.st.ignite, d.full?.ignite || DUR.ignite); d.noIgn = time + d.st.ignite; }
     const EAx = S.P.spell && !S.src && time < me.earch ? 1 + EARCHON.ail / 100 : 1;   // Elemental Archon: more Flammability, Shock chance and Freeze buildup
     // the tree's ailments against a state of this enemy (calc.js ailVs): more magnitude ('eff') or duration ('dur')
     const VS = (a, w) => vsAil(A, a, w, d, S), IC = d.mon?.category === 'Construct' ? A.immobConstruct || 1 : 1;
@@ -13912,7 +13920,7 @@ export function initScene(el, api) {
   // Align Fate: while it is on, a visage of you every its delay (more often per Spell it could cast, and by your cooldown
   // recovery) casts one of your Spells (by hand, not channelled, without a cooldown) at the nearest enemy; casting that
   // Spell yourself before the next visage Empowers it for its more damage (use)
-  const NOMARK = new Set(["Wildwood's Gifts", 'Sorcery Ward', 'Overwhelming Presence', "Queen's Procession", 'Raging Spirits', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer', 'Virtuous Barrier']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
+  const NOMARK = new Set(['Radiance', 'Flamewalker', 'Frostflame', 'Warmth', 'Idle Hands', "Wildwood's Gifts", 'Sorcery Ward', 'Overwhelming Presence', "Queen's Procession", 'Raging Spirits', "Alchemist's Boon", 'Align Fate', 'Archmage', 'Arctic Armour', 'Attrition', 'Azmerian Swarms', 'Barkskin', 'Berserk', 'Black Powder Blitz', 'Blasphemy', 'Blink', 'Blood Boil', 'Called Shots', 'Charge Regulation', 'Combat Frenzy', 'Convalescence', 'Crackling Palm', 'Defiance Banner', 'Dread Banner', 'Elemental Conflux', 'Eternal Rage', 'Explosive Transmutation', 'Iron Ward', 'Plague Bearer', 'Virtuous Barrier']);   // persistent skills with nothing of theirs on you in the game (K.toggle; Elemental Conflux: its element's burst, confluxLook)
   const SILENT = new Set(["Wildwood's Gifts", 'Supporting Fire', 'Spiralling Conspiracy', 'Attrition', 'Azmerian Swarms', 'Azmerian Wolf', 'Wolf Pack', 'Summon Infernal Hound', 'Barkskin', 'Berserk', 'Eternal Rage', 'Explosive Transmutation', 'Cackling Companions', 'Called Shots', 'Elemental Conflux', 'Sorcery Ward', 'Spectre: {0}']);   // persistent skills with no flash of theirs as they are turned on (K.toggle; Elemental Conflux: its element's burst, confluxLook; Sorcery Ward: its buff, aegis_primal, has no effect on you, only its icon)
   // Animus Splinters' cost: Runic Ward, its share of the total base costs of the skills socketed in it
   // (meta_skill_base_costs_equals_%...; its CostTypes: Ward). note: those skills' costs as the build has them
@@ -19629,6 +19637,8 @@ export function initScene(el, api) {
     if (c.lifeDegen) me.life = Math.max(1, me.life - L * c.lifeDegen / 6000 * dt);   // uniques' loss of maximum life a second (note: it stops at 1 here)
     if (c.esDegen) me.es = Math.max(0, me.es - E * c.esDegen / 6000 * dt);
     if (c.furyGround && (walk || move) && time - (me.furyAt ?? -9) >= .5) { me.furyAt = time; ground('burning', { x: pp.x, z: pp.z }, .8, 8, { el: 'fire', els: ['fire'], ail: ['ignite'], src: 'ground', label: 'Birth of Fury', raw: { fire: L * c.furyGround / 100 } }); }   // Birth of Fury: Ignited Ground while moving, 8 s (note: its radius is not in the data)
+    const FW = (walk || move) && time - (me.fwAt ?? -9) >= .5 && onS('Flamewalker'); if (FW) { me.fwAt = time; ground('burning', { x: pp.x, z: pp.z }, .8, 6, igniter(FW)); }   // Flamewalker: Ignited Ground while moving, 6 s (its text; note: its radius is not in the data)
+    const RD = time - (me.radAt ?? -9) >= .5 && onS('Radiance'); if (RD) { me.radAt = time; const X = igniter(RD); for (const d of inside(pp, RD.A)) inflict(d, 'ignite', X, 1, X.raw); }   // Radiance: the enemies in its area Ignited
     if (c.shockTrail && (walk || move) && time - (me.wakeAt ?? -9) >= .5) { me.wakeAt = time; ground('shocked', { x: pp.x, z: pp.z }, .8, 8, { el: 'lightning', els: ['lightning'], ail: ['shock'], src: 'ground', label: 'Wake of Destruction' }); }   // Wake of Destruction: Shocked Ground while moving, 8 s (note: its radius is not in the data: Birth of Fury's here)
     if (c.divinity) me.div = Math.min(c.divinity, (me.div ?? c.divinity) + c.divinity * .08 * dt);   // Divinity regenerates 8% a second (KeywordPopups Divinity)
     if (c.regrow) me.regrow = Math.min(c.regrow.max, (me.regrow || 0) + c.regrow.gain * dt);   // Dustbloom: Fragile Regrowth a second, up to its most

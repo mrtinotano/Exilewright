@@ -155,6 +155,8 @@ export function skillStats(b) {
 // gear: resistances, and Discipline's energy shield added to the total. note: the gem's supports and a skill an item
 // grants are not counted
 const AURA_GRANTS = { ...Object.fromEntries(['fire', 'cold', 'lightning', 'chaos'].map(e => [`base_skill_buff_${e}_damage_resistance_%_to_apply`, `base_${e}_damage_resistance_%`])),
+  'base_skill_buff_life_regeneration_rate_per_minute_to_apply': 'base_life_regeneration_rate_per_minute', 'base_skill_buff_damage_taken_goes_to_life_%_to_apply': 'damage_taken_goes_to_life_over_4_seconds_%',
+  'base_skill_buff_damage_taken_goes_to_mana_%_to_apply': 'damage_taken_goes_to_mana_%', 'base_skill_buff_recoup_speed_%_to_apply': 'recoup_speed_+%',   // Warmth
   'base_skill_buff_total_maximum_energy_shield_+_to_apply': 'total_maximum_energy_shield_+', 'base_skill_buff_energy_shield_recharge_rate_+%_to_apply': 'energy_shield_recharge_rate_+%' };
 // and what the buff of a persistent skill grants you (most from its quality: "Buff grants 20% increased Fire damage"),
 // as the stats of yours they are; Alchemist's Boon's and Charge Regulation's stay theirs (SPEED_WHILE, skill(): their condition)
@@ -1623,7 +1625,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // and Gemling Legionnaire: per red / green / blue (strength / dexterity / intelligence) support socketed in the skill,
   // and less cost when blue supports are the most; Lich: more mana cost with no maximum energy shield
   for (const x of [g.add, gemlingOf(g, treeGear, b)]) if (x) { treeGear = { ...treeGear }; for (const [k, n] of Object.entries(x)) treeGear[k] = (treeGear[k] || 0) + n; }
-  const LR = treeGear['light_radius_additive_modifiers_apply_to_area_%_value'];   // Cornathaum: increased Light Radius as area of effect at its share
+  const LR = g.name === 'Radiance' ? 100 : treeGear['light_radius_additive_modifiers_apply_to_area_%_value'];   // Radiance's text; Cornathaum: increased Light Radius as area of effect at its share
   if (LR) treeGear = { ...treeGear, 'base_skill_area_of_effect_+%': v(treeGear, 'base_skill_area_of_effect_+%') + v(treeGear, 'light_radius_+%') * LR / 100 };
   if (treeGear.additive_modifiers_to_light_radius_also_apply_to_ignite_magnitude) treeGear = { ...treeGear, 'base_ignite_effect_+%': v(treeGear, 'base_ignite_effect_+%', 'light_radius_+%') };   // Radiant Grief
   if (treeGear['chaos_damage_+%_per_equipped_corrupted_item']) treeGear = { ...treeGear, 'chaos_damage_+%': v(treeGear, 'chaos_damage_+%') + treeGear['chaos_damage_+%_per_equipped_corrupted_item'] * Object.values(b.items || {}).filter(it => it?.corrupted).length };
