@@ -997,6 +997,25 @@ export function initOpt(el, ctx) {
       let need = 0, miss = 0; for (const [k, d] of Object.entries(itemNeeds(A, it))) { need += d; miss += Math.max(0, d - haveFor(A, k, it) - (T.G[k] || 0)); }
       return v + (vt - v) * Math.max(0, 1 - miss / (need || 1)); };
     let z; const f = () => F(z);
+    // as a player finishes the gear: each armour piece, martial weapon and flask at 20% quality (Armourer's Scrap,
+    // Whetstone, Glassblower's Bauble; note: the game's normal most, as the gems'), and the Augment sockets an Artificer's Orb
+    // gives (2 in a body armour or a two-handed weapon, else 1; note: poe2wiki, no table has the number; corruption's
+    // and Exceptional bases' extra ones left out), each with the rune, soul core or idol of its class and level that
+    // raises Balanced the most, a limited one ("Limited to: 1") only while it is under its limit; again for each
+    // piece made anew later (tune), which comes without them
+    const socketed = () => Object.entries(z.items).filter(([k]) => !k.startsWith('jewel:')).flatMap(([, i]) => i?.socketed || []);
+    const underLimit = x => { const [n, gr] = x.limit || []; return !n || socketed().filter(m => gr ? SOCKETABLES[m]?.limit?.[1] === gr : m === x.name).length < n; };
+    const finish = async () => { for (const [k, it0] of Object.entries(z.items)) {
+      const x = !k.startsWith('jewel:') && it0 && baseOf(it0); if (!x) continue;
+      const it = { ...it0 }; if (x.armour || x.weapon || /Flask/.test(x.class)) it.quality = Math.max(it.quality || 0, 20);
+      const C = Object.values(SOCKETABLES).filter(y => y.level <= LEVEL && y.by.some(r => r[0].includes(x.class)));
+      const n = C.length ? Math.max(it.socketed?.length || 0, x.class === 'Body Armours' || x.tags.includes('twohand') ? 2 : 1) : 0;
+      if (n) it.socketed = [...it.socketed || [], ...Array(n - (it.socketed?.length || 0)).fill('')];
+      z.items = { ...z.items, [k]: it };
+      for (let i = 0; i < n; i++) { if (it.socketed[i]) continue; let top = '', tv = f();
+        for (const y of C) { if (!underLimit(y)) continue; it.socketed[i] = y.name; const v = f(); if (above(v, tv)) { tv = v; top = y.name; } }
+        it.socketed[i] = top; await breath(); if (me.stop) return; }
+    } };
     for (let pass = 0; ; pass++) {
     const r = await optimizeTree({ tree: ctx.tree, b, cls: ctx.clsOf(b.asc), base: T?.base || s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: tw, points: POINTS + pointsOf(b), pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80,
       tick: p => { veil.say(t('{0} of {1} points placed…', p.spent, POINTS + pointsOf(b))); return breath(); } });
@@ -1019,24 +1038,7 @@ export function initOpt(el, ctx) {
     for (const s of ['flask1', 'flask2']) { const L = wearable(s), m = Math.max(...L.map(x => x.level)); z.items = { ...z.items, [s]: newItem(L.find(x => x.level === m).name) };
       await mods(z, s, () => { const x = flaskOf(z.items[s], ctx.sumOf(z)); return x ? x.amount * Math.floor(x.max / x.per) * (1 - x.cost / 100) : 0; }, 1);
       uniqueIn(z, s, L, f); if (me.stop) return null; }
-    // as a player finishes the gear: each armour piece, martial weapon and flask at 20% quality (Armourer's Scrap,
-    // Whetstone, Glassblower's Bauble; note: the game's normal most, as the gems'), and the Augment sockets an Artificer's Orb
-    // gives (2 in a body armour or a two-handed weapon, else 1; note: poe2wiki, no table has the number; corruption's
-    // and Exceptional bases' extra ones left out), each with the rune, soul core or idol of its class and level that
-    // raises Balanced the most, a limited one ("Limited to: 1") only while it is under its limit
-    const socketed = () => Object.entries(z.items).filter(([k]) => !k.startsWith('jewel:')).flatMap(([, i]) => i?.socketed || []);
-    const underLimit = x => { const [n, gr] = x.limit || []; return !n || socketed().filter(m => gr ? SOCKETABLES[m]?.limit?.[1] === gr : m === x.name).length < n; };
-    for (const [k, it0] of Object.entries(z.items)) {
-      const x = !k.startsWith('jewel:') && it0 && baseOf(it0); if (!x) continue;
-      const it = { ...it0 }; if (x.armour || x.weapon || /Flask/.test(x.class)) it.quality = Math.max(it.quality || 0, 20);
-      const C = Object.values(SOCKETABLES).filter(y => y.level <= LEVEL && y.by.some(r => r[0].includes(x.class)));
-      const n = C.length ? Math.max(it.socketed?.length || 0, x.class === 'Body Armours' || x.tags.includes('twohand') ? 2 : 1) : 0;
-      if (n) it.socketed = [...it.socketed || [], ...Array(n - (it.socketed?.length || 0)).fill('')];
-      z.items = { ...z.items, [k]: it };
-      for (let i = 0; i < n; i++) { if (it.socketed[i]) continue; let top = '', tv = f();
-        for (const y of C) { if (!underLimit(y)) continue; it.socketed[i] = y.name; const v = f(); if (above(v, tv)) { tv = v; top = y.name; } }
-        it.socketed[i] = top; await breath(); if (me.stop) return null; }
-    }
+    await finish(); if (me.stop) return null;
     // each jewel's modifiers again in its own socket, for the build as it is now (what the gear gives already counts less)
     for (const k of Object.keys(z.items).filter(k => k.startsWith('jewel:'))) { z.items = { ...z.items, [k]: newItem(z.items[k].base) }; await mods(z, k, f, 2); if (me.stop) return null; }
     if (!(dps(z, g) > 0)) return null;
@@ -1169,11 +1171,11 @@ export function initOpt(el, ctx) {
     await meetRes(z); if (me.stop) return null;
     if (classOf(z.items.offhand) === classOf(z.items.weapon) && (heavy(z, 'weapon') || heavy(z, 'offhand'))) {
       z.items = { ...z.items }; delete z.items.offhand; if (ctx.sumOf(z).keystone_giants_blood) ctx.setNodes(z, z.nodes.filter(id => !ctx.N[id]?.stats?.keystone_giants_blood)); }
-    if (kin(z) && lack(z) > 0) { const { offhand, gloves, ...rest } = z.items; z.items = rest; const Az = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc); await dress(z, 'gloves', tops(wearable('gloves', Az)), f, Az); await meetReqs(z); await meetRes(z); if (me.stop) return null; }
+    if (kin(z) && lack(z) > 0) { const { offhand, gloves, ...rest } = z.items; z.items = rest; const Az = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc); await dress(z, 'gloves', tops(wearable('gloves', Az)), f, Az); await finish(); await meetReqs(z); await meetRes(z); if (me.stop) return null; }
     // the mana still short with no support adding to the cost: made up for by the gear (several skills: what all of them lack)
     const fk = () => { const r = roomOf(z), l = lack(z), e = resLack(z); if (r < 0 || l > 0 || e > 0) return -1e12 + r - l - e;   // never at the cost of the Spirit the buffs taken hold or of the weapons' requirements
       const sum = ctx.sumOf(z), ks = D.map(h => kept(z, sum, h)), neg = ks.filter(v => v < 0); return neg.length ? neg.reduce((s, v) => s + v, 0) : geo(ks); }, short = () => fk() < 0;
-    if (short()) uniqueIn(z, 'flask2', wearable('flask2'), fk);   // first a unique mana flask that keeps it up (Lavianga's Spirits): it costs the build no damage
+    if (short()) { uniqueIn(z, 'flask2', wearable('flask2'), fk); await finish(); }   // first a unique mana flask that keeps it up (Lavianga's Spirits): it costs the build no damage
     await meetMana(z); if (me.stop) return null;
     // still short: the supports of the skills that lack it picked again for the mana (Efficiency, a cheaper one)
     for (const h of D) { if (!short()) break; if (kept(z, ctx.sumOf(z), h) < 0) { await supportsFor(z, h, me, x => kept(z, ctx.sumOf(z), x)); if (me.stop) return null; } }
@@ -1220,7 +1222,7 @@ export function initOpt(el, ctx) {
     // search spends the points with all of it counted, then the armour, the jewellery and the supports again for the new
     // tree. A pass is kept when it raises Balanced without lacking Spirit, the weapons' attributes, resistances or mana
     // the pass before had; they stop at 3, or at a pass that gains less than 1%. ponytail: 8 leaves a pass
-    let split = null;
+    let split = null, same = false;   // same: the supports stay, chosen by the test
     const dryOf = y => { const s = ctx.sumOf(y); return D.filter(h => { const m = manaOf(y, s, h); return above(m.spend, m.regen + m.leech) || above(m.life.spend, m.life.regen + m.life.leech); }); };
     // the passive points z has left, spent on what raises v the most
     const spend = async v => { const r = await optimizeTree({ tree: ctx.tree, b: z, cls: ctx.clsOf(z.asc), base: ctx.sumOf(z), root: ctx.rootOf(z), extra: ctx.splitRoots(z), jewels: ctx.jewels(z), f: v, points: POINTS + pointsOf(z) - spentOf(z), pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80, tick: () => breath() });
@@ -1246,7 +1248,7 @@ export function initOpt(el, ctx) {
       for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await dress(z, s, wearable(s), f); if (me.stop) return null; }
       // a piece whose new one leaves the buffs without their Spirit: the one it had back
       for (const s of ['amulet', 'body', 'helmet', 'gloves', 'boots', 'ring1', 'ring2', 'belt']) { if (roomOf(z) >= 0) break; z.items = { ...z.items, [s]: snapOf.items[s] }; }
-      if (!guard) for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }
+      if (!same) for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }
       await meetReqs(z); if (me.stop) return null;
       await meetRes(z); if (me.stop) return null;
       await meetMana(z); if (me.stop) return null;
@@ -1255,6 +1257,9 @@ export function initOpt(el, ctx) {
       why.passes[0] = pass; if (split) why.split = split.saved; split = null;
       if (v < v0 * 1.01) break;
     }
+    // the pieces made anew finished here, not in each pass: weighed with it there, the passes gave damage up for toughness and
+    // four of five builds cleared slower (Whirling Slash Amazon: 62 s, 42 this way)
+    if (!me.stop) await finish();
     why.passes[2] = F(z); };   // what they gained, before the Simulator's test trades Balanced for a faster clear
     await tune(); if (me.stop) return null;
     // a support left out because it stops an ailment the build counts on (blockedAil): the build gone over again from here
@@ -1479,6 +1484,14 @@ export function initOpt(el, ctx) {
       const r = often(trialRun(), x => x && x.deaths <= r0.deaths && !better(r0, x));
       if (r && r.deaths <= r0.deaths && !better(r0, r)) { r0 = r; why.partners = why.partners.filter(x => x[0] !== p); why.dropped = [...why.dropped || [], p]; } else Object.assign(z, keep);
       await breath(); if (me.stop) return null;
+      // and without what it caused in the tree and the gear either (Freezing Trap: the passives against Frozen enemies), which
+      // the test above still held: made again, kept when the test is faster
+      const out = !z.gems.some(h => h.name === p), was = { ...z, items: structuredClone(z.items) }, had = [why.passes, why.split];
+      z.gems = z.gems.filter(h => h.name !== p); z.conds = Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k)));
+      same = true; await tune(); same = false; if (me.stop) return null;
+      const q = why.passes[0] && lack(z) <= 0 && roomOf(z) >= 0 ? often(trialRun(), x => better(x, r0)) : null;
+      if (better(q, r0)) { r0 = q; if (!out) { why.partners = why.partners.filter(x => x[0] !== p); why.dropped = [...why.dropped || [], p]; } } else { for (const k of Object.keys(z)) if (!(k in was)) delete z[k]; Object.assign(z, was); why.split = had[1]; }
+      why.passes = had[0]; await breath();
     }
     if (z.swap && !z.gems.some(h => h.wset === 2)) { delete z.swap; for (const h of z.gems) delete h.wset; }   // set II's skill left: its weapon too
     // a player's element focus (poe.ninja: Ice Shot with Herald of Ice 99%, Freezing Mark 88%): for each element g hits with,
@@ -1562,11 +1575,12 @@ export function initOpt(el, ctx) {
     // a build that dies: the tree and the gear gone over again (the supports stay, chosen by the test) with the toughness
     // weighing more, which Balanced trades for damage point by point; the test tells whether what it loses in damage pays.
     // .25, measured with the Pestilent Volley Acolyte of Chayula (1.5 deaths a run in 86 s): none in 105 s; .1: 1 in 94 s,
-    // .5: .7 in 107 s, 1: .2 in 124 s. Not Chaos Inoculation: with the passives it takes to live on Energy Shield alone
-    // the Ethereal Knives one killed at half the speed and died more
+    // .5: .7 in 107 s, 1: .2 in 124 s. Not Chaos Inoculation: tried on five
+    // builds from pure Energy Shield armour (up to 10,500 of it, as its players have): it lost the test, or left the buffs without
+    // their Spirit and the tree over its points
     if (r0?.deaths >= .5 && !HERD) {
       const was = { nodes: [...z.nodes], attrs: { ...z.attrs }, set1: [...z.set1 || []], set2: [...z.set2 || []], items: structuredClone(z.items) }, G = z.gems.map(h => [h.supports, h.sockets]), had = [why.passes, why.split];
-      guard = .25; await tune(); guard = 0; if (me.stop) return null;
+      guard = .25; same = true; await tune(); guard = 0; same = false; if (me.stop) return null;
       const r = lack(z) > 0 || roomOf(z) < 0 ? null : often(trialRun(), x => better(x, r0));
       if (better(r, r0)) { why.tough = r.deaths < r0.deaths; r0 = r; } else { Object.assign(z, was); z.gems.forEach((h, i) => { [h.supports, h.sockets] = G[i]; }); why.split = had[1]; }
       why.passes = had[0]; await breath(); }
