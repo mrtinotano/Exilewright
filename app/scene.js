@@ -733,6 +733,7 @@ export function initScene(el, api) {
       if (IC) { let n = 1; while (n < 99 && !(Math.random() * 100 < pc)) n++; crit = true; W.critBonus *= Math.max(0, 1 + IC * n / 100); }
       // Trephina: always a critical hit against a Heavy Stunned enemy; Nebuloch: an attack consumes an Endurance Charge to crit
       if (!crit && D.attack && !S.src) { if (D.sum?.local_always_crit_heavy_stunned_enemies && d.st.stun > 0) crit = true; else if (D.sum?.attack_consume_endurance_charge_to_always_crit && charges.endurance > 0) { charges.endurance--; chargesSpent(1, 'endurance'); crit = true; } }
+      if (o.went > 3.5 && D.arrowCritDmg) W.critBonus *= 1 + D.arrowCritDmg * Math.min(1, (o.went - 3.5) / 3.5) / 100;   // Sniper: its increased critical damage bonus, as its crit chance above
       if (S.diamond) { crit = true; W.critBonus *= 1 + S.diamond / 100; }   // Cadiro's Gambit's Diamond Arrows
       if (crit) (me.critAt ||= {})[S.name] = time; else me.nonCritAt = time;
       if (crit && D.sum?.critical_strikes_ignore_positive_elemental_resistances) for (const e of ELEM) W.pen[e] = Infinity;   // Invoker: a critical hit ignores non-negative elemental resistances
@@ -930,6 +931,7 @@ export function initScene(el, api) {
     }
     floatN(d, total, top, { sim: !real || Math.abs(m - 1) > .001, crit });
     if (!S.src) remnantOn('hit', d, crit);
+    if (!S.src) me.hitLog = [...(me.hitLog || []).filter(t => time - t <= RECENT), time];
     if (!S.src && P.attack) { if (P.kind === 'projectile') me.projHit = time; if (P.melee) me.meleeHit = time; }   // for Pursuit and Retreat
     if (!S.src) me.hitAt = time;   // you have hit an enemy recently
     const HC = S.P?.attack && !HERALD.test(S.src) && onS('Herald of Chayula'); if (HC) d.decay = (d.decay || 0) + (HC.dmg.stats.skill_grants_apply_X_decay_on_hit_with_non_herald_attacks || 0) * decayK(S);   // Herald of Chayula: a non-Herald attack hit inflicts its Decay
@@ -948,7 +950,7 @@ export function initScene(el, api) {
     // supports' (calc.js onHit); a crit can cost it (Prototype Seventeen); Combo from Strikes; a perfectly timed hit's charge
     const H = real ? D.onHit : null;
     if (!S.src && time - (me.rageHit ?? -9) >= .5) {
-      const G = sheet().rage?.gain, n = (P.spell ? 3 * prowess().length : 0) + (G?.hit || 0) + (P.attack ? G?.attack || 0 : 0) + (P.melee ? (G?.melee || 0) + (H ? H.rage + H.ragePct * rageMax() / 100 : 0) : 0);
+      const G = sheet().rage?.gain, n = (P.spell ? 3 * prowess().length : 0) + (G?.hit || 0) + (P.attack ? G?.attack || 0 : 0) + (P.melee ? (G?.melee || 0) + (G?.blade && blades() ? G.blade : 0) + (G?.frenzy && meIs.ConsumedFrenzyRecently() ? G.frenzy : 0) + (H ? H.rage + H.ragePct * rageMax() / 100 : 0) : 0);
       if (n > 0) { me.rageHit = time; gainRage(n); if (Math.random() * 100 < (sheet().rage?.fill || 0)) me.rage = rageMax(); }   // the tree's chance to gain all of it
     }
     if (real) { const n = S.src === 'minionHit' ? sheet().gmMinion : !S.src ? S.dmg?.sum?.['chance_to_apply_gruelling_madness_on_hit_%'] : 0; if (Math.random() * 100 < (n || 0)) madness(d); if (!S.src && S.P.attack) madness(d, sheet().gmHit); }   // Gruelling Madness on hit
@@ -1032,19 +1034,20 @@ export function initScene(el, api) {
   const RECENT = 4, reloads = [], used = [], reloaded = secs => reloads.reduce((t, r) => t + (time - r.t <= secs ? r.n : 0), 0);
   const minionsNear = () => objs.filter(o => o.minion && !o.dead && inSight(pp, o.pos) && dist(o.pos, pp) <= sheet().overgrow.r).length;   // your minions within your Presence
   const inPresence = ok => objs.some(o => !o.dead && ok(o) && inSight(pp, o.pos) && dist(o.pos, pp) <= sheet().overgrow.r);   // a minion of yours within your Presence
-  const vsAil = (A, a, w, d, S) => (A.ailVs || []).reduce((m, [x, y, on, k]) => x === a && y === w && condN({ actor: 'enemy', var: on }, d, S) ? m * k : m, 1);
+  const vsAil = (A, a, w, d, S) => (A.ailVs || []).reduce((m, [x, y, on, k]) => x === a && y === w && typeof on === 'string' && condN({ actor: 'enemy', var: on, type: 'Condition' }, d, S) ? m * k : m, 1)
+    * (A.ailVs || []).reduce((m, [x, y, on, k, cap]) => x === a && y === w && on.type ? m * (1 + Math.min(cap ?? Infinity, (k - 1) * condN(on, d, S))) : m, 1);
   function condN(c, d, S) {
     const v = c.var, en = c.actor === 'enemy', st = k => has(d, k), lifeK = x => x.life / Math.max(1, x.max);
     const hind = en && !!d.slows?.some(x => x.until > time && x.pct < 0);
     const is = en ? { LowLife: lifeK(d) <= LOW, FullLife: d.life >= d.max, Frozen: st('freeze'), Bleeding: st('bleed'), Poisoned: st('poison'), Ignited: st('ignite'), Burning: st('ignite'),
       Shocked: st('shock'), Chilled: st('chill'), Electrocuted: st('electrocute'), Pinned: st('pin'), Maimed: st('maim'), Blinded: st('blind'), Immobilised: st('immobilised'), HeavyStunned: st('stun'),
       Ailing: ['ignite', 'chill', 'freeze', 'shock', 'electrocute', 'poison', 'bleed'].some(st), ArmourFullyBroken: st('armour'), Dazed: d.dazed > time,
-      OpeningBlow: openBlow(d), Stunned: st('stun') || d.lstun > time, Unique: d.stat.rarity === 'unique', RareOrUnique: ['rare', 'unique'].includes(d.stat.rarity), Hindered: hind,
+      OpeningBlow: openBlow(d), HighAlert: time < (d.alert || 0), Stunned: st('stun') || d.lstun > time, Unique: d.stat.rarity === 'unique', RareOrUnique: ['rare', 'unique'].includes(d.stat.rarity), Hindered: hind,
       Further6m: dist(pp, d.pos) > 6, Within2m: dist(pp, d.pos) <= 2, Marked: !!d.mark, Exposed: d.st.expo > 0, Cursed: !!d.curse, Slowed: st('chill') || st('maim') || hind, Beast: d.mon?.category === 'Beast', Construct: d.mon?.category === 'Construct', Demon: d.mon?.category === 'Demon', Undead: d.mon?.category === 'Undead', ExitedPresenceRecently: time - (d.leftAt ?? -99) <= RECENT, EnteredPresenceRecently: time - (d.enterAt ?? -99) <= RECENT, InPresence: dist(pp, d.pos) <= sheet().overgrow.r && inSight(pp, d.pos), Humanoid: d.mon?.category === 'Humanoid' }
       : { FullMana: me.mana >= me.maxM * .9,   // Zenith: "above 90% of your Maximum Mana"; the rest of your states: meIs
         FullEnergyShield: me.maxE > 0 && me.es >= me.maxE, HaveMaximumRage: rageMax() > 0 && me.rage >= rageMax(), Moved2m: (S.moved || 0) >= 2,
         Stationary: (S.still || 0) > 0, Channelling: !!charge, EnemyHigherLifePercent: lifeK(d) > me.life / Math.max(1, me.maxL),
-        HitProjectileRecently: time - (me.projHit ?? -99) <= (c.secs || RECENT), HitMeleeRecently: time - (me.meleeHit ?? -99) <= (c.secs || RECENT), PerfectTiming: !!S.perfect, Ambushing: !!S.ambush, SkillSpentFrenzy: S.spent > 0 && !!S.P.spend?.includes('frenzy'), EmpoweredAttack: !!S.empd && !!S.P.attack, ConsumedInfusionRecently: time - me.infUsed <= RECENT };
+        HitProjectileRecently: time - (me.projHit ?? -99) <= (c.secs || RECENT), HitMeleeRecently: time - (me.meleeHit ?? -99) <= (c.secs || RECENT), PerfectTiming: !!S.perfect, Readied: !!S.readied, Poisoned: me.st.poison > 0, Ambushing: !!S.ambush, SkillSpentFrenzy: S.spent > 0 && !!S.P.spend?.includes('frenzy'), EmpoweredAttack: !!S.empd && !!S.P.attack, ConsumedInfusionRecently: time - me.infUsed <= RECENT };
     const ge = (me.gloryEaten || []).filter(x => time - x.t <= 6);   // the Glory consumed in the last 6 s
     const count = { Rage: me.rage, CursesOnSelf: hexN(), ComboStacks: comboNow(), FrenzyCharge: charges.frenzy, PowerCharge: charges.power, EnduranceCharge: charges.endurance, Charges: charges.frenzy + charges.power + charges.endurance,
       StationarySeconds: S.still || 0, ChannellingTime: charge?.s || 0, PoisonStacks: st('poison') ? 1 : 0, ElementalAilments: EL_AIL.filter(st).length,
@@ -1055,7 +1058,7 @@ export function initScene(el, api) {
       ComboConsumed: S.comboSpent || 0, HazardsTriggeredRecently: (me.hazTrig || []).filter(t => time - t <= RECENT).length, HazardsTriggeredPast8: (me.hazTrig || []).filter(t => time - t <= 8).length,
       DifferentSpellsPast8: usedPast(8, u => u.spell), DifferentAttacksPast8: usedPast(8, u => u.attack), GrenadeTypesPast8: usedPast(8, u => u.gren), AmmoTypesPast10: usedPast(10, u => u.bolt),
       BlindInPresence: inside(pp, sheet().overgrow.r).filter(x => x.st.blind > 0).length, PinnedPast8: (me.pins || []).filter(t => time - t <= 8).length,
-      Darkness: S.ambush?.dark || 0, DarknessSpentPast8: (me.dknLog || []).reduce((t, x) => t + (time - x.t <= 8 ? x.n : 0), 0),
+      Darkness: S.ambush?.dark || 0, BuriedBlades: blades(), Impales: en ? d.impales?.length || 0 : 0, HitsRecently: (me.hitLog || []).filter(t => time - t <= RECENT).length, DarknessSpentPast8: (me.dknLog || []).reduce((t, x) => t + (time - x.t <= 8 ? x.n : 0), 0),
       WarcriesRecently: used.filter(u => u.warcry && time - u.t <= RECENT).length, DifferentWarcriesRecently: new Set(used.filter(u => u.warcry && time - u.t <= RECENT).map(u => u.name)).size };
     let n;
     if (c.type === 'ActorCondition' || c.type === 'Condition') n = (v in is ? is[v] : !en && meIs[v]?.()) ? 1 : 0;
@@ -1490,7 +1493,8 @@ export function initScene(el, api) {
   const treeTaken = (d, el) => { const T = sheet().takenTree; return T ? 1 + ((d.mark ? T.mark : 0) + (d.st.electrocute > 0 ? T.electro : 0) + (el === 'cold' && d.st.freeze > 0 ? T.frozenCold : 0) + (el === 'physical' ? T.incision * (d.inc || 0) + (d.st.bleed > 0 ? d.wound || 0 : 0) : 0) + (sheet().uDef?.yoke || 0) * ['ignite', 'chill', 'freeze', 'shock', 'electrocute'].filter(a => d.st[a] > 0).length) / 100 : 1; };   // Yoke of Suffering: per elemental ailment type on them
   // the tree's: enemies on Chilled Ground take more fire damage, on Ignited Ground more cold
   const groundX = (d, el) => { const GT = sheet().groundTaken?.[el], k = el === 'fire' ? 'chilled' : 'burning'; return GT && grounds.some(g => !g.dead && g.type === k && dist(g, d.pos) <= g.r) ? 1 + GT / 100 : 1; };
-  function takes(d, el, r, isHit = true, ow, pen, inv, zero) { return defence(d, el, r, isHit, ow, pen, inv, zero) * groundX(d, el) * (d.st.chill > 0 && sheet().chillTaken ? 1 + (d.mag.chill || 0) / 100 : 1) * (d.st.freeze > 0 ? 1 + (sheet().frozenTaken || 0) / 100 : 1) * tookInc(d) * (d.intim > time ? 1 + INTIM / 100 : 1) * watched(d) * treeTaken(d, el); }
+  const intim = () => INTIM * (1 + (sheet().intimEffect || 0) / 100);   // your Intimidate, with its increased effect
+  function takes(d, el, r, isHit = true, ow, pen, inv, zero) { return defence(d, el, r, isHit, ow, pen, inv, zero) * groundX(d, el) * (d.st.chill > 0 && sheet().chillTaken ? 1 + (d.mag.chill || 0) / 100 : 1) * (d.st.freeze > 0 ? 1 + (sheet().frozenTaken || 0) / 100 : 1) * tookInc(d) * (d.intim > time ? 1 + intim() / 100 : 1) * watched(d) * treeTaken(d, el); }
   function defence(d, el, r, isHit = true, ow = 0, pen = 0, inv, zero) {
     let st = d.stat; const CA = curseFx(d, C => C?.armour), SE = sheet(), near = () => inSight(pp, d.pos) && dist(d.pos, pp) <= SE.overgrow.r;
     // Leopold's Applause (in your Presence: Sacred Flame): elemental damage resisted by its lowest elemental resistance;
@@ -1926,7 +1930,7 @@ export function initScene(el, api) {
   // Culling Strike: a skill that culls (its description), or any of yours with Culling Strike (Rare and Unique enemies);
   // checked before the hit's damage, the threshold raised by its +%. A cull recovers Life Drain's and Soul Drain's % of your
   // maximum life and mana
-  const underCull = (d, S) => d.life + d.es <= (d.max + d.maxEs) * CULL[d.stat.rarity || 'normal'] * (1 + ((gst(S)['culling_strike_threshold_+%'] || 0) + (time - (me.culledAt ?? -99) <= RECENT ? sheet().cullRecent || 0 : 0) + (time < me.cullUp?.until ? me.cullUp.inc : 0) + (time < me.fear?.until ? me.fear.n * FEAR.cull : 0) + (has(d, 'immobilised') ? sheet().cullImmob || 0 : 0) + (['rare', 'unique'].includes(d.stat.rarity) ? sheet().cullRare || 0 : 0)) / 100) / 100;   // the tree's: against Immobilised, Rare or Unique enemies
+  const underCull = (d, S) => d.life + d.es <= (d.max + d.maxEs) * CULL[d.stat.rarity || 'normal'] * (1 + ((gst(S)['culling_strike_threshold_+%'] || 0) + (sheet().cullBase || 0) + (time - (me.culledAt ?? -99) <= RECENT ? sheet().cullRecent || 0 : 0) + (time < me.cullUp?.until ? me.cullUp.inc : 0) + (time < me.fear?.until ? me.fear.n * FEAR.cull : 0) + (has(d, 'immobilised') ? sheet().cullImmob || 0 : 0) + (['rare', 'unique'].includes(d.stat.rarity) ? sheet().cullRare || 0 : 0)) / 100) / 100;   // the tree's: against Immobilised, Rare or Unique enemies
   // Culling Strike II: its increased threshold for 20 seconds after culling with it (the seconds: its text)
   const cullUp = S => { const n = S.dmg?.sum?.['support_culling_strike_threshold_+%_on_cull_for_seconds_from_code']; if (n) me.cullUp = { inc: n, until: time + 20 }; };
   const cullable = (d, S) => {
@@ -2887,7 +2891,7 @@ export function initScene(el, api) {
       if (ids.length) { (me.hh ||= []).push({ stats: modStats(ids), until: time + (S.dmg.sum.support_executioner_gain_two_rare_monster_mod_on_kill_ms || S.dmg.sum.support_executioner_gain_one_rare_monster_mod_on_kill_ms) / 1000 }); shC.at = -99; } }
     stalkKill(d);   // Bloodstalker's Prey
     const CT = S && !/minion/.test(S.src || '') && S.dmg?.sum?.['%_chance_on_kill_per_ailment_on_enemy_to_reset_single_cooldown_charge_of_each_trap_skill_independently'], nA = CT && DRAINED.filter(a => d.st[a] > 0).length; if (nA) regainUse(B => B.P?.trap && Math.random() * 100 < CT * nA);   // Catalytic Trigger: its chance per ailment on it, for each trap skill apart
-    d.dead = true; stats.kills++; if (S) { me.killAt = time; if (d.st.bleed > 0) me.killBleedAt = time; } if (S && d.st.shock > 0) me.es = Math.min(me.maxE, me.es + me.maxE * (S.dmg?.sum?.['support_recover_%_maximum_energy_shield_killing_shocked_enemies'] || 0) / 100);   /* Shock Siphon */ if (S && Math.random() * 100 < (sheet().volOnKill || 0)) { gainVol(1); }   /* Volatility on kill */ record('kill', S?.label || '?', d.mon.name); if (!S?.src) gainRage(sheet().rage?.gain.kill);
+    d.dead = true; stats.kills++; if (S) { me.kills = [...(me.kills || []).filter(t => time - t <= RECENT), time]; me.killAt = time; if (d.st.bleed > 0) me.killBleedAt = time; } if (S && d.st.shock > 0) me.es = Math.min(me.maxE, me.es + me.maxE * (S.dmg?.sum?.['support_recover_%_maximum_energy_shield_killing_shocked_enemies'] || 0) / 100);   /* Shock Siphon */ if (S && Math.random() * 100 < (sheet().volOnKill || 0)) { gainVol(1); }   /* Volatility on kill */ record('kill', S?.label || '?', d.mon.name); if (!S?.src) gainRage(sheet().rage?.gain.kill);
     // Headhunter: a rare monster you kill gives you its modifiers for the text's seconds
     const HH = S && !S.src && sheet().headhunter; if (HH && d.stat.rarity === 'rare' && Object.keys(d.stat.rare).length) { (me.hh ||= []).push({ stats: d.stat.rare, until: time + HH }); shC.at = -99; setBuff({ label: `${t('Headhunter')}: ${d.mon.name}`, c: css('gold'), s: HH }); }
     houndBlow(d, false); harbinger(d, S, true); if (!S?.src) swarm(d, true); popBoils(d); if (S) scKill(d);
@@ -2937,6 +2941,7 @@ export function initScene(el, api) {
     // Killjoy: on-kill effects twice; Snakebite: its % of maximum life per poison on the enemy; Indigon: no mana
     const TW = sheet().killTwice || has(d, 'bleed') && Math.random() * 100 < (S?.dmg?.sum?.['on_kill_effect_occur_twice_chance_%_vs_bleeding_enemies'] || 0);   // Tear: on a Bleeding enemy
     if (KR) for (let k = TW ? 2 : 1; k > 0; k--) { me.life = Math.min(me.maxL, Math.random() * 100 < KR.full ? me.maxL : me.life + KR.life + me.maxL * (KR.lifePct + (meIs.LifeFlaskPast8() ? sheet().flaskMore?.kill8 || 0 : 0)) / 100 + (has(d, 'poison') ? me.maxL * (KR.poisoned + sheet().poisonKill * (1 + (d.burnX || []).filter(q => q.until > time).length)) / 100 : 0)); if (!sheet().manaRegenOnly) me.mana = Math.max(0, Math.min(me.maxM, me.mana + me.maxM * KR.mana / 100 + KR.manaFlat)); }   // Blessed Bonds' flat mana (Bluetongue's a loss)
+    const KO = S && sheet().killOn; if (KO) for (let k = TW ? 2 : 1; k > 0; k--) { if (has(d, 'bleed')) { gainRage(KO.rageBleed); me.life = Math.min(me.maxL, me.life + me.maxL * KO.lifeBleed / 100); } if (Math.random() * 100 < KO.charge) gainCharge(['power', 'frenzy', 'endurance'][Math.floor(Math.random() * 3)], d.mon.name); if (KO.glory) for (const G of gloryOf()) gloryAdd(G, KO.glory); }
     if (S && sheet().onsKill) me.onsUntil = Math.max(me.onsUntil || 0, time + sheet().onsKill);   // Death Rush: Onslaught on kill
     if (S && !dot && !/minion|totem/.test(S.src || '') && d.blood > 0 && sheet().bloodKill) leechIn('life', d.blood * sheet().bloodKill / 100);   // Blood of the Arena: its share of the enemy's Blood Loss leeched as life on your Killing Blow (a hit: keywords.json KillingBlow)
     // heralds: an enemy that dies with the ailment of their element explodes
@@ -8025,7 +8030,7 @@ export function initScene(el, api) {
     // the second's none within 3.5 scaling up to all of it at 7
     const left0 = left, went = () => (o.went || 0) + left0 - left, PB = sheet().shot, far = () => { const k = Math.min(1, Math.max(0, (went() - 3.5) / 3.5)); return PB ? 1 + (PB[0] * (1 - k) + PB[1] * k) / 100 : 1; };
     const how = x => ({ mult: mult(), went: went(), noPay: SN && SN !== 'crit', ...x });   // a hit of this projectile: its damage and how far it has flown (Snipe off time consumes no Freeze)
-    const mult = () => far() * (pierced ? (1 + (D.pierceMore || 0) / 100) * Math.max(0, 1 + (D.perPierce || 0) * pierced / 100) : 1) * (forked ? 1 + (D.forkMore || 0) / 100 : 1);
+    const mult = () => far() * (pierced ? (1 + (D.pierceMore || 0) / 100) * (1 + (D.pierceInc || 0) * pierced / 100) * Math.max(0, 1 + (D.perPierce || 0) * pierced / 100) : 1) * (forked ? 1 + (D.forkMore || 0) / 100 : 1);
     const end = hitD => {
       q.dead = true; const p = { x: m.position.x, z: m.position.z }; o.land?.(p); if (BW && hitD) fx.stuck({ ...p, y: 1 }, BOW.shaft); for (const s of surged) surgeBlast(cur, s, p);
       if (cur.detonate) { daBlast(p, cur.detonate); area(p, cur.detonate, { ...cur, detonate: 0 }); }   // Detonating Arrow at maximum stages
@@ -11477,7 +11482,8 @@ export function initScene(el, api) {
     },
     warcry(S) {
       const SQ = S.sq, CY = SQ ? {} : sheet().cry || {}; if (CY.noIgnite) { me.st.ignite = 0; delete me.burn.ignite; }   // the tree's: a warcry removes your Ignite (SQ: the Squire's, your tree's Warcry passives not its)
-      const CH = !S.echoK && !SQ && sheet().cryHeal; if (CH) { me.life = Math.min(me.maxL, me.life + me.maxL * CH / 100); me.mana = Math.min(me.maxM, me.mana + me.maxM * CH / 100); }   // Urgent Call
+      const CH = !S.echoK && !SQ && sheet().cryHeal; if (CH) { me.life = Math.min(me.maxL, me.life + me.maxL * CH / 100); me.mana = Math.min(me.maxM, me.mana + me.maxM * CH / 100); }
+      if (!S.echoK && !SQ) { me.life = Math.min(me.maxL, me.life + me.maxL * (sheet().cryLife || 0) / 100); if (sheet().cryGlory) for (const G of gloryOf()) gloryAdd(G, sheet().cryGlory); }     // Urgent Call
       if (S.name === 'Lunar Blessing') return lunar(S);
       // Echoing Cry: it Echoes its times after its delay, its area larger each time (its description: "grows larger")
       const ES = !S.echoK && S.dmg?.sum || {}, EN = ES.base_warcry_echo_X_times;
@@ -11655,7 +11661,7 @@ export function initScene(el, api) {
       if (AW) f.group.traverse(m => { if (m.isMesh && m.material?.emissive) { m.material = m.material.clone(); m.material.emissive.set(SPECTRE); m.material.emissiveIntensity = .12; } });
       if (DE) deRise(c); else if (ST) stRise(c, STC); else if (f.muzzle) mcnRise(c); else if (S.name === 'Shockwave Totem') swtRise(c); else { fx.ring(c, .2, 1.3, S.el, .4); fx.emit(18, { p: { x: c.x, y: .1, z: c.z }, r: .5, v: 1.5, up: 1.5, life: .6, size: .5, grow: 2, c: 'dust', smoke: true, a: .4 }); }
       let wait = .5;
-      me.totemAt = time;
+      me.totemAt = time; if (!gen) gainRage(sheet().totemRage);
       const e = { pos: f.group.position, fig: f, r: .4, dead: false, s: 0, shot: time, totemOf: S.name, embank: EMBANK[S.name] ? S.name : F.P?.spell ? 'Spell Totem' : null,
         update(dt) {
           e.s += dt; if (e.s > (sh(S).totem || SIM.totemTime) * (S.totemTime || 1)) { e.die(); return; }
@@ -11702,7 +11708,7 @@ export function initScene(el, api) {
         remove() { if (ST) return stSink(f, c); fx.emit(14, { p: { x: e.pos.x, y: .8, z: e.pos.z }, r: .3, v: 1.4, up: 1, life: .6, size: .14, c: 0x5c4026, g: 8, k: 1 }); f.dispose(); } };
       // its life (calc.js totemLife): enemies nearer to it than to you attack it, and it dies at none left
       const TL = S.dmg?.totemLife * (S.totemLife || 1) * less('support_splinter_totem_maximum_life_+%_final_each_splinter');   // Spell Totem: more per Endurance Charge consumed; Splinter Totem: less each time it splintered
-      if (TL > 0) Object.assign(e, { decoy: true, segs: [{ p: e.pos, r: .4, life: TL, max: TL, res: S.dmg.totemRes, hurt(n) { if (e.dead) return; const RC = sheet().recoup, g = n * (RC?.totem || 0) / 100; if (g) me.recoup.push({ k: 'life', left: g, rate: g / RC.time }); if (this.life > 0 && (this.life -= n) <= 0) sheet().lastTremor ? later(sheet().lastTremor, () => e.dead || e.die()) : e.die(); } }] });   /* Unnamed Heartwood: it dies that long after its life is gone */   /* Watchtowers: its share of the damage your totems take recouped as your life */
+      if (TL > 0) Object.assign(e, { decoy: true, segs: [{ p: e.pos, r: .4, life: TL, max: TL, res: S.dmg.totemRes, hurt(n) { if (e.dead || sheet().totemSafe && e.s <= RECENT) return; const RC = sheet().recoup, g = n * (RC?.totem || 0) / 100; if (g) me.recoup.push({ k: 'life', left: g, rate: g / RC.time }); if (this.life > 0 && (this.life -= n) <= 0) sheet().lastTremor ? later(sheet().lastTremor, () => e.dead || e.die()) : e.die(); } }] });   /* Unnamed Heartwood: it dies that long after its life is gone */   /* Watchtowers: its share of the damage your totems take recouped as your life */
       objs.push(e);
       // Warbringer's Answered Call: summoning a totem triggers Ancestral Spirits (the build's gem), an Ancestral Spirit
       // minion for its duration that dies with that totem (its description)
@@ -13135,6 +13141,7 @@ export function initScene(el, api) {
       g.add(pole, flag); fx.ring(c, .2, R, 'gold', .5);
     }
     say(t('{0} active', S.label), 'gold');
+    const PLC = sheet().bannerOn; if (PLC) { me.life = Math.min(me.maxL, me.life + me.maxL * PLC.life / 100); me.mana = Math.min(me.maxM, me.mana + me.maxM * PLC.mana / 100); if (PLC.cure) me.st.ignite = me.st.bleed = me.st.poison = 0; }   // on placing it
     const e = thing(g, durOf(S), { name: S.name, banner: give, R, c, off: () => { ring.remove(); glow?.remove(); M?.dispose(); const B = sheet().bannerBack, N = gloryNeed(S); if (B) me.glory[S.name] = Math.min(N, (me.glory[S.name] || 0) + N * B / 100); }, tick(dt) {   // the tree's Glory back on its expiry
       if (L) { M.hang.scale.y = Math.min(1, (time - t0) / .4); M.hang.rotation.x = Math.sin(time * 2) * .05; bannerAura(e, L, dt); } else flag.rotation.y = Math.sin(time * 2) * .15;   // its pennant unrolls (unroll_01)
       if (RX) { const x = Math.min(80, RX * Math.floor(withCharms(sheet()).armour / 1000)); if (x) for (const d of inside(c, R)) expo(d, ELEM, x, .5); } } });
@@ -17078,7 +17085,7 @@ export function initScene(el, api) {
     const BT = BI && time - ((me.ancAt ||= {})[S.name] ?? -Infinity) >= BI / 1000, BO = BT || !auto && S.kind === 'strike' && (BS.ancestral_aid_required_count_of_recent_blocks > 0 || !!ST && (me.strikes = (me.strikes || 0) + 1) % 2 === 0);
     if (BT) me.ancAt[S.name] = time;
     // the tree's increased area while you are in a state, and per enemy you Ignited in the last 8 s (up to 40%)
-    const AW = (S.dmg?.areaWhile || []).reduce((t, w) => t + (meIs[w.cv]?.() ? w.val : 0), 0) + Math.min(40, (S.dmg?.areaIgnited || 0) * dummies.filter(d => time - (d.ignAt ?? -99) <= 8).length);
+    const AW = (S.dmg?.areaWhile || []).reduce((t, w) => t + (meIs[w.cv]?.() ? w.val : 0), 0) + perKill(S, 'area') + Math.min(40, (S.dmg?.areaIgnited || 0) * dummies.filter(d => time - (d.ignAt ?? -99) <= 8).length);
     if (AW) S.A *= Math.sqrt(1 + AW / 100);
     if (KA && P.slams || AE || AN || BO && P.slams) { S.mult *= (1 + ANCESTRAL.slam / 100) * (1 + (AB.dmg || 0) / 100); S.A *= Math.sqrt(1 + (ANCESTRAL.area + (AB.area || 0)) / 100); }
     else if (KA && S.kind === 'strike') { S.addTargets = KA.more; S.kaom = KA; }
@@ -18768,7 +18775,7 @@ export function initScene(el, api) {
   // of its own (Bastion of Light's)
   const parriedFor = (st, ms) => ({ more: GC.ParryBaseDamageTakenPluspercentFinalMagnitude * (1 + (sheet().parryMag || 0) / 100),
     until: time + (ms ?? GC.ParryBaseDurationMS + (st['parry_duration_ms_+'] || 0) + (sheet().parryAdd || 0)) / 1000 * (sheet().parryTime || 1) });
-  const blocked = (d, P) => { blockU(d); me.blockAt = time; me.blockN = (me.blockN || 0) + 1; if (me.maxW) me.ward = gain(me.ward, me.maxW, sheet().wardOn?.block || 0); if (Math.random() * 100 < sheet().powerBlock) gainCharge('power', t('Blocked')); me.life = Math.min(me.maxL, me.life + recOn('block') + me.maxL * recOn('blockPct') / 100); if (!P) fx.ring(pp, .4, 1.1, 'white', .25, { a: .6 });   /* a parry has its own look */ fx.text(above(), t('Blocked'), GREY, .32); event('block', pp, {}); record('avoid', d.mon.name, t('Blocked'), 0, GREY); };   // Cast / Curse on Block: its energy per block
+  const blocked = (d, P, a) => { const GB = a && sheet().guardBlock; if (GB) guardFor(Object.values(wouldTake(sheet(), a)).reduce((t, n) => t + n, 0) * GB / 100, 4); blockU(d); me.blockAt = time; me.blockN = (me.blockN || 0) + 1; if (me.maxW) me.ward = gain(me.ward, me.maxW, sheet().wardOn?.block || 0); if (Math.random() * 100 < sheet().powerBlock) gainCharge('power', t('Blocked')); me.life = Math.min(me.maxL, me.life + recOn('block') + me.maxL * recOn('blockPct') / 100); if (!P) fx.ring(pp, .4, 1.1, 'white', .25, { a: .6 });   /* a parry has its own look */ fx.text(above(), t('Blocked'), GREY, .32); event('block', pp, {}); record('avoid', d.mon.name, t('Blocked'), 0, GREY); };   // Cast / Curse on Block: its energy per block
   // Charge Regulation: while on, each kind of charge you have grants its buff (frenzy: its skill speed, power: its more
   // critical hit chance, endurance: its more armour, evasion and energy shield), and it consumes one of each every its interval.
   // note: its increased skill speed is applied as more here
@@ -18827,7 +18834,7 @@ export function initScene(el, api) {
   function activeBlock(d, a) {
     if (frozen() || me.st.stun > 0) return false;   // not while Stunned or Frozen (keywords.json Block)
     const P = time < me.parry?.until && me.parry.S, R = time < me.raised?.until && me.raised, RF = time < me.refute?.until && me.refute.st;
-    if (RF) { weaken(d, sheet().uEv?.parryWeak || 0); me.parryAt = time; d.parried = parriedFor(RF); blocked(d, true); rfHit(d); const est = wouldTake(sheet(), a); ailed(d, est, est, 'heavy', me.refute.S); return true; }
+    if (RF) { weaken(d, sheet().uEv?.parryWeak || 0); me.parryAt = time; d.parried = parriedFor(RF); blocked(d, true, a); rfHit(d); const est = wouldTake(sheet(), a); ailed(d, est, est, 'heavy', me.refute.S); return true; }
     // Duplicity, within its reach: its Heavy Stun buildup, and the rest unless the hit Heavy Stuns you
     const DP = time < me.dupe?.until && me.dupe.S, DS = DP && DP.dmg.stats;
     if (DP && dist(d.pos, pp) <= (a.shape === 'projectile' ? DS.base_maximum_active_block_distance_for_projectiles : DS.base_maximum_active_block_distance_for_non_projectiles) / 10 + SIM.body * (1 + d.sc)) {
@@ -18844,7 +18851,7 @@ export function initScene(el, api) {
     const SM = (P || R.S).dmg?.sum?.['knights_legacy_non_active_blocking_melee_skill_damage_+%_final_to_grant_if_active_blocked_with_supported_skills_recently']; if (SM) me.styrn = { more: SM, until: time + RECENT };   // Styrn's Mountain
     // the stun of a hit you block yourself (keywords.json Block, HeavyStunPlayer): Heavy Stun buildup, and behind a raised
     // shield its Light Stun too (Raise Shield's own light stun threshold while blocking)
-    blocked(d, P); { const est = wouldTake(sheet(), a); ailed(d, est, est, P ? 'heavy' : true, P || R.S); } return true;
+    blocked(d, P, a); { const est = wouldTake(sheet(), a); ailed(d, est, est, P ? 'heavy' : true, P || R.S); } return true;
   }
   const seen = () => { const st = onS('Future-Past')?.dmg.stats; return !!st && time - me.fpAt >= st.base_skill_effect_duration / 1000; };   // Future-Past's Foresight
   // Kalisa's Crescendo: an enemy in the final share of its curse's duration is Pacified and deals no damage (keywords.json Pacify)
@@ -18910,13 +18917,13 @@ export function initScene(el, api) {
     // Runic Reprieve's bubble Blocks the hit: you take its share of the damage, also taken off your Runic Ward, and are not
     // Light Stunned by it (nor its ailments here); it builds up Heavy Stun as any hit you block yourself
     const RR = !a.unblockable && time < me.reprieve?.until && me.reprieve.st;
-    if (RR) { blocked(d); rrBlock(); const est = wouldTake(c, a); ailed(d, est, est, 'heavy', me.reprieve.S); }
+    if (RR) { blocked(d, null, a); rrBlock(); const est = wouldTake(c, a); ailed(d, est, est, 'heavy', me.reprieve.S); }
     const HC = hitChance(d.stat.accuracy * (d.st.blind > 0 ? 1 - blindLess() / 100 : 1) * (d.mark ? 1 + (c.markedAcc || 0) / 100 : 1) * (c.cover ? 1 - falloff(d) * .9 : 1), (c.evasion || 0) * (me.st.maim > 0 ? 1 - MAIM.evasion / 100 : 1), c.evadeMax), evd = () => Math.random() * 100 >= HC;
     if (!RR && !heavyStunned() && evd() && (!c.glancing || evd()))   /* Glancing Blows: evading is Unlucky */ return fx.text(above(), t('Evaded'), GREY, .32), record('avoid', d.mon.name, t('Evaded'), 0, GREY);
     if (a.shape === 'projectile' && Math.random() * 100 < (c.avoidProj || 0)) return fx.text(above(), t('Avoided'), GREY, .32), record('avoid', d.mon.name, t('Avoided'), 0, GREY);   // The Sunken Vessel
     const BR = () => Math.random() * 100 < blockChance(c, a), BL = !RR && !frozen() && !(me.st.stun > 0) && (BR() || c.luckyBlock && BR());   // not while Stunned or Frozen (keywords.json Block); Turtle Charm: a blocked hit still deals its share
     if (BL) {   // you still take the stun of a blocked hit (keywords.json Block): its damage as it would be after your defences
-      blocked(d);
+      blocked(d, null, a);
       if (!c.blockTaken) { const est = wouldTake(c, a); return ailed(d, est, est, true); }
     }
     // Seraph's Heart: while the buff it supports is on, its chance for the hit to treat your resistances as 90%
@@ -18928,7 +18935,7 @@ export function initScene(el, api) {
     if (dfl) me.dflAt = time, fx.text(above(), t('Deflected'), GREY, .32);
     // a curse that lowers their damage (Enfeeble)
     // Oracle's The Lesser Harm: critical chance against you and damage of hits are Unlucky (rolled twice, the better for you)
-    const OR = sheet(), roll = () => !(OR.noCrit?.pin && d.st.pin > 0 || OR.noCrit?.mark && d.mark || OR.parryNoCrit && time < (me.parry?.until ?? -9)) && Math.random() * 100 < a.crit * (d.st.blind > 0 ? 1 + (OR.blindCrit || 0) / 100 : 1) * (me.st.chill > 0 ? 1 + (OR.critChilled || 0) / 100 : 1) * (1 + (OR.critTaken || 0) / 100), crit = roll() && (!OR.unluckyCrit || roll()), cm = (OR.bulwark && move?.roll ? .7 : 1) * (dfl ? 1 - (c.deflect.less + (crit ? c.deflect.lessCrit || 0 : 0)) / 100 : 1) * (crit ? 1 + a.critBonus * (c.selfCrit ?? 1) / 100 : 1) * (1 + curseFx(d, C => C?.damage) / 100) * (d.intim > time ? 1 - INTIM / 100 : 1) * (RR ? RR['rune_ward_block_%_damage_taken'] / 100 : 1) * (BL ? c.blockTaken / 100 : 1) * Math.max(0, 1 + (OR.witheredDeal || 0) * (d.wither || []).filter(u => u.until > time).length / 100) * (d.debil > time ? 1 - DEBIL.less / 100 : 1) * (1 + (d.mark?.S?.dmg?.stats?.['gem_quality_marked_enemy_damage_dealt_+%_final'] || 0) / 100);   // Sniper's Mark's quality: the Marked one deals less; and Intimidated ones; Withered ones per Wither on them; Debilitated ones
+    const OR = sheet(), roll = () => !(OR.noCrit?.pin && d.st.pin > 0 || OR.noCrit?.mark && d.mark || OR.parryNoCrit && time < (me.parry?.until ?? -9)) && Math.random() * 100 < a.crit * (d.st.blind > 0 ? 1 + (OR.blindCrit || 0) / 100 : 1) * (me.st.chill > 0 ? 1 + (OR.critChilled || 0) / 100 : 1) * (1 + (OR.critTaken || 0) / 100), crit = roll() && (!OR.unluckyCrit || roll()), cm = (OR.bulwark && move?.roll ? .7 : 1) * (dfl ? 1 - (c.deflect.less + (crit ? c.deflect.lessCrit || 0 : 0)) / 100 : 1) * (crit ? 1 + a.critBonus * (c.selfCrit ?? 1) / 100 : 1) * (1 + curseFx(d, C => C?.damage) / 100) * (d.intim > time ? 1 - intim() / 100 : 1) * (RR ? RR['rune_ward_block_%_damage_taken'] / 100 : 1) * (BL ? c.blockTaken / 100 : 1) * Math.max(0, 1 + (OR.witheredDeal || 0) * (d.wither || []).filter(u => u.until > time).length / 100) * (d.debil > time ? 1 - DEBIL.less / 100 : 1) * (1 + (d.mark?.S?.dmg?.stats?.['gem_quality_marked_enemy_damage_dealt_+%_final'] || 0) / 100);   // Sniper's Mark's quality: the Marked one deals less; and Intimidated ones; Withered ones per Wither on them; Debilitated ones
     if (crit) gainRage(OR.rageCritTaken);   // Bristleboar: Rage when critically hit
     const AD = OR.adapt; if (AD) me.adapt = (me.adapt || []).filter(u => u.until > time);
     // "Defend with X% of Armour" against this hit: a critical one, a projectile attack, from further than 6 m, while your
@@ -19233,7 +19240,8 @@ export function initScene(el, api) {
     return { life: (c.lifeRegen || 0) * (1 + l / li) + me.maxL * (sum('L') + FR * (c.regrow?.life || 0)) / 100 / 60 * (li + l) * (c.recMore ?? 1), mana: me.maxM * sum('M') / 100 / 60 * ((c.manaInc || 1) + sum('m') / 100) + (c.manaNoCrit && !meIs.CritRecently() ? 0 : c.manaRegen || 0) * (1 + (sum('m') + FR * (c.regrow?.mana || 0)) / 100 / (c.manaInc || 1)) - me.maxM * (c.manaDegen || 0) / 100 / 60 };   // Lich: lose a share of maximum mana a second
   };
   const echoed = () => me.echoed = [...(me.echoed || []).filter(at => time - at <= RECENT), time];   // the spells Echoed recently
-  const speedWhile = b => 1 + prowess().length / 10 + ((sheet().speedWhile || []).filter(w => w.to.includes(b.P.spell ? 'c' : 'a') && meIs[w.cv]?.()).reduce((t, w) => t + w.val, 0) + (b.P.spell || !sheet().speedClose ? 0 : sheet().speedClose * inside(pp, 2).length) + (b.P.spell ? Math.min(30, (sheet().echoSpeed || 0) * (me.echoed || []).filter(at => time - at <= RECENT).length) : 0) + trinitySpeed()) / 100;   // and per spell Echoed recently
+  const perKill = (S, k) => { const K = S.dmg?.perKill?.[k]; return K ? Math.min(K[1], K[0] * (me.kills || []).filter(t => time - t <= RECENT).length) : 0; };   // the tree's sword skills', per enemy killed Recently
+  const speedWhile = b => 1 + prowess().length / 10 + (perKill(b, 'speed') + (sheet().speedWhile || []).filter(w => w.to.includes(b.P.spell ? 'c' : 'a') && meIs[w.cv]?.()).reduce((t, w) => t + w.val, 0) + (b.P.spell || !sheet().speedClose ? 0 : sheet().speedClose * inside(pp, 2).length) + (b.P.spell ? Math.min(30, (sheet().echoSpeed || 0) * (me.echoed || []).filter(at => time - at <= RECENT).length) : 0) + trinitySpeed()) / 100;   // and per spell Echoed recently
   // Trinity's quality: increased skill speed while your total Affinity is over 250 (its text)
   const trinitySpeed = () => { const TR = trinity(); return TR && me.aff.fire + me.aff.cold + me.aff.lightning > 250 ? TR['trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant'] || 0 : 0; };
   function withCharms(c) {

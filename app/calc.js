@@ -699,7 +699,13 @@ export function character(b, sum) {
     volRefresh: v(sum, 'volatility_refresh_%_chance'), remnantTwice: v(sum, 'created_remnants_have_%_chance_to_duplicate_pick_up_results'), hazArmour: v(sum, 'enemies_affected_by_your_hazards_recently_have_+%_armour'), hazEvasion: v(sum, 'enemies_affected_by_your_hazards_recently_have_+%_evasion_rating'),
     flaskUncurse: !!sum.remove_curse_on_mana_flask_use, chanUncurse: v(sum, 'remove_x_curses_after_channelling_for_2_seconds'),   // Warding Potions, Draiocht Cleansing: a curse on you removed
     revertRage: v(sum, 'consume_rage_when_reverting_to_recover_x%_maximum_life_per_rage'),
-    remnantPick: { life: v(sum, 'remnant_recover_%_life_on_pickup'), mana: v(sum, 'remnant_recover_%_mana_on_pickup') }, cryHeal: v(sum, 'restore_life_and_mana_on_warcry_%'), totemSpeed: v(sum, 'attack_and_cast_speed_+%_on_placing_totem'), firstPoison: v(sum, 'poison_effect_+%_vs_non_poisoned_enemies'),
+    remnantPick: { life: v(sum, 'remnant_recover_%_life_on_pickup'), mana: v(sum, 'remnant_recover_%_mana_on_pickup') }, cryHeal: v(sum, 'restore_life_and_mana_on_warcry_%'), cryLife: v(sum, 'restore_life_on_warcry_%'), cryGlory: v(sum, 'glory_skills_generate_X_glory_when_you_warcry'),
+    // on placing a Banner: % of maximum life and mana recovered, your Damaging Ailments removed; Guard for 4 seconds of the damage you Block; Rage on summoning a Totem
+    bannerOn: { life: v(sum, 'recover_%_maximum_life_when_you_place_a_banner'), mana: v(sum, 'recover_%_maximum_mana_when_you_place_a_banner'), cure: !!sum.remove_all_damaging_ailments_when_you_place_a_banner },
+    guardBlock: v(sum, 'gain_guard_equal_to_%_of_damage_blocked_on_block'), totemRage: v(sum, 'gain_x_rage_when_you_summon_a_totem'), totemSafe: !!sum.totems_cannot_die_if_summoned_recently,
+    // on kill: Rage and life from a Bleeding enemy, a random charge, Glory; what your Intimidate does, more
+    killOn: { rageBleed: v(sum, 'gain_x_rage_on_kill_bleeding_enemy'), lifeBleed: v(sum, 'recover_permyriad_maximum_life_on_killing_bleeding_enemy') / 100, charge: v(sum, 'power_frenzy_or_endurance_charge_on_kill_%'), glory: v(sum, 'gain_X_glory_when_an_enemy_is_killed') }, intimEffect: v(sum, 'base_intimidate_effect_+%'), cullBase: v(sum, 'base_culling_strike_threshold_+%'),
+    totemSpeed: v(sum, 'attack_and_cast_speed_+%_on_placing_totem'), firstPoison: v(sum, 'poison_effect_+%_vs_non_poisoned_enemies'),
     brew: !!sum.life_mana_flasks_restore_mana_life,   // Amazon's Azmeri Brew: life flasks also recover mana, mana flasks life
     storm: v(sum, 'trigger_elemental_storm_on_crit') > 0,   // the Stormweaver's Elemental Storm on spell critical hits
     // Target: Cadigan's Forge: flat ward per 5 of the body armour's defences (its text's 5)
@@ -768,7 +774,7 @@ export function character(b, sum) {
   // (the scene's: an Archon buff, shapeshifted, dodge rolling, leeching mana)
   { const H = k => P('helmet', k), N = SN.str + SN.dex + SN.int, most = a => N > 0 && SN[a] > N / 2, dmgAil = !!(sum.body_armour_grants_unaffected_by_damaging_ailments && b.items?.body);
     c.immuneIf = { bleed: dmgAil || !!sum.base_unaffected_by_bleeding || !!sum.immune_to_bleeding_if_helmet_grants_higher_armour_than_evasion && H('armour') > H('evasion'),
-      poison: dmgAil || !!sum.immune_to_poison_if_helmet_grants_higher_evasion_than_armour && H('evasion') > H('armour'), ignite: dmgAil || !!sum.immune_to_ignite_if_majority_red_supports_socketed && most('str'),
+      poison: dmgAil || !!sum.immune_to_poison_if_helmet_grants_higher_evasion_than_armour && H('evasion') > H('armour'), ignite: dmgAil || !!sum.unaffected_by_ignite || !!sum.immune_to_ignite_if_majority_red_supports_socketed && most('str'),
       chill: !!sum.immune_to_chill_if_majority_blue_supports_socketed && most('int'), shock: !!sum.immune_to_shock_if_majority_green_supports_socketed && most('dex'), maim: !!sum.immune_to_maim };
     const when = o => Object.entries(o).flatMap(([k, a]) => sum[k] ? a : []);
     c.immuneWhen = { archon: when({ immune_to_bleeding_while_archon: ['bleed'], immune_to_freeze_chill_while_archon: ['freeze', 'chill'], immune_to_shock_while_archon: ['shock'] }),
@@ -1035,7 +1041,7 @@ export function ailmentDefence(c, sum) {
   const electrocute = ail == null ? null : (ail + v(sum, 'electrocute_threshold_+')) * pct('electrocute_threshold_+%') * pct('electrocute_threshold_+%_final');
   const allAil = v(sum, 'base_all_ailment_duration_on_self_+%'), eleAil = v(sum, 'self_elemental_status_duration_-%');
   const IMMUNE = { ignite: ['immune_to_ignite', 'base_immune_to_ignite', 'base_cannot_be_ignited'], chill: ['immune_to_chill', 'base_immune_to_chill', 'base_cannot_be_chilled_or_frozen'], shock: ['immune_to_shock', 'base_immune_to_shock', 'base_cannot_be_shocked'],
-    freeze: ['immune_to_freeze', 'base_immune_to_freeze', 'base_cannot_be_chilled_or_frozen'], bleed: ['immune_to_bleeding'], poison: ['immune_to_poison', 'cannot_be_poisoned'], stun: ['base_cannot_be_stunned'], electrocute: ['base_cannot_be_electrocuted', 'cannot_be_electrocuted'] };
+    freeze: ['base_cannot_be_frozen', 'immune_to_freeze', 'base_immune_to_freeze', 'base_cannot_be_chilled_or_frozen'], bleed: ['immune_to_bleeding'], poison: ['immune_to_poison', 'cannot_be_poisoned'], stun: ['base_cannot_be_stunned'], electrocute: ['base_cannot_be_electrocuted', 'cannot_be_electrocuted'] };
   const avoid = {}, dur = {};
   for (const [a, ids] of Object.entries(IMMUNE)) {
     const el = ELEM_AIL.includes(a);
@@ -1057,7 +1063,9 @@ export function ailmentDefence(c, sum) {
 // 300 a minute once 4 s pass without gaining any. regen: the gem that regenerates it (Eternal Rage, per second, level
 // and quality counted); berserk: its "increased Rage effect" and the life it costs per Rage per second while Rage is not
 // being lost; gain: Rage the build gains on hit / on attack or melee hit / on kill / when hit / on skill use
-const RAGE_GAIN = { hit: ['gain_x_rage_on_hit', 'base_gain_x_rage_on_hit'], attack: ['gain_x_rage_on_attack_hit'], melee: ['gain_x_rage_on_melee_hit'], kill: ['gain_rage_on_kill'], hurt: ['gain_x_rage_when_hit'], use: ['gain_x_rage_on_skill_use'] };
+const RAGE_GAIN = { hit: ['gain_x_rage_on_hit', 'base_gain_x_rage_on_hit'], attack: ['gain_x_rage_on_attack_hit'], melee: ['gain_x_rage_on_melee_hit'], kill: ['gain_rage_on_kill'], hurt: ['gain_x_rage_when_hit'], use: ['gain_x_rage_on_skill_use'],
+  blade: ['gain_x_rage_on_melee_hit_while_buried_blade_in_presence'], frenzy: ['gain_x_rage_on_melee_hit_if_consumed_frenzy_charge_recently'],   // on melee hit while a Buried Blade is in your Presence, if you've spent a Frenzy Charge Recently
+  else: ['gain_x_rage_when_you_summon_a_totem', 'gain_x_rage_on_kill_bleeding_enemy', 'gain_x_rage_on_life_flask_effect_ended_if_at_least_200_strength'] };   // else: the scene's own (character totemRage, killOn, flaskMore)
 const rageIsTheirs = n => { const T = GEM[n]?.types || []; return T.includes('minion:Melee') && !T.includes('Melee'); };   // a skill whose melee hits are its minions': a support's Rage is theirs, not yours
 export function rageOf(b, sum) {
   const find = k => (b.gems || []).find(x => live(b, x) && (Object.values(SK.skills[x.name]?.levels || {})[0]?.[k] != null || SK.skills[x.name]?.constant?.[k] != null));
@@ -1839,11 +1847,12 @@ export function skill(g, b, treeGear, foeOnly = false) {
     + (sum.minion_damage_increases_and_reductions_also_affects_you ? v(sum, 'minion_damage_+%') : 0);
   const compInc = sum.companion_damage_increases_and_reductions_also_affects_you ? v(sum, 'companion_damage_+%') : 0;   // the tree's: your Companion's increased damage yours too
   // increased projectile speed (the scene's projectiles); Vilenta's Propulsion: its share of the increased cast speed too
-  const projInc = v(sum, 'base_projectile_speed_+%') + (spell ? v(sum, 'spell_skill_projectile_speed_+%') : 0) + (tags.includes('crossbow') ? v(sum, 'projectile_speed_+%_with_crossbow_skills') : 0)
+  const WT = weaponTags(w || weaponStats(b.items) || {});   // what you hold: dagger, sword, onehand, twohand...
+  const projInc = v(sum, 'base_projectile_speed_+%') + (spell ? v(sum, 'spell_skill_projectile_speed_+%') : 0) + (tags.includes('crossbow') ? v(sum, 'projectile_speed_+%_with_crossbow_skills') : 0) + (WT.includes('dagger') ? v(sum, 'projectile_speed_+%_with_daggers') : 0)
     + (spell ? (inc(sum, 'cast_speed_+%', tags) + v(sum, 'attack_and_cast_speed_+%', 'skill_speed_+%')) * v(sum, 'cast_speed_additive_modifiers_also_apply_to_projectile_speed_at_%_value') / 100 : 0);
   // Projectile Acceleration III: increases and reductions to projectile speed also apply to damage
   const rathN = r => spell && !own.includes('channelling') && (sum[`spell_damage_+%_per_100_max_${r}_with_non_channelling_skills`] || sum[`spell_critical_strike_chance_+%_per_100_max_${r}_with_non_channelling_skills`]) ? Math.floor((character(b, sum)[r] || 0) / 100) : 0, rath = rathN('life'), rathM = rathN('mana');   // Rathpith Globe: per 100 maximum Life, Non-Channelling Spells
-  const incAll = inc(sum, 'damage_+%', dmgTags) + (tags.includes('invocation') ? v(sum, 'damage_+%_with_invocated_spells') : 0);
+  const incAll = inc(sum, 'damage_+%', dmgTags) + (tags.includes('invocation') ? v(sum, 'damage_+%_with_invocated_spells') : 0) + (shield && sum['damage_+%_with_shield_skills_per_2%_attack_block'] ? Math.floor((character(b, sum).block || 0) / 2) * sum['damage_+%_with_shield_skills_per_2%_attack_block'] : 0);   // Mighty Tower: by your Block chance
   const incOf = (t, dot = false) => incAll + (spell && sum['spell_damage_+%_while_wielding_martial_weapon'] && b.items?.weapon && martial(b.items.weapon) ? sum['spell_damage_+%_while_wielding_martial_weapon'] : 0) + rath * v(sum, 'spell_damage_+%_per_100_max_life_with_non_channelling_skills') + rathM * v(sum, 'spell_damage_+%_per_100_max_mana_with_non_channelling_skills') + (tags.includes('bow') && sum.arrow_speed_additive_modifiers_also_apply_to_bow_damage ? v(sum, 'base_projectile_speed_+%') : 0) + (tags.includes('projectile') && sum.projectile_speed_additive_modifiers_also_apply_to_projectile_damage ? projInc : 0) + compInc + borrowed + perTotem + perAttr + trigSpell + (spell && out.lifeCost > 0 ? v(sum, 'spell_damage_+%_with_spells_that_cost_life') : 0) + (attack && isShield(classOf(b.items?.offhand)) ? v(sum, 'attack_skills_damage_+%_while_holding_shield') : 0) + (dual ? v(sum, 'damage_while_dual_wielding_+%') : 0) + (spell && (weaponStats(b.items)?.tags || []).includes('weapon') && !weaponStats(b.items).tags.includes('ranged') ? v(sum, 'spell_damage_+%_while_wielding_melee_weapon') : 0) + v(sum, `${t}_damage_+%`) + inc(typed[t], 'damage_+%', dmgTags) + (t !== 'physical' && t !== 'chaos' ? v(sum, 'elemental_damage_+%') + (attack ? v(sum, 'elemental_damage_with_attack_skills_+%') : 0) : 0) + mod(mods, 'INC', dmgMods(t), has(dot));
   const dual = w && weaponStats({ weapon: b.items?.offhand });   // a weapon in each hand
   const scale = (t, dot = false) => (1 + v(st, 'active_skill_damage_+%_final') / 100) * (1 + v(st, `active_skill_${t}_damage_+%_final`) / 100) * (1 + (dual ? v(st, 'active_skill_damage_+%_final_while_dual_wielding') : 0) / 100) * more(fin, 'damage_+%', tags, t, dot) * mod(mods, 'MORE', dmgMods(t), has(dot)) * metaDmg * measured * (1 + perX('str', 'unique_facebreaker_unarmed_attack_damage_+1%_final_per_X_strength') / 100) * (wild ? 1.5 : 1) * (1 + rage * (100 + rageEffect) / 1e4)
@@ -1884,9 +1893,9 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const tagSp = (tags.includes('lightning') ? v(sum, 'attack_and_cast_speed_+%_with_lightning_skills') : 0) + (tags.some(x => x === 'fire' || x === 'cold' || x === 'lightning') ? v(sum, 'attack_and_cast_speed_+%_with_elemental_skills') : 0)
     + (tags.includes('channelling') ? v(sum, 'skill_speed_+%_with_channelling_skills') : 0) + (tags.includes('warcry') ? v(sum, 'warcry_speed_+%') : 0) + (tags.includes('mark') ? v(sum, 'mark_use_speed_+%') : 0)   // Warcry Speed: its use time
     + (byTotem && !tags.includes('totem') ? v(sum, attack ? 'totem_skill_attack_speed_+%' : 'totem_skill_cast_speed_+%') : 0);   // attacks / spells used by totems (a totem gem's own: inc() has it by its tag; the game's Shockwave Totem window, 27/11: 1.449 x (1 - 10% + 8%) x 50% = 0.71)
-  const per = attack && (v(sum, 'attack_speed_+%_per_25_dex') || v(sum, 'attack_speed_+%_per_200_accuracy_rating')) && character(b, sum);
+  const per = attack && (v(sum, 'attack_speed_+%_per_25_dex') || v(sum, 'attack_speed_+%_per_200_accuracy_rating') || v(sum, 'attack_speed_+%_per_20_dex_up_to_12%')) && character(b, sum);
   const atkSp = tagSp + (isShield(classOf(b.items?.offhand)) ? v(sum, 'attack_speed_+%_while_holding_shield') : 0) + (dual ? v(sum, 'attack_speed_while_dual_wielding_+%') : 0)
-    + (per ? Math.floor((per.attrs?.dex || 0) / 25) * v(sum, 'attack_speed_+%_per_25_dex') + Math.floor((per.accuracy || 0) / 200) * v(sum, 'attack_speed_+%_per_200_accuracy_rating') : 0);
+    + (per ? Math.min(12, Math.floor((per.attrs?.dex || 0) / 20) * v(sum, 'attack_speed_+%_per_20_dex_up_to_12%')) + Math.floor((per.attrs?.dex || 0) / 25) * v(sum, 'attack_speed_+%_per_25_dex') + Math.floor((per.accuracy || 0) / 200) * v(sum, 'attack_speed_+%_per_200_accuracy_rating') : 0);
   let spInc = 0;   // the speed's increased %, what a point more of it is worth (GAME_WHEN)
   if (attack && (w || shield || flaskThrow)) out.speed = (shield ? 1000 / (d.cast_time_ms || 1000) : flaskThrow ? 1000 / st.main_hand_base_weapon_attack_duration_ms : w.attacks_per_second) * (1 + (spInc = inc(sum, 'attack_speed_+%', spTags) + v(sum, 'attack_and_cast_speed_+%', 'skill_speed_+%') + (sum.additive_modifiers_to_minion_attack_speed_also_affect_you ? v(sum, 'minion_attack_speed_+%', 'minion_attack_and_cast_speed_+%') : 0) + speedInc + perTotemSpeed + atkSp) / 100) * (1 + v(st, 'active_skill_attack_speed_+%_final') / 100) * (1 + v(st, 'supplementary_stat_container_attack_speed_+%_final') / 100) * (1 + (dual ? v(st, 'active_skill_attack_speed_+%_final_while_dual_wielding') : 0) / 100) * more(fin, 'attack_speed_+%', tags) * speedMods * metaSpeed * dwd;
   else if (CT) out.speed = 1000 / CT * (1 + (spInc = inc(sum, 'cast_speed_+%', tags) + v(sum, 'attack_and_cast_speed_+%', 'skill_speed_+%') + speedInc + tagSp + (tags.includes('cold') ? v(sum, 'cast_speed_for_cold_skills_+%') : 0)) / 100) * (1 + v(st, 'active_skill_cast_speed_+%_final') / 100) * more(fin, 'cast_speed_+%', tags) * speedMods * dwd * metaCast;
@@ -2064,6 +2073,11 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const NE = v(sum, 'critical_strike_chance_+%_vs_enemies_without_elemental_status_ailments'); if (NE) out.when.push({ stat: 'critical_strike_chance_+%_vs_enemies_without_elemental_status_ailments', cond: [{ type: 'Multiplier', var: 'ElementalAilments', neg: true }], val: NE, what: 'crit', w: critW });
   if (attack && sum['elemental_damage_with_attack_skills_+%_while_using_flask']) out.when.push({ stat: 'elemental_damage_with_attack_skills_+%_while_using_flask', cond: [{ type: 'Condition', var: 'FlaskEffect' }], val: sum['elemental_damage_with_attack_skills_+%_while_using_flask'], what: 'damage', w: Object.fromEntries(SRC.elemental.map(t => [t, out.incW[t]])) });   // Crystal Elixir
   out.areaWhile = AREA_WHILE.filter(([k, , two]) => sum[k] && (!two || w && weaponTags(w).includes('twohand') && !w.tags.includes('ranged'))).map(([k, cv]) => ({ cv, val: sum[k] }));
+  // Ripping Blade, Heavy Blade: sword skills' increased attack speed / area per enemy killed Recently, up to their most (the scene)
+  if (attack && WT.includes('sword')) out.perKill = { speed: [v(sum, 'sword_notable_attack_speed_+%_per_enemy_killed_recently_with_cap'), v(sum, 'sword_notable_attack_speed_+%_per_enemy_killed_recently_cap')], area: [v(sum, 'sword_notable_area_of_effect_+%_per_enemy_killed_recently_with_cap'), v(sum, 'sword_notable_area_of_effect_+%_per_enemy_killed_recently_cap')] };
+  by3([['damage_+%_against_enemies_on_high_alert', 'damage'], ['critical_damage_bonus_+_against_enemies_on_high_alert', 'critBonus']].filter(([k]) => sum[k]), [{ type: 'ActorCondition', actor: 'enemy', var: 'HighAlert' }]);
+  out.pierceInc = tags.includes('projectile') ? v(sum, 'projectile_damage_+%_per_pierced_enemy') * (Object.values(out.incW)[0] || 1) : 0;   // increased damage each time it has pierced
+  out.arrowCritDmg = attack && tags.includes('bow') ? v(sum, 'arrow_critical_strike_damage_+%_max_as_distance_travelled_increases') * cbW : 0;   // Sniper's critical damage bonus, by the distance as its chance (arrowCrit)
   out.areaIgnited = attack ? v(sum, 'attack_area_of_effect_+%_per_enemy_ignited_last_8_seconds') : 0;   // its text: up to 40%
   // the jewels' "Critical Hit chance is Lucky against Parried enemies": its chance rolled twice, either
   if (sum.critical_chance_luck_against_parry_debuffed_enemies) out.when.push({ stat: 'critical_chance_luck_against_parry_debuffed_enemies', cond: [{ type: 'ActorCondition', actor: 'enemy', var: 'Parried' }], val: 1, what: 'luckyCrit' });
@@ -2145,7 +2159,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
     extraTargets: st.lightning_arrow_maximum_number_of_extra_targets || 0, split: both('projectile_number_to_split'),
     // reach, in the game's tenths of a metre: a melee attack's is its weapon's range plus "+0.2 metres to Melee Strike
     // Range" (melee_range_+); a dashing strike's its own (base_melee_dash_range), a blink's its distance
-    reach: tags.includes('melee') && w ? (w.range + both('melee_range_+') + (unarmed ? v(sum, 'melee_range_+_while_unarmed') : 0)) / 10 : null, dash: st.base_melee_dash_range ? st.base_melee_dash_range / 10 : null,
+    reach: tags.includes('melee') && w ? (w.range + both('melee_range_+') + (unarmed ? v(sum, 'melee_range_+_while_unarmed') : 0) + [['sword', 'sword'], ['dagger', 'dagger'], ['onehand', 'one_handed'], ['twohand', 'two_handed']].reduce((t, [x, k]) => t + (WT.includes(x) ? v(sum, `melee_range_+_with_${k}`) : 0), 0)) / 10 : null, dash: st.base_melee_dash_range ? st.base_melee_dash_range / 10 : null,
     travel: (st.blink_travel_distance || st.black_powder_blitz_travel_distance || 0) / 10 || null,
     wall: st.wall_maximum_length ? st.wall_maximum_length / 10 * (1 + both('wall_maximum_length_+%') / 100) : null };   // "Wall length is {0} metres"; Ahn's Citadel's increased
   // Leech (keywords.json Life / Mana Leech): a share of the hit's damage, in % (the stats are permyriad), recovered over one
@@ -2386,7 +2400,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // min(character, 82)'s evasion, as the character panel's estimates, with accuracy's loss at that distance (accLoss)
   if (attack && w && !out.ail?.alwaysHit && !sum.global_always_hit) {
     const AC = accuracyOf(b, sum), acc = out.accuracy = AC.accuracy, ev = estMonster(b.level || 1, 'Evasion');
-    const aoe = (1 + (inc(sum, 'area_of_effect_+%', tags) + inc(st, 'area_of_effect_+%', tags)) / 100) * Object.entries(finals).reduce((m, [k, x]) => k.endsWith('area_of_effect_+%_final') ? m * (1 + x / 100) : m, 1);
+    const aoe = (1 + ((attack && WT.includes('quarterstaff') ? v(sum, 'attack_area_of_effect_+%_while_wielding_quarterstaff') : 0) + inc(sum, 'area_of_effect_+%', tags) + inc(st, 'area_of_effect_+%', tags)) / 100) * Object.entries(finals).reduce((m, [k, x]) => k.endsWith('area_of_effect_+%_final') ? m * (1 + x / 100) : m, 1);
     out.aoe = Math.max(0, aoe);
     out.hitAt = (out.shape?.reach ? [0, Math.floor((out.shape.reach * 10 + (CHAR.melee_strike_bonus_attack_distance || 0)) * Math.sqrt(Math.max(0, aoe)) + 1e-9) / 10] : [2, 5, 9]).map(m => [m, playerHitChance(Math.floor(acc * (1 - accLoss(m) * AC.falloff / 100)), ev)]);   // [metres, %]
   }
@@ -2619,6 +2633,11 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
   for (const a in effI) rule(a, 'eff', 'Marked', effI[a], 'ailment_magnitude_+%_vs_marked_enemies');
   rule('ignite', 'eff', 'Poisoned', effI.ignite, 'ignite_magnitude_+%_against_poisoned_enemies'); rule('bleed', 'eff', 'Pinned', effI.bleed, 'bleeding_magnitude_+%_against_pinned_enemies');
   for (const a in durI) for (const [on, k] of [['Cursed', 'ailment_duration_+%_vs_cursed_enemy'], ['Exposed', 'ailment_duration_+%_vs_exposed'], ['Beast', 'ailment_duration_+%_vs_beasts']]) rule(a, 'dur', on, durI[a], k);
+  // and by a state or count of yours: [.., the most it adds up to] (Barbs, Strike Fast, the Abyss')
+  const mine = (a, on, incs, k, cap) => { const x = critX(incs, k); if (x !== 1) ailVs.push([a, 'eff', { ...on }, x, cap && (critX(incs, k) - 1) * cap / all(k)]); }, me = (v, type = 'Condition', actor) => ({ type, var: v, actor });
+  mine('ignite', me('ConsumedEnduranceRecently'), effI.ignite, 'ignite_effect_+%_if_consumed_endurance_charge_recently'); mine('shock', me('ConsumedFrenzyRecently'), effI.shock, 'shock_effect_+%_if_consumed_frenzy_charge_recently');
+  mine('shock', me('BuriedBlades', 'Multiplier'), effI.shock, 'shock_effect_+%_per_blade_pillar_in_presence'); mine('bleed', me('HitsRecently', 'Multiplier'), effI.bleed, 'bleeding_magnitude_+%_for_each_time_you_have_hit_recently_up_to_50%', 50);
+  mine('poison', me('Impales', 'Multiplier', 'enemy'), effI.poison, 'poison_effect_+%_per_impale_on_target'); mine('poison', me('Poisoned'), effI.poison, 'base_poison_effect_+%_while_poisoned'); mine('bleed', me('Readied'), effI.bleed, 'base_bleeding_effect_+%_if_used_from_readied');
   rule('poison', 'dur', 'Slowed', durI.poison, 'poison_duration_+%_against_slowed_enemies');
   const immobI = all('hit_damage_immobilisation_multiplier_+%') + tagInc('hit_damage_immobilisation_multiplier_+%');
   const critAil = { ignite: critX(effI.ignite, 'critical_hit_damaging_ailment_effect_+%'), poison: critX(effI.poison, 'critical_hit_damaging_ailment_effect_+%', 'critical_hit_poison_effect_+%'),
