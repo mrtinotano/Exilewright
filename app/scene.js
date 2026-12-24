@@ -1587,7 +1587,7 @@ export function initScene(el, api) {
     if (xa('chill', 'cold') || xa('freeze', 'cold')) {
       const mag = Math.min(SU.elementalist_chill_maximum_magnitude_override || GC.ChillMaxEffect, GC.ChillEffectMultiplier * xa('chill', 'cold') * A.chillDamage / thr * A.chillEffect * VS('chill', 'eff'));
       if (mag >= CHILL_MIN && !N.chill) inflict(d, 'chill', S, 1, raw, { dur: DUR.chill * A.chillTime * VS('chill', 'dur'), mag });   // the most: Heavy Snows' override, else the game's
-      if (!N.freeze) AL.freeze || !S.src && S.P.attack && d.life >= d.max && sheet().freezeFull ? inflict(d, 'freeze', S, 1, null, { dur: DUR.freeze * A.freezeTime }) : build(d, 'freeze', xa('freeze', 'cold') * GC.FreezeDamageScale * A.freeze * IC * rimeOn(d) * FFm * EAx * (1 + (d.mark?.D?.freeze || 0) / 100) * (1 + (W?.freeze || 0) / 100) * (S.freezeEmp || 1), S, A);
+      if (!N.freeze) AL.freeze || !S.src && S.P.attack && d.life >= d.max && sheet().freezeFull ? inflict(d, 'freeze', S, 1, null, { dur: DUR.freeze * A.freezeTime }) : build(d, 'freeze', xa('freeze', 'cold') * GC.FreezeDamageScale * A.freeze * VS('freeze', 'eff') * IC * rimeOn(d) * FFm * EAx * (1 + (d.mark?.D?.freeze || 0) / 100) * (1 + (W?.freeze || 0) / 100) * (S.freezeEmp || 1), S, A);
     }
     if (o.crit && SU.inflict_lightning_exposure_on_crit) expo(d, ['lightning'], EXPO.res * E.effect);   // Blessed Bonds: lightning exposure on a critical hit
     const EZ = A.electrocute || ((d.enerv > time || d.erod?.until > time) && x('lightning') ? A.electrocuteIf : 0);   // Enervating Nova's, Voltaic Grenade's, an Electrocuting Rod's
@@ -19258,9 +19258,9 @@ export function initScene(el, api) {
   const trinitySpeed = () => { const TR = trinity(); return TR && me.aff.fire + me.aff.cold + me.aff.lightning > 250 ? TR['trinity_skill_speed_+%_while_all_resonance_is_at_least_250_to_grant'] || 0 : 0; };
   function withCharms(c) {
     const MB = magma()?.dmg.stats['skill_igneous_shield_grants_block_chance_+%']; if (MB) c = { ...c, block: (c.block || 0) * (1 + MB / 100) };
-    const BW = (c.blockWhile || []).reduce((t, w) => t + (meIs[w.cv]?.() ? w.val : 0), 0); if (BW) c = { ...c, block: (c.block || 0) * (1 + BW / 100 / (c.blockInc || 1)) };
+    const BW = (c.blockWhile || []).reduce((t, w) => t + (meIs[w.cv]?.() ? w.val : 0), 0); if (BW) c = { ...c, block: (c.block || 0) * (1 + BW / 100 / (c.blockInc || 1)) };   // the tree's increased block chance while in a state
     { const U = c.uMinion, n = U && (U.block || U.armour) ? objs.filter(o => o.minion && o.undead && !o.dead).length : 0, m = U?.blockMana && me.maxM ? Math.floor(me.mana / me.maxM * 10 + 1e-9) * U.blockMana : 0;
-      if (n * (U?.block || 0) + m) c = { ...c, block: (c.block || 0) + (n * U.block + m) * (c.blockInc || 1) }; if (n && U.armour) c = { ...c, armour: (c.armour || 0) + n * U.armour * (c.armourInc || 1) }; if (U?.sprintEva && me.sprint) c = { ...c, evasion: (c.evasion || 0) * 2 }; }   // the tree's increased block chance while in a state
+      if (n * (U?.block || 0) + m) c = { ...c, block: (c.block || 0) + (n * U.block + m) * (c.blockInc || 1) }; if (n && U.armour) c = { ...c, armour: (c.armour || 0) + n * U.armour * (c.armourInc || 1) }; if (U?.sprintEva && me.sprint) c = { ...c, evasion: (c.evasion || 0) * 2 }; }   // Bonemeld, Stone of Lazhwar, Gloomform
     const AE = banner('armour_evasion_+%_final'), PL = plates() * (plating()?.['scavenged_plating_armour_+%_final_per_stack'] || 0), MR = banner('additional_maximum_all_elemental_resistances_%'), BR = banner('resist_all_elements_%'), WE = Math.floor(me.wind) * (onS('Wind Dancer')?.dmg.stats['wind_dancer_evasion_rating_+%_final_per_stage'] || 0);
     const CR = regulate('endurance', 'charge_mastery_armour_evasion_energy_shield_+%_final_with_endurance_charges');
     const RA = banner('%_armour_to_apply_to_elemental_damage') + (shifted()?.armourEl || 0), RE = banner('deflection_rating_%_of_evasion_rating');   // Refractive Plating; the tree's while Shapeshifted
