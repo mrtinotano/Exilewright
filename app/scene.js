@@ -264,6 +264,7 @@ export function initScene(el, api) {
     const a0 = g1.add || {}, ST = sheet().sands && 1 + 59 * Math.abs(time % 20 - 10) / 10, add = { ...a0, ...(BA && { 'attack_speed_+%': BA }), ...(ST && { 'skill_speed_+%': (a0['skill_speed_+%'] || 0) + ST, 'base_skill_area_of_effect_+%': (a0['base_skill_area_of_effect_+%'] || 0) + 61 - ST }) };
     // and the Shrine buff's; Quecholli's area if you killed recently; Snakebite's poison duration after consuming a frenzy charge
     const SB = { ...shrineOn() }, SH = sheet(); if (SH.areaKilled && meIs.KilledRecently()) SB['base_skill_area_of_effect_+%'] = (SB['base_skill_area_of_effect_+%'] || 0) + SH.areaKilled;
+    if (time < me.boonS?.until) SB['spell_damage_+%'] = (SB['spell_damage_+%'] || 0) + me.boonS.v;
     if (SH.poisonFrenzy && meIs.ConsumedFrenzyRecently()) SB['base_poison_duration_+%'] = SH.poisonFrenzy;
     const FZ = SH.durFrozen && (me.froze = (me.froze || []).filter(at => time - at <= 8)).length; if (FZ) SB['skill_effect_duration_+%'] = Math.min(40, SH.durFrozen * FZ);   // Blessing of the Moon: skill effect duration per enemy Frozen in the last 8 seconds, up to 40% (its text's)
     // Hysseg's Claw: increased damage per minion of yours; The Dark Defiler: damage gained as chaos per Undead one
@@ -742,7 +743,7 @@ export function initScene(el, api) {
       if (SL) { S.leapt = true; ground('shocked', { x: d.pos.x, z: d.pos.z }, SL / 10, S.dmg.sum.support_shocking_leap_shocked_ground_duration_ms / 1000, S); }
       // Pain Attunement: 30% less critical damage bonus on full life, 30% more on low life
       const PAIN = (sheet().pain && S.src !== 'minionHit' ? lowLife() ? 1.3 : me.life >= me.maxL ? .7 : 1 : 1) * (1 - (d.stat?.mods?.['base_self_critical_strike_multiplier_-%'] || 0) / 100);   // and a monster modifier's less critical damage bonus against it
-      const cm1 = crit ? 1 + ((D.critBonusRoll ?? D.critBonus ?? 0) * W.critBonus * PAIN * (S.src !== 'minionHit' && me.st.shock > 0 ? 1 + (sheet().critShocked || 0) / 100 : 1) + (M?.D?.crit || 0)) / 100 : 1, B = S.src === 'minionHit' ? [] : buffs.filter(b => b.gain && !(b.gain.attack && !S.P.attack)).map(b => b.gain);   // a crit starts Inexorable Critical again
+      const cm1 = crit ? 1 + (((D.critBonusRoll ?? D.critBonus ?? 0) + (S.critAdd || 0)) * W.critBonus * PAIN * (S.src !== 'minionHit' && me.st.shock > 0 ? 1 + (sheet().critShocked || 0) / 100 : 1) + (M?.D?.crit || 0)) / 100 : 1, B = S.src === 'minionHit' ? [] : buffs.filter(b => b.gain && !(b.gain.attack && !S.P.attack)).map(b => b.gain);   // a crit starts Inexorable Critical again
       const cm = twice ? cm1 * cm1 : cm1;   // a Twice-Critical Hit: its Critical Damage Bonus twice
       // The Spring Hare: its chance for your hits' damage to be Lucky (rolled twice, the higher)
       // and the tree's chance for lightning damage to be Lucky
@@ -4518,11 +4519,12 @@ export function initScene(el, api) {
     q.sort((a, b) => a - b); while (q.length > max) q.shift();
     fx.ring(c, .15, .8, INF_C[el], .3); fx.glow({ x: pp.x, y: 1.2, z: pp.z }, .9, INF_C[el], .35); hudT = 0;
   }
+  const archonLost = () => [archonAt + sheet().overgrow.archonTime, me.uarch, me.earch].some(at => at <= time && time - at <= 6);   // an Archon buff ended in the past 6 seconds
   function infTake(S, el) {
     const I = sheet().infusion;
     for (const k of [el, 'verisium']) {
       const q = infNow(k); if (!q.length) continue;
-      if (Math.random() * 100 >= I.keep) q.shift();
+      if (Math.random() * 100 >= I.keep + (I.keepArchon && archonLost() ? I.keepArchon : 0)) q.shift();
       me.infUsed = time; remSurge(k); if (I.power) chargeBy('power', S); hudT = 0;
       say(t('{0} consumes {1}', S.label, api.infusion?.(k)?.name || k), INF_C[k]); return true;
     }
@@ -5885,7 +5887,7 @@ export function initScene(el, api) {
     // Prospero's Pact, Devastating Devices: first, second, third)
     const fire = k => {
       const W = ['first', 'second', 'third'][k], b = n => W && X.dmg?.sum?.[`${W}_trap_triggered_by_breaking_stealth_${n}`] || 0;
-      const S2 = { ...X, haz: true, mult: X.mult * (e.s < .5 && o.early ? 1 + o.early / 100 : 1) * (o.more?.(e.s - arm) ?? 1) * (1 + b('damage_+%') / 100), lucky: b('lucky_damage_chance_+%'), immobK: 1 + b('immobilisation_buildup_+%') / 100, ndK: 1 + b('non_damaging_ailment_effect_+%') / 100 };   // its increased damage as more here
+      const S2 = { ...X, haz: true, mult: X.mult * (e.s < .5 && o.early ? 1 + o.early / 100 : 1) * (o.more?.(e.s - arm) ?? 1) * (1 + b('damage_+%') / 100) * (1 + Math.min(100, (X.dmg?.sum?.['hazard_damage_+%_per_second_while_armed_up_to_100%'] || 0) * Math.floor(e.s - arm)) / 100 * (Object.values(X.dmg?.incW || {})[0] || 1)), critAdd: Math.min(100, (X.dmg?.sum?.['hazard_critical_damage_bonus_+_per_second_while_armed_up_to_100%'] || 0) * Math.floor(e.s - arm)), lucky: b('lucky_damage_chance_+%'), immobK: 1 + b('immobilisation_buildup_+%') / 100, ndK: 1 + b('non_damaging_ailment_effect_+%') / 100 };   // its increased damage as more here
       e.set = true; me.hazTrig = [...(me.hazTrig || []).filter(t => time - t <= 8), time];   // the Hazards triggered recently
       o.set?.(p);
       const RE = (X.dmg?.sum?.['hazard_rearm_surpassing_%_chance'] || 0) + (o.trap ? X.dmg?.sum?.['trap_rearm_surpassing_%_chance'] || 0 : 0) + b('surpassing_rearm_chance_+%');   // the tree's: none over 100% in the game
@@ -6993,7 +6995,7 @@ export function initScene(el, api) {
     fx.emit(14, { p: h, r: .3, v: .6, up: .4, life: rnd(.4, .8), size: .04, c: ICF.spark, c2: 'white', k: 2.4, drag: 1.5 });
   }
   function iceFrags(X, p, a0) {
-    const st = X.dmg.stats, n = st.base_number_of_projectiles, cone = (st.ballistic_ice_chunk_cone_angle ?? st.skill_fragment_firing_cone_angle) / 10 * Math.PI / 180, once = new Set();
+    const st = X.dmg.stats, n = st.base_number_of_projectiles + (time - (me.fragAt ?? -99) > RECENT ? X.dmg.sum?.['fragment_skill_fires_X_additional_projectiles_if_no_fragments_triggered_recently'] || 0 : 0), cone = (st.ballistic_ice_chunk_cone_angle ?? st.skill_fragment_firing_cone_angle) / 10 * Math.PI / 180, once = new Set(); me.fragAt = time;
     for (let k = 0; k < n; k++) {
       const a = a0 + (n > 1 ? k / (n - 1) - .5 : 0) * cone, r = rnd(st.skill_fragment_min_firing_distance, st.skill_fragment_max_firing_distance) / 10, to = { x: p.x + Math.sin(a) * r, z: p.z + Math.cos(a) * r };
       const T = Math.max(0, st.base_skill_detonation_time / 1000 - .3), m = icfCrystal();
@@ -8036,9 +8038,10 @@ export function initScene(el, api) {
       if (cur.detonate) { daBlast(p, cur.detonate); area(p, cur.detonate, { ...cur, detonate: 0 }); }   // Detonating Arrow at maximum stages
       const RS = cur.P.attack && !o.back && cur.dmg?.sum, DR = RS?.attack_projectiles_return_after_piercing_X_times, IB = brokeP && RS?.arrow_projectiles_return_if_they_have_pierced_a_fully_armour_broken_target, RC = !o.back && !o.shard && Math.random() * 100 < (cur.dmg?.stats?.['projectile_return_%_chance'] || 0); if (DR && pierced >= DR || IB || RC || CG === 2) { const l = dist(pp, m.position) || 1; shoot(cur, m.position, (pp.x - m.position.x) / l, (pp.z - m.position.z) / l, { speed, range: l, pierced, back: true }); }   // Ironbound: so if it pierced a target with fully broken armour. Drillneck: it returns to you after piercing that many times
       const SC = hitD && (has(hitD, 'shock') && cur.dmg?.sum?.always_chain_from_shocked_enemies || hitD.curse && flagOf(cur.name, 'always_chain_from_cursed_enemies')) ? 1 : 0;   // Stormchain: it always chains from a Shocked enemy it first hits (once, at least)
+      const CC = hitD && !cur.src && Math.random() * 100 < (cur.dmg?.sum?.['base_additional_chain_chance_%'] || 0) + (P.attack ? cur.dmg?.sum?.['local_additional_attack_chain_chance_%'] || 0 : 0) ? 1 : 0;   // the tree's, a weapon's chance to Chain once more
       if (SCA) { if (hitD) { const lit = litUp(hitD); hit(hitD, cur, how()); if (lit) shockchain(cur, hitD); } }   // its hit consumes the Shock
-      else if ((P.chains || cur.addChains || SC || UL === 1 && !P.explodes && !S.aoe) && hitD) {   // an exploding one explodes rather than chains here
-        chain(m.position.clone(), hitD, cur, Math.max(SC, (D.chains || 0) + (cur.addChains || 0) + (UL === 1 ? 1 : 0)), seen, mult());
+      else if ((P.chains || cur.addChains || SC || CC || UL === 1 && !P.explodes && !S.aoe) && hitD) {   // an exploding one explodes rather than chains here
+        chain(m.position.clone(), hitD, cur, Math.max(SC, (D.chains || 0) + (cur.addChains || 0) + (UL === 1 ? 1 : 0) + CC), seen, mult());
         // Lightning Arrow: bolts from the one hit to the nearest others in its area ("up to 2 extra targets")
         const by = chest(hitD);
         for (const e of nearest(hitD.pos, D.extraTargets || 0, e => !seen.has(e) && inSight(hitD.pos, e.pos) && dist(e.pos, hitD.pos) <= S.A)) {
@@ -16871,6 +16874,7 @@ export function initScene(el, api) {
     // Uhtred's Constellation: more damage per different skill with a cooldown used in the last 8 seconds
     const UC = S.dmg?.sum?.['support_uhtred_damage_+%_final_per_different_cooldown_skill_in_last_8_seconds'];
     if (UC) S.mult *= 1 + UC * new Set(used.filter(u => u.cd && time - u.t <= 8).map(u => u.name)).size / 100;
+    if (S.dmg?.cmd) { const DC = S.dmg.sum?.['minion_damage_+%_per_different_command_skills_used_in_last_15_seconds']; if (DC) S.mult *= 1 + DC * new Set(used.filter(u => u.cmd && time - u.t <= 15).map(u => u.name)).size / 100 * (Object.values(S.dmg.incW || {})[0] || 1); }
     const VB = S.dmg?.sum?.['support_djinn_lineage_damage_+%_final_per_different_command_in_last_8_seconds']; if (VB) S.mult *= 1 + VB * new Set(used.filter(u => u.cmd && time - u.t <= 15).map(u => u.name)).size / 100;   // Varashta's Blessing: per different Command skill used in the last 15 s (its text)
     S.mantra = null; S.leapt = S.conduit = S.fulm = false;   // a Mantra of Destruction Empowerment, a Shocking Leap ground: for this use only
     if (!auto) {
@@ -17346,7 +17350,7 @@ export function initScene(el, api) {
     // Shapeshifting: a Shapeshift skill turns you into its form (Demon Form is no animal), any other you use reverts you
     const HB = !auto && S.shape && S.dmg?.sum?.support_hide_of_helbrym_soak_duration_ms;   // Helbrym's Hide (keywords.json HelbrymsComposure)
     if (HB) { const U = S.dmg.sum, C = me.helb = { until: time + HB / 1000, n: 0 }; later(HB / 1000, () => { guardFor(C.n * U['support_hide_of_helbrym_gain_guard_from_%_of_damage_taken'] / 100, U.support_hide_of_helbrym_guard_duration_ms / 1000); gainRage(C.n * U['support_hide_of_helbrym_gain_rage_from_%_of_damage_taken'] / 100); }); }
-    if (!auto && S.shape) { if (me.form !== S.name && S.name !== 'Demon Form') { me.shiftAt = time; poppet(); } me.form = S.name; me.beast = S.beast; } else if (!auto && me.form && !['totem', 'minion', 'raise'].includes(S.kind) && S.name !== 'Savage Fury') {   /* Savage Fury's frenzy keeps you in animal form */ const SV = sheet().shiftMore?.surge; if (SV && time - (me.shiftAt ?? time) >= SV) arcaneSurge(SK.skills['Arcane Surge'].constant.support_arcane_surge_base_duration_ms / 1000); me.form = null; me.revertAt = time; me.wildUntil = Math.min(me.wildUntil ?? 0, time); const RV = sheet().revertRage; if (RV && me.rage > 0) { me.life = Math.min(me.maxL, me.life + me.maxL * RV * me.rage / 100); me.rage = 0; } }   // all Rage consumed for life on reverting
+    if (!auto && S.shape) { if (me.form !== S.name && S.name !== 'Demon Form') { me.shiftAt = time; poppet(); } me.form = S.name; me.beast = S.beast; } else if (!auto && me.form && !['totem', 'minion', 'raise'].includes(S.kind) && S.name !== 'Savage Fury') {   /* Savage Fury's frenzy keeps you in animal form */ const SV = sheet().shiftMore?.surge; if (SV && time - (me.shiftAt ?? time) >= SV) arcaneSurge(SK.skills['Arcane Surge'].constant.support_arcane_surge_base_duration_ms / 1000); if (sheet().boon) me.boonS = { v: Math.min(80, sheet().boon * Math.floor(time - (me.shiftAt ?? time))), until: time + 8 };   /* Boon of the Beast: its text's 80% and 8 seconds */ me.form = null; me.revertAt = time; me.wildUntil = Math.min(me.wildUntil ?? 0, time); const RV = sheet().revertRage; if (RV && me.rage > 0) { me.life = Math.min(me.maxL, me.life + me.maxL * RV * me.rage / 100); me.rage = 0; } }   // all Rage consumed for life on reverting
     const CL = S.chaos && sheet().chaosLoss; if (CL) { me.life = Math.max(1, me.life - me.maxL * CL / 100); me.es = Math.max(0, me.es - me.maxE * CL / 100); }   // the tree's life and energy shield lost using a Chaos skill
     { const U = sheet().uDef || {}, q = me.leech.life;   // uniques on casting a spell / attacking: life leeched, life sacrificed for energy shield (Runic Ward at half)
       if (S.P.spell && U.spellLeech) { q.left += me.maxL * U.spellLeech / 100; q.rate = q.left; }
@@ -19235,7 +19239,7 @@ export function initScene(el, api) {
   const blindLess = () => BLIND.less * (1 + (sheet().blindEffect || 0) / 100);   // your Blind on enemies, with its increased effect
   const regenNow = c => {
     // the tree's increased life and mana regeneration per minion in your Presence, up to 40% (its text)
-    const MR = c.minionRegen ? Math.min(40, c.minionRegen * minionsNear()) : 0, R = (c.regenWhile || []).filter(w => meIs[w.cv]?.()), sum = k => R.reduce((t, w) => t + (w.to === k ? w.val : 0), (k === 'l' || k === 'm' ? MR : 0) + (k === 'm' && time < me.navira?.until ? me.navira.v : 0) /* Navira's Calming */), li = c.lifeInc || 1, l = (sum('l') + Math.floor(Math.max(0, 1 - me.life / me.maxL) * 20) * (c.recPerMissing || 0)) / 100;   /* Ritualist: per 5% missing life */
+    const MR = c.minionRegen ? Math.min(40, c.minionRegen * minionsNear()) : 0, R = (c.regenWhile || []).filter(w => meIs[w.cv]?.()), sum = k => R.reduce((t, w) => t + (w.to === k ? w.val : 0), (k === 'l' || k === 'm' ? MR + Math.min(30, (c.hazRegen?.[k === 'l' ? 'life' : 'mana'] || 0) * (me.hazTrig || []).filter(t => time - t <= 8).length) : 0) + (k === 'm' && time < me.navira?.until ? me.navira.v : 0) /* Navira's Calming */), li = c.lifeInc || 1, l = (sum('l') + Math.floor(Math.max(0, 1 - me.life / me.maxL) * 20) * (c.recPerMissing || 0)) / 100;   /* Ritualist: per 5% missing life */
     const FR = c.regrow ? Math.floor(me.regrow || 0) : 0;   // Dustbloom's Fragile Regrowth
     return { life: (c.lifeRegen || 0) * (1 + l / li) + me.maxL * (sum('L') + FR * (c.regrow?.life || 0)) / 100 / 60 * (li + l) * (c.recMore ?? 1), mana: me.maxM * sum('M') / 100 / 60 * ((c.manaInc || 1) + sum('m') / 100) + (c.manaNoCrit && !meIs.CritRecently() ? 0 : c.manaRegen || 0) * (1 + (sum('m') + FR * (c.regrow?.mana || 0)) / 100 / (c.manaInc || 1)) - me.maxM * (c.manaDegen || 0) / 100 / 60 };   // Lich: lose a share of maximum mana a second
   };

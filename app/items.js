@@ -1050,7 +1050,7 @@ const ATTR = { str: 'Strength', dex: 'Dexterity', int: 'Intelligence' };
 // tree's increased / reduced, Giant's Blood's triple on martial weapons, none with "Equipment has no Attribute
 // Requirements", no Strength on melee weapons where it is ignored; and what it has for it (Jarngreipr: the other
 // attribute meets it on melee weapons)
-export const needOf = (s, k, x, it, pct = 0) => s?.reqFree || k === 'str' && s?.noStrMelee && isMelee(it) ? 0 : Math.floor(x * Math.max(0, 1 + (pct + (s?.reqPct || 0)) / 100) * (s?.giant && martial(it) ? 3 : 1));
+export const needOf = (s, k, x, it, pct = 0) => s?.reqFree || k === 'str' && s?.noStrMelee && isMelee(it) ? 0 : Math.floor(x * Math.max(0, 1 + (pct + (s?.reqPct || 0) + (martial(it) ? s?.reqArms || 0 : 0)) / 100) * (s?.giant && martial(it) ? 3 : 1));
 export const haveFor = (s, k, it) => Math.max(s?.[k] || 0, ...isMelee(it) ? (s?.satisfy || []).map(a => s[a] || 0) : []);
 // what item `it` asks of character s, by attribute, its own modifiers counted (Marohi Erqi: +150 Strength Requirement; a rare's reduced ones)
 export const itemNeeds = (s, it) => { const r = rolled(it); return r.local_no_attribute_requirements || s?.glovesFree && classOf(it) === 'Gloves' ? {}

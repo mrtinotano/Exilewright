@@ -263,6 +263,12 @@ export function gemStats(g, sum = {}, split = false) {
     const M = { ...DW.constant, ...levelRow(DW.levels, level) }, own = { ...P.constant, ...PL };
     for (const k in own) st[k] = own[k] + (typeof own[k] === 'number' && !(k in M) && k in (d.quality || {}) ? st[k] || 0 : 0);
   }
+  // a Fragment skill (or part, a triggered one): the tree's more fragments, longer Detonation Time, area per second of it (their Freeze buildup: ailments(), by the tag)
+  if (st.skill_fragment_max_firing_distance && st.base_skill_detonation_time) {
+    st.base_skill_detonation_time *= 1 + v(sum, 'fragment_skill_detonation_time_+%') / 100; st.base_number_of_projectiles = (st.base_number_of_projectiles || 1) + v(sum, 'fragment_skills_fire_X_additional_projectiles');
+    const A = v(sum, 'fragment_skill_area_of_effect_+%_per_second_of_detonation_time') * Math.floor(st.base_skill_detonation_time / 1000);
+    if (A) st['area_of_effect_+%'] = (st['area_of_effect_+%'] || 0) + A;
+  }
   return st;
 }
 // how many minions of a gem are up: of those each with its own Spirit (the game's type MultipleReservation: the skeletons,
@@ -582,10 +588,11 @@ export function character(b, sum) {
       archonTime: SK.archon_time[0] * pct('archon_duration_+%'), archonDelay: SK.archon_time[1] / pct('archon_delay_expires_x%_faster'), archonEffect: pct('archon_effect_on_you_+%') },
     // Elemental Infusions (keywords.json): the most of each kind (Verisium's: the most of any one), their duration,
     // the chances of one more on collecting, of not removing it when consumed, and what consuming one grants
+    hazRegen: { life: v(sum, 'life_regeneration_rate_+%_per_hazard_triggered_last_8_seconds_up_to_30%'), mana: v(sum, 'mana_regeneration_rate_+%_per_hazard_triggered_last_8_seconds_up_to_30%') }, boon: v(sum, 'gain_spell_damage_+%_for_each_second_shapeshifted_capped_when_reverting_for_duration'),   // Mechanical Genius; Boon of the Beast
     heat: { delay: CHAR.heat_base_delay_before_decay_ms / 1000, rate: CHAR.heat_base_decay_rate_ms / 1000 },   // crossbow Heat: held a while, then lost one at a time
     infusion: { max: Object.fromEntries(['fire', 'cold', 'lightning'].map(e => [e, (CHAR.base_maximum_infusions || 0) + v(sum, `maximum_${e}_infusion_stacks`, 'additional_maximum_infusion_stacks')])),
       time: pct('infusion_duration_+%'), more: v(sum, 'additional_infusion_gain_chance_%') + v(sum, 'chance_%_for_extra_infusion_on_infused_remnant_pickup'),
-      keep: v(sum, 'chance_to_not_consume_infusion_%'), power: v(sum, 'gain_a_power_charge_when_you_consume_an_elemental_infusion') > 0 },
+      keep: v(sum, 'chance_to_not_consume_infusion_%'), keepArchon: v(sum, 'chance_to_not_consume_infusion_%_if_lost_archon_in_past_6_seconds'), power: v(sum, 'gain_a_power_charge_when_you_consume_an_elemental_infusion') > 0 },
     // Surges (keywords.json Surge): those consuming a charge gives (the Amazon's Elemental Surge, Chaotic Surge's unique)
     // and those reloading gives (Gemini Surge's unique, alternately cold and fire)
     surge: { charge: Object.fromEntries(['fire', 'cold', 'lightning', 'chaos'].map(e => [e, v(sum, `gain_X_instilling_${e}_when_charge_is_consumed`, `gain_X_instilling_${e}_when_any_charge_is_consumed`)])),
@@ -2250,7 +2257,10 @@ export function skill(g, b, treeGear, foeOnly = false) {
   if (mid) for (const [k, x] of Object.entries(raw)) { if (k.endsWith('_final') && k !== HEFT) fin[k] = x; else if (!SK.minion_stats?.[k] && !MS_ALSO[k] && !/minion|allies/.test(k)) gsum['minion:' + k] = (gsum['minion:' + k] || 0) + x; }
   // Muster: more damage per different persistent undead minion
   if (mid && finals[MUSTER]) fin[MUSTER.split('_per_')[0]] = finals[MUSTER] * new Set((b?.gems || []).filter(x => x.enabled !== false && ['Persistent', 'CreatesUndeadMinion'].every(t => GEM[x.name]?.types?.includes(t))).map(x => x.name)).size;
-  const mst = host ? skill(host, b, treeGear).stats : st, djPart = (key, si) => attacksOf(DJ).some(a => a.key === key) && monSkill(key).sets[si]?.label !== 'Hidden' ? minionOf(mst, gsum, fin, mid, attributes(sum, b?.asc), wAdd, key, si) : null;
+  // your minions' increased damage with Command skills: the flat one, and per different kind of persistent minion you have
+  const cmdInc = v(sum, 'minion_commanded_skill_damage_+%') + (sum['minion_commanded_skill_damage_+%_per_different_persistent_minion_in_presence'] ? sum['minion_commanded_skill_damage_+%_per_different_persistent_minion_in_presence'] * new Set((b.gems || []).filter(x => live(b, x) && ['Persistent', 'CreatesMinion'].every(q => GEM[x.name]?.types?.includes(q))).map(x => x.name)).size : 0);
+  const CSUM = cmdInc ? { ...gsum, 'minion_damage_+%': v(gsum, 'minion_damage_+%') + cmdInc } : gsum;
+  const mst = host ? skill(host, b, treeGear).stats : st, djPart = (key, si) => attacksOf(DJ).some(a => a.key === key) && monSkill(key).sets[si]?.label !== 'Hidden' ? minionOf(mst, key === ckey ? CSUM : gsum, fin, mid, attributes(sum, b?.asc), wAdd, key, si) : null;
   const mn = out.minion = DJ ? djPart(ckey, 0) : mid ? minionOf(st, gsum, { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] }, mid, attributes(sum, b?.asc), wAdd, g.name === 'Spirit Vessel' ? 'basic' : g.spectre ? spectreAttacks(enemy(mid)).find(a => a.key !== 'basic')?.key : null) : null;   // Spirit Vessel's: its monster's own attack, scaled by the skills it copies
   // Spiraling Conspiracy: its flock's damage over time (Winged Entropy) as the gem's, and the Mad Flight its Command sends
   if (g.name === 'Spiralling Conspiracy' && mn) { out.dot = mn.dot; out.flight = minionOf(st, gsum, fin, mid, attributes(sum, b?.asc), wAdd, 'TangmazuMadFlightMinion'); }
@@ -2278,7 +2288,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // Skeletal Brute: its Bonebreaker (a Strike, on its cooldown; its Shockwave on a Heavy Stun, each part's own multiplier)
   // and the Shattering Roar its gem Commands (its own cold damage and critical chance)
   if (g.name === 'Skeletal Brute' && mn) {
-    const x = (k, si, f) => minionOf(st, gsum, f, mid, attributes(sum, b?.asc), wAdd, k, si), NC = { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] }, R = x('ShatteringRoarSkeletalBruteMinion', 0, fin);
+    const x = (k, si, f) => minionOf(st, f === fin ? CSUM : gsum, f, mid, attributes(sum, b?.asc), wAdd, k, si), NC = { ...fin, 'support_minion_damage_with_non_command_skills_+%_final': finals['support_minion_damage_with_non_command_skills_+%_final'] }, R = x('ShatteringRoarSkeletalBruteMinion', 0, fin);
     out.brute = { strike: x('BoneshatterBruteMinion', 0, NC)?.hits, wave: x('BoneshatterBruteMinion', 1, NC)?.hits, roar: R };
   }
   // Skeletal Frost Mage: its Ice Shard's Explosion (its part gives no damage of its own: the shard's at the part's
@@ -2914,7 +2924,7 @@ console.assert(withConds({ 'evasion_rating_+%_while_moving': 30 }, { Moving: 1 }
 export const tributeOf = sum => Math.floor(v(sum, 'base_tribute') * (1 + v(sum, 'tribute_+%') / 100));
 // the rules an item's attribute requirements go by (items.js needOf, haveFor): the Equipment card's and the build creator's
 export const reqRules = sum => ({
-  reqPct: v(sum, 'global_item_attribute_requirements_+%'), glovesFree: !!sum.ignore_attribute_requirements_for_gloves, fists: !!sum.ascendancy_hand_wraps,   // the Equipment card's requirements
+  reqPct: v(sum, 'global_item_attribute_requirements_+%'), reqArms: v(sum, 'global_weapon_attribute_requirements_+%'), glovesFree: !!sum.ignore_attribute_requirements_for_gloves, fists: !!sum.ascendancy_hand_wraps,   // the Equipment card's requirements
   reqFree: !!sum.global_equipment_no_attribute_requirements, noStrMelee: !!sum.ignore_strength_requirements_of_melee_weapons_and_skills, giant: !!sum.keystone_giants_blood,   // Giant's Blood: triple on martial weapons
   normalBody: !!sum.cannot_use_non_normal_body_armour,   // Smith's Masterwork: only a Normal body armour
   satisfy: [sum.dexterity_can_satisfy_strength_and_intelligence_requirements_of_melee_weapons_and_skills && 'dex', sum.strength_can_satisfy_dexterity_and_intelligence_requirements_of_melee_weapons_and_skills && 'str'].filter(Boolean),   // Jarngreipr: of melee weapons
@@ -3030,6 +3040,10 @@ console.assert(attributes({ base_strength: 100, 'strength_and_dexterity_+%': 10 
   console.assert(near(R('Fireball', { 'wand_mod_all_spell_damage_+%_final': 50, 'foci_mod_all_spell_damage_+%_final': 20 }), 1.8) && near(R('Fireball', { 'staff_mod_fire_spell_damage_+%_final': 50, 'staff_mod_physical_spell_damage_+%_final': 90 }), 1.5)
     && near(R('Fireball', { 'abyss_mod_spell_damage_+%_final_while_wielding_melee_weapon': 25 }), 1) && near(R('Fireball', { 'abyss_mod_spell_damage_+%_final_while_wielding_melee_weapon': 25 }, 'Felled Greatclub'), 1.25)
     && near(R('Boneshatter', { 'staff_mod_all_spell_damage_+%_final': 50 }, 'Felled Greatclub'), 1), 'more Spell Damage of weapons'); }
+// self-check: a Fragment skill's more fragments, longer Detonation Time and area by it, its Freeze buildup counted once
+{ const F = s => skill({ name: 'Shred', level: 10, supports: [] }, { gems: [], items: {} }, s), a = F({}), z = F({ 'fragment_skill_detonation_time_+%': 30, fragment_skills_fire_X_additional_projectiles: 1, 'fragment_skill_area_of_effect_+%_per_second_of_detonation_time': 10, 'fragment_skill_hit_damage_freeze_multiplier_+%': 35 });
+  const f = s => [s, ...Object.values(s.parts || {}), ...(s.trig || [])].find(x => x.stats?.skill_fragment_max_firing_distance), p = f(a), q = f(z);
+  console.assert(q.stats.base_skill_detonation_time === p.stats.base_skill_detonation_time * 1.3 && q.stats.base_number_of_projectiles === p.stats.base_number_of_projectiles + 1 && q.stats['area_of_effect_+%'] === 30 && Math.abs(q.ail.freeze / p.ail.freeze - 1.35) < 1e-9, 'Fragment skills', p?.stats, q?.stats, q?.ail.freeze); }
 // self-check: what counts only in a state (SUM_WHILE): each row reaches the stat it adds to, which character() or recovery()
 // read; extra damage as a type in a state (nothing until it holds); the mana that takes a share of the damage before life
 { const b = { level: 60, asc: 'Titan', gems: [], items: { body: newItem('Rusted Cuirass'), boots: newItem('Rough Greaves') } }, all = (k, x) => { const s = withConds({ [k]: 20, block_chance: 5, deflection_rating: 50, thorns_minimum_base_damage: 5, thorns_maximum_base_damage: 9, 'armour_%_applies_to_fire_cold_lightning_damage': k.startsWith('x%') ? 0 : 1 }, x), c = character(b, s); return JSON.stringify([{ ...c, sumWhile: 0 }, recovery(c, s), ailmentDefence(c, s)]); };
