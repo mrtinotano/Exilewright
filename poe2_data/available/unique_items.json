@@ -1493,11 +1493,20 @@
       20
      ]
     ]
+   },
+   {
+    "id": "GreentuskUnique",
+    "text": "Engage applies Parried on Hit while in Off-hand Hits do not remove the Parried Debuff while in your Main Hand All Hits count as Consuming the Parried Debuff while in your Main Hand",
+    "stats": [
+     [
+      "local_unique_greentusk",
+      1,
+      1
+     ]
+    ]
    }
   ],
-  "unmatched": [
-   "Engage applies Parried on Hit while in Off-hand Hits do not remove the Parried Debuff while in your Main Hand All Hits count as Consuming the Parried Debuff while in your Main Hand"
-  ]
+  "unmatched": []
  },
  {
   "name": "Elysium",
@@ -4337,15 +4346,47 @@
     ]
    }
   ],
+  "pool": [
+   {
+    "id": "UniqueKulemakHisFoulEmergence_1",
+    "text": "Grants Skill: His Foul Emergence",
+    "stats": []
+   },
+   {
+    "id": "UniqueKulemakHisGraveCommand_1",
+    "text": "Grants Skill: His Grave Command",
+    "stats": [
+     [
+      "has_grave_command",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueKulemakHisScatteringCalamity_1",
+    "text": "Grants Skill: His Scattering Calamity",
+    "stats": []
+   },
+   {
+    "id": "UniqueKulemakHisVileIntrusion_1",
+    "text": "Grants Skill: His Vile Intrusion",
+    "stats": []
+   },
+   {
+    "id": "UniqueKulemakHisWinnowingFlame_1",
+    "text": "Grants Skill: His Winnowing Flame",
+    "stats": []
+   }
+  ],
+  "picks": {
+   "prefix": 2,
+   "suffix": 1
+  },
   "unmatched": [
    "(100—160)% increased Chaos DamageEnemies you kill have a (5—10)% chance to explode, dealing a quarter of their maximum Life as Chaos damage",
    "(100—160)% increased Chaos DamageEnemies you Curse have (-8—-5)% to Chaos Resistance",
    "(10—20)% increased Duration of Elemental Ailments on Enemies(100—160)% increased Elemental Damage",
-   "Grants Skill: His Foul Emergence",
-   "Grants Skill: His Grave Command",
-   "Grants Skill: His Scattering Calamity",
-   "Grants Skill: His Vile Intrusion",
-   "Grants Skill: His Winnowing Flame",
    "(100—160)% increased Spell Physical Damage(40—50)% increased Pin Buildup",
    "+(40—60) to Spirit(6—10)% increased Spirit Reservation Efficiency of Skills",
    "(28—56)% increased Magnitude of Unholy Might buffs you grantYou have Unholy Might"
@@ -9428,6 +9469,17 @@
   "base": "Conscripted Instrument",
   "mods": [
    {
+    "id": "UniqueGrantsGravenStakesSkill1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
+   {
     "id": "UniqueLocalIncreasedPhysicalDamagePercent19",
     "text": "(250—300)% increased Physical Damage",
     "stats": [
@@ -9461,6 +9513,28 @@
     ]
    },
    {
+    "id": "UniqueAdditionalMaximumImpaleStacks1",
+    "text": "You can apply +(10—15) Maximum Impales on targets",
+    "stats": [
+     [
+      "number_of_additional_maximum_impale_stacks",
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueInactiveCrossbowAmmoOverload1",
+    "text": "Inactive Ammunition Skills Overload a bolt every second",
+    "stats": [
+     [
+      "inactive_crossbow_ammo_skills_overload_a_bolt_every_X_ms",
+      1000,
+      1000
+     ]
+    ]
+   },
+   {
     "id": "UniqueLocalExplodeOnKillPerImpale1",
     "text": "Enemies killed with this Weapon explode, dealing 1% of their maximum Life as Physical Damage per Impale on them to targets within 2 metres",
     "stats": [
@@ -9472,10 +9546,7 @@
     ]
    }
   ],
-  "unmatched": [
-   "You can apply +(10—15) Maximum Impales on targets",
-   "Inactive Ammunition Skills Overload a bolt every second"
-  ]
+  "unmatched": []
  },
  {
   "name": "The Last Lament",
@@ -14714,6 +14785,17 @@
     ]
    },
    {
+    "id": "UniqueGainDeflectionFromMissingArmour1",
+    "text": "Gain Deflection Rating equal to 100% of Missing Armour",
+    "stats": [
+     [
+      "base_deflection_rating_%_of_missing_armour",
+      100,
+      100
+     ]
+    ]
+   },
+   {
     "id": "UniqueArmourBreakDuration1",
     "text": "(80—100)% increased Armour Break Duration",
     "stats": [
@@ -14736,6 +14818,17 @@
     ]
    },
    {
+    "id": "UniqueDivineStrikesWhileArmourFullyBroken1",
+    "text": "You have Divine Strikes while your Armour is Fully Broken",
+    "stats": [
+     [
+      "divine_strikes_buff_grant_while_armour_fully_broken",
+      1,
+      1
+     ]
+    ]
+   },
+   {
     "id": "UniqueHitsAgainstYouBreakArmourFromPhysicalDamage1",
     "text": "Hits against you Break Armour equal to (40—60)% of Physical Damage",
     "stats": [
@@ -14747,12 +14840,7 @@
     ]
    }
   ],
-  "unmatched": [
-   "Gain Deflection Rating equal to 100% of Missing Armour",
-   "You have Divine Strikes while your Armour is Fully Broken",
-   "Sacrifice 10% of maximum Energy Shield when you Attack",
-   "You have Divine Strikes while on Low Energy Shield"
-  ],
+  "unmatched": [],
   "stonefist": [
    {
     "id": "HandWrapsUniqueLocalIncreasedPhysicalDamageReductionRatingPercent5",
@@ -14795,6 +14883,28 @@
       "base_reduce_enemy_lightning_resistance_%",
       20,
       30
+     ]
+    ]
+   },
+   {
+    "id": "HandWrapsUniqueAttacksSacrificeEnergyShield1",
+    "text": "Sacrifice 10% of maximum Energy Shield when you Attack",
+    "stats": [
+     [
+      "attacks_sacrifice_%_of_maximum_energy_shield",
+      10,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "HandWrapsUniqueDivineStrikesWhileOnLowEnergyShield1",
+    "text": "You have Divine Strikes while on Low Energy Shield",
+    "stats": [
+     [
+      "divine_strikes_while_on_low_energy_shield",
+      1,
+      1
      ]
     ]
    },
@@ -18214,6 +18324,17 @@
   "name_tr": "Alacakaranlık İlleti",
   "base": "Bold Sabatons",
   "mods": [
+   {
+    "id": "UniqueImpuritySkill1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
    {
     "id": "UniqueMovementVelocity31",
     "text": "(20—25)% increased Movement Speed",
@@ -28622,6 +28743,22 @@
   "base": "Shaded Mask",
   "mods": [
    {
+    "id": "UniqueCurtainCall1",
+    "text": "Trigger Curtain Call when your Marks Activatespotlight marked targets and self while not in stealth [1]",
+    "stats": [
+     [
+      "unique_trigger_hold_your_applause_when_mark_activates",
+      1,
+      1
+     ],
+     [
+      "spotlight_marked_targets_and_self_while_not_in_stealth",
+      1,
+      1
+     ]
+    ]
+   },
+   {
     "id": "UniqueLocalIncreasedEvasionAndEnergyShield22",
     "text": "(100—120)% increased Evasion and Energy Shield",
     "stats": [
@@ -28666,9 +28803,7 @@
     ]
    }
   ],
-  "unmatched": [
-   "Trigger Curtain Call when your Marks Activatespotlight marked targets and self while not in stealth [1]"
-  ]
+  "unmatched": []
  },
  {
   "name": "The Hallowed Monarch",
@@ -30514,6 +30649,17 @@
   "name_tr": "Curcuna Efendisi",
   "base": "Lapis Amulet",
   "mods": [
+   {
+    "id": "UniqueGrantsHeartOfIce1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
+     ]
+    ]
+   },
    {
     "id": "UniqueColdResist21",
     "text": "+(50—100)% to Cold Resistance",
@@ -41724,6 +41870,17 @@
     ]
    },
    {
+    "id": "UniqueParryDealsPercentOfCorruptedBloodDamage1",
+    "text": "Deal Physical damage equal to 5% of target's Corrupted Blood when inflicting Parried",
+    "stats": [
+     [
+      "on_parry_hit_target_for_%_corrupted_blood_as_phys_damage",
+      5,
+      5
+     ]
+    ]
+   },
+   {
     "id": "UniqueApplyCorruptedBloodOnBlock1",
     "text": "Inflict Corrupted Blood equal to 200% of your maximum Life when you Block",
     "stats": [
@@ -41735,9 +41892,7 @@
     ]
    }
   ],
-  "unmatched": [
-   "Deal Physical damage equal to 5% of target's Corrupted Blood when inflicting Parried"
-  ],
+  "unmatched": [],
   "mutated": [
    {
     "id": "UniqueMutatedVaalIncreasedStunThreshold",

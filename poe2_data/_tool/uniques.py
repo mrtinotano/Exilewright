@@ -42,6 +42,7 @@ norm = lambda s: re.sub(r'\s+', ' ', s.replace('_', ' ')).strip().lower()
 
 stats, fams, mods = load('Stats'), load('ModFamily'), load('Mods')
 by_family = {}
+no_family = [m for m in mods if m['GenerationType'] == 3 and not m['Families']]   # 1.0 has some without (Fidelio's Curtain Call)
 for m in mods:
     if m['GenerationType'] == 3:
         for f in m['Families']:
@@ -89,6 +90,9 @@ def pool_mod(line):   # the game's unique modifier a list line is: its text's st
 base_types, skill_gems = load('BaseItemTypes'), load('SkillGems')
 # the skill a modifier grants, by the gem's name: a "Grants Skill" modifier has no stats to be told by
 granted = {mods[x['Mod']]['Id']: base_types[skill_gems[x['Skill']]['BaseItemType']]['Name'] for x in load('ModGrantedSkills')}
+inherent = {}
+for x in load('ItemInherentSkills'):   # the skills a base gives by itself
+    inherent.setdefault(base_types[x['BaseItemType']]['Name'], set()).update(base_types[skill_gems[s]['BaseItemType']]['Name'] for s in x['SkillsGranted'])
 base_implicits = {}
 for b in base_types:  # poe2db also lists the base implicit among the unique's mods; the base already gives it
     base_implicits.setdefault(b['Name'], set()).update(mods[i]['Id'] for i in b['Implicit_Mods'])
@@ -125,12 +129,12 @@ for page, name, _ in entries:
             if (nums[0], nums[-1]) != (0, 0) and not norm(text(li.split('<span')[0])).endswith('keystone hash'):   # From Nothing's keystone is the player's pick: 0 in the game's row, 1 on the page
                 want[norm(text(li.split('<span')[0]))] = (nums[0], nums[-1])
         fam = text(row.get('Family', ''))   # a modifier of two families is listed as "Strength, Intelligence"
-        family = by_family.get(fam) or [m for f in fam.split(', ') for m in by_family.get(f, [])]
+        family = by_family.get(fam) or [m for f in fam.split(', ') for m in by_family.get(f, [])] or no_family
         cands = [m for m in family if mod_stats(m) == want]
         if not want or not cands:   # or the page has a stat of its own for it (Gatecrasher's Kinetic Overload)
             # "Grants Skill: Level 17 Icestorm" (its only stat is not shown): the modifier of that family that grants a skill
             # the page names and is not on this form of the item yet, its Fists of Stone one on that form (uniques.json stonefist)
-            skills = re.findall(r'Grants Skill:\s*Level [^<]*<a[^>]*>([^<]+)</a>', doc)
+            skills = [html.unescape(n) for n in re.findall(r'Grants Skill:\s*Level [^<]*<a[^>]*>([^<]+)</a>', doc)]
             fist = next((i for i, f in enumerate(found) if f['id'].startswith('HandWraps')), None)
             have = {f['id'] for f in found[fist or 0:]}
             pool = [m for m in family if granted.get(m['Id']) in skills and m['Id'] not in have]
@@ -154,11 +158,16 @@ for page, name, _ in entries:
         line = text(re.sub(r'<span\s+class="(?:badge|float-end).*', '', li, flags=re.S)); af = re.match(r'(Prefix|Suffix)', line); line = line[af.end():] if af else line   # Heart of the Well's: its affix first
         if not line:
             continue
-        m = pool_mod(line)
+        m = next((m for m in mods if line == 'Grants Skill: ' + granted.get(m['Id'], '-')), None) or pool_mod(line)   # The Unborn Lich's, one of five
         if m:
             pool.append({'id': m['Id'], 'text': line, 'stats': [[stats[m[f'Stat{k}']]['Id'], *m[f'Stat{k}Value']] for k in range(1, 9) if m[f'Stat{k}'] is not None], **({'affix': af.group(1).lower()} if af else {})})
         else:
             unmatched.append(line)
+    # a skill its page names and no row of it grants (Penance's Graven Stakes), not its base's own: the one modifier that grants it
+    for n in dict.fromkeys(html.unescape(n) for n in re.findall(r'Grants Skill:\s*(?:Level [^<]*)?<a[^>]*>([^<]+)</a>', doc.split('Fists of Stone')[0])):   # (not one of its Fists of Stone form alone: Dreamer's Benediction)
+        by = [m for m in mods if granted.get(m['Id']) == n and m['GenerationType'] == 3 and not m['Id'].startswith('HandWraps')]
+        if len(by) == 1 and n not in inherent.get(base, ()) and by[0]['Id'] not in {m['id'] for m in found + pool}:
+            found.insert(0, {'id': by[0]['Id'], 'text': '', 'stats': [[stats[by[0]['Stat1']]['Id'], *by[0]['Stat1Value']]] if by[0]['Stat1'] is not None else []})
     picks = picks_of(doc) if pool else {}
     # a gloves' page also lists it as Fists of Stone (the Martial Artist's Way of the Stonefist), implicits first: those
     # modifiers apart, without the implicits (the transformed base's own: available.py)

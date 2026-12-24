@@ -733,7 +733,7 @@ export function initScene(el, api) {
       // Critical Hit chance is Lucky against Parried enemies (jewels): rolled twice, either counts. Tangletongue's Bifurcated
       // Critical Hits (calc.js critRoll): its attacks roll twice, either a critical hit, both a Twice-Critical Hit whose
       // Critical Damage Bonus applies twice; against a Parried enemy each of its rolls Lucky
-      const roll = () => Math.random() * 100 < ct || !!D.sum?.critical_chance_luck_against_parry_debuffed_enemies && time < d.parried?.until && Math.random() * 100 < ct;
+      const lucky = time < d.surprised || !!D.sum?.critical_chance_luck_against_parry_debuffed_enemies && time < d.parried?.until, roll = () => Math.random() * 100 < ct || lucky && Math.random() * 100 < ct; d.surprised = 0;   // Surprised (KeywordPopups): Lucky, until a hit
       crit = roll(); let twice = false; if (D.critRoll != null) { const r2 = roll(); twice = crit && r2; crit ||= r2; }
       if (S.P.spell && !S.src && sheet().spellCritPer) { me.spellCrits = (me.spellCrits || []).filter(at => time - at <= RECENT); W.critBonus *= Math.max(0, 1 + sheet().spellCritPer * me.spellCrits.length / 100); if (crit) me.spellCrits.push(time); }   // Seed of Cataclysm: less bonus per spell crit recently
       // Oracle's Forced Outcome, Inevitable Critical Hits (KeywordPopups): a hit that could crit re-rolls until it does, its less
@@ -894,9 +894,10 @@ export function initScene(el, api) {
       // Bloodied Blade, Engage: a hit on a Parried enemy Consumes the debuff for its explosion there (Bloodied Blade's always
       // Bleeds; with a Frenzy Charge expended, from every enemy it hits; Engage's grants its Frenzy Charges); Bloodied Blade
       // having Consumed it leaves you in Blood Stance (stanceUp)
-      const GK = !S.src && (D?.parts?.ChannelledBloodiedBladeExplodePlayer ? 'ChannelledBloodiedBladeExplodePlayer' : D?.parts?.EngageShockwavePlayer ? 'EngageShockwavePlayer' : null), PAR = GK && time < (d.parried?.until ?? -1);
+      const GK = !S.src && (D?.parts?.ChannelledBloodiedBladeExplodePlayer ? 'ChannelledBloodiedBladeExplodePlayer' : D?.parts?.EngageShockwavePlayer ? 'EngageShockwavePlayer' : null), GT = !!sheet().ef.greentusk, PAR = GK && (GT || time < (d.parried?.until ?? -1));   // GT: Greentusk in the main hand
       if (GK && (PAR || GK[0] === 'C' && S.spent > 0)) { const Y = partOf(S, GK), c = { x: d.pos.x, z: d.pos.z };
-        if (PAR) { d.parried = null; stanceUp(S); for (let k = 0; k < (D.stats.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges || 0); k++) gainCharge('frenzy', S.label); }
+        if (GK && !PAR && S.name === 'Engage' && api.build().items?.offhand?.unique === 'Greentusk') d.parried = parriedFor({});   // note: every hit of its, not only the off hand's
+        if (PAR) { if (!GT) d.parried = null; stanceUp(S); for (let k = 0; k < (D.stats.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges || 0); k++) gainCharge('frenzy', S.label); }
         later(0, () => { if (GK[0] === 'C') { bloodBurst(c, Y.A); area(c, Y.A, { ...Y, mult: S.mult, dmg: { ...Y.dmg, ail: { ...Y.dmg.ail, bleed: 100 } } }); } else { disWave(c, Y.A); area(c, Y.A, { ...Y, mult: S.mult }); } }); }   // Engage's: Disengage's shockwave
       // Concussive Trap: its blast consumes a Frozen enemy's Freeze for its icy blast and an Ignited one's Ignite for its
       // embers, which leave Ignited Ground there (its parts). note: the embers' cone as a circle
@@ -941,7 +942,7 @@ export function initScene(el, api) {
         if (n > 0) { d.st.bleed *= 1 - n / left; later(.1, () => damage(d, n, S)); }
         if (X) later(0, () => { bloodBurst(c, X.A); area(c, X.A, { ...X, mult: S.mult }); }); }
       if (D.stats?.[CORRUPT]) corrupt(d, total * D.stats[CORRUPT] / 100);   // Exsanguinate
-      if (!/minion|totem/.test(S.src || '')) { leech(D, dealt, total, d); const BH = sheet().bloodHit; if (BH && dealt.physical) d.blood = (d.blood || 0) + dealt.physical * BH / 100; }   // Atziri's Acuity: its share of your hits' physical damage as Blood Loss
+      if (!/minion|totem/.test(S.src || '')) { leech(D, dealt, total, d); const BH = sheet().bloodHit; if (BH && dealt.physical) d.blood = (d.blood || 0) + dealt.physical * BH / 100; breakMe((dealt.physical || 0) * (sheet().ef.breakMe || 0) / 100); }   // Atziri's Acuity: its share of your hits' physical damage as Blood Loss
     } else total = (d.max + d.maxEs) / 8 * m * g * shocked(d);
     // a mark that grants a charge (Sniper's Mark) is consumed by your critical hit
     if (M?.gain && d.mark === M && crit && own) {
@@ -1734,7 +1735,7 @@ export function initScene(el, api) {
       if (EF.knockSunder && d.st.armour > 0) { d.st.armour = Math.max(d.st.armour, BROKEN.time); d.sunder = { pct: BROKEN.taken, until: time + BROKEN.time }; }
     }
     // Splash Damage of a Strike: a hit to the others within 1.5 m (keywords.json); Reckoning's 20% more area a stack
-    if (S.strike && !S.R && (S.reck || r(sheet().splash))) for (const e of inside(d.pos, 1.5 * Math.sqrt(1 + .2 * (S.reck || 0)))) if (e !== d) hit(e, { ...S, src: 'splash' });
+    if (S.strike && !S.R && (S.reck || S.divine || r(sheet().splash))) for (const e of inside(d.pos, 1.5 * Math.sqrt(1 + .2 * (S.reck || 0)))) if (e !== d) hit(e, { ...S, ...S.divine, src: 'splash' });
     if (EF.necroWither && r(EF.necroWither * necrotic(d))) withers(d, 4);
     if (S.boosted && r(EF.boostIntim)) { d.intim = Math.max(d.intim || 0, time + 4); d.intimB = time + 4; }   // For Justice: its Intimidate with more effect (intim)
     if (chord(S, 1) && raw.physical && !d.dead) inflict(d, 'bleed', S, 1, raw);
@@ -5228,7 +5229,8 @@ export function initScene(el, api) {
     fx.glow({ x: pp.x, y: 1.1, z: pp.z }, 1.2, SHD.glow, .35, 1.4);
   }
   function stealthOut() {
-    if (!me.stealth) return; me.stealth = null; if (sheet().ef.stealthRem) me.remCall = time + .1;   // Oath of the Brotherhood: every Remnant in your Presence comes to you
+    if (!me.stealth) return; me.stealth = null; me.stealthEnd = time;
+    if (sheet().ef.surpriseOut) for (const d of inside(pp, sheet().overgrow.r)) d.surprised = time + 4;   // Fidelio: Surprised for 4 s if (sheet().ef.stealthRem) me.remCall = time + .1;   // Oath of the Brotherhood: every Remnant in your Presence comes to you
     objs.filter(o => o.trap && !o.dead && o.ready()).forEach((o, k) => o.fire(k));   // the Traps held while in it, in the order thrown (KeywordPopups Trap; its short delay between them is not in the data: none here)
     fx.emit(12, { p: { x: pp.x, y: .8, z: pp.z }, r: .3, h: 1.2, v: 1, up: .3, life: rnd(.3, .6), size: .3, grow: 1.6, c: SHD.smoke, smoke: true, a: .45, drag: 2 });
   }
@@ -9614,6 +9616,11 @@ export function initScene(el, api) {
   // / 0.252 / 0.279), a wave for 0.55 s (0.576 / 0.664 / 0.72), frost on the ground for 3 s and 128+ flakes of snow for
   // 1.75 s). note: the sizes and speeds are the scene's
   const HAIL = { snow: 0xdfebff, glow: 0xa6ccff, streak: 0xb3d9ff, puff: 0xd6e0ff, shard: 0x99fffa, smoke: 0x3d4047, wave: 0xccebff, frost: 0xe6f5ff };
+  // Penance: a bolt over the clip, up to 1.5 times it (KeywordPopups Overload), into each crossbow skill but the one fired last
+  function overload() {
+    const ms = sheet().ef.overload; if (!ms || time - (me.overAt ?? 0) < ms / 1000) return; me.overAt = time;
+    for (const k of slots()) { const b = base(k), c = b?.dmg?.clip; if (c && b.name !== me.ammo) clips[b.name] = Math.min(Math.floor(c.bolts * 1.5), (clips[b.name] ?? c.bolts) + 1); }
+  }
   function hailGen(dt) { const i = byName('Hailstorm Rounds'), c = i >= 0 && base(i)?.dmg?.clip; if (c) me.hail = Math.min(c.bolts, (me.hail || 0) + dt / c.reload); }
   function hailBlast(p, R) {
     const q = { x: p.x, y: .3, z: p.z };
@@ -17328,6 +17335,10 @@ export function initScene(el, api) {
     const NB = !auto && P.attack && S.dmg?.sum?.['attack_consume_endurance_charge_to_gain_%_of_damage_as_chaos'];   // Nebuloch: an attack consumes an Endurance Charge
     if (NB && charges.endurance > 0) { charges.endurance--; chargesSpent(1, 'endurance'); S.nebu = NB; }
     if (KA && (P.slams || isStrike) || AE || AN || BO || S.vamp || S.holyflame) { S.boosted = S.empd = true; if (sheet().ef.boostGlory) for (const G of gloryOf()) gloryAdd(G, sheet().ef.boostGlory); }   // Boosted (KeywordPopups): considered Empowered
+    // Divine Strikes (KeywordPopups) while your Armour is Fully Broken: 15% of its damage as extra Lightning, its Splash all of it Lightning
+    if (isStrike && P.attack && sheet().ef.divineBroken && time < me.armBroken) {
+      const h = { ...S.dmg.hits }, sum = Object.values(h).reduce(([a, b], x) => [a + x[0], b + x[1]], [0, 0]), all = sum.map(x => x * 1.15), li = h.lightning || [0, 0], add = { ...h, lightning: [li[0] + sum[0] * .15, li[1] + sum[1] * .15] };
+      S.divine = { ...hitEls({ lightning: all }), dmg: { ...S.dmg, hits: { lightning: all } } }; S.dmg = { ...S.dmg, hits: add }; Object.assign(S, hitEls(add)); }
     S.strike = isStrike; if (isStrike && !auto && me.reck) { S.reck = me.reck; me.reck = 0; }   // Reckoning (KeywordPopups): expended by a Strike, Splash with 20% more area a stack
     // Echoing Cry: usable once you have travelled its distance since its last use
     const MV = !auto && S.dmg?.sum?.skill_unusable_until_moved_X_distance;
@@ -17703,6 +17714,7 @@ export function initScene(el, api) {
       // Rapid Casting III: its cast speed per different spell you cast in the last eight seconds
       / (1 + new Set(used.filter(u => u.spell && time - u.t <= 8).map(u => u.name)).size * (b.P.spell && b.dmg?.sum?.['cast_speed_+%_per_num_unique_spells_cast_in_last_8_seconds'] || 0) / 100)
       / (1 + new Set(used.filter(u => u.spell && time - u.t <= RECENT).map(u => u.name)).size * (b.P.spell && b.dmg?.sum?.['cast_speed_+%_per_num_unique_spells_cast_recently'] || 0) / 100);
+    if (c) me.ammo = b.name;
     const LL = sheet().lament?.life;   // The Last Lament: life sacrificed to not consume the last bolt
     if (c && b.name !== 'Hailstorm Rounds' && !(time < me.scavUntil) /* Shard Scavenger's buff */ && !(Math.random() < c.keep) && (clips[b.name] = (clips[b.name] ?? c.bolts) - 1) <= 0 && !(LL && me.life > LL && (me.life -= LL, clips[b.name] = 1))) { clips[b.name] = c.bolts; t += c.reload; reloads.push({ t: time + t, n: c.bolts }); gemini(); while (reloads[0]?.t < time - 8) reloads.shift(); }
     // "up to +X seconds to Total Attack Time based on distance travelled" (Leap Slam, Molten Crash, Devour): by the share of
@@ -19027,7 +19039,7 @@ export function initScene(el, api) {
   // of its own (Bastion of Light's)
   const parriedFor = (st, ms) => ({ more: GC.ParryBaseDamageTakenPluspercentFinalMagnitude * (1 + (sheet().parryMag || 0) / 100),
     until: time + (ms ?? GC.ParryBaseDurationMS + (st['parry_duration_ms_+'] || 0) + (sheet().parryAdd || 0)) / 1000 * (sheet().parryTime || 1) });
-  const blocked = (d, P, a) => { const GB = a && sheet().guardBlock; if (GB) guardFor(Object.values(wouldTake(sheet(), a)).reduce((t, n) => t + n, 0) * GB / 100, 4); blockU(d); me.blockAt = time; me.blockN = (me.blockN || 0) + 1; me.mana = Math.max(0, Math.min(me.maxM, me.mana + me.maxM * (sheet().recoverOn?.blockMana || 0) / 100)); if (me.maxW) me.ward = gain(me.ward, me.maxW, sheet().wardOn?.block || 0); if (Math.random() * 100 < sheet().powerBlock) gainCharge('power', t('Blocked')); me.life = Math.min(me.maxL, me.life + recOn('block') + me.maxL * recOn('blockPct') / 100); if (!P) fx.ring(pp, .4, 1.1, 'white', .25, { a: .6 });   /* a parry has its own look */ fx.text(above(), t('Blocked'), GREY, .32); event('block', pp, {}); record('avoid', d.mon.name, t('Blocked'), 0, GREY); };   // Cast / Curse on Block: its energy per block
+  const blocked = (d, P, a) => { if (sheet().ef.blockBlood) corrupt(d, me.maxL * sheet().ef.blockBlood / 100); const GB = a && sheet().guardBlock; if (GB) guardFor(Object.values(wouldTake(sheet(), a)).reduce((t, n) => t + n, 0) * GB / 100, 4); blockU(d); me.blockAt = time; me.blockN = (me.blockN || 0) + 1; me.mana = Math.max(0, Math.min(me.maxM, me.mana + me.maxM * (sheet().recoverOn?.blockMana || 0) / 100)); if (me.maxW) me.ward = gain(me.ward, me.maxW, sheet().wardOn?.block || 0); if (Math.random() * 100 < sheet().powerBlock) gainCharge('power', t('Blocked')); me.life = Math.min(me.maxL, me.life + recOn('block') + me.maxL * recOn('blockPct') / 100); if (!P) fx.ring(pp, .4, 1.1, 'white', .25, { a: .6 });   /* a parry has its own look */ fx.text(above(), t('Blocked'), GREY, .32); event('block', pp, {}); record('avoid', d.mon.name, t('Blocked'), 0, GREY); };   // Cast / Curse on Block: its energy per block
   // Charge Regulation: while on, each kind of charge you have grants its buff (frenzy: its skill speed, power: its more
   // critical hit chance, endurance: its more armour, evasion and energy shield), and it consumes one of each every its interval.
   // note: its increased skill speed is applied as more here
@@ -19082,6 +19094,9 @@ export function initScene(el, api) {
     magmaBlast(dx, dz, S.A, half); for (const e of inside(pp, S.A)) if (inCone(pp, Math.atan2(dz, dx), half, e.pos)) hit(e, S);
     chargeBy('endurance', S); say(S.label, 'fire');
   }
+  const breakMe = n => {   // Armour Break on you
+    if (n > 0 && !(time < me.armBroken) && sheet().armour > 0 && (me.armCut = (me.armCut || 0) + n * (1 + (sheet().armBreakTaken || 0) / 100)) >= sheet().armour) { me.armCut = 0; me.armBroken = time + BROKEN.player; say(t('Broken Armour'), 'physical'); }
+  };
   const wouldTake = (c, a) => Object.fromEntries(Object.entries(a.hits).map(([el, [lo, hi]]) => [el, playerTakes(c, el, lo + Math.random() * (hi - lo), true, true, a.pen)]));   // a hit's damage as it would be after your defences
   function activeBlock(d, a) {
     if (frozen() || me.st.stun > 0) return false;   // not while Stunned or Frozen (keywords.json Block)
@@ -19100,6 +19115,7 @@ export function initScene(el, api) {
       const PN = sheet().parryNext; if (PN) me.parryNext = a.shape === 'projectile' ? PN.melee && { melee: PN.melee } : a.melee && PN.ranged ? { ranged: PN.ranged } : me.parryNext;   // the tree's: your next attack of the other kind
       me.parry = null; parryFx(); K.sweep({ ...P, from: { x: pp.x, z: pp.z }, dx: (d.pos.x - pp.x) / l, dz: (d.pos.z - pp.z) / l });
       me.parryAt = time; d.parried = parriedFor(st);
+      if (sheet().ef.parryBlood && d.cb > 0) damage(d, d.cb * sheet().ef.parryBlood / 100, P);
     } else { R.blocked = me.rblockAt = time; spray(d); if (Math.random() * 100 < (sheet().blockDaze || 0)) daze(d, DAZE.time); }   // the tree's Daze on blocking with a raised shield
     const SM = (P || R.S).dmg?.sum?.['knights_legacy_non_active_blocking_melee_skill_damage_+%_final_to_grant_if_active_blocked_with_supported_skills_recently']; if (SM) me.styrn = { more: SM, until: time + RECENT };   // Styrn's Mountain
     // the stun of a hit you block yourself (keywords.json Block, HeavyStunPlayer): Heavy Stun buildup, and behind a raised
@@ -19133,6 +19149,7 @@ export function initScene(el, api) {
       if (U.deflMissing && me.maxE > me.es && c.deflect) c = { ...c, deflect: { ...c.deflect, flat: Math.floor((me.maxE - me.es) / 50) * U.deflMissing } };
       if (U.esArmour && me.maxE > 0) c = { ...c, armourX: (c.armourX || 1) * (1 + me.es / me.maxE * U.esArmour) }; }
     if (me.bark.length) c = { ...c, armour: (c.armour || 0) + Math.min(armourItems(api.build().items).armour, me.bark.reduce((t, b) => t + b.v, 0)) };
+    if (c.ef.deflMissArm && c.deflect) c = { ...c, deflect: { ...c.deflect, flat: (c.deflect.flat || 0) + (time < me.armBroken ? c.armour || 0 : Math.min(me.armCut || 0, c.armour || 0)) * c.ef.deflMissArm / 100 } };   // Missing Armour (KeywordPopups)
     if (me.armCut || time < me.armBroken) c = { ...c, armour: time < me.armBroken ? 0 : Math.max(0, (c.armour || 0) - me.armCut) };   // your armour a monster modifier broke
     const DFW = (c.deflMove && meIs.Moving() ? c.deflMove : 0) + (c.deflSurr && meIs.Surrounded() ? c.deflSurr : 0);   // increased deflection rating while moving, while Surrounded
     if (DFW && c.deflect) c = { ...c, deflect: { ...c.deflect, inc: c.deflect.inc + DFW / 100 } };
@@ -19189,7 +19206,7 @@ export function initScene(el, api) {
     if (SR && Math.random() * 100 < SR.dmg.sum[SH]) c = { ...c, res: Object.fromEntries(Object.entries(c.res || {}).map(([e, r]) => [e, { ...r, capped: 90 }])) };
     // Deflect (keywords.json): its chance like evasion's, your deflection rating against their accuracy; a deflected hit
     // deals its less damage
-    const DF = c.deflect && deflection(c), DHC = hitChance(d.stat.accuracy * (d.st.blind > 0 ? 1 - blindLess() / 100 : 1), DF), DSURE = c.deflSure && (c.deflSure.fresh && time - (me.dflAt ?? -99) > RECENT || c.deflSure.stealth && me.stealth || c.deflSure.endurance && charges.endurance > 0), dfl = !heavyStunned() && (DSURE || DF > 0 && (Math.random() * 100 >= DHC || (c.glancing || c.luckyDeflLow && lowLife()) && Math.random() * 100 >= DHC));   // DSURE: the tree's and The Biting Gale's sure ones. Glancing Blows: deflecting is Lucky
+    const DF = c.deflect && deflection(c), DHC = hitChance(d.stat.accuracy * (d.st.blind > 0 ? 1 - blindLess() / 100 : 1), DF), DSURE = c.deflSure && (c.deflSure.fresh && time - (me.dflAt ?? -99) > RECENT || c.deflSure.stealth && me.stealth || c.deflSure.endurance && charges.endurance > 0), dfl = !heavyStunned() && (DSURE || DF > 0 && (Math.random() * 100 >= DHC || (c.glancing || c.luckyDeflLow && lowLife() || c.ef.deflStealthOut && time - (me.stealthEnd ?? -99) <= RECENT) && Math.random() * 100 >= DHC));   // DSURE: the tree's and The Biting Gale's sure ones. Glancing Blows: deflecting is Lucky
     if (dfl && sheet().charmDeflect) { const R = charms().map((f, n) => [f, n]).filter(([f]) => f), x = R[Math.floor(Math.random() * R.length)]; if (x) useCharm(...x); }   // Elevore
     if (c.hitIntim) d.intim = Math.max(d.intim || 0, time + c.hitIntim);   // Conqueror Plate
     if (dfl && c.deflFrenzy && time - (me.dflAt ?? -99) > RECENT) gainCharge('frenzy');   // the tree's: if you have not Deflected Recently
@@ -19225,7 +19242,7 @@ export function initScene(el, api) {
     if (me.ghost >= 1) { me.ghost--; me.ghostAt = time; ghostLost(); }   // Ghost Dance
     // a monster modifier's Armour Break: its share of the physical damage it deals; at all of your armour, Fully Broken
     const AB = a.ail?.['armour_break_physical_damage_%_dealt_as_armour_break'];
-    if (AB && dealt.physical > 0 && !(time < me.armBroken) && sheet().armour > 0 && (me.armCut = (me.armCut || 0) + dealt.physical * AB / 100 * (1 + (sheet().armBreakTaken || 0) / 100)) >= sheet().armour) { me.armCut = 0; me.armBroken = time + BROKEN.player; say(t('Broken Armour'), 'physical'); }
+    breakMe(dealt.physical * ((AB || 0) + (sheet().ef.hitsBreakMe || 0)) / 100);
     const AE = AD && ELEM.filter(e => dealt[e] > 0).sort((x, y) => dealt[y] - dealt[x])[0];   // adapt to the hit's highest elemental type, the oldest Adaptations giving way
     if (AE) { for (let k = 0; k < AD.gain; k++) me.adapt.push({ el: AE, until: time + AD.dur }); me.adapt = me.adapt.slice(-AD.max); }
     if (dealt.lightning > 0) valako(dealt.lightning);
@@ -19834,7 +19851,7 @@ export function initScene(el, api) {
     const VS = sheet().vivid; if (VS) { me.vmov = (me.vmov || 0) + Math.hypot(pp.x - (me.vp?.x ?? pp.x), pp.z - (me.vp?.z ?? pp.z)); me.vp = { x: pp.x, z: pp.z };   // a Vivid Wisp per its metres moved
       if (me.vmov >= VS.per) { me.wisps = Math.min(VS.max, (me.wisps || 0) + Math.floor(me.vmov / VS.per)); me.vmov %= VS.per; } }
     if (me.fallen.length && time >= me.reviveAt) { me.reviveAt = Infinity; reviveFallen(Infinity); }
-    beetles(); clerics(); grimFull(dt); hailGen(dt);
+    beetles(); clerics(); grimFull(dt); hailGen(dt); overload();
     const RU = sheet().rareGlory; if (RU) { me.rg = (me.rg || 0) + dt * dummies.filter(d => !d.dead && ['rare', 'unique'].includes(d.stat.rarity) && inSight(pp, d.pos) && dist(d.pos, pp) <= sheet().overgrow.r).length / RU; if (me.rg >= 1) { for (const S of gloryOf()) gloryAdd(S, Math.floor(me.rg)); me.rg %= 1; } }   // Glory per rare or unique monster in your Presence
     const DX = 1 + (sheet().debuffTime || 0) / 100;   // debuffs on you expire faster (the tree's Debuff Expiry Rate)
     for (const a in me.st) if (me.st[a] > 0) me.st[a] -= dt * DX;
