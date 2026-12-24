@@ -420,8 +420,9 @@ function takenAs(sum) {
   const R = v(sum, 'physical_damage_from_hits_%_taken_as_random_element'), P = R && (out.hit.physical ||= {});   // a random element: a third each on average
   if (R) for (const e of ['fire', 'cold', 'lightning']) P[e] = (P[e] || 0) + R / 3;
   // uniques' (of hits): elemental as chaos (Apep's Supremacy), physical as lightning (Lightning Coil), fire as physical (The Rat Cage)
-  for (const [f, t, k] of [...['fire', 'cold', 'lightning'].map(e => [e, 'chaos', 'elemental_damage_taken_%_as_chaos']), ['physical', 'lightning', 'physical_damage_taken_%_as_lightning'], ['fire', 'physical', 'base_fire_hit_damage_taken_%_as_physical']])
+  for (const [f, t, k] of [...['fire', 'cold', 'lightning'].map(e => [e, 'chaos', 'elemental_damage_taken_%_as_chaos']), ['physical', 'lightning', 'physical_damage_taken_%_as_lightning'], ['physical', 'chaos', 'physical_damage_taken_%_as_chaos'], ['fire', 'physical', 'base_fire_hit_damage_taken_%_as_physical']])
     if (sum[k]) { const o = (out.hit[f] ||= {}); o[t] = (o[t] || 0) + sum[k]; }
+  if (sum['all_damage_taken_%_as_fire_damage']) for (const w of ['hit', 'dot']) for (const f of ['physical', 'cold', 'lightning', 'chaos']) { const o = (out[w][f] ||= {}); o.fire = (o.fire || 0) + sum['all_damage_taken_%_as_fire_damage']; }   // Xoph's Blood
   return out;
 }
 // the Kalguuran keystones (a timeless jewel's, Heroic Tragedy): no inherent bonus from one attribute, and 1% increased
@@ -463,6 +464,8 @@ export function character(b, sum) {
     ['maximum_fire_resistance_+%_if_at_least_5_red_supports_socketed', SN.str >= 5, 'base_maximum_fire_damage_resistance_%'], ['maximum_cold_resistance_+%_if_at_least_5_blue_supports_socketed', SN.int >= 5, 'base_maximum_cold_damage_resistance_%'],
     ['maximum_lightning_resistance_+%_if_at_least_5_green_supports_socketed', SN.dex >= 5, 'base_maximum_lightning_damage_resistance_%'],
     ['maximum_life_+%_per_equipped_corrupted_item', Object.values(b.items || {}).filter(it => it?.corrupted).length, 'maximum_life_+%'],   // Atziri's Soul Core of Vitality
+    ...['base_resist_all_elements_%', 'base_chaos_damage_resistance_%'].map(to => ['all_resistances_%_per_equipped_corrupted_item', Object.values(b.items || {}).filter(it => it?.corrupted).length, to]),   // the Sacrificial Garb
+    ['maximum_life_+_per_charm', Object.values(b.items || {}).filter(it => classOf(it) === 'Charms').length, 'base_maximum_life'],   // Elevore
     ['armour_evasion_energy_shield_+%_while_wielding_quarterstaff', classOf(b.items?.weapon) === 'Quarterstaves', 'global_armour_evasion_energy_shield_+%'], ['evasion_+%_per_10_intelligence', Math.floor((at.int || 0) / 10), 'evasion_rating_+%']])
     if (sum[k] && n) sum = { ...sum, [to]: (sum[to] || 0) + sum[k] * n };
   // the game lowers elemental resistances by the level of the area (ResistancePenaltyPerAreaLevel: none at first,
@@ -935,7 +938,7 @@ export function recovery(c, sum) {
     eternal: !!sum.your_life_cannot_change_while_you_have_energy_shield, manaDegen: v(sum, 'mana_degeneration_%_per_minute_not_in_grace', 'mana_degeneration_per_minute_%'),
     lifeDegen: v(sum, 'life_degeneration_%_per_minute_not_in_grace'), esDegen: v(sum, 'energy_shield_lost_per_minute_%'),   // uniques' loss of a share of maximum life / energy shield a second
     // Low Life, Low Mana and Full Mana at other shares (Coward's Legacy, Idle Hands), and on Low Life by your mana / Low Mana by your life (Serpent's Lesson)
-    thresh: { lowLife: v(sum, 'low_life_threshold_%_override'), lowMana: v(sum, 'low_mana_threshold_%_override'), fullMana: v(sum, 'full_mana_threshold_%_override'),
+    thresh: { always: !!sum.you_count_as_low_life, keep: v(sum, 'unique_count_as_low_life_for_X_ms_on_reaching_low_life') / 1000, lowLife: v(sum, 'low_life_threshold_%_override'), lowMana: v(sum, 'low_mana_threshold_%_override'), fullMana: v(sum, 'full_mana_threshold_%_override'),
       lifeByMana: v(sum, 'unique_you_count_as_on_low_life_while_at_%_of_maximum_mana_or_below'), manaByLife: v(sum, 'unique_you_count_as_on_low_mana_while_at_%_of_maximum_health_or_below') }, buffTime: v(sum, 'buff_time_passed_+%_only_buff_category'),
     upwell: v(sum, 'minion_damage_+%_while_missing_mana'), twoOffers: v(sum, 'minion_damage_+%_while_you_have_at_least_two_different_active_offerings'),
     shadeWall: v(sum, 'shade_takes_%_damage_before_you'), cataclysm: !!sum.molten_fissures_aftershock_every_4_seconds,   // Perfect Crime; Cataclysm
@@ -955,7 +958,7 @@ export function recovery(c, sum) {
     pain: !!sum.keystone_pain_attunement, unwavering: !!sum.keystone_unwavering_stance, bulwark: !!sum.keystone_bulwark, glancing: !!sum.keystone_glancing_blows, heart: !!sum.keystone_heartstopper, equilibrium: !!sum.keystone_elemental_equilibrium, actMove: { none: !!sum.no_movement_penalty_while_shield_is_raised, inc: v(sum, 'movement_speed_penalty_+%_while_performing_action'), shield: v(sum, 'movement_speed_penalty_+%_while_raising_shield'), fire: v(sum, 'movement_speed_penalty_+%_while_performing_fire_skills'), cold: v(sum, 'movement_speed_penalty_+%_while_performing_cold_skills'), more: v(sum, 'deadeye_movement_speed_penalty_+%_final_while_performing_action') }, ancestral: !!sum.keystone_ancestral_bond, ritual: !!sum.keystone_auto_invocation, resonance: !!sum.keystone_charge_cycle, conduit: sum.keystone_conduit ? 'all' : sum.endurance_only_conduit ? 'endurance' : null,   // keystones the scene plays
     regenWhile: REGEN_WHILE.filter(([k]) => sum[k]).map(([k, to, cv, x = 1]) => ({ to, cv, val: sum[k] * x })),
     // what a kill recovers: flat life, a share of your maximum mana, of your life when it was Poisoned, the chance for all your life
-    killRecover: { life: v(sum, 'base_life_gained_on_enemy_death'), lifePct: v(sum, 'recover_%_maximum_life_on_kill'), mana: v(sum, 'recover_%_maximum_mana_on_kill'), manaFlat: v(sum, 'base_mana_gained_on_enemy_death'), poisoned: v(sum, 'recover_%_maximum_life_on_killing_poisoned_enemy'),
+    killRecover: { life: v(sum, 'base_life_gained_on_enemy_death'), lifePct: v(sum, 'recover_%_maximum_life_on_kill'), mana: v(sum, 'recover_%_maximum_mana_on_kill', 'maximum_mana_%_gained_on_kill'), manaFlat: v(sum, 'base_mana_gained_on_enemy_death'), poisoned: v(sum, 'recover_%_maximum_life_on_killing_poisoned_enemy'),
       full: v(sum, 'recover_maximum_life_on_enemy_killed_chance_%') },
     // what an event recovers: consuming a power charge (% of maximum mana) or an endurance charge (% of life), a block
     // (flat life), using your mana flask (% of life) or a charm (% of mana), heavily stunning a rare or unique enemy (% of
@@ -964,7 +967,7 @@ export function recovery(c, sum) {
     // (attack ones, projectile attack ones) lower by a flat amount; a chance to avoid projectiles
     // uniques' on hit: Intimidate, Withered (spells), fire Exposure, Daze (attacks), Blind on Chilled enemies, Aggravated
     // Bleeding (attacks); the elemental resistances of enemies you Ignite or Chill, the fire resistance of those in your Presence
-    uHit: { intim: v(sum, 'chance_to_intimidate_on_hit_%'), wither: v(sum, 'spells_have_x%_chance_inflict_withered_on_hit'), fireExpo: v(sum, 'base_inflict_fire_exposure_on_hit_%_chance'),
+    uHit: { intim: v(sum, 'chance_to_intimidate_on_hit_%'), wither: v(sum, 'spells_have_x%_chance_inflict_withered_on_hit'), fireExpo: v(sum, 'base_inflict_fire_exposure_on_hit_%_chance'), lightExpo: v(sum, 'base_inflict_lightning_exposure_on_hit_%_chance'), crush: v(sum, 'chance_to_crush_on_hit_%'),
       blindChilled: v(sum, 'blind_chilled_enemies_on_hit_%'), spectral: v(sum, 'ghostflame_on_hit_duration_ms') },   // Fairgraves' Curse: Spectral Fire from attack hits, for its time
     igChillRes: v(sum, 'ignites_and_chill_apply_elemental_resistance_+'), presFireRes: v(sum, 'enemies_in_presence_have_fire_resistance_%'),
     // uniques the scene plays: physical damage taken from the mana you pay (Scold's Bridle); Dodge Roll distance (metres)
@@ -1004,6 +1007,15 @@ export function recovery(c, sum) {
     ccAt: v(sum, 'crowd_control_effects_are_triggered_at_%_poise_threshold_instead'),   // Sine Aequo
     // uniques on blocking: a Poison as though dealing that base chaos damage (Lycosidae), damage blocked recouped as mana
     // (Alkem Eira), Corrupted Blood (Bloodbarrier: its share of your maximum life a minute, for its time)
+    // uniques: Block and armour per Undead Minion (Bonemeld), Block per 10% of your mana (Stone of Lazhwar), evasion doubled while Sprinting (Gloomform)
+    uMinion: { block: v(sum, 'additional_block_%_per_active_undead_minion'), armour: v(sum, 'physical_damage_reduction_rating_per_active_undead_minion'), blockMana: v(sum, 'additional_block_%_per_10%_current_mana'), sprintEva: !!sum.double_evasion_rating_while_sprinting },
+    // Lifesprig: life a second after a spell; Bristleboar: per Rage; Zerphi's Serape: per Soul, more, and its loss while you have one
+    regenU: { spell: v(sum, 'life_regeneration_rate_per_minute_if_cast_spell_recently') / 60, rage: v(sum, 'base_life_regeneration_rate_per_minute_per_rage') / 60, soul: v(sum, 'life_regeneration_rate_+%_per_soul_eater_stack'), loss: v(sum, 'life_loss_%_per_minute_while_you_have_soul_eater') / 60 },
+    undying: { live: !!sum.undead_minions_cannot_die, dmg: v(sum, 'undead_minions_damage_+%_final_per_5%_of_maximum_life_missing') },   // Umbilicus Immortalis
+    reviveUM: { me: v(sum, 'gain_unholy_might_for_X_ms_when_one_of_your_minions_is_revived') / 1000, them: v(sum, 'grant_unholy_might_to_minions_for_X_ms_when_they_revive') / 1000 },   // Death's Hand
+    charmDeflect: !!sum.use_a_random_charm_when_you_deflect_a_hit, noCharms: !!sum.cannot_use_charms, cullCrit: !!sum.crits_have_culling_strike, frozenInv: !!sum.treat_frozen_enemy_monster_resistances_as_inverted, noChaosNear: !!sum.enemies_in_presence_have_no_chaos_resistance,
+    comboHeal: { life: v(sum, 'recover_%_maximum_life_when_spending_at_least_10_combo'), mana: v(sum, 'recover_%_maximum_mana_when_spending_at_least_10_combo') }, cryBlind: !!sum.warcries_inflict_blind,
+    selfDespair: sum.you_are_cursed_with_despair ? curseOf(gemStats({ name: 'Despair', level: 1 }, {}), {}) : null,   // Coward's Legacy. note: its level is not in the data: the gem's first
     uBlock: { cull: !!sum.culling_strike_enemies_on_block, intim: v(sum, 'intimidate_enemy_on_block_for_duration_ms') / 1000, poison: v(sum, 'poison_as_though_dealing_X_damage_on_block'), mana: v(sum, 'damage_blocked_%_recouped_as_mana'),
       blood: v(sum, 'unique_blood_barrier_corrupted_blood_base_physical_damage_per_minute_as_%_of_maximum_life') / 100, bloodTime: v(sum, 'unique_blood_barrier_corrupted_blood_duration_ms') / 1000,
       // Rondel de Ezo: Enfeeble on Block. note: neither the level nor the duration of that curse are in the data: the glossary's
@@ -1022,7 +1034,7 @@ export function recovery(c, sum) {
     onsHit: v(sum, 'base_onlsaught_on_hit_%_chance'), powerHit: v(sum, 'add_power_charge_on_skill_hit_%'), powerCrit: v(sum, 'add_power_charge_on_critical_strike_%'),
     flatTaken: { phys: v(sum, 'physical_damage_taken_+'), attack: v(sum, 'physical_attack_damage_taken_+'), proj: v(sum, 'physical_ranged_attack_damage_taken_+') }, avoidProj: v(sum, 'base_avoid_projectiles_%_chance'),
     recoverOn: { power: v(sum, 'recover_x%_of_maximum_mana_when_you_consume_a_power_charge'), endurance: v(sum, 'recover_%_life_per_endurance_charge_consumed'),
-      block: v(sum, 'recover_X_life_on_block'), blockPct: v(sum, 'recover_%_of_maximum_life_on_block'), manaFlask: v(sum, 'recover_%_maximum_life_on_mana_flask_use'), charm: v(sum, 'recover_%_maximum_mana_on_charm_use'),
+      block: v(sum, 'recover_X_life_on_block'), blockPct: v(sum, 'recover_%_of_maximum_life_on_block'), blockMana: v(sum, 'mana_%_gained_on_block'), manaFlask: v(sum, 'recover_%_maximum_life_on_mana_flask_use'), charm: v(sum, 'recover_%_maximum_mana_on_charm_use'),
       stunRare: v(sum, 'recover_%_life_on_heavy_stunning_rare_or_unique_enemy'), stunned: v(sum, 'regenerate_%_life_over_1_second_when_stunned') },
     // Recoup (keywords.json): shares of the damage a hit dealt you recovered over 8 seconds, faster with recoup speed
     recoup: { perRage: v(sum, 'x%_damage_taken_recouped_as_life_per_5_rage'), phys: v(sum, 'physical_damage_taken_recouped_as_life_%'), el: v(sum, 'elemental_damage_taken_%_recouped_as_life'), deflect: v(sum, 'deflected_hit_damage_taken_%_recouped_as_life'),
@@ -1358,7 +1370,7 @@ const CRIT_WHILE = [['critical_strike_damage_+%_against_low_life_monsters', 'cri
 // the tree's increased accuracy while you, or the enemy (e), are in a state (Close Range: 2 m, as the damage's)
 const ACC_WHEN = [['accuracy_rating_+%_if_used_life_flask_in_past_8_seconds', 'LifeFlaskPast8'], ['accuracy_rating_+%_while_surrounded', 'Surrounded'], ['accuracy_rating_+%_while_moving', 'Moving'], ['accuracy_rating_+%_vs_enemies_in_close_range', 'Within2m', 'e'], ['accuracy_rating_+%_vs_rare_or_unique_enemy', 'RareOrUnique', 'e']];
 // the tree's increased block chance while you are in a state
-const BLOCK_WHILE = [['block_chance_+%_while_surrounded', 'Surrounded'], ['block_chance_+%_if_blocked_with_active_block_recently', 'RaisedBlockRecently']];
+const BLOCK_WHILE = [['block_chance_+%_while_sprinting', 'Sprinting'], ['block_chance_+%_while_surrounded', 'Surrounded'], ['block_chance_+%_if_blocked_with_active_block_recently', 'RaisedBlockRecently']];
 // the tree's increased area while you are in a state (the scene's, at each use)
 const AREA_WHILE = [['area_of_effect_+%_while_totem_active', 'TotemActive'], ['area_of_effect_+%_while_you_have_arcane_surge', 'ArcaneSurge'], ['area_of_effect_+%_if_have_stunned_an_enemy_recently', 'StunnedEnemyRecently'],
   ['area_of_effect_+%_if_enemy_stunned_with_two_handed_melee_weapon_recently', 'StunnedEnemyRecently', true]];   // Shockwaves: while you hold one (the third)
@@ -1610,6 +1622,8 @@ export function skill(g, b, treeGear, foeOnly = false) {
   for (const x of [g.add, gemlingOf(g, treeGear, b)]) if (x) { treeGear = { ...treeGear }; for (const [k, n] of Object.entries(x)) treeGear[k] = (treeGear[k] || 0) + n; }
   const LR = treeGear['light_radius_additive_modifiers_apply_to_area_%_value'];   // Cornathaum: increased Light Radius as area of effect at its share
   if (LR) treeGear = { ...treeGear, 'base_skill_area_of_effect_+%': v(treeGear, 'base_skill_area_of_effect_+%') + v(treeGear, 'light_radius_+%') * LR / 100 };
+  if (treeGear.additive_modifiers_to_light_radius_also_apply_to_ignite_magnitude) treeGear = { ...treeGear, 'base_ignite_effect_+%': v(treeGear, 'base_ignite_effect_+%', 'light_radius_+%') };   // Radiant Grief
+  if (treeGear['chaos_damage_+%_per_equipped_corrupted_item']) treeGear = { ...treeGear, 'chaos_damage_+%': v(treeGear, 'chaos_damage_+%') + treeGear['chaos_damage_+%_per_equipped_corrupted_item'] * Object.values(b.items || {}).filter(it => it?.corrupted).length };
   const d = actData(g.name) || {}, G = actGem(g.name) || (d.triggered_by ? d : {}), own = G.tags || [];   // a support's triggered skill: its own types
   // a meta gem's supports are for the skills it uses (Mortar Cannon's, for its Cluster Grenade): not for the gem itself,
   // as the game's details window shows (Mortar Cannon with Multishot II: 1 s, not 1.25 s), unless they can support the
@@ -1725,7 +1739,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
     const step = (x, f) => f < 1 ? Math.ceil(x * f) : Math.floor(x * f), raw = baseCost * supMult + v(sum, 'base_mana_cost_+');
     const inc1 = 1 + (inc(sum, 'mana_cost_+%', tags) - v(sum, 'base_mana_cost_-%') + v(sum, 'base_cost_+%')) / 100;
     const more1 = (1 + (v(sum, 'mana_cost_+%_final') + (finals['mana_cost_+%_final'] || 0)) / 100) * (1 + v(sum, 'gemling_skill_cost_+%_final') / 100) * (sum.keystone_eldritch_battery ? 2 : 1) * metaFinal('mana_cost_+%_final'), eff = 1 + (v(sum, 'base_mana_cost_efficiency_+%') + effAll + (byTotem ? v(sum, 'skills_used_by_totem_mana_cost_efficiency_+%') : 0) + (own.includes('spell') ? v(sum, 'base_spell_mana_cost_efficiency_+%') : 0)
-      + (own.includes('mark') ? v(sum, 'base_mana_cost_efficiency_+%_of_mark_skills') : 0) + (own.includes('command') ? v(sum, 'base_mana_cost_efficiency_+%_of_command_skills') : 0)) / 100;
+      + (own.includes('channelling') ? v(sum, 'base_mana_cost_efficiency_+%_of_channelling_skills') : 0) + (own.includes('mark') ? v(sum, 'base_mana_cost_efficiency_+%_of_mark_skills') : 0) + (own.includes('command') ? v(sum, 'base_mana_cost_efficiency_+%_of_command_skills') : 0)) / 100;
     const moreCost = (1 + (finals['support_inspiration_cost_+%_final'] || 0) / 100) * (wild ? .5 : 1);   // Wildsurge Incantation: 50% less   // Efficiency: "more Cost", every resource
     // Lifetap: part of the mana cost converted to a life cost (PoB2 CalcOffence: that part of the cost before modifiers,
     // rounded, with the generic and the life cost modifiers; the mana cost keeps the rest, rounded down)
@@ -1945,7 +1959,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // crit: base chance from weapon / skill row, increased by tree and gear; +100% damage bonus is the game's base
   const baseCrit = (shield || nonWeapon || unarmed) && st._attack_crit ? st._attack_crit / 100 : attack && w ? (sum.override_weapon_base_critical_strike_chance && !unarmed ? sum.override_weapon_base_critical_strike_chance / 100 : w.crit) + (unarmed && tags.includes('melee') ? v(sum, 'base_melee_critical_strike_chance_while_unarmed_%') : 0) : first(spell && sum.base_spell_critical_strike_chance_override_permyriad ? sum.base_spell_critical_strike_chance_override_permyriad / 100 : null, st._spell_crit != null ? st._spell_crit / 100 : null, st.base_critical_strike_chance != null ? st.base_critical_strike_chance / 100 : null);
   if (baseCrit != null) {
-    const addCrit = (inc(sum, 'additional_critical_strike_chance_permyriad', tags) + v(sum, 'additional_base_critical_strike_chance')) / 100;   // the tree's "+% to Critical Hit Chance" of attacks, of Herald skills: added to the base chance
+    const addCrit = (inc(sum, 'additional_critical_strike_chance_permyriad', tags) + (spell && tags.includes('fire') ? v(sum, 'fire_spell_additional_critical_strike_chance_permyriad') : 0) + v(sum, 'additional_base_critical_strike_chance')) / 100;   // the tree's "+% to Critical Hit Chance" of attacks, of Herald skills: added to the base chance
     out.crit = mods.some(m => m[0] === 'NeverCrit') || sum.resolute_technique ? 0 : Math.min(sum['maximum_critical_strike_chance_is_%_from_support_garukhans_resolve'] || 100, (baseCrit + addCrit) * (1 + (inc(sum, 'critical_strike_chance_+%', tags) + rath * v(sum, 'spell_critical_strike_chance_+%_per_100_max_life_with_non_channelling_skills') + rathM * v(sum, 'spell_critical_strike_chance_+%_per_100_max_mana_with_non_channelling_skills') + (tags.includes('ballista') ? v(sum, 'ballista_critical_hit_chance_+%') : 0) + (attack && dual ? v(sum, 'critical_strike_chance_while_dual_wielding_+%') : 0) + mod(mods, 'INC', ['CritChance'], hit)) / 100) * mod(mods, 'MORE', ['CritChance'], hit) * (1 + v(st, 'active_skill_critical_strike_chance_+%_final') / 100));
     if (attack && sum['attack_crit_chance_override_%'] && out.crit) out.crit = sum['attack_crit_chance_override_%'];   // Maligaro's Virtuosity: the attacks' chance is that
     out.critBonus = sum.no_critical_strike_multiplier || attack && w?.noCritBonus ? 0 : sum.critical_strike_multiplier_is_250 ? 250 : (100 + (attack && w?.critBonus || 0) + inc(sum, 'critical_strike_multiplier_+', tags) + (tags.includes('ballista') ? v(sum, 'ballista_critical_damage_+%') : 0) + (attack && tags.includes('dagger') ? v(sum, 'critical_strike_multiplier_with_dagger_+') : 0) + (sum['critical_damage_+%_per_50_current_life'] ? Math.floor(character(b, sum).life / 50) * sum['critical_damage_+%_per_50_current_life'] : 0) + mod(mods, 'INC', ['CritMultiplier'], hit) + mod(mods, 'BASE', ['CritMultiplier'], hit)) * mod(mods, 'MORE', ['CritMultiplier'], hit) * (1 + v(sum, 'infernalist_critical_strike_multiplier_+%_final') / 100);   // Infernalist: more
@@ -2176,7 +2190,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
     const phys = attack ? (both(`base_${r}_leech_from_physical_attack_damage_permyriad`) + (w?.leech?.[r] || 0)) / 100 : 0;
     const all = spell ? both(`base_${r}_leech_from_all_spell_damage_permyriad`) / 100 : 0;
     // the Amazon's Mystic Harvest: life leech of the elemental damage too; Acolyte of Chayula's Sap of Nightmares: leech of the chaos damage too
-    const of = ['physical', ...(r === 'life' && sum.life_leech_also_recovers_based_on_elemental_damage_types ? ['fire', 'cold', 'lightning'] : []), ...(sum.leech_also_recovers_based_on_chaos_damage_as_well ? ['chaos'] : [])];
+    const of = ['physical', ...(r === 'life' && sum.life_leech_also_recovers_based_on_elemental_damage_types ? ['fire', 'cold', 'lightning'] : r === 'life' && sum.life_leech_also_recovers_based_on_fire_damage ? ['fire'] : []), ...(sum.leech_also_recovers_based_on_chaos_damage_as_well ? ['chaos'] : [])];
     return phys || all ? { phys, of, all, more: 1 + v(sum, `base_${r}_leech_amount_+%`) / 100, rate: 1 + v(sum, `base_${r}_leech_rate_+%`) / 100 } : null;
   };
   out.enrage = v(sum, 'support_rageforged_consumes_X_rage_to_enrage_skill_use');   // Rageforged: Rage spent on a use to enrage it
@@ -2233,7 +2247,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // needs to be used (Combo Finisher), the chance of one more (Practiced Combo)
   out.combo = { strike: !all2('area_of_effect_+%_per_combo_stack') && (own.includes('strike') || attack && !!all2('can_gain_combo_from_any_attack_hit')), more: all2('additional_combo_gain_on_hit'), esSooner: -all2('add_X_ms_to_energy_shield_recharge_delay_per_combo_spent') / 1000, decay: (6 + all2('additional_base_combo_stacks_decay_delay_ms') / 1000) / Math.max(.01, 1 + all2('combo_falloff_speed_+%') / 100),
     need: all2('support_combo_finisher_required_number_of_combo_stacks') + v(st, 'active_skill_required_number_of_combo_stacks'),   /* Combo Finisher; Tempest Bell and Mantra of Destruction's own */ extra: all2('additional_combo_gain_chance_%') };
-  out.leech = { life: leechOf('life'), mana: leechOf('mana'), keep: !!v(sum, 'life_leech_from_source_not_removed_at_full_life') };
+  out.leech = { life: leechOf('life'), mana: leechOf('mana'), keep: !!v(sum, 'life_leech_from_source_not_removed_at_full_life', 'base_life_leech_does_not_stop_at_full_life') };
   // a minion gem: the hits are its minion's (the DPS one minion's)
   // a support's skill that creates a minion (Living Lightning, Skittering Stone): the game's monster of its name summoned by the player
   // a djinn (Disciple of Varashta: an invulnerable minion that acts on Command) uses the first of its monster's skills when

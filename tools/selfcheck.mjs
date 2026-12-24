@@ -47,6 +47,10 @@ for (const f of await readdir(new URL('app/', root))) if (f.endsWith('.js')) {
 const loose = [];
 for (const [f, s] of code) for (const [n, from] of exporter) if (f !== from && new RegExp(`(?<![\\w$.'"\`-])${n}\\(`).test(s) && !new RegExp(`(import|const|let|function|class)\\b[^;=()]*\\b${n}\\b|[,{(]\\s*${n}\\s*[,})=]|as ${n}\\b`).test(s)) loose.push(`${n} (${from}) in ${f}`);
 if (loose.length) { failed++; console.error('FAIL used without importing it:', loose.join(', ')); }
+// the states scene.js asks itself for (meIs.X()) that it does not have: the fight stops at the first one
+const scene = await readFile(new URL('app/scene.js', root), 'utf8');
+const stateless = [...new Set([...scene.matchAll(/\bmeIs\.(\w+)\(/g)].map(m => m[1]))].filter(k => !new RegExp(`[ ,{]${k}(?:: |\\(|,)`).test(scene));
+if (stateless.length) { failed++; console.error('FAIL states scene.js does not have:', stateless.join(', ')); }
 console.log(failed ? `${failed} failed` : `${ran} self-checks passed`);
 if (!ran) failed = 1;   // none ran: the check itself is broken
 process.exit(failed ? 1 : 0);
