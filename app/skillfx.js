@@ -175,7 +175,7 @@ export function profile(gem, d = {}) {
   const spend = N.spend || ['Frenzy', 'Power', 'Endurance'].filter(c => has(`SkillConsumes${c}ChargesOnUse`)).map(c => c.toLowerCase());
   // the charges it grants: as its description names them (Crushing Fear, a Killing Palm of Horror's Flight, keeps the type but grants none)
   const gain = has('GeneratesCharges') ? desc.match(/\[Charges\|(Power|Frenzy|Endurance) Charges?\]/)?.[1].toLowerCase() || null : null;
-  const gainKill = !!gain && /\b(?:kill|cull)[^.]*\[Charges\|/i.test(desc);   // gained only from enemies it kills (Rending Dash, Killing Palm)
+  const gainKill = !!gain && /\b(?:kill|cull)[^.]*\[Charges\||consume all your current \[Rage/i.test(desc);   // gained only from enemies it kills (Rending Dash, Killing Palm) or from the Rage you have (Blood Rage): not enough on its own
 
   // Which ailments the hits of this skill inflict. Bleeding, poison and Armour Break need a stat of the skill that gives them
   // (the game's glossary: damage alone never bleeds or poisons); the tree and gear can add them too (calc.js ailments()).

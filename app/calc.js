@@ -623,6 +623,14 @@ export function character(b, sum) {
     // Blood Mage's Sanguine Tides: life flask charges per 2% of life spent (its text), a hit while the life flask is full consuming its share of the charges
     // for its share of damage gained as physical per charge, for its duration; flasks recover no life
     parryRange: sum.infinite_active_block_distance ? Infinity : v(sum, 'active_block_maximum_distance_+%'),   // increased Parry Range (Calgyra's Arc: infinite)
+    // what the tree and gear add to your flasks: Onslaught, an Infusion, Arcane Surge or Guard on use, ailments removed, their
+    // recovery also applied to the other pool or your Runic Ward, a mana flask used on Low Mana not ended by full mana
+    flaskMore: { ons: v(sum, 'onslaught_for_X_ms_on_flask_use') / 1000, inf: v(sum, 'gain_random_infusion_on_mana_flask_use_%_chance'), surge: !!sum.gain_arcane_surge_on_mana_flask_use, guard: v(sum, 'gain_%_of_total_life_recovery_as_guard_for_4_seconds_on_life_flask_use'),
+      plants: !!sum.overgrow_plants_in_presence_on_flask_use, cure: [['poison', 'remove_poison_on_life_flask_use'], ['chill', 'remove_chill_on_mana_flask_use'], ['ignite', 'remove_ignite_on_mana_flask_use'], ['shock', 'remove_shock_on_mana_flask_use']].filter(([, k]) => sum[k]).map(([a, k]) => [+/mana/.test(k), a]),
+      toMana: v(sum, 'life_recovery_from_flasks_also_recovers_mana_%'), toWard: v(sum, 'life_recovery_from_flasks_also_recovers_ward_%'), wardOver: !!sum.ward_can_overcap, toLife: v(sum, 'mana_recovery_from_flasks_also_recovers_life_%'),
+      cup: !!sum['mana_flask_effects_not_removed_at_full_mana_if_used_while_on_low_mana'], under10: v(sum, 'mana_flasks_generate_x_charges_per_minute_while_below_10_charges'), endRage: (at.str || 0) >= 200 ? v(sum, 'gain_x_rage_on_life_flask_effect_ended_if_at_least_200_strength') : 0,
+      cost8: v(sum, 'skill_mana_costs_converted_to_life_costs_%_if_used_life_flask_in_past_8_seconds'), leech8: v(sum, 'leech_amount_+%_if_used_life_flask_in_past_8_seconds'), kill8: v(sum, 'recover_%_maximum_life_on_kill_if_used_life_flask_in_past_8_seconds') },
+    wardOn: { block: v(sum, 'recover_X_ward_on_block'), charm: v(sum, 'recover_X_ward_on_charm_use'), rate: pct('ward_regeneration_rate_+%') }, powerBlock: v(sum, 'power_charge_on_block_%_chance'),
     lowFlask: v(sum, 'life_recovery_+%_from_flasks_while_on_low_life'),   // increased life recovery from flasks used on Low Life
     tides: sum.blood_mage_life_flask_buff_duration_ms ? { gain: v(sum, 'gain_X_life_flask_charges_per_4%_life_spent'), use: v(sum, 'blood_mage_life_flask_buff_%_charges_to_consume'),
       per: v(sum, 'blood_mage_life_flask_buff_%_damage_to_gain_as_physical_per_charge_consumed'), dur: sum.blood_mage_life_flask_buff_duration_ms / 1000, dry: !!sum.base_life_flasks_do_not_recover_life } : null,
@@ -1267,7 +1275,7 @@ const SPEED_WHILE = [['parry_attack_speed_+%_if_youve_parried_recently', 'a', 'P
 // the tree's movement speed while you are in a state: [stat, the scene's condition; none: dual wielding, known here].
 // 'Green10': 10 green supports socketed, known here. note: not counted against Bloodlusting enemies (the scene's have
 // none), the penalties while performing an action
-const MOVE_WHILE = [['movement_speed_+%_while_in_stealth', 'Stealth'], ['movement_speed_+%_while_dual_wielding'], ['movement_velocity_+%_while_cursed', 'Cursed'], ['movement_speed_+%_if_pinned_enemy_recently', 'PinnedRecently'], ['movement_speed_+%_while_using_charm', 'UsingCharm'],
+const MOVE_WHILE = [['movement_speed_+%_during_flask_effect', 'FlaskEffect'], ['movement_speed_+%_while_in_stealth', 'Stealth'], ['movement_speed_+%_while_dual_wielding'], ['movement_velocity_+%_while_cursed', 'Cursed'], ['movement_speed_+%_if_pinned_enemy_recently', 'PinnedRecently'], ['movement_speed_+%_while_using_charm', 'UsingCharm'],
   ['parry_movement_speed_+%_if_youve_parried_recently', 'ParriedRecently'], ['movement_speed_+%_if_10_green_supports_socketed', 'Green10'], ['movement_speed_+%_if_enemy_killed_recently', 'KilledRecently'], ['movement_speed_+%_while_surrounded', 'Surrounded'],
   ['movement_speed_+%_while_you_have_energy_shield', 'HaveEnergyShield'], ['movement_speed_+%_for_4_seconds_on_block', 'BlockedPast4'], ['movement_speed_+%_if_used_a_mark_recently', 'MarkRecently'], ['archon_grants_movement_speed_+%', 'Archon'],
   ['movement_velocity_+%_when_on_full_life', 'FullLife'], ['movement_speed_+%_while_affected_by_ailment', 'Ailing']];   // Foxshade, The Infinite Pursuit
@@ -1300,6 +1308,7 @@ const SUM_WHILE = [...['fire', 'cold', 'lightning', 'chaos'].map(e => [`${e}_dam
   ['deflection_rating_+%_if_used_life_flask_in_past_8_seconds', 'LifeFlaskPast8', 'deflection_rating_+%'],
   ['energy_shield_recharge_rate_+%_if_blocked_recently', 'BlockedRecently', 'energy_shield_recharge_rate_+%'], ['thorns_damage_+%_if_blocked_recently', 'BlockedRecently', 'thorns_damage_+%'],
   ['stun_threshold_+%_if_stunned_recently', 'StunnedRecently', 'stun_threshold_+%'],
+  ['additional_physical_damage_reduction_%_during_flask_effect', 'FlaskEffect', 'base_additional_physical_damage_reduction_%'], ['chaos_resistance_+_while_using_flask', 'FlaskEffect', 'base_chaos_damage_resistance_%'],
   ['damage_removed_from_mana_before_life_%_if_used_mana_flask_in_past_8_seconds', 'ManaFlaskPast8', 'base_damage_removed_from_mana_before_life_%']];
 // "damage_+%_<state>" while you are in it: [the stat's end, the scene's condition]
 const WHILE = { while_missing_ward: 'MissingWard', during_mana_flask_effect: 'ManaFlaskEffect', while_on_low_mana: 'LowMana', if_enemy_killed_recently: 'KilledRecently', for_4_seconds_when_you_kill_a_bleeding_enemy: 'KilledBleedingRecently',
@@ -2071,6 +2080,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   out.projSpeed = (1 + projInc / 100) * (1 + v(st, 'active_skill_projectile_speed_+%_final') / 100) * (1 + v(finals, 'support_faster_projectiles_projectile_speed_+%_final') / 100) * (1 + v(finals, 'support_slower_projectiles_projectile_speed_+%_final') / 100);   // Projectile Acceleration, Deceleration: more, less
   for (const el of ['fire', 'cold', 'lightning']) if (sum['penetrate_elemental_resistance_%_while_shapeshifted']) out.when.push({ stat: 'penetrate_elemental_resistance_%_while_shapeshifted', cond: [{ type: 'Condition', var: 'Shapeshifted' }], val: sum['penetrate_elemental_resistance_%_while_shapeshifted'], what: 'pen', el });
   if (sum['damage_+%_vs_immobilised_enemies_while_shapeshifted']) out.when.push({ stat: 'damage_+%_vs_immobilised_enemies_while_shapeshifted', cond: [{ type: 'Condition', var: 'Shapeshifted' }, { type: 'ActorCondition', actor: 'enemy', var: 'Immobilised' }], val: sum['damage_+%_vs_immobilised_enemies_while_shapeshifted'], what: 'damage', w: out.incW });
+  for (const el of SRC.elemental) if (sum['elemental_penetration_%_during_flask_effect']) out.when.push({ stat: 'elemental_penetration_%_during_flask_effect', cond: [{ type: 'Condition', var: 'FlaskEffect' }], val: sum['elemental_penetration_%_during_flask_effect'], what: 'pen', el });
   if (sum['lightning_penetration_%_while_on_low_mana']) out.when.push({ stat: 'lightning_penetration_%_while_on_low_mana', cond: [{ type: 'Condition', var: 'LowMana' }], val: sum['lightning_penetration_%_while_on_low_mana'], what: 'pen', el: 'lightning' });
   // "increased Spell Damage if you've consumed an Elemental Infusion Recently"
   const infSpell = spell ? v(sum, 'spell_damage_+%_if_have_consumed_infusion_recently') : 0;

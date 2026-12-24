@@ -1086,7 +1086,7 @@ export function initScene(el, api) {
     const k = Math.min(1, GAME.leech_max_damage / (total || 1)) * (1 - (d.stat.leechRes || 0));
     const SH = sheet(), ofL = (r, x) => r !== 'life' ? x.of : [...x.of.map(e => e === 'physical' && SH.leechChaos ? 'chaos' : e), ...(SH.leechLightning ? ['lightning'] : [])];   // Spire of Ire: chaos instead of physical; The Ordained: lightning as well
     for (const r of ['life', 'mana']) {
-      const SL = r === 'life' && shifted()?.leech || 0, x = D.leech?.[r], n = x && (ofL(r, x).reduce((t, e) => t + (dealt[e] || 0), 0) * x.phys + total * x.all) / 100 * (x.more + SL / 100) * k * (r === 'mana' && SH.manaLeechCrit && meIs.CritRecently() ? 1 + SH.manaLeechCrit / 100 : 1);   // more life leeched while Shapeshifted
+      const SL = r === 'life' && shifted()?.leech || 0, x = D.leech?.[r], n = x && (ofL(r, x).reduce((t, e) => t + (dealt[e] || 0), 0) * x.phys + total * x.all) / 100 * (x.more + SL / 100) * k * (r === 'mana' && SH.manaLeechCrit && meIs.CritRecently() ? 1 + SH.manaLeechCrit / 100 : 1) * (SH.flaskMore?.leech8 && meIs.LifeFlaskPast8() ? 1 + SH.flaskMore.leech8 / 100 / x.more : 1);   // more life leeched while Shapeshifted
       if (!(n > 0) || r === 'mana' && sheet().noManaLeech) continue;   // Lochtonial Caress: no mana leech
       const VP = r === 'life' && sheet().vaal, q = me.leech[r]; q.left += n * (VP ? 1.5 : 1); q.rate = q.left * x.rate * (VP ? .33 : 1); q.keep = r === 'life' && (D.leech.keep || VP);   // Vaal Pact: 50% more, 67% less quickly, not removed on full life
       if (r === 'life' && SH.compLeech) for (const o of objs) { const s = o.companion && !o.dead && o.segs?.[0]; if (s) s.life = Math.min(s.max, s.life + n); }   // the tree's: your Companions leech the same. note: at once here
@@ -2936,7 +2936,7 @@ export function initScene(el, api) {
     const KR = S && sheet().killRecover;   // none while the sheet is not there yet
     // Killjoy: on-kill effects twice; Snakebite: its % of maximum life per poison on the enemy; Indigon: no mana
     const TW = sheet().killTwice || has(d, 'bleed') && Math.random() * 100 < (S?.dmg?.sum?.['on_kill_effect_occur_twice_chance_%_vs_bleeding_enemies'] || 0);   // Tear: on a Bleeding enemy
-    if (KR) for (let k = TW ? 2 : 1; k > 0; k--) { me.life = Math.min(me.maxL, Math.random() * 100 < KR.full ? me.maxL : me.life + KR.life + me.maxL * KR.lifePct / 100 + (has(d, 'poison') ? me.maxL * (KR.poisoned + sheet().poisonKill * (1 + (d.burnX || []).filter(q => q.until > time).length)) / 100 : 0)); if (!sheet().manaRegenOnly) me.mana = Math.max(0, Math.min(me.maxM, me.mana + me.maxM * KR.mana / 100 + KR.manaFlat)); }   // Blessed Bonds' flat mana (Bluetongue's a loss)
+    if (KR) for (let k = TW ? 2 : 1; k > 0; k--) { me.life = Math.min(me.maxL, Math.random() * 100 < KR.full ? me.maxL : me.life + KR.life + me.maxL * (KR.lifePct + (meIs.LifeFlaskPast8() ? sheet().flaskMore?.kill8 || 0 : 0)) / 100 + (has(d, 'poison') ? me.maxL * (KR.poisoned + sheet().poisonKill * (1 + (d.burnX || []).filter(q => q.until > time).length)) / 100 : 0)); if (!sheet().manaRegenOnly) me.mana = Math.max(0, Math.min(me.maxM, me.mana + me.maxM * KR.mana / 100 + KR.manaFlat)); }   // Blessed Bonds' flat mana (Bluetongue's a loss)
     if (S && sheet().onsKill) me.onsUntil = Math.max(me.onsUntil || 0, time + sheet().onsKill);   // Death Rush: Onslaught on kill
     if (S && !dot && !/minion|totem/.test(S.src || '') && d.blood > 0 && sheet().bloodKill) leechIn('life', d.blood * sheet().bloodKill / 100);   // Blood of the Arena: its share of the enemy's Blood Loss leeched as life on your Killing Blow (a hit: keywords.json KillingBlow)
     // heralds: an enemy that dies with the ailment of their element explodes
@@ -12229,6 +12229,9 @@ export function initScene(el, api) {
       // (activeBlock), and cannot be Light Stunned, the hits you block building up Heavy Stun against your Stun Threshold
       // with its less, less by its more per 10 Ward spent, its cost's too (ailed); Heavy Stunned, you lose it (suffer)
       if (st['runic_fortress_stun_threshold_+%_final'] != null) { const w = (S.wardPaid || 0) + me.ward; spendWard(me.ward); rfCast(S, st, w); return say(t('{0} active', S.label), RFX.skin); }
+      // Blood Rage: all your Rage consumed, its chance per Rage to gain a Frenzy Charge (Surpassing: past 100% that many, and the rest for one more)
+      const BR = st['blood_rage_surpassing_chance_%_to_gain_frenzy_charge_per_rage_consumed'];
+      if (BR) { const p = me.rage * BR / 100, n = Math.floor(p) + (Math.random() < p % 1 ? 1 : 0); spendRage(me.rage); for (let k = 0; k < n; k++) chargeBy('frenzy', S); return say(`${S.label}: +${n} ${t('Frenzy')}`, 'blood'); }
       // Rain of Blades: for its duration its blades fall on the enemies your projectile attacks hit (hit)
       if (st['triggered_rain_of_blades_%'] != null) { me.blades = { until: time + durOf(S), S }; robBuff(); return say(t('{0} active', S.label), 'gold'); }
       // Emergency Reload: every clip reloaded, and your crossbow ammunition's bolts deal its more damage for its duration (use)
@@ -16782,9 +16785,9 @@ export function initScene(el, api) {
     const OU = oilUse(S), AM = archmage(S), per = S.dmg?.costPerSecond && !OU ? held ?? (paced(S) ? useTime(S) : SIM.channelTick) : 1, LP = S.dmg?.lifePerRecent;
     // mana cost efficiency after a mana flask (Uhtred's Rite) or during it (attacks': Lavianga's Brew) and on Low Mana (Mental Toughness);
     // of skills from Corrupted gems during any flask (Zerphi's Genesis)
-    const CS = S.dmg?.sum || {}, UE = (time - (me.drankAt?.[1] ?? -99) <= 8 ? CS['base_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds'] || 0 : 0) + (me.drink[1] && S.P?.attack ? CS['attack_mana_cost_efficiency_+%_during_mana_flask'] || 0 : 0) + (lowMana() ? CS['base_mana_cost_efficiency_+%_while_on_low_mana'] || 0 : 0) + (S.g?.corrupted && (me.drink[0] || me.drink[1]) ? CS['corrupted_skills_have_+%_increased_skill_cost_efficiency_during_flask_effect'] || 0 : 0), ue = S.dmg?.manaEff || 1;
+    const CS = S.dmg?.sum || {}, UE = (time - (me.drankAt?.[1] ?? -99) <= 8 ? CS['base_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds'] || 0 : 0) + (me.drink[1] && S.P?.attack ? CS['attack_mana_cost_efficiency_+%_during_mana_flask'] || 0 : 0) + (S.P?.attack && meIs.ManaFlaskPast8() ? CS['attack_mana_cost_efficiency_+%_if_used_mana_flask_in_past_8_seconds'] || 0 : 0) + (lowMana() ? CS['base_mana_cost_efficiency_+%_while_on_low_mana'] || 0 : 0) + (S.g?.corrupted && (me.drink[0] || me.drink[1]) ? CS['corrupted_skills_have_+%_increased_skill_cost_efficiency_during_flask_effect'] || 0 : 0), ue = S.dmg?.manaEff || 1;
     const mana = (OU ? S.dmg.costUse : S.dmg?.cost || 0) * per * (S.costX || 1) * (1 + (sheet().uDef?.indigonCost || 0) * spent200() / 100) * (UE ? ue / (ue + UE / 100) : 1) * (1 + banner('toxic_domain_mana_cost_+%') / 100) + (AM ? me.maxM * AM.archmage_max_mana_permyriad_to_add_to_non_channelled_spell_mana_cost / 1e4 : 0);
-    const toLife = me.drink[0] ? mana * Math.min(100, sheet().flaskLifeCost || 0) / 100 : 0;   // the tree's share of mana costs paid with life during a life flask
+    const toLife = mana * Math.min(100, (me.drink[0] ? sheet().flaskLifeCost || 0 : 0) + (meIs.LifeFlaskPast8() ? sheet().flaskMore?.cost8 || 0 : 0)) / 100;   // the tree's share of mana costs paid with life during a life flask
     return { cost: mana - toLife, life: (S.dmg?.lifeCost || 0) * per + toLife + (LP ? me.maxL * Math.min(LP.max, LP.pct * used.filter(u => u.name === S.name && time - u.t <= RECENT).length) / 100 : 0) };
   }
   // The Flesh Poppet: shapeshifting to an animal form, a random modifier of each enemy in your Presence for its time (its
@@ -17131,7 +17134,7 @@ export function initScene(el, api) {
       const RC = sheet().rage?.cost; if (RC && me.rage < RC) { toast(t('Not enough Rage for {0}', S.label)); return false; }   // Furious Wellspring: Rage cost on every skill
       // Rampage, Flame Breath: its Rage a second while it channels, none for its first seconds; an Empowered Flame Breath's less
       const RT = S.dmg?.stats || {}, C0 = P.channel && chan0[S.name], RPS = C0 && time - C0.t >= (RT.channelled_skill_suppress_ongoing_rage_cost_for_first_X_ms || 0) / 1000 ? (RT._cost?.RagePerSecond || 0) * (o.held ?? SIM.channelTick) * (C0.emp ? 1 + RT['wyvern_devour_empowered_flame_breath_rage_consumption_+%'] / 100 : 1) : 0;
-      if (RPS && me.rage < RPS) { toast(t('Not enough Rage for {0}', S.label)); return false; }
+      if (RPS && me.rage < RPS || S.dmg?.stats?.['blood_rage_surpassing_chance_%_to_gain_frenzy_charge_per_rage_consumed'] && me.rage < 1) { toast(t('Not enough Rage for {0}', S.label)); return false; }
       // Incinerate's fuel: it needs its least to start and burns one second per second channelled
       const FS = S.dmg?.stats, fuel = FS?.incinerate_maximum_fuel, F = me.fuel[S.name] || 0;
       if (fuel && (F <= 0 || !fueling(S.name) && F < FS.incinerate_minimum_fuel_to_use / 1000)) { toast(t('Not enough fuel for {0}', S.label)); return false; }
@@ -18765,7 +18768,7 @@ export function initScene(el, api) {
   // of its own (Bastion of Light's)
   const parriedFor = (st, ms) => ({ more: GC.ParryBaseDamageTakenPluspercentFinalMagnitude * (1 + (sheet().parryMag || 0) / 100),
     until: time + (ms ?? GC.ParryBaseDurationMS + (st['parry_duration_ms_+'] || 0) + (sheet().parryAdd || 0)) / 1000 * (sheet().parryTime || 1) });
-  const blocked = (d, P) => { blockU(d); me.blockAt = time; me.blockN = (me.blockN || 0) + 1; me.life = Math.min(me.maxL, me.life + recOn('block') + me.maxL * recOn('blockPct') / 100); if (!P) fx.ring(pp, .4, 1.1, 'white', .25, { a: .6 });   /* a parry has its own look */ fx.text(above(), t('Blocked'), GREY, .32); event('block', pp, {}); record('avoid', d.mon.name, t('Blocked'), 0, GREY); };   // Cast / Curse on Block: its energy per block
+  const blocked = (d, P) => { blockU(d); me.blockAt = time; me.blockN = (me.blockN || 0) + 1; if (me.maxW) me.ward = gain(me.ward, me.maxW, sheet().wardOn?.block || 0); if (Math.random() * 100 < sheet().powerBlock) gainCharge('power', t('Blocked')); me.life = Math.min(me.maxL, me.life + recOn('block') + me.maxL * recOn('blockPct') / 100); if (!P) fx.ring(pp, .4, 1.1, 'white', .25, { a: .6 });   /* a parry has its own look */ fx.text(above(), t('Blocked'), GREY, .32); event('block', pp, {}); record('avoid', d.mon.name, t('Blocked'), 0, GREY); };   // Cast / Curse on Block: its energy per block
   // Charge Regulation: while on, each kind of charge you have grants its buff (frenzy: its skill speed, power: its more
   // critical hit chance, endurance: its more armour, evasion and energy shield), and it consumes one of each every its interval.
   // note: its increased skill speed is applied as more here
@@ -19093,6 +19096,10 @@ export function initScene(el, api) {
   const flaskLeft = n => { const f = flasks()[n]; if (!f) return 0; return me.fl[n] = Math.min(me.fl[n] ?? f.max, f.max); };
   const flaskName = n => t(n ? 'Mana Flask' : 'Life Flask');
   const flaskHeal = (f, n, B = sheet().brew, dry = sheet().tides?.dry) => {   // life (and energy shield, when the build says so) or mana; with Azmeri Brew a flask recovers both
+    const M = (f.rate ?? f.amount) != null && sheet().flaskMore;   // a flask's (not a charm's): also the other pool, or Runic Ward
+    if (M && !sheet().manaRegenOnly && f.k === 'life' && M.toMana) me.mana = gain(me.mana, me.maxM, n * M.toMana / 100);
+    if (M && f.k === 'life' && M.toWard && me.maxW) me.ward = (M.wardOver ? overflow : gain)(me.ward, me.maxW, n * M.toWard / 100);
+    if (M && f.k === 'mana' && M.toLife && !sheet().vaal && !dry) me.life = gain(me.life, me.maxL, n * M.toLife / 100);
     if ((f.k === 'mana' || B) && !sheet().manaRegenOnly) me.mana = (f.over ? overflow : gain)(me.mana, me.maxM, n);   // Indigon: none but regeneration   // Uhtred's Chalice: over maximum mana during its effect
     if (f.k === 'mana' && !B || dry) return;   // Sanguine Tides: flasks recover no life
     if (!sheet().vaal) me.life = (f.overLife ? overflow : gain)(me.life, me.maxL, n); if (f.es) me.es = gain(me.es, me.maxE, n);   // Vaal Pact: no life; The Gnashing Sash: over maximum life
@@ -19107,14 +19114,19 @@ export function initScene(el, api) {
     if (flaskLeft(n) < f.per) return toast(t('{0} needs {1} charges and has {2}', flaskName(n), f.per, Math.floor(me.fl[n])));
     if (!(Math.random() * 100 < f.keep)) { me.fl[n] -= f.per; const Z = !n && sheet().zerphi?.toCharm; if (Z) charms().forEach((c, k) => { if (c) me.cc[k] = Math.min(c.max, charmLeft(k) + f.per * Z / 100); }); }   // the tree's chance to not consume charges; Zerphi's Genesis
     // increased life recovery when used on Low Life, and of any flask while a Charm is active (Efficient Alchemy), with the other increased. ponytail: as it is drunk; per tick if a charm ending mid-flask matters
-    const LL = (1 + (f.inc + (f.k === 'life' && lowLife() ? sheet().lowFlask || 0 : 0) + (me.cu.some(Boolean) ? sheet().flaskCharm || 0 : 0)) / 100) / (1 + f.inc / 100);
+    const low = f.k === 'life' ? lowLife() : lowMana(), FM = sheet().flaskMore || {};
+    const LL = (low ? 1 + f.lowMore / 100 : 1) * (1 + (f.inc + (f.k === 'life' && lowLife() ? sheet().lowFlask || 0 : 0) + (me.cu.some(Boolean) ? sheet().flaskCharm || 0 : 0)) / 100) / (1 + f.inc / 100);
     const OC = time < me.chalice && !f.es ? (1 + (f.inc + CHALICE.rec) / 100) / (1 + f.inc / 100) : 1;   // Overflowing Chalice's increased recovery
-    me.drink[n] = { k: f.k, es: f.es, over: f.over, overLife: f.overLife, rate: f.amount * LL * OC / f.time, s: f.time, ...f.nova && { m0: me.spentM || 0, nt: 3 } }; (me.drankAt ||= [])[n] = time; if (n) gainPct('life', recOn('manaFlask')); if (n && sheet().flaskUncurse) uncurse(); if (n && sheet().uDef?.flaskGuard) guardFor(f.amount * sheet().uDef.flaskGuard / 100, 4);   // Glowswarm
+    me.drink[n] = { k: f.k, es: f.es, over: f.over, overLife: f.overLife, cup: n && low && FM.cup, rate: f.amount * LL * OC / f.time, s: f.time, ...f.nova && { m0: me.spentM || 0, nt: 3 } }; (me.drankAt ||= [])[n] = time; if (n) gainPct('life', recOn('manaFlask')); if (n && sheet().flaskUncurse) uncurse(); if (n && sheet().uDef?.flaskGuard) guardFor(f.amount * sheet().uDef.flaskGuard / 100, 4);   // Glowswarm
     if (n && sheet().esOnManaFlask) me.esEarly = 1e9;   // Bitterbloom: a mana flask starts energy shield recharge
+    if (FM.ons) me.onsUntil = Math.max(me.onsUntil || 0, time + FM.ons); for (const [k, a] of FM.cure || []) if (k === n) me.st[a] = 0;
+    if (n && Math.random() * 100 < FM.inf) infGain(ELEM[Math.floor(Math.random() * 3)], pp); if (n && FM.surge) arcaneSurge(SK.skills['Arcane Surge'].constant.support_arcane_surge_base_duration_ms / 1000);
+    if (!n && FM.guard) guardFor(f.amount * LL * FM.guard / 100, 4); if (FM.plants) for (const o of objs) if (o.plant && !o.dead && inSight(pp, o.c || o.pos) && dist(o.c || o.pos, pp) <= sheet().overgrow.r) overgrow(o);
     if (f.k === 'life') gainRage(sheet().flaskRage);   // the tree's Rage on using a life flask
     if (f.k === 'life' && sheet().flaskUnbleed) me.st.bleed = 0;   // Zerphi's Genesis: a life flask removes Bleeding
     if (f.k === 'life' && sheet().flaskGuard) guardFor(me.drink[n].rate * sheet().flaskGuard / 100, 4);   // the tree's Guard of its recovery a second, for 4 s
-    if (f.instant || f.instantLow && (f.k === 'life' ? lowLife() : lowMana())) { flaskHeal(me.drink[n], f.amount * LL); me.drink[n].s = 0; }   // Belly of the Beast; Birthright Buckle on Low Life / Low Mana
+    if (f.instant || f.instantLow && (f.k === 'life' ? lowLife() : lowMana())) { flaskHeal(me.drink[n], f.amount * LL); me.drink[n].s = 0; }
+    else { const p = Math.min(100, f.now + (low ? f.nowLow : 0)) / 100; if (p > 0) { flaskHeal(me.drink[n], f.amount * LL * OC * p); me.drink[n].rate *= 1 - p; } }   // Belly of the Beast; Birthright Buckle on Low Life / Low Mana
     fx.ring(pp, .3, 1.2, f.k === 'life' ? 'blood' : 'arcane', .4); hudT = 0;
     if (onS("Alchemist's Boon")) for (const o of objs) if (o.minion && !o.dead && inSight(pp, o.pos) && dist(o.pos, pp) <= sheet().overgrow.r) fx.boon({ x: pp.x, z: pp.z }, () => o.pos, f.k);   // Alchemist's Boon: the flask's recovery spreading to your allies in your Presence
   }
@@ -19141,7 +19153,7 @@ export function initScene(el, api) {
     });
   }
   function useCharm(f, n) {
-    me.charmAt = time; me.cu[n] = { c: f, s: f.time }; gainPct('mana', recOn('charm'));
+    me.charmAt = time; me.cu[n] = { c: f, s: f.time }; gainPct('mana', recOn('charm')); if (me.maxW) me.ward = gain(me.ward, me.maxW, sheet().wardOn?.charm || 0);
     if (f.igGround) ground('burning', { x: pp.x, z: pp.z }, SIM.area, 4, { el: 'fire', els: ['fire'], ail: ['ignite'], src: 'ground', label: f.name, raw: { fire: me.maxL * f.igGround / 100 } });   // Beira's Anguish: Ignited Ground for 4 s (note: its radius is not in the data: the scene's)
     if (f.life) flaskHeal({ k: 'life' }, f.life, false, false); if (f.mana) flaskHeal({ k: 'mana' }, f.mana, false, false); if (f.guard) me.guard = f.guard;
     const [LF, MF] = flasks(); if (f.lifeOfMana && MF) flaskHeal({ k: 'life' }, MF.amount * f.lifeOfMana / 100, false, false); if (f.manaOfLife && LF) flaskHeal({ k: 'mana' }, LF.amount * f.manaOfLife / 100, false, false);   // Arakaali's Gift
@@ -19396,7 +19408,7 @@ export function initScene(el, api) {
     if (me.mounted && (!c.mountOk || !tog['Rhoa Mount'])) me.mounted = false;   // no Bow or Spear, or Rhoa Mount off: on foot
     if (E !== me.maxE) { me.es = me.maxE ? me.es / me.maxE * E : E; me.maxE = E; }
     const W = c.ward || 0; if (W !== me.maxW) { me.ward = me.maxW ? me.ward / me.maxW * W : W; me.maxW = W; }
-    if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * dt);   // none while Runic Reprieve is on; overflowed ward stays
+    if (me.ward < W && !(time < me.reprieve?.until)) me.ward = Math.min(W, me.ward + W * WARD_REGEN / 100 * (c.wardOn?.rate || 1) * dt);   // none while Runic Reprieve is on; overflowed ward stays
     if (me.heat && time - me.heatAt > c.heat.delay) me.heat = Math.max(0, me.heat - dt / c.heat.rate);   // Heat cools off
     leylines(dt); bells(dt); spgBuff(dt); resonance(dt); withering(dt); mirrors(dt); fate(); jade(dt); if (me.locust && !me.sprint && time - me.locustAt > (onS("Queen's Procession")?.dmg.stats.active_skill_heavy_stun_decay_after_action_delay_ms ?? 0) / 1000) me.locust = 0; qpLook(dt); robLook(dt); rqLook(dt); rrLook(dt); rtLook(dt); twLook(dt); trLook(); sfLook(dt); spLook(dt); scavLook(dt); shcTick(dt); rmTick(dt); boils(); heartIce(); attrition(dt); malice(); regulation();
     if (time < me.wildUntil) me.life = Math.max(1, me.life - me.maxL * me.wildLoss / 100 / 60 * dt);   // Savage Fury's frenzy
@@ -19506,7 +19518,7 @@ export function initScene(el, api) {
     const FC = banner('flask_charge_per_min') + (onS("Alchemist's Boon")?.dmg.stats.skill_alchemists_boon_generate_x_charges_for_any_flask_per_minute || 0); const GN = sheet().chargeGen || [];
     const RG2 = sheet().griefIgnite; if (RG2 && time - (me.griefAt ?? -9) >= 1) { me.griefAt = time; const X = thornX({ hits: {} }, 'Radiant Grief'); for (const d of inside(pp, sheet().overgrow.r)) inflict(d, 'ignite', X, 1, { fire: RG2 }, {}); }   // Radiant Grief: enemies in your Presence Ignited as though dealt its base fire damage (note: once a second here)
     const FD = shrineOn()?.generate_x_charges_for_any_flask_per_minute || 0, OC = oasisAt()?.ch || 0;   // a monster's aura draining them; Navira's Oasis' for life and mana flasks
-    flasks().forEach((f, n) => { const g = FC + FD + (GN[n] || 0) + (f?.regen || 0) + (n < 2 ? OC : 0); if (f && g) me.fl[n] = Math.max(0, Math.min(f.max, flaskLeft(n) + g / 60 * dt)); });   // with the tree's per flask, a flask's own (Sanguis Heroum)
+    flasks().forEach((f, n) => { const g = FC + FD + (GN[n] || 0) + (f?.regen || 0) + (n === 1 && flaskLeft(1) < 10 ? c.flaskMore?.under10 || 0 : 0) + (n < 2 ? OC : 0); if (f && g) me.fl[n] = Math.max(0, Math.min(f.max, flaskLeft(n) + g / 60 * dt)); });   // with the tree's per flask, a flask's own (Sanguis Heroum)
     if (GN[2]) charms().forEach((f, n) => { if (f) me.cc[n] = Math.min(f.max, charmLeft(n) + GN[2] / 60 * dt); });   // and per charm
     const WD = onS('Wind Dancer')?.dmg.stats; if (WD) me.wind = Math.min(WD.wind_dancer_maximum_number_of_stages, me.wind + dt * 1000 / WD.wind_dancer_stages_gained_every_x_ms);
     if (WD && me.wind >= 1 && Math.random() < dt * WDL.rate) fx.emit(1, { p: { x: pp.x, y: rnd(.3, 1.7), z: pp.z }, r: .4, v: .8, life: 1, size: .4, grow: 1.6, c: WDL.wisp, smoke: true, a: .55, drag: 1 });
@@ -19618,10 +19630,11 @@ export function initScene(el, api) {
       const AB = D.k === 'life' && onS("Alchemist's Boon")?.dmg.stats['recovery_from_flasks_applies_to_allies_in_presence_%'];   // Alchemist's Boon: its share to your minions in your Presence
       if (AB) for (const o of objs) { const s = o.minion && !o.dead && inSight(pp, o.pos) && dist(o.pos, pp) <= sheet().overgrow.r && o.segs?.[0]; if (s) s.life = Math.min(s.max, s.life + got * AB / 100); }
       if (D.k === 'life') flaskAllies(got);
+      if (F.minions && D.k === 'life') for (const o of objs) { const s = o.minion && !o.dead && o.segs?.[0]; if (s) s.life = Math.min(s.max, s.life + got * F.minions / 100); }   // the flask's: its share to your minions
       if (F.wardRegen && me.maxW) me.ward = gain(me.ward, me.maxW, me.maxW * F.wardRegen / 6000 * dt);   // Olroth's Resolve: maximum Runic Ward a second during its effect
       if (F.noWard && !(me.ward > 0)) me.life = Math.max(1, me.life - L * F.noWard / 6000 * dt);   // Uhtred's Chalice: life lost while you have no Runic Ward
       if (F.nova && (D.nt -= dt) <= 0) { D.nt += 3; const m = (me.spentM || 0) - D.m0; D.m0 = me.spentM || 0; if (m > 0) for (const e of inside(pp, 3)) damage(e, takes(e, 'chaos', m * F.nova / 100), { src: 'flask', label: flaskName(n), el: 'chaos' }); fx.ring(pp, 3, .4, 'chaos', .4); }   // Melting Maelstrom: the mana spent in those 3 s as chaos to enemies within 3 m
-      if (D.s <= 0 || D.k === 'life' && me.life >= L && !sheet().elixir && !F.keepFull) { me.drink[n] = null; if (F.wardGuard && me.ward > 0) guardFor(me.ward * F.wardGuard / 100, F.wardGuardMs / 1000); if (F.endChaos) { const x = me.mana * F.endChaos / 100; hurt(x, x, 'chaos'); } }   // when its effect ends (a life flask's when your life is full, unless Enduring Elixirs): Olroth's Guard of current Runic Ward, Melting Maelstrom's chaos damage to you
+      if (D.s <= 0 || (D.k === 'life' ? me.life >= L && !sheet().elixir : me.mana >= me.maxM && !D.cup && !F.over && !F.nova) && !F.keepFull) { me.drink[n] = null; if (D.k === 'life') gainRage(sheet().flaskMore?.endRage); if (F.wardLose && me.ward > 0) { const w = me.ward * F.wardLose / 100; me.ward -= w; guardFor(w * F.wardGuard / 100, F.wardGuardMs / 1000); } if (F.endChaos) { const x = me.mana * F.endChaos / 100; hurt(x, x, 'chaos'); } }   // when its effect ends (a flask's when its pool is full, unless Enduring Elixirs, The Cup Runneth Over): Olroth's Guard of the Runic Ward it loses, Melting Maelstrom's chaos damage to you
     });
     for (const f of flasks()) if (f?.always) { flaskHeal(f, f.amount / f.time * dt); if (f.k === 'life') flaskAllies(f.amount / f.time * dt); }   // one that applies its effect constantly recovers all the time
     me.cu.forEach((u, n) => { if (u && (u.s -= dt) <= 0) { me.cu[n] = null; if (u.c.guard) me.guard = 0; } });
@@ -19907,7 +19920,7 @@ export function initScene(el, api) {
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
       if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && glory(k) && !(WALL && base(k).P.shatters && !walled())) ?? (c >= 0 && base(c) && glory(c) && other(e) ? c : i); const P = base(j).P;
-        if (P.needsCharges && P.spend.length && !P.spend.some(k => charges[k] > 0)) { const G = slots().filter(k => P.spend.includes(base(k)?.P.gain)); j = G.find(k => !base(k).P.gainKill) ?? G[0] ?? j;   // one that gains them without a kill first (a boss gave Rending Dash none)
+        if (P.needsCharges && P.spend.length && !P.spend.some(k => charges[k] > 0)) { const G = slots().filter(k => P.spend.includes(base(k)?.P.gain) && ready(k) && !(100 / base(k).dmg?.stats?.['blood_rage_surpassing_chance_%_to_gain_frenzy_charge_per_rage_consumed'] > me.rage)); j = G.find(k => !base(k).P.gainKill) ?? G[0] ?? (c >= 0 && base(c) ? c : slots().find(k => k !== i && P.spend.includes(base(k)?.P.gain) && !base(k).P.gainKill) ?? j);   // one that gains them without a kill first (a boss gave Rending Dash none), its cooldown over (Blood Rage: with the Rage for one); none can: the build's other skill
           const pa = base(j).dmg?.stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && slots().find(k => base(k)?.P.kind === 'parry');   // Engage's: from a Parried enemy only, so Parry it first
           const PS = pa != null && base(pa).dmg.stats, far = x => (x.atk?.shape === 'projectile' ? PS.base_maximum_active_block_distance_for_projectiles : PS.base_maximum_active_block_distance_for_non_projectiles) / 10 + SIM.body * (1 + x.sc);
           if (PS && !(time < (e.parried?.until ?? -1))) near = far(e);
