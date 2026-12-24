@@ -1294,11 +1294,13 @@ export function initOpt(el, ctx) {
     const els = ['cold', 'lightning', 'fire'].filter(e => skill(g, z, ctx.sumOf(z)).hits?.[e]?.[1] > 0);
     let n = 0, packer = null, slayer = null; const N = 1 + els.length + D.filter(h => h.supports.length).length * 3 + 6 + why.buffs.length * 4 + why.partners.length;   // the most tests it runs, shown as it goes
     // a run that did not clear the test map in its time loses to one that did (Escape Shot for the Gas Arrow Infiltrator's
-    // packs: an eighth of it cleared, so no death); else the faster, a death a run weighing as much as a clear a quarter faster: the
+    // packs: an eighth of it cleared, so no death), and one that never got to the boss to one that did: its seconds have no
+    // boss in them (Eviscerate with Engage, 60% of the packs: 291 s, against 583 with Sniper's Mark, all of them in 93 s and
+    // a fifth of the boss); else the faster, a death a run weighing as much as a clear a quarter faster: the
     // deaths are noise at that size (the Gas Arrow Infiltrator died 2 to 7 times in the same test, and Lifetap, which halved
     // its time, lost to it by half a death), and a build that hardly attacks does not die (the Spark Stormweaver, Lifetap
     // taking its last life at each cast: no death in 320 s, against 2 in 130 without it)
-    const trialRun = (alt = 0) => { const r = play(z, z.gems.indexOf(slayer || g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(slayer ? packer || g : packer), alt); veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, slow = r => pace(r) / .75 ** r.deaths, better = (r, o) => r?.map > 0 && !(o.cleared && !r.cleared) && slow(r) < slow(o) * .97;
+    const trialRun = (alt = 0) => { const r = play(z, z.gems.indexOf(slayer || g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(slayer ? packer || g : packer), alt); veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, slow = r => pace(r) / .75 ** r.deaths, far = r => r.cleared ? 2 : r.done[0] >= 1 ? 1 : 0, better = (r, o) => r?.map > 0 && (far(r) !== far(o) ? far(r) > far(o) : slow(r) < slow(o) * .97);
     // a test that would change the build is run again on other random numbers, up to 4 runs, and counts by their mean: one run is
     // no proof (the same build cleared the test map in 79 to 109 s by them, a death or two the most of it). The build as it
     // is gets all 4 from the start; a test that loses by the mean of its runs so far costs no more of them. The mean: all their
@@ -1307,7 +1309,7 @@ export function initOpt(el, ctx) {
     // Blood Rage, which killed it in none)
     const often = (r, ok) => { const R = [r], sum = f => R.reduce((t, x) => t + f(x), 0), part = k => sum(x => x.secs[k]) / Math.max(.01, sum(x => x.done[k])); let y = r;
       for (let alt = 1; alt < 4 && ok(y); alt++) { const s = trialRun(alt); if (!s) break; R.push(s); const packs = part(0), boss = sum(x => x.secs[1]) ? part(1) : 0, map = packs + boss, died = sum(x => x.died);
-        y = { ...r, map, packs, boss: boss || map, deaths: died * map / Math.max(sum(x => x.t), 1e-9), died: died / R.length, cleared: R.every(x => x.cleared), runs: R.length }; }
+        y = { ...r, map, packs, boss: boss || map, deaths: died * map / Math.max(sum(x => x.t), 1e-9), died: died / R.length, cleared: R.every(x => x.cleared), done: [Math.min(...R.map(x => x.done[0]))], runs: R.length }; }
       return y; };
     if (rager) { const h = z.gems.find(x => x.name === rager), s = ctx.sumOf(z); while (h.level > 1 && gapOf(manaOf(z, s, h)) > 0) h.level--; }
     let r0 = null; const swaps = [], free = [];
@@ -1320,17 +1322,19 @@ export function initOpt(el, ctx) {
     // not be used (Mind Over Matter kept, no option of the ascendancy). One is always taken, and not one that gains them only
     // by killing (Rending Dash): a boss never gave it any
     const P0 = profile(GEM[g.name]), WALL = P0.kind === 'wall' && P0.earthen, TSH = g.name === 'Tornado Shot';   // WALL: a Shield Wall
+    let idle = null;
     if (r0 && P0.needsCharges && P0.spend.length && !z.gems.some(h => { const G = profile(GEM[h.name]); return P0.spend.includes(G.gain) && !G.gainKill; })) {
       const sum = ctx.sumOf(z), C = SKILLS.filter(x => P0.spend.includes(profile(x).gain) && !profile(x).gainKill && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
         .map(x => { const h = fitted(z, gemOf(x.name), sum); return [h, dps(z, h)]; }).sort((p, q) => q[1] - p[1]).slice(0, 3);
       let top = null; const PA = Object.values(GEM).find(x => x.types?.includes('ActiveBlock') && profile(x).kind === 'parry' && usable(z, x.name));
-      for (const [h] of C) {
+      for (const [h, v] of C) {
         const pa = PA && skill(h, z, sum).stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && !z.gems.some(y => profile(GEM[y.name]).kind === 'parry') ? [gemOf(PA.name)] : [];
         z.gems.push(h, ...pa); await supportsFor(z, h, me); if (me.stop) return null;
-        const r = often(trialRun(), x => !top || better(x, top.r)); z.gems.splice(-1 - pa.length); if (r && (!top || better(r, top.r))) top = { h, pa, r };
+        const r = often(trialRun(), x => !top || better(x, top.r)); z.gems.splice(-1 - pa.length); if (r && !v) idle = { h, r }; if (r && (!top || better(r, top.r))) top = { h, pa, r };
         await breath(); if (me.stop) return null;
       }
       if (top) { z.gems.push(top.h, ...top.pa); r0 = top.r; why.gains = [top.h.name, top.pa[0]?.name]; }
+      if (top?.h === idle?.h) idle = null;
     }
     // the test ran out of mana with Mind Over Matter, which pays part of the damage taken with it and which Balanced counts as
     // life (the Incendiary Shot Gemling: some 50 mana a second, 155 s with it and 84 without): the passive out with those that
@@ -1420,6 +1424,15 @@ export function initOpt(el, ctx) {
       }
       if (top) { z.gems.push(...top.w, top.h); packer = top.h; r0 = top.r; why.clear = top.h.name; why.cry = top.w[0]?.name; }
     };
+    // a source that deals nothing (Sniper's Mark) leaves nothing to hit with between charges, and lost to Engage by that alone
+    // (9% of the test map against 60%, and with Perforate for the packs it clears it): both judged with their skill for the packs
+    if (idle) {
+      await packSkill(); if (me.stop) return null;
+      const had = { gems: z.gems, packer, r0, clear: why.clear, cry: why.cry };
+      z.gems = [...z.gems.filter(h => h !== packer && h.name !== why.cry && !why.gains.includes(h.name)), idle.h]; packer = null; why.clear = why.cry = null; r0 = idle.r;
+      await packSkill(); if (me.stop) return null;
+      if (packer && better(r0, had.r0)) why.gains = [idle.h.name]; else { z.gems = had.gems; packer = had.packer; r0 = had.r0; why.clear = had.clear; why.cry = had.cry; }
+    }
     // a Shield Wall's first of all: with nothing to shatter it the test tells nothing apart (Lifetap lost with none, and with
     // Shield Charge the Smith of Kitava's went from 0 of 3 maps cleared to 3 in 101 s)
     // and a Tornado Shot's: alone it is one hit, its tornado copies the arrows of another attack
