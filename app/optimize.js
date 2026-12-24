@@ -32,7 +32,7 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 // Infiltrator's 541 evasion counted against an accuracy of 4011, not the 1964 of its test map, and its boss hit it 15 times).
 // 40% of the hits are physical and 15% each fire, cold, lightning and chaos (monsters differ: a fixed mix that makes
 // every defence count). Evasion (hits that miss), block, armour and resistances are in; ailments and critical hits are
-// not (Wind Dancer's more evasion at its most stages is: calc.js windEva). Chaos damage removes twice as much energy shield. With Mind Over Matter the mana takes damage too.
+// not (Wind Dancer's more evasion at its most stages is: calc.js windEva). Chaos damage removes twice as much energy shield. The mana that takes damage before life (Mind Over Matter, the tree's share) counts too (calc.js manaPool).
 // Recovery (sum given): the life regenerated and leeched a second (s: the skill whose hits leech) against what a pack of
 // the Simulator's test map deals a second (monsters.json map.run: its monsters, each the yardstick one, whose hit
 // enemies.js enemyStats scales by its attack time, so a hit is a second): the hits count 1 + rec / (rec + damage) times,
@@ -45,11 +45,11 @@ const MIX = { physical: .4, fire: .15, cold: .15, lightning: .15, chaos: .15 };
 export function toughness(c, sum, s) {
   const m = typical(Math.min(c.level, MAP.tiers.at(-1)?.level ?? c.level)), life = c.life || 0;
   if (!m.damage) return life + c.es;
-  const lost = TYPES.reduce((s, type) => s + MIX[type] * playerTakes(c, type, m.damage) / ((life + (c.mom ? c.mana || 0 : 0) + c.es / (type === 'chaos' ? 2 : 1)) || 1), 0);   // share of the pool an average hit removes
+  const lost = TYPES.reduce((s, type) => s + MIX[type] * playerTakes(c, type, m.damage) / ((life + (c.manaPool || 0) + c.es / (type === 'chaos' ? 2 : 1)) || 1), 0);   // share of the pool an average hit removes
   const lands = hitChanceExact(m.accuracy, c.evasion * (1 + (c.windEva || 0) / 100), c.evadeMax) / 100 * (1 - clamp(c.block || 0, 0, c.blockMax ?? K.player_max_block ?? 50) / 100 * (1 - (c.blockTaken || 0) / 100));
   const k = lost * lands; if (!(k > 0)) return 0;
   const r = sum && recovery(c, sum), rec = r && life > 1 ? (r.lifeRegen || 0) + leeched(s, 'life') * (r.recMore ?? 1) : 0;   // (Chaos Inoculation's one life: nothing to recover)
-  return (1 + rec / (rec + PACK * k * (life + (c.mom ? c.mana || 0 : 0) + c.es) || 1)) / k;
+  return (1 + rec / (rec + PACK * k * (life + (c.manaPool || 0) + c.es) || 1)) / k;
 }
 // life or mana (r) a skill's hits leech a second, as the simulator (scene.js leech): of the damage of the types it leeches
 // (and a spell's whole), its increase, each hit counted up to leech_max_damage

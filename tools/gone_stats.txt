@@ -41,6 +41,7 @@ armour_and_evasion_and_energy_shield
 armour_break_amount_+%_final
 armour_evasion_+%_final
 armour_evasion_energy_shield
+armour_from_equipped_boots_+%_final
 arrow_critical_strike_chance_+%_max_as_distance_travelled_increases
 assassinsmark_msk_bc7
 attack_and_cast_speed_+%_while_affected_by_a_mana_flask

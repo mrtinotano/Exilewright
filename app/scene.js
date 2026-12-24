@@ -222,7 +222,8 @@ export function initScene(el, api) {
   const shrineOn = () => {
     if (me?.hh) me.hh = me.hh.filter(h => h.until > time);
     const foe = dummies.flatMap(d => d.dead || !d.stat?.foe ? [] : d.stat.foe.filter(a => inSight(pp, d.pos) && dist(d.pos, pp) <= a.r).map(a => a.stats));
-    const L = [me?.shrineBuff?.until > time && me.shrineBuff.stats, ...(me?.hh || []).map(h => h.stats), ...foe, ...embank(), moteGap()].filter(Boolean);
+    const on = {}; for (const w of shC.v.sumWhile || []) if (meIs[w.cv]?.()) on[w.to] = (on[w.to] || 0) + w.val;   // calc.js SUM_WHILE
+    const L = [on, me?.shrineBuff?.until > time && me.shrineBuff.stats, ...(me?.hh || []).map(h => h.stats), ...foe, ...embank(), moteGap()].filter(Boolean);
     return L.length ? addStats(L) : null;
   };
   // Tactician's Strategic Embankments (KeywordPopups TacticianTotemBuff, BuffDefinitions tactician_*_aura): each kind of
@@ -361,6 +362,7 @@ export function initScene(el, api) {
   // a melee skill steps to a target just past its weapon's reach (its melee_conditional_step_distance)
   const stepR = S => (S.dmg?.stats?.melee_conditional_step_distance || 0) / 10;
   const strikeR = S => (S.P.dash ? sh(S).dash ?? SIM.dashRange : Math.max(meleeR(S) + stepR(S), sh(S).dash || 0)) + SIM.body;
+  const reachTo = (S, e) => strikeR(S) + SIM.body * (e.sc - 1);   // to the edge of that enemy's body: a big one is reached from further
   const inCone = (c, a0, half, p) => { const da = Math.atan2(p.z - c.z, p.x - c.x) - a0; return Math.abs(Math.atan2(Math.sin(da), Math.cos(da))) <= half; };
   const coneHalf = S => (S.cone / 2 || (S.kind === 'cone' ? SIM.cone / 2 : 65)) * Math.PI / 180;   // S.cone: the data's angle (Deadly Resolve)
   function aim(S, p) {
@@ -495,6 +497,8 @@ export function initScene(el, api) {
     const l = Math.hypot(b.x - c.x, b.z - c.z) || 1; t = Math.max(0, t - (r + W.w / 2) / l);
     return { x: c.x + (b.x - c.x) * t, z: c.z + (b.z - c.z) * t };
   }
+  const usedPast = (s, ok) => new Set(used.filter(u => ok(u) && time - u.t <= s).map(u => u.name)).size;   // how many different skills of a kind you used in the past s seconds
+  const blades = () => objs.filter(o => o.bb && !o.dead && dist(o.pos, pp) <= sheet().overgrow.r && inSight(pp, o.pos)).length;   // the Buried Blades in your Presence
   const inside = (c, R) => dummies.filter(d => !d.dead && dist(d.pos, c) <= R + SIM.body * d.sc && inSight(c, d.pos));
 
   const has = (d, s) => s === 'curse' ? !!d.curse : s === 'mark' ? !!d.mark
@@ -746,7 +750,7 @@ export function initScene(el, api) {
       for (const el in D.hits) { const [lo, hi] = D.hits[el]; raw[el] = (lo + (MM ? Math.round(Math.random()) : LK || LS || LL && el === 'lightning' || mine && el === 'physical' && D.sum?.physical_damage_is_lucky ? Math.max(Math.random(), Math.random()) : Math.random()) * (hi - lo)) * m * g * (el === 'physical' ? gp : 1) * cm * (W.dmg[el] ?? 1); }
       // gained as extra damage of another type against an enemy in a state: of the hit's damage after its modifiers, not
       // scaled again by the other type's (as Unholy Might below)
-      for (const [from, to, p] of W.gain) if (raw[from]) raw[to] = (raw[to] || 0) + raw[from] * p / 100;
+      const raw0 = { ...raw }; for (const [from, to, p] of W.gain) if (raw0[from]) raw[to] = (raw[to] || 0) + raw0[from] * p / 100;
       if (S.src === 'shade') { if (D.sum?.your_shades_are_spectral && raw.physical) { raw.chaos = (raw.chaos || 0) + raw.physical; delete raw.physical; }   // KeywordPopups SpectralShade: all of it converted
         const SD = D.sum?.['damage_with_shades_+%']; if (SD) for (const e in raw) raw[e] *= 1 + SD * (D.incW?.[e] ?? 1) / 100; }
       if (FO?.mercy && d.focusMax > 0) for (const e in raw) raw[e] *= 1 + FO.mercy * (1 - d.focus / d.focusMax) / 100;
@@ -1040,7 +1044,7 @@ export function initScene(el, api) {
       : { FullMana: me.mana >= me.maxM * .9,   // Zenith: "above 90% of your Maximum Mana"; the rest of your states: meIs
         FullEnergyShield: me.maxE > 0 && me.es >= me.maxE, HaveMaximumRage: rageMax() > 0 && me.rage >= rageMax(), Moved2m: (S.moved || 0) >= 2,
         Stationary: (S.still || 0) > 0, Channelling: !!charge, EnemyHigherLifePercent: lifeK(d) > me.life / Math.max(1, me.maxL),
-        HitProjectileRecently: time - (me.projHit ?? -99) <= (c.secs || RECENT), HitMeleeRecently: time - (me.meleeHit ?? -99) <= (c.secs || RECENT), PerfectTiming: !!S.perfect, Ambushing: !!S.ambush, ConsumedInfusionRecently: time - me.infUsed <= RECENT };
+        HitProjectileRecently: time - (me.projHit ?? -99) <= (c.secs || RECENT), HitMeleeRecently: time - (me.meleeHit ?? -99) <= (c.secs || RECENT), PerfectTiming: !!S.perfect, Ambushing: !!S.ambush, SkillSpentFrenzy: S.spent > 0 && !!S.P.spend?.includes('frenzy'), EmpoweredAttack: !!S.empd && !!S.P.attack, ConsumedInfusionRecently: time - me.infUsed <= RECENT };
     const ge = (me.gloryEaten || []).filter(x => time - x.t <= 6);   // the Glory consumed in the last 6 s
     const count = { Rage: me.rage, CursesOnSelf: hexN(), ComboStacks: comboNow(), FrenzyCharge: charges.frenzy, PowerCharge: charges.power, EnduranceCharge: charges.endurance, Charges: charges.frenzy + charges.power + charges.endurance,
       StationarySeconds: S.still || 0, ChannellingTime: charge?.s || 0, PoisonStacks: st('poison') ? 1 : 0, ElementalAilments: EL_AIL.filter(st).length,
@@ -1048,7 +1052,9 @@ export function initScene(el, api) {
       DifferentElementalSkillUsedRecently: new Set(used.filter(u => u.elemental && time - u.t <= RECENT).map(u => u.name)).size, MinionPresenceCount: minionsNear(),
       EnduranceConsumedRecently: (me.spentLog || []).reduce((t, x) => t + (x.c === 'endurance' && time - x.t <= RECENT ? x.n : 0), 0),
       GloryConsumedPast6: ge.reduce((t, x) => t + x.n, 0), GlorySkillsUsedPast6: ge.length,
-      ComboConsumed: S.comboSpent || 0, HazardsTriggeredRecently: (me.hazTrig || []).filter(t => time - t <= RECENT).length,
+      ComboConsumed: S.comboSpent || 0, HazardsTriggeredRecently: (me.hazTrig || []).filter(t => time - t <= RECENT).length, HazardsTriggeredPast8: (me.hazTrig || []).filter(t => time - t <= 8).length,
+      DifferentSpellsPast8: usedPast(8, u => u.spell), DifferentAttacksPast8: usedPast(8, u => u.attack), GrenadeTypesPast8: usedPast(8, u => u.gren), AmmoTypesPast10: usedPast(10, u => u.bolt),
+      BlindInPresence: inside(pp, sheet().overgrow.r).filter(x => x.st.blind > 0).length, PinnedPast8: (me.pins || []).filter(t => time - t <= 8).length,
       Darkness: S.ambush?.dark || 0, DarknessSpentPast8: (me.dknLog || []).reduce((t, x) => t + (time - x.t <= 8 ? x.n : 0), 0),
       WarcriesRecently: used.filter(u => u.warcry && time - u.t <= RECENT).length, DifferentWarcriesRecently: new Set(used.filter(u => u.warcry && time - u.t <= RECENT).map(u => u.name)).size };
     let n;
@@ -1432,7 +1438,7 @@ export function initScene(el, api) {
     if (a === 'freeze') gainBuff(S, 'freeze');
     if (a === 'ignite') { d.ignBy = S; if (!S?.src) gainRage(S?.dmg?.sum?.gain_X_rage_on_ignite_hit || 0); }   // Fiery Death: the enemies the supported skill ignites
     const p = chest(d);
-    if (a === 'pin' && !S?.src) me.pinAt = time;   // "if you've Pinned an enemy Recently"
+    if (a === 'pin' && !S?.src) { me.pinAt = time; me.pins = [...(me.pins || []).filter(t => time - t <= 8), time]; }   // "if you've Pinned an enemy Recently"
     if (a === 'freeze' && !S?.src && sheet().durFrozen) (me.froze ||= []).push(time);   // Blessing of the Moon: the enemies you have Frozen in the last 8 seconds
     if (a === 'freeze') { fx.text(over(d), t(STATE[a]), css('ice'), .36); fx.emit(22, { p, r: .3, v: 1.6, up: 1, life: .6, size: .16, c: 'ice', c2: 'white', g: 5 }); fx.ring(d.pos, .2, 1.1, 'ice', .35); }
     else if (a === 'stun') { fx.text(over(d), t(STATE[a]), '#f2ead8', .36); fx.ring(d.pos, .2, 1.2, 'white', .3); d.wind = null; }
@@ -2881,7 +2887,7 @@ export function initScene(el, api) {
       if (ids.length) { (me.hh ||= []).push({ stats: modStats(ids), until: time + (S.dmg.sum.support_executioner_gain_two_rare_monster_mod_on_kill_ms || S.dmg.sum.support_executioner_gain_one_rare_monster_mod_on_kill_ms) / 1000 }); shC.at = -99; } }
     stalkKill(d);   // Bloodstalker's Prey
     const CT = S && !/minion/.test(S.src || '') && S.dmg?.sum?.['%_chance_on_kill_per_ailment_on_enemy_to_reset_single_cooldown_charge_of_each_trap_skill_independently'], nA = CT && DRAINED.filter(a => d.st[a] > 0).length; if (nA) regainUse(B => B.P?.trap && Math.random() * 100 < CT * nA);   // Catalytic Trigger: its chance per ailment on it, for each trap skill apart
-    d.dead = true; stats.kills++; if (S) me.killAt = time; if (S && d.st.shock > 0) me.es = Math.min(me.maxE, me.es + me.maxE * (S.dmg?.sum?.['support_recover_%_maximum_energy_shield_killing_shocked_enemies'] || 0) / 100);   /* Shock Siphon */ if (S && Math.random() * 100 < (sheet().volOnKill || 0)) { gainVol(1); }   /* Volatility on kill */ record('kill', S?.label || '?', d.mon.name); if (!S?.src) gainRage(sheet().rage?.gain.kill);
+    d.dead = true; stats.kills++; if (S) { me.killAt = time; if (d.st.bleed > 0) me.killBleedAt = time; } if (S && d.st.shock > 0) me.es = Math.min(me.maxE, me.es + me.maxE * (S.dmg?.sum?.['support_recover_%_maximum_energy_shield_killing_shocked_enemies'] || 0) / 100);   /* Shock Siphon */ if (S && Math.random() * 100 < (sheet().volOnKill || 0)) { gainVol(1); }   /* Volatility on kill */ record('kill', S?.label || '?', d.mon.name); if (!S?.src) gainRage(sheet().rage?.gain.kill);
     // Headhunter: a rare monster you kill gives you its modifiers for the text's seconds
     const HH = S && !S.src && sheet().headhunter; if (HH && d.stat.rarity === 'rare' && Object.keys(d.stat.rare).length) { (me.hh ||= []).push({ stats: d.stat.rare, until: time + HH }); shC.at = -99; setBuff({ label: `${t('Headhunter')}: ${d.mon.name}`, c: css('gold'), s: HH }); }
     houndBlow(d, false); harbinger(d, S, true); if (!S?.src) swarm(d, true); popBoils(d); if (S) scKill(d);
@@ -4385,7 +4391,7 @@ export function initScene(el, api) {
   }
   // Explosive Transmutation, while on: picking up a Remnant explodes there, its part of the Remnant's element (an
   // Infusion's, or a skill's Remnant of an element's colour). ponytail: other Remnants (life, mana...) set off none
-  function transmute(c, el) { const S = onS('Explosive Transmutation'), X = S && partOf(S, `ExplosiveTransmutation${cap(el)}Player`); if (X?.dmg) { transLook(c, el, X.A); transSurge(); area(c, X.A, X); } }
+  function transmute(c, el) { me.remAt = time; const S = onS('Explosive Transmutation'), X = S && partOf(S, `ExplosiveTransmutation${cap(el)}Player`); if (X?.dmg) { transLook(c, el, X.A); transSurge(); area(c, X.A, X); } }
   // and on you (attached/surge.ao, surge.pet): a Kalguuran rune for 1 s, a wave for 0.25 s, 5-10 rune embers rising for
   // 0.5-1.5 s and 1-2 wisps spiralling up for 1.5-2.5 s, in Eternal March's blue (their colour is their texture's)
   function transSurge() {
@@ -4501,6 +4507,7 @@ export function initScene(el, api) {
   }
   const bombed = (M, p) => { if (LBP[M.S.name]) { lbBlast(p, M.R, LBP[M.S.name]); area(p, M.R, M.S); } else boom(p, M.R, M.S); if (M.S.P.leaves) infRemnant(M.S.P.leaves, p); };   // Living Bomb's seed
   function infGain(el, c, k = 1) {
+    (me.infAt ||= {})[el] = time;
     const I = sheet().infusion, max = el === 'verisium' ? Math.max(...Object.values(I.max)) : I.max[el], q = infNow(el);
     const until = time + INF_TIME * I.time * k; q.push(until); if (Math.random() * 100 < I.more) q.push(until);
     q.sort((a, b) => a - b); while (q.length > max) q.shift();
@@ -5874,7 +5881,7 @@ export function initScene(el, api) {
     const fire = k => {
       const W = ['first', 'second', 'third'][k], b = n => W && X.dmg?.sum?.[`${W}_trap_triggered_by_breaking_stealth_${n}`] || 0;
       const S2 = { ...X, haz: true, mult: X.mult * (e.s < .5 && o.early ? 1 + o.early / 100 : 1) * (o.more?.(e.s - arm) ?? 1) * (1 + b('damage_+%') / 100), lucky: b('lucky_damage_chance_+%'), immobK: 1 + b('immobilisation_buildup_+%') / 100, ndK: 1 + b('non_damaging_ailment_effect_+%') / 100 };   // its increased damage as more here
-      e.set = true; me.hazTrig = [...(me.hazTrig || []).filter(t => time - t <= RECENT), time];   // the Hazards triggered recently
+      e.set = true; me.hazTrig = [...(me.hazTrig || []).filter(t => time - t <= 8), time];   // the Hazards triggered recently
       o.set?.(p);
       const RE = (X.dmg?.sum?.['hazard_rearm_surpassing_%_chance'] || 0) + (o.trap ? X.dmg?.sum?.['trap_rearm_surpassing_%_chance'] || 0 : 0) + b('surpassing_rearm_chance_+%');   // the tree's: none over 100% in the game
       later(o.delay || 0, () => { if (!DR && Math.random() * 100 < RE) e.set = false; else e.dead = true; for (const d of inside(p, X.A)) d.hazAt = time; if (o.trap) trapFired(S2, p); area(p, X.A, S2); o.then?.(p);
@@ -10588,7 +10595,7 @@ export function initScene(el, api) {
   // the nearest in reach
   const RA_LEN = 1.666, RA_HITS = [.2339, .4033, .5639, .7389, .8980, 1.2972];
   function raStrike(S) {
-    const T = useTime(S) / RA_LEN, d0 = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S) && inSight(pp, e.pos)), X = { ...partOf(S, 'RapidAssaultFinalHitPlayer'), mult: S.mult, raFinal: S };
+    const T = useTime(S) / RA_LEN, d0 = near(S.at, SIM.snap, e => dist(e.pos, pp) <= reachTo(S, e) && inSight(pp, e.pos)), X = { ...partOf(S, 'RapidAssaultFinalHitPlayer'), mult: S.mult, raFinal: S };
     if (d0) { const l = dist(d0.pos, pp), past = l - meleeR(S) - SIM.body; if (past > 0) { const k = Math.min(past, stepR(S)) / l; pp.x += (d0.pos.x - pp.x) * k; pp.z += (d0.pos.z - pp.z) * k; } }   // its step
     let dx = S.dx, dz = S.dz; const aim = e => { const l = dist(e.pos, pp) || 1; dx = (e.pos.x - pp.x) / l; dz = (e.pos.z - pp.z) / l; };
     if (d0) aim(d0); facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S);
@@ -10782,7 +10789,7 @@ export function initScene(el, api) {
   // and rotation are not applied; the move stops where it touches an enemy ahead
   const LUN_WU = 108.7, LUN_R = 268 / LUN_WU, LUN_OFF = 149 / LUN_WU, LUN_X = 1.148, LUN_HALF = 3.2463 / 2, LUN_KEY = [.508, .709], LUN_MOVE = [1, .333 / .5];
   function lunStrike(S) {
-    const T = useTime(S), d = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S) && inSight(pp, e.pos));
+    const T = useTime(S), d = near(S.at, SIM.snap, e => dist(e.pos, pp) <= reachTo(S, e) && inSight(pp, e.pos));
     if (d) { const l = dist(d.pos, pp), past = l - (LUN_OFF + LUN_R) * .8; if (past > 0) { const k = Math.min(past, stepR(S)) / l; pp.x += (d.pos.x - pp.x) * k; pp.z += (d.pos.z - pp.z) * k; } }   // its step
     let dx = S.dx, dz = S.dz; if (d) { const l = dist(d.pos, pp) || 1; dx = (d.pos.x - pp.x) / l; dz = (d.pos.z - pp.z) / l; }
     facing = Math.atan2(dx, dz); castAt = time; me.act = actMove(S);
@@ -11927,7 +11934,7 @@ export function initScene(el, api) {
       if (S.name === 'Perfect Strike' && !S.src) psRelease(S);
       if (S.name === 'Whirling Slash') return;   // its circular slash: whirl()
       const P = S.P, reach = strikeR(S), FL = S.dmg?.stats?.flicker_strike_additional_flickers_from_power_charges, n = S.times || (FL ? 1 + S.spent * FL : P.dash ? Math.max(1, S.spent) : 1);   // Flicker Strike: its more strikes per Power Charge
-      const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reach && inSight(pp, e.pos));
+      const first = S.src ? near(S.at, 1) : near(S.at, SIM.snap, e => dist(e.pos, pp) <= reachTo(S, e) && inSight(pp, e.pos));
       if (S.name === 'Tempest Flurry' && S.final && !S.src) return tfFinal(S, first);   // turned to its target (its damage pattern's update_target_direction)
       const IS = S.name === 'Ice Strike' && (S.final ? 3 : me.seq?.[S.name]?.n || 1);
       if (!first) return IS ? istSwing(S.dx, S.dz, IS) : S.name === 'Killing Palm' ? kpWhiff(S.dx, S.dz) : S.name === 'Shattering Palm' ? spaWhiff(S.dx, S.dz) : S.name === 'Staggering Palm' ? spgWhiff(S.dx, S.dz) : S.name === 'Primal Strikes' ? prsStrike(S, { x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : S.name === 'Punch' ? punchJab({ x: pp.x + S.dx * reach, z: pp.z + S.dz * reach }, S.dx, S.dz) : ['Mace Strike', 'Quarterstaff Strike'].includes(S.name) ? maceSwing(S, S.dx, S.dz) : NO_SWING.has(S.name) ? null : slash(S, S.dx, S.dz);   // nothing in reach: swings at the air
@@ -14220,7 +14227,7 @@ export function initScene(el, api) {
   // melee_conditional_step_distance (Engage, Haemorrhage), then does its thing towards it. note: the step takes 0.15 s here
   const MELEE_STEP = .15;
   function meleeStep(S, then) {
-    const d0 = near(S.at, SIM.snap, e => dist(e.pos, pp) <= strikeR(S) && inSight(pp, e.pos)), l = d0 ? dist(d0.pos, pp) || 1 : 1, past = d0 ? Math.min(l - meleeR(S) - SIM.body, stepR(S)) : 0;
+    const d0 = near(S.at, SIM.snap, e => dist(e.pos, pp) <= reachTo(S, e) && inSight(pp, e.pos)), l = d0 ? dist(d0.pos, pp) || 1 : 1, past = d0 ? Math.min(l - meleeR(S) - SIM.body, stepR(S)) : 0;
     const dx = d0 ? (d0.pos.x - pp.x) / l : S.dx, dz = d0 ? (d0.pos.z - pp.z) / l : S.dz;
     facing = Math.atan2(dx, dz);
     if (past > 0) { move = { from: { x: pp.x, z: pp.z }, to: { x: pp.x + dx * past, z: pp.z + dz * past }, k: 0, dur: MELEE_STEP, h: 0, seen: new Set() }; later(MELEE_STEP, () => then(dx, dz)); }
@@ -17338,7 +17345,7 @@ export function initScene(el, api) {
     if (!auto) { const T = S.dmg?.useTime || (S.dmg?.speed ? 1 / S.dmg.speed : SIM.castTime); me.use = { S, until: time + T, k: Math.floor(T / .25) }; }   // the skill you are using, for its use time; k: per 250 ms of it (Energy Barrier, Unyielding...)
     // Stealth: a skill you use breaks it (not a trap, a mark or one that does not break it); an attack used in it is Ambushing
     if (!auto && me.stealth && !S.P.keepsStealth && !S.P.trap && S.kind !== 'mark') { if (S.P.attack) ambush(S); stealthOut(); }
-    used.push({ name: S.name, elemental: S.elemental, cd: !!S.dmg?.cooldown, spell: !!S.P.spell, attack: !!S.P.attack && S.kind !== 'totem', gren: S.kind === 'grenade', mark: S.kind === 'mark', warcry: S.kind === 'warcry', cmd: isCmd(S), dmg: damaging(S), t: time }); while (used[0]?.t < time - 15) used.shift(); if (S.P.attack && S.P.projectile && S.kind !== 'totem') me.shotAt = time;   // the last 15 s (Varashta's Blessing; Uhtred's Constellation: 8 s); placing a totem is not attacking
+    used.push({ name: S.name, elemental: S.elemental, cd: !!S.dmg?.cooldown, spell: !!S.P.spell, attack: !!S.P.attack && S.kind !== 'totem', gren: S.kind === 'grenade', mark: S.kind === 'mark', warcry: S.kind === 'warcry', cmd: isCmd(S), bolt: (api.info(S.g || {})?.gem?.tags || []).includes('ammunition'), dmg: damaging(S), t: time }); while (used[0]?.t < time - 15) used.shift(); if (S.P.attack && S.P.projectile && S.kind !== 'totem') me.shotAt = time;   // the last 15 s (Varashta's Blessing; Uhtred's Constellation: 8 s); placing a totem is not attacking
     // Dusk Vigil: casting a spell yourself triggers Ember Fusillade (the build's gem, as Earthbound's Spark: its own numbers are not in the data)
     if (S.P.spell && !auto && sheet().duskVigil && S.name !== 'Ember Fusillade') { const j = byName('Ember Fusillade'); if (j >= 0) later(.05, () => use(j, { src: 'meta' })); }
     if (S.echo) for (let k = 1; k <= S.echoN; k++) later(.42 * k, () => { say(t('Aftershock of {0} ({1})', S.label, S.echo), 'gold'); shake = Math.max(shake, .25); const go = () => run({ ...S, mult: S.mult * S.echoX, echo: null, spent: 0 }); S.sq ? asImage(S.at, go) : go(); });   // the Squire's: where it landed
@@ -18019,7 +18026,7 @@ export function initScene(el, api) {
       case 'aura': case 'herald': if (S.R) circle(pp, S.R); break;
       case 'field': circle(pp, S.A); break;
       case 'meta': case 'minion': case 'buff': case 'chayula': case 'apocalypse': break;   // not aimed: Archon of Chayula's tornadoes come from you, Apocalypse's skills fall around enemies near you
-      case 'strike': { const reach = strikeR(S), d = near(cursor, SIM.snap, e => inSight(pp, e.pos) && dist(e.pos, pp) <= reach); if (d) circle(d.pos, S.R || .7); else sector(2, .95); break; }
+      case 'strike': { const d = near(cursor, SIM.snap, e => inSight(pp, e.pos) && dist(e.pos, pp) <= reachTo(S, e)); if (d) circle(d.pos, S.R || .7); else sector(2, .95); break; }
       case 'sweep': case 'cone': sector(S.R || meleeR(S), coneHalf(S)); break;
       case 'beam': strip(pp, S.dx, S.dz, S.R || 10, 1); break;
       case 'wave': S.A > 3 ? strip(pp, S.dx, S.dz, S.A, 2.4) : strip(pp, S.dx, S.dz, Math.max(1, S.A * 2) * 6 + S.A, Math.max(.6, S.A * 2)); break;
@@ -18347,7 +18354,9 @@ export function initScene(el, api) {
     const BK = d && es0 > me.es && onS('Barkskin');
     if (BK) me.bark.push({ until: time + durOf(BK), v: (es0 - me.es) * BK.dmg.stats['barkskin_armour_to_gain_as_%_of_energy_shield_lost_to_enemy_hits'] / 100 });
     // Oracle's Harmony Within: from mana before life while mana is higher than life; Mind Over Matter: always
-    if ((sheet().manaFirst && me.mana > me.life || sheet().mom) && me.mana > 0) { const m = Math.min(me.mana, left); me.mana -= m; left -= m; }
+    // and the tree's and gear's share of it (of elemental damage: Varashta's Intuition)
+    const FM = sheet().fromMana, share = sheet().manaFirst && me.mana > me.life ? 1 : FM ? Math.min(1, (FM.all + (ELEM.includes(el) ? FM.ele : 0)) / 100) : 0;
+    if (share > 0 && me.mana > 0) { const m = Math.min(me.mana, left * share); me.mana -= m; left -= m; }
     // Blood Mage's Grasping Wounds: its share of the life a hit takes is lost over 4 seconds instead
     const GW = hit && sheet().wounds; if (GW && left > 0) { me.wounds.push({ rate: left * GW / 400, until: time + 4 }); left *= 1 - GW / 100; }
     // Amanamu's Defiance (Undying Hate's keystone): its share of the life a hit takes is prevented, then that times its loss is lost over 4 seconds
@@ -19132,7 +19141,7 @@ export function initScene(el, api) {
     });
   }
   function useCharm(f, n) {
-    me.cu[n] = { c: f, s: f.time }; gainPct('mana', recOn('charm'));
+    me.charmAt = time; me.cu[n] = { c: f, s: f.time }; gainPct('mana', recOn('charm'));
     if (f.igGround) ground('burning', { x: pp.x, z: pp.z }, SIM.area, 4, { el: 'fire', els: ['fire'], ail: ['ignite'], src: 'ground', label: f.name, raw: { fire: me.maxL * f.igGround / 100 } });   // Beira's Anguish: Ignited Ground for 4 s (note: its radius is not in the data: the scene's)
     if (f.life) flaskHeal({ k: 'life' }, f.life, false, false); if (f.mana) flaskHeal({ k: 'mana' }, f.mana, false, false); if (f.guard) me.guard = f.guard;
     const [LF, MF] = flasks(); if (f.lifeOfMana && MF) flaskHeal({ k: 'life' }, MF.amount * f.lifeOfMana / 100, false, false); if (f.manaOfLife && LF) flaskHeal({ k: 'mana' }, LF.amount * f.manaOfLife / 100, false, false);   // Arakaali's Gift
@@ -19173,7 +19182,11 @@ export function initScene(el, api) {
     };
   }
   // your resistances with those of the charms in use
-  const meIs = { Archon: () => archonOn() || time < (me.earch || 0) || uarch(), CompanionInPresence: () => inPresence(o => o.companion), Still: () => !walk && !move, Bleeding: () => me.st.bleed > 0, Ignited: () => me.st.ignite > 0,
+  const meIs = { Archon: () => archonOn() || time < (me.earch || 0) || uarch(), CompanionInPresence: () => inPresence(o => o.companion), Stealth: () => !!me.stealth, MissingWard: () => me.maxW > 0 && me.ward < me.maxW, BlockedRecently: () => time - (me.blockAt ?? -99) <= RECENT, StunnedRecently: () => time - (me.stunAt ?? -99) <= RECENT,
+    CharmRecently: () => time - (me.charmAt ?? -99) <= RECENT, RemnantRecently: () => time - (me.remAt ?? -99) <= RECENT, KilledBleedingRecently: () => time - (me.killBleedAt ?? -99) <= RECENT, NoEnemyWithin3m: () => !inside(pp, 3).length,
+    BuriedBlade: () => blades() > 0, BuriedBlades5: () => blades() >= 5, OneRareOrUnique: () => inside(pp, sheet().overgrow.r).filter(d => ['rare', 'unique'].includes(d.stat.rarity)).length === 1,
+    ...Object.fromEntries(ELEM.map(e => [cap(e) + 'InfusionPast8', () => time - (me.infAt?.[e] ?? -99) <= 8])),
+    ...Object.fromEntries([['burning', 'Ignited'], ['chilled', 'Chilled'], ['shocked', 'Shocked']].map(([k, n]) => [`On${n}Ground`, () => grounds.some(g => !g.dead && g.type === k && dist(g, pp) <= g.r)])), Still: () => !walk && !move, Bleeding: () => me.st.bleed > 0, Ignited: () => me.st.ignite > 0,
     Surrounded: () => inside(pp, SURROUNDED.r * Math.sqrt(1 + (sheet().surrArea || 0) / 100)).length >= SURROUNDED.n + (sheet().surrN || 0), Leeching: () => me.leech.life.left > 0 || me.leech.mana.left > 0, BeenHitRecently: () => time - me.hurt <= RECENT,
     NotHitRecently: () => time - me.hurt > RECENT, Moving: () => walk || !!move, Sprinting: () => !!me.sprint, Channelling: () => !!(held && base(held.i)?.P.channel || charge),
     HitRecently: () => time - (me.hitAt ?? -99) <= RECENT, HitMeleeRecently: () => time - (me.meleeHit ?? -99) <= RECENT, HaveEnergyShield: () => me.es > 0,
@@ -19205,7 +19218,7 @@ export function initScene(el, api) {
     // the tree's increased life and mana regeneration per minion in your Presence, up to 40% (its text)
     const MR = c.minionRegen ? Math.min(40, c.minionRegen * minionsNear()) : 0, R = (c.regenWhile || []).filter(w => meIs[w.cv]?.()), sum = k => R.reduce((t, w) => t + (w.to === k ? w.val : 0), (k === 'l' || k === 'm' ? MR : 0) + (k === 'm' && time < me.navira?.until ? me.navira.v : 0) /* Navira's Calming */), li = c.lifeInc || 1, l = (sum('l') + Math.floor(Math.max(0, 1 - me.life / me.maxL) * 20) * (c.recPerMissing || 0)) / 100;   /* Ritualist: per 5% missing life */
     const FR = c.regrow ? Math.floor(me.regrow || 0) : 0;   // Dustbloom's Fragile Regrowth
-    return { life: (c.lifeRegen || 0) * (1 + l / li) + me.maxL * (sum('L') + FR * (c.regrow?.life || 0)) / 100 / 60 * (li + l) * (c.recMore ?? 1), mana: (c.manaNoCrit && !meIs.CritRecently() ? 0 : c.manaRegen || 0) * (1 + (sum('m') + FR * (c.regrow?.mana || 0)) / 100 / (c.manaInc || 1)) - me.maxM * (c.manaDegen || 0) / 100 / 60 };   // Lich: lose a share of maximum mana a second
+    return { life: (c.lifeRegen || 0) * (1 + l / li) + me.maxL * (sum('L') + FR * (c.regrow?.life || 0)) / 100 / 60 * (li + l) * (c.recMore ?? 1), mana: me.maxM * sum('M') / 100 / 60 * ((c.manaInc || 1) + sum('m') / 100) + (c.manaNoCrit && !meIs.CritRecently() ? 0 : c.manaRegen || 0) * (1 + (sum('m') + FR * (c.regrow?.mana || 0)) / 100 / (c.manaInc || 1)) - me.maxM * (c.manaDegen || 0) / 100 / 60 };   // Lich: lose a share of maximum mana a second
   };
   const echoed = () => me.echoed = [...(me.echoed || []).filter(at => time - at <= RECENT), time];   // the spells Echoed recently
   const speedWhile = b => 1 + prowess().length / 10 + ((sheet().speedWhile || []).filter(w => w.to.includes(b.P.spell ? 'c' : 'a') && meIs[w.cv]?.()).reduce((t, w) => t + w.val, 0) + (b.P.spell || !sheet().speedClose ? 0 : sheet().speedClose * inside(pp, 2).length) + (b.P.spell ? Math.min(30, (sheet().echoSpeed || 0) * (me.echoed || []).filter(at => time - at <= RECENT).length) : 0) + trinitySpeed()) / 100;   // and per spell Echoed recently
@@ -19905,7 +19918,7 @@ export function initScene(el, api) {
         spot = wc != null && objs.filter(o => o.earth && o.shatter && !o.dead && !o.segs && dummies.some(x => !x.dead && o.near(x.pos) <= o.reach + SIM.body * x.sc)).sort((a, b) => a.near(pp) - b.near(pp))[0] || null; if (spot) j = wc;
         if (j === i && walled()) j = slots().find(k => k !== i && base(k)?.P.shatters && ready(k) && glory(k)) ?? j; }
       idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + (moved ? d / 5 : d) : 0; was = [e, e.life + e.es]; if (idle > (lead || rage ? 6 : 3)) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
-      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : (lead || rage) && j === i ? SIM.castRange / 2 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity, 2 * SIM.body * e.sc / fanOf(S, sh(S).projectiles || 1)) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
+      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : (lead || rage) && j === i ? SIM.castRange / 2 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) - SIM.body : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity, 2 * SIM.body * e.sc / fanOf(S, sh(S).projectiles || 1)) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
       // (Spark from half the range: its sparks fan out nearly all round and wander; from 14 m they cleared the packs in 119 s,
       // from 5 to 8 in 83 to 86; a fan from where two of its projectiles are no further apart than the enemy is wide, so one
       // always hits it: Ethereal Knives' from 14 m passed on both sides of it, 165 s, and 100 from 9)
