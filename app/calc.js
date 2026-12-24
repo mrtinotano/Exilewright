@@ -429,7 +429,8 @@ const EFFECTS = { impMax: 'number_of_additional_maximum_impale_stacks', impOut: 
   freezeEat: 'freeze_consumptions_+', freezeEatPow: 'surpassing_chance_%_per_monster_power_for_freeze_consumptions_+', pinEat: 'pinned_consumptions_+_vs_rare_or_unique_enemies', soulUnique: 'gain_soul_eater_stack_on_hit_vs_unique_cooldown_ms',
   ravenous: 'totems_apply_ravenous_on_hit_ms', totemOns: 'totems_grant_onslaught_to_allies_in_presence_after_X_ms', totemStun: 'totem_stun_buildup_+%_per_rage', totemBoom: 'enemies_killed_by_your_melee_totems_explode_for_25%_of_their_maximum_life_as_fire_chance_%',
   regenOver: 'life_regeneration_can_overcap_life', ferocity: 'unique_shield_redblade_banner_ferocity_duration_ms', ferocityPow: 'unique_shield_redblade_banner_warcry_power_threshold', stormRes: 'enemies_in_your_storms_have_resist_all_elements_%',
-  noShock: 'lightning_damage_cannot_shock' };
+  noShock: 'lightning_damage_cannot_shock', dagTwice: 'dagger_skills_%_chance_to_fire_doubled_amount_of_projectiles', mergeTwice: 'merging_skills_%_chance_to_fire_doubled_amount_of_projectiles', lastBleed: 'crossbow_final_bolt_inflicts_bleed',
+  stealthEs: 'energy_shield_recharge_current_delay_+ms_on_entering_stealth', stealthRem: 'collect_all_remnants_in_presence_when_losing_stealth', squall: 'grant_elemental_archon_to_minions_for_x_ms_when_they_revive' };
 
 // "<type> damage (from hits / hit and dot) taken as <type>": { hit: { physical: { fire: 10 } }, dot: {...} }
 function takenAs(sum) {
@@ -810,6 +811,7 @@ export function character(b, sum) {
     c.immuneWhen = { archon: when({ immune_to_bleeding_while_archon: ['bleed'], immune_to_freeze_chill_while_archon: ['freeze', 'chill'], immune_to_shock_while_archon: ['shock'] }),
       shift: when({ immune_to_bleeding_while_shapeshifted: ['bleed'], immune_to_maim_while_shapeshifted: ['maim'] }), roll: when({ unaffected_by_chill_during_dodge_roll: ['chill'] }), leech: when({ unaffected_by_chill_while_mana_leeching: ['chill'] }) }; }
   if (sum.keystone_chaos_inoculation) { c.life = 1; c.res.chaos = { ...c.res.chaos, capped: 100, immune: true }; c.bleedImmune = true; }
+  if (sum.thorns_maximum_fire_damage_per_100_life) { const n = Math.floor((c.life || 0) / 100), F = c.thorns.hits.fire; c.thorns.hits.fire = ['maximum', 'minimum'].map((m, i) => F[i] + Math.round(n * v(sum, `thorns_${m}_fire_damage_per_100_life`) * c.thorns.thornsX)); }   // the Abyss' Fire Thorns per 100 maximum life: "2 to 4", its ids the other way round
   if (sum.keystone_eldritch_battery && c.mana != null && !sum.energy_shield_cannot_be_converted) { c.mana += c.es; c.es = 0; }
   if (sum.keystone_blood_magic && c.mana != null) c.mana = 0;
   if (sum.keystone_mana_shield) c.mom = true;   // Mind Over Matter: all damage taken from mana before life (optimize.js toughness)
@@ -1322,7 +1324,7 @@ const SPEED_WHILE = [['parry_attack_speed_+%_if_youve_parried_recently', 'a', 'P
   ['cast_speed_+%_when_on_full_life', 'c', 'FullLife'], ['cast_speed_+%_when_on_low_life', 'c', 'LowLife'], ['cast_speed_+%_while_chilled', 'c', 'Chilled'],
   ['cast_speed_+%_while_ignited', 'c', 'Ignited'], ['cast_speed_+%_while_on_full_mana', 'c', 'FullMana'], ['attack_speed_+%_while_on_full_mana', 'a', 'FullMana'], ['skill_speed_+%_if_consumed_frenzy_charge_recently', 'ac', 'ConsumedFrenzyRecently'], ['skill_speed_+%_while_shapeshifted', 'ac', 'Shapeshifted'],
   ['skill_speed_+%_if_consumed_frenzy_charge_in_past_8_seconds', 'ac', 'ConsumedFrenzyPast8'], ['attack_speed_+%_if_used_flask_in_past_8_seconds', 'a', 'FlaskPast8'], ['cast_speed_+%_during_mana_flask_effect', 'c', 'ManaFlaskEffect'],
-  ['attack_speed_+%_while_missing_ward', 'a', 'MissingWard'], ['skill_speed_+%_while_on_full_mana', 'ac', 'FullMana'],
+  ['attack_speed_+%_while_missing_ward', 'a', 'MissingWard'], ['skill_speed_+%_while_on_full_mana', 'ac', 'FullMana'], ['skill_speed_+%_while_in_storm_skills_you_use_yourself', 'ac', 'InStorm'],
   ['attack_speed_+%_if_not_been_hit_recently', 'a', 'NotHitRecently'], ['attack_speed_+%_when_on_full_life', 'a', 'FullLife'], ['attack_speed_+%_while_totem_active', 'a', 'TotemActive']];
 // the tree's movement speed while you are in a state: [stat, the scene's condition; none: dual wielding, known here].
 // 'Green10': 10 green supports socketed, known here. note: not counted against Bloodlusting enemies (the scene's have
@@ -2822,7 +2824,7 @@ function minionStats(st, sum, ms) {
   // what Allies in your Presence get. ponytail: counted always (a minion is near you most of the time); the scene's presence check if it matters
   for (const [k, to] of [['allies_in_presence_damage_+%', 'damage_+%'], ['allies_in_presence_attack_speed_+%', 'attack_speed_+%'], ['allies_in_presence_cast_speed_+%', 'base_cast_speed_+%'], ['allies_in_presence_critical_strike_chance_+%', 'critical_strike_chance_+%'],
     ['allies_in_presence_damage_%_to_gain_as_fire', 'non_skill_base_all_damage_%_to_gain_as_fire'], ['allies_in_presence_non_skill_base_all_damage_%_to_gain_as_chaos', 'non_skill_base_all_damage_%_to_gain_as_chaos'],   // Sacred Flame, Evergrasping Ring
-    ['allies_in_presence_critical_strike_multiplier_+', 'critical_strike_multiplier_+'],
+    ['allies_in_presence_critical_strike_multiplier_+', 'critical_strike_multiplier_+'], ['allies_in_presence_resist_all_elements_%', 'base_resist_all_elements_%'],
     ...['fire', 'cold', 'lightning', 'chaos'].flatMap(e => ['minimum', 'maximum'].map(m => [`allies_in_presence_attack_${m}_added_${e}_damage`, `attack_${m}_added_${e}_damage`]))]) if (sum[k]) ms[to] = (ms[to] || 0) + sum[k];   // Guiding Palm of the Heart / Eye / Mind, Palm of the Dreamer;   // Fixation of Yix
   for (const src of [sum, st]) for (const [k, x] of Object.entries(src)) { const to = SK.minion_stats?.[k] || MS_ALSO[k] || src === sum && k.startsWith('minion:') && k.slice(7); if (to && typeof x === 'number') ms[to] = (ms[to] || 0) + x; }   // "minion:<stat>": the minion's own (Necromantic Talisman's amulet)
   return ms;
@@ -2871,7 +2873,8 @@ function minionOf(st, sum, fin, id, at = {}, wAdd = null, key0 = null, si = 0) {
   // recovery rate), its share of life as extra energy shield; its Stun buildup and Armour Break
   const rec = 1 + v(ms, 'life_recovery_rate_+%') / 100;
   return { name: m.name, level, melee: tags.includes('melee') && a.attack, hits, dot, res, ail: a.ail,   // its attack's own chances (Ravenous Swarm's Poison on Hit)
-    gigantic: !!ms.is_gigantic, regen: v(ms, 'life_regeneration_rate_per_minute_%') * rec, recoup: v(ms, 'damage_taken_goes_to_life_over_4_seconds_%') * rec,
+    gigantic: !!ms.is_gigantic, giantRev: !!ms.gigantic_if_have_revived_recently, splash: !!ms.melee_splash, moreProj: v(ms, 'chance_to_fire_1_additional_projectile_%_with_rollover'), freezeAll: !!ms.all_damage_can_freeze, cmdSpeed: v(ms, 'command_skill_skill_speed_+%'), spell: !a.attack,   // for the scene
+    regen: v(ms, 'life_regeneration_rate_per_minute_%') * rec, recoup: v(ms, 'damage_taken_goes_to_life_over_4_seconds_%') * rec,
     es: v(ms, 'maximum_life_%_to_gain_as_maximum_energy_shield'), stun: v(ms, 'hit_damage_stun_multiplier_+%'), breakPct: v(ms, 'armour_break_physical_damage_%_dealt_as_armour_break'),
     speed: Math.min(period ? speed / period : a.cooldown ? Infinity : 0, a.cooldown ? (1 + v(ms, 'base_cooldown_speed_+%') / 100) / a.cooldown : Infinity),
     crit: Math.min(100, a.crit * (1 + inc(ms, 'critical_strike_chance_+%', tags) / 100)),

@@ -284,8 +284,8 @@ export function initScene(el, api) {
     cache.set(i, { g, at: time, S }); return S;
   }
   const setBuff = b => { buffs = buffs.filter(x => x.label !== b.label); buffs.push(b); };
-  const moreProj = S => { const E = sh(S).extraProj; if (!E) return 0; const p = Math.random() * 100;   // calc.js shape extraProj
-    return Math.floor(E.chance / 100) + (p < E.chance % 100 ? 1 : 0) + (Math.random() * 100 < E.two ? 2 : 0); };
+  const moreProj = S => { const E = sh(S).extraProj; if (!E) return 0; const p = Math.random() * 100, EF = sheet().ef, c = (S.dmg.weapon?.includes('dagger') ? EF.dagTwice || 0 : 0) + (EF.mergeTwice && skillHas(S, 'merging') ? EF.mergeTwice : 0);   // calc.js shape extraProj
+    const n = Math.floor(E.chance / 100) + (p < E.chance % 100 ? 1 : 0) + (Math.random() * 100 < E.two ? 2 : 0); return n + (Math.random() * 100 < c ? n + (sh(S).projectiles || S.P.count || 1) : 0); };   // the conquerors' and the Abyss' chance to double them
   const sh = S => S.dmg?.shape || {}, durOf = S => sh(S).duration || (S.dmg?.stats?.base_skill_effect_duration || 0) / 1000;   // the gem's own chains, projectiles and times (calc.js)
   const mk = i => { const b = base(i); return b && { ...b, els: [...b.els], ail: [...b.ail] }; };
   const byName = name => api.build().gems.findIndex(g => g.name === name);
@@ -1581,7 +1581,7 @@ export function initScene(el, api) {
     // build's; Pinnacle of Power's buff, Unbound: every Elemental Ailment, BuffDefinitions elemental_power; all damage to bleeding /
     // poisoned enemies contributing to chill), and the types the build's "<type> damage can <ailment>" add (EXTRA)
     const SU = S.dmg.sum || {}, PN = !S.src && time < me.pinn?.until, allD = Object.values(raw).reduce((t, v) => t + v, 0);
-    const can = a => (PN || UB) && a !== 'electrocute' || SU[`all_damage_can_${a}`] || S.P.attack && SU[`local_all_damage_can_${a}`] || a === 'ignite' && SU.you_and_allies_in_presence_all_damage_can_ignite
+    const can = a => (PN || UB) && a !== 'electrocute' || SU[`all_damage_can_${a}`] || a === 'freeze' && S.src === 'minionHit' && S.dmg.minion?.freezeAll || S.P.attack && SU[`local_all_damage_can_${a}`] || a === 'ignite' && SU.you_and_allies_in_presence_all_damage_can_ignite
       || a === 'electrocute' && S.P.attack && SU.all_attack_damage_can_electrocute
       || a === 'chill' && (SU.all_damage_to_bleeding_enemies_contributes_to_chill && has(d, 'bleed') || SU.all_damage_to_poisoned_enemies_contributes_to_chill && has(d, 'poison'));
     const adds = a => [...Object.entries(EXTRA).flatMap(([k, [as, es]]) => SU[k] && as.includes(a) ? es : []), ...a === 'ignite' && S.dmg.blackflame ? ['chaos'] : [], ...!S.src && a === unravel(SU) ? ['chaos'] : []], TD = SU.unique_fire_damage_shocks && { ignite: 'cold', shock: 'fire', freeze: 'lightning', chill: '-' }, xa = (a, e) => can(a) ? allD : [...new Set([TD?.[a] ?? e, ...adds(a)])].reduce((t, k) => t + x(k), 0);
@@ -1645,7 +1645,7 @@ export function initScene(el, api) {
     }
     // Incision: each stack on the enemy adds to the chance to bleed it; bleeding it removes them, and the support's bleeding
     // is more effective per Incision removed recently
-    if (xa('bleed', 'physical') && !N.bleed && roll((A.bleed + (S.ambush && S.dmg.sum?.['local_chance_to_inflict_bleeding_%_with_ambushing_skills'] || 0)) * AC * (o.full ? 1 + A.bleedFull / 100 : 1) + INCISION.per * (A.incFx || 1) * (d.inc || 0) + (o.crit ? A.bleedCrit || 0 : 0))) {
+    if (xa('bleed', 'physical') && !N.bleed && roll((A.bleed + (S.lastBolt ? 100 : 0) + (S.ambush && S.dmg.sum?.['local_chance_to_inflict_bleeding_%_with_ambushing_skills'] || 0)) * AC * (o.full ? 1 + A.bleedFull / 100 : 1) + INCISION.per * (A.incFx || 1) * (d.inc || 0) + (o.crit ? A.bleedCrit || 0 : 0))) {
       const cut = d.inc > 0; me.incs = me.incs.filter(u => time - u.t <= RECENT); if (d.inc) { me.incs.push({ t: time, n: d.inc }); d.inc = 0; }
       const ri = me.incs.reduce((t, u) => t + u.n, 0);
       inflict(d, 'bleed', S, 1, { ...raw, physical: xa('bleed', 'physical') }, { dur: (A.bleedBase ?? DUR.bleed) * A.bleedTime * VS('bleed', 'dur'), eff: (A.bleedEffect + (time - (me.ateBleed ?? -99) <= RECENT ? sheet().ef.bleedAte || 0 : 0) / 100) * VS('bleed', 'eff') * (1 + Math.min(INCISION.cap, A.incEff * ri) / 100) * (1 + (S.concoct || 0) / 100) * (cut ? A.bleedIncision || 1 : 1) * (d.st.poison > 0 ? 1 + (S.dmg?.sum?.['mixed_maladies_bleed_effect_+%_final_vs_poisoned'] || 0) / 100 : 1) });   // Concoct; the tree's against Incision; Admixture against the Poisoned
@@ -4456,7 +4456,7 @@ export function initScene(el, api) {
     const drop = (V, c, again) => { const m = V.kal ? kalRune() : V.bloom ? wwgFlower(V.bloom) : new THREE.Mesh(ORB, V.life ? new THREE.MeshStandardMaterial({ color: LREM.core, emissive: LREM.core, emissiveIntensity: .6, roughness: .12, metalness: .1 }) : new THREE.MeshBasicMaterial({ color: fx.color(V.fl || V.soul || V.orb || V.c, 2.2), fog: false }));
       m.position.set(c.x, .5, c.z); if (V.soul) m.scale.setScalar(.45); if (V.fl) m.scale.set(.6, 1, .6); if (V.kal) kalAppear(c);
       thing(m, (s.base_remnant_duration_ms || SIM.lifetime * 1000) / 1000, { name: S.name, c, end: () => V.kal && kalEnd(c),
-        tick(dt, e) { m.position.y = V.bloom ? .05 : .5 + Math.sin(e.s * 4) * .08; if (V.kal) kalLoop(m, dt); if (V.fl) itbFlame(c, V.fl, dt); if (V.bloom && (m.visible = dist(pp, c) <= (s.breach_walk_base_visibility_range || 0) / 10)) wwgLoop(c, V.bloom, dt); if (V.life) lremLoop(m.position, e.s, dt); if (V.sang) srLoop(m.position, e.s, dt); if (V.pow) liLoop(m.position, dt); if (V.mana) mremLoop(m.position, dt); if (V.soul && Math.random() < dt * 8) fx.emit(1, { p: { x: c.x + rnd(-.1, .1), y: .5, z: c.z + rnd(-.1, .1) }, r: .05, v: .1, up: 1.6, life: rnd(.375, .625), size: .16, grow: 1.4, c: V.soul, k: 2.4, drag: 1 }); if (dist(pp, c) <= reach) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
+        tick(dt, e) { m.position.y = V.bloom ? .05 : .5 + Math.sin(e.s * 4) * .08; if (V.kal) kalLoop(m, dt); if (V.fl) itbFlame(c, V.fl, dt); if (V.bloom && (m.visible = dist(pp, c) <= (s.breach_walk_base_visibility_range || 0) / 10)) wwgLoop(c, V.bloom, dt); if (V.life) lremLoop(m.position, e.s, dt); if (V.sang) srLoop(m.position, e.s, dt); if (V.pow) liLoop(m.position, dt); if (V.mana) mremLoop(m.position, dt); if (V.soul && Math.random() < dt * 8) fx.emit(1, { p: { x: c.x + rnd(-.1, .1), y: .5, z: c.z + rnd(-.1, .1) }, r: .05, v: .1, up: 1.6, life: rnd(.375, .625), size: .16, grow: 1.4, c: V.soul, k: 2.4, drag: 1 }); if (dist(pp, c) <= (time < me.remCall ? Math.max(reach, sheet().overgrow.r) : reach)) { e.dead = true; collect(S, V, c); if (!again && s.remnants_you_create_reappear_X_ms_after_being_collected) later(s.remnants_you_create_reappear_X_ms_after_being_collected / 1000, () => drop(V, c, true)); } } });   // Stormweaver's reappearing once
     };
     const only = ['red', 'blue', 'purple'].findIndex(c => s[`can_only_spawn_${c}_flame_of_chayula_remnants`]);   // Acolyte of Chayula's Choice of Life / Mana / Power: every Flame is that one
     for (let j = 0; j < n; j++) drop(R.kinds ? R.kinds[only >= 0 && S.name === 'Into the Breach' ? only : Math.floor(rnd(R.kinds.length))] : R, j ? around(p, SIM.pickup) : { x: p.x, z: p.z });
@@ -4543,7 +4543,7 @@ export function initScene(el, api) {
     const L = REM[el], c = { x: p.x, z: p.z }, m = new THREE.Mesh(ORB, new THREE.MeshBasicMaterial({ color: fx.color(L?.core ?? INF_C[el], el === 'lightning' ? 1.3 : 2.2), fog: false })), reach = SIM.pickup * (1 + (o.range || 0) / 100); m.position.set(c.x, .5, c.z);
     if (L) remSpawn(el, L, m.position);
     thing(m, o.dur || SIM.lifetime, { name: 'infusion', c, tick(dt, e) { m.position.y = .5 + Math.sin(e.s * 4) * .08; if (L) remIdle(el, L, m.position, dt);
-      if (dist(pp, c) <= reach) { e.dead = true; if (L) remBeam(el, L, m.position); infGain(el, c); transmute(c, el); } } });
+      if (dist(pp, c) <= (time < me.remCall ? Math.max(reach, sheet().overgrow.r) : reach)) { e.dead = true; if (L) remBeam(el, L, m.position); infGain(el, c); transmute(c, el); } } });
   }
   function remSpawn(el, L, q) {
     if (el === 'cold') fx.emit(6, { p: q, r: .3, v: .3, up: .2, life: rnd(1, 2), size: .4, grow: 1.6, c: L.mist, smoke: true, a: .3, drag: 1 });
@@ -5177,6 +5177,7 @@ export function initScene(el, api) {
   function stealthIn(grace = STEALTH.grace, S) {
     me.stealth = { at: time, grace: time + grace }; if (S) trigger(S, 'stealth', { pos: pp });   // Explosive Retreat
     const CO = S?.dmg?.sum?.support_enter_shadow_gain_darkness_on_entering_stealth; if (CO) { me.dkn = Math.min(sheet().darkMax || 0, (me.dkn || 0) + CO); me.dknAt = time; }   // Conceal: its Darkness as you enter Stealth
+    if (sheet().ef.stealthEs) me.esEarly = (me.esEarly || 0) - sheet().ef.stealthEs / 1000;   // Teachings of the Brotherhood
     if (sheet().tailStealth) me.tail = Math.min(TAILWIND.max, (me.tail || 0) + sheet().tailStealth);   // Reckoner Jacket
     regainUse(B => B.P?.trap);   // Traps regain one cooldown use upon entering it
     for (const d of dummies) if (!d.dead) { d.spot = 0; d.aggro = false; if (dist(d.pos, pp) <= STEALTH.alertR) d.alert = time + STEALTH.alertFor; }
@@ -5184,7 +5185,7 @@ export function initScene(el, api) {
     fx.glow({ x: pp.x, y: 1.1, z: pp.z }, 1.2, SHD.glow, .35, 1.4);
   }
   function stealthOut() {
-    if (!me.stealth) return; me.stealth = null;
+    if (!me.stealth) return; me.stealth = null; if (sheet().ef.stealthRem) me.remCall = time + .1;   // Oath of the Brotherhood: every Remnant in your Presence comes to you
     objs.filter(o => o.trap && !o.dead && o.ready()).forEach((o, k) => o.fire(k));   // the Traps held while in it, in the order thrown (KeywordPopups Trap; its short delay between them is not in the data: none here)
     fx.emit(12, { p: { x: pp.x, y: .8, z: pp.z }, r: .3, h: 1.2, v: 1, up: .3, life: rnd(.3, .6), size: .3, grow: 1.6, c: SHD.smoke, smoke: true, a: .45, drag: 2 });
   }
@@ -8854,7 +8855,7 @@ export function initScene(el, api) {
         else if (d && wait <= 0 && !S.dmg?.cmd) {   // (a djinn acts only on Command: djinnCast)
           // Upwelling's increased damage while you are not on full mana (as more here); Crazed Minions: more if it Revived Recently
           const UW = (me.mana < me.maxM ? sheet().upwell || 0 : 0) + (sheet().twoOffers && ['pain', 'soul', 'bone'].filter(k => objs.some(o => o[k] && !o.dead)).length > 1 ? sheet().twoOffers : 0);   // and Lust for Sacrifice's with two kinds of Offering out
-          const RO = S.dmg?.ownRage, PO = painOn(e), NC = (1 + (RO ? (e.rage || 0) * (100 + RO.eff) / 1e4 : 0)) * (1 + (S.dmg?.finals?.['support_minion_damage_with_non_command_skills_+%_final'] || 0) / 100) * (time - (e.revAt ?? -99) <= RECENT ? 1 + (S.dmg?.finals?.['support_crazed_minions_minion_damage_+%_final_if_revived_recently'] || 0) / 100 : 1) * (1 + UW / 100) * (e.undead && sheet().undying?.dmg ? 1 + sheet().undying.dmg * Math.floor((1 - e.segs[0].life / e.segs[0].max) * 20) / 100 : 1) * (1 + ((sheet().minionRage?.dmg || 0) * me.rage + (meIs.HitRecently() ? sheet().minionRage?.hit || 0 : 0)) / 100), MX = PO || NC !== 1 ? { ...MS, mult: MS.mult * (PO ? 1 + PO['pain_offering_damage_+%'] * PO._x / 100 : 1) * NC } : MS;   // Commandment: no damage with its own attacks
+          const RO = S.dmg?.ownRage, PO = painOn(e), NC = (1 + (RO ? (e.rage || 0) * (100 + RO.eff) / 1e4 : 0)) * (1 + (S.dmg?.finals?.['support_minion_damage_with_non_command_skills_+%_final'] || 0) / 100) * (S.dmg?.minion?.giantRev && !S.dmg.minion.gigantic && time - (e.revAt ?? -99) <= RECENT ? 1.2 : 1) * (sheet().ef.squall && S.dmg?.minion?.spell && S.els?.every(x => ELEM.includes(x)) && time - (e.revAt ?? -99) <= sheet().ef.squall / 1000 ? 1 + EARCHON.more / 100 : 1) * (time - (e.revAt ?? -99) <= RECENT ? 1 + (S.dmg?.finals?.['support_crazed_minions_minion_damage_+%_final_if_revived_recently'] || 0) / 100 : 1) * (1 + UW / 100) * (e.undead && sheet().undying?.dmg ? 1 + sheet().undying.dmg * Math.floor((1 - e.segs[0].life / e.segs[0].max) * 20) / 100 : 1) * (1 + ((sheet().minionRage?.dmg || 0) * me.rage + (meIs.HitRecently() ? sheet().minionRage?.hit || 0 : 0)) / 100), MX = PO || NC !== 1 ? { ...MS, mult: MS.mult * (PO ? 1 + PO['pain_offering_damage_+%'] * PO._x / 100 : 1) * NC } : MS;   // Commandment: no damage with its own attacks
           wait = (real && S.dmg.speed ? 1 / S.dmg.speed : ranged ? 1.5 : 1.1) / (1 + (PO?.['pain_offering_attack_and_cast_speed_+%'] || 0) * (PO?._x || 1) / 100) / (ON ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + PUPPET.speed * pup() / 100) / (1 + (e.lg || 0) / 100) / (1 + (sheet().minionRage?.speed5 || 0) * Math.floor(me.rage / 5) / 100) / (1 + (RO ? (e.rage || 0) * RO.aspd + ((e.rage || 0) < RO.max ? RO.notMax : 0) : 0) / 100); sw = 1;   // a Skeletal Reaver's attack speed per Rage   // Tecrod's Revenge: faster while undying
           const hitAt = SG && SKEL_CONTACT[S.name], at = f => hitAt ? later(hitAt * wait, () => { if (!e.dead && !d.dead) f(); }) : f();   // its blow or spell at its animation's contact, not as the move starts
           SG?.G.act(SG.move, hitAt ? wait : Math.min(wait, 1), hitAt);   // a skeleton's move with its weapon (skelBody)
@@ -8864,8 +8865,8 @@ export function initScene(el, api) {
           else if (o.slam && !(time < e.slamAt)) { e.slamAt = time + monSkill('GAExpedition2OctopusSlam').cooldown; vcSlam(e, d, { ...MX, ...hitEls(o.slam), dmg: { ...MX.dmg, hits: o.slam } }); }
           else if (o.brute && !(time < e.bbAt)) { e.bbAt = time + monSkill('BoneshatterBruteMinion').cooldown; at(() => brStrike(e, d, MX)); }
           else if (o.chains) at(() => chain(V(e.pos.x, 1, e.pos.z), d, { ...MX, arcBeam: o.arc }, o.chains));   // arc: a Skeletal Storm Mage's Arc
-          else if (ranged) at(() => { const k = dist(d.pos, e.pos) || 1; shoot(MX, e.pos, (d.pos.x - e.pos.x) / k, (d.pos.z - e.pos.z) / k, { speed: 14, range: 13 }); });
-          else at(() => { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, bones ? SKL.trail : S.el, .16, { a: .7 }); hit(d, o.more ? { ...MX, mult: MX.mult * o.more(d) } : MX); });   // bones: a Skeleton's swing its melee_trail
+          else if (ranged) at(() => { const n = 1 + surpass(S.dmg?.minion?.moreProj || 0), a0 = Math.atan2(d.pos.x - e.pos.x, d.pos.z - e.pos.z); for (let i = 0; i < n; i++) { const a = a0 + (i - (n - 1) / 2) * .12; shoot(MX, e.pos, Math.sin(a), Math.cos(a), { speed: 14, range: 13 }); } });
+          else at(() => { if (o.look) o.look.hit(e, d); else fx.sector(e.pos, d.pos.x - e.pos.x, d.pos.z - e.pos.z, 1.3, .8, bones ? SKL.trail : S.el, .16, { a: .7 }); hit(d, o.more ? { ...MX, mult: MX.mult * o.more(d) } : MX); if (S.dmg?.minion?.splash) for (const x of inside(d.pos, 1.5)) if (x !== d) hit(x, MX); });   // splash: their Strikes', as yours; bones: a Skeleton's swing its melee_trail
           if (RO) at(() => rvRage(e, RO));   // Rage: 1% more attack damage per Rage (keywords.json; NC above)
           if (o.attacks && --o.attacks <= 0) e.dead = true;
         }
@@ -17208,6 +17209,7 @@ export function initScene(el, api) {
     // the tree's increased area while you are in a state, and per enemy you Ignited in the last 8 s (up to 40%)
     const AW = (S.dmg?.areaWhile || []).reduce((t, w) => t + (meIs[w.cv]?.() ? w.val : 0), 0) + perKill(S, 'area') + Math.min(40, (S.dmg?.areaIgnited || 0) * dummies.filter(d => time - (d.ignAt ?? -99) <= 8).length);
     if (AW) S.A *= Math.sqrt(1 + AW / 100);
+    if (!auto && S.dmg?.clip && sheet().ef.lastBleed && (clips[S.name] ?? S.dmg.clip.bolts) <= 1) S.lastBolt = true;   // the conquerors': the last bolt of the clip inflicts Bleeding
     if (KA && P.slams || AE || AN || BO && P.slams) { S.mult *= (1 + ANCESTRAL.slam / 100) * (1 + (AB.dmg || 0) / 100); S.A *= Math.sqrt(1 + (ANCESTRAL.area + (AB.area || 0)) / 100); }
     else if (KA && isStrike) { S.addTargets = KA.more; S.kaom = KA; }
     else if (BO) S.addTargets = ANCESTRAL.strike;
@@ -17575,7 +17577,7 @@ export function initScene(el, api) {
     if (b.kind === 'totem' && b.dmg?.placeTime) return b.dmg.placeTime;
     const c = b.dmg?.clip, sp = c ? c.fire : b.dmg?.useTime ? 1 / b.dmg.useTime : b.dmg?.speed;   // with a cooldown: its own speed, the uses limit it
     let t = (sp > 0 ? clamp(1 / sp, .15, 3) : SIM.castTime) * (castK[b.name] || 1) / nextCdX / regulate('frenzy', 'charge_mastery_skill_speed_+%_with_frenzy_charges') / (1 + (me.cad?.[b.name]?.n || 0) * (b.dmg?.sum?.['support_measured_speed_attack_speed_+%_final_per_stack'] || 0) / 100)
-      / demonCast(b) / (isCmd(b) ? 1 + PUPPET.cmdSpeed * pup() / 100 : 1)   /* Demon Form, Puppet Master. note: as more here */
+      / demonCast(b) / (isCmd(b) ? 1 + (PUPPET.cmdSpeed * pup() + (b.dmg?.minion?.cmdSpeed || 0)) / 100 : 1)   /* Demon Form, Puppet Master. note: as more here */
       // Onslaught (Savage Fury's frenzy). note: the game adds it to your increased skill speed, a factor of its own here
       / (time - (me.totemAt ?? -99) <= RECENT ? 1 + (sheet().totemSpeed || 0) / 100 : 1) /* Ancestral Alacrity. note: as more here */ / (onsl() ? 1 + ONSLAUGHT.speed / 100 : 1) / (1 + (me.tail || 0) * TAILWIND.speed / 100) / (1 + souls() * SOUL.speed / 100) / (time < me.fervour && b.P.attack ? 1 + FERVOUR.speed * new Set(used.filter(u => u.gren && time - u.t <= RECENT).map(u => u.name)).size / 100 : 1) /* Explosive Fervour. note: as more here */ / (openWeak(topD) ? 1 + sheet().weakness.speed / 100 : 1) /* In for the Kill: against your target with an Open Weakness */ / (b.P.spell ? 1 + ARCANE.cast * surge() / 100 : 1) / speedWhile(b)
       // Medved's Felling: its attack speed per 5 Rage. note: the game adds it to the skill's increased attack speed, a factor of its own here
@@ -19372,7 +19374,7 @@ export function initScene(el, api) {
     ConsumedFrenzyRecently: () => time - (me.spentAt?.frenzy ?? -99) <= RECENT, ConsumedPowerRecently: () => time - (me.spentAt?.power ?? -99) <= RECENT, ConsumedEnduranceRecently: () => time - (me.spentAt?.endurance ?? -99) <= RECENT,
     ...Object.fromEntries([['chill', 'Chilled'], ['ignite', 'Ignited'], ['shock', 'Shocked']].map(([a, n]) => [n + 'EnemyRecently', () => time - (me.inflAt?.[a] ?? -99) <= RECENT])),
     ...Object.fromEntries(['Ice', 'Ash', 'Thunder', 'Plague', 'Blood'].map(h => [`HeraldOf${h}`, () => !!tog[`Herald of ${h}`]])), MarkRecently: () => used.some(u => u.mark && time - u.t <= RECENT), AllyInPresence: () => inPresence(o => o.minion), ArcaneSurge: () => surge() > 0,
-    RareOrUniqueInPresence: () => inside(pp, sheet().overgrow.r).some(d => ['rare', 'unique'].includes(d.stat.rarity)),
+    InStorm: () => objs.some(o => o.stormOf && !o.dead && dist(o.stormAt, pp) <= o.stormR), RareOrUniqueInPresence: () => inside(pp, sheet().overgrow.r).some(d => ['rare', 'unique'].includes(d.stat.rarity)),
     StunnedEnemyRecently: () => time - (me.inflAt?.stun ?? -99) <= RECENT, ESRechargePast2: () => me.esRech != null && time - me.esRech <= 2,
     AttackedRecently: () => used.some(u => u.attack && time - u.t <= RECENT), CastRecently: () => used.some(u => u.spell && time - u.t <= RECENT), MinionDiedRecently: () => time - (me.minionDiedAt ?? -99) <= RECENT, NotAttackedRecently: () => !used.some(u => u.attack && u.t < time && time - u.t <= RECENT) };
   // the tree's attack / cast speed while you are in a state (calc.js SPEED_WHILE). note: the game adds it to the skill's
