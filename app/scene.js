@@ -5230,7 +5230,8 @@ export function initScene(el, api) {
   }
   function stealthOut() {
     if (!me.stealth) return; me.stealth = null; me.stealthEnd = time;
-    if (sheet().ef.surpriseOut) for (const d of inside(pp, sheet().overgrow.r)) d.surprised = time + 4;   // Fidelio: Surprised for 4 s if (sheet().ef.stealthRem) me.remCall = time + .1;   // Oath of the Brotherhood: every Remnant in your Presence comes to you
+    if (sheet().ef.surpriseOut) for (const d of inside(pp, sheet().overgrow.r)) d.surprised = time + 4;   // Fidelio: Surprised for 4 s
+    if (sheet().ef.stealthRem) me.remCall = time + .1;   // Oath of the Brotherhood: every Remnant in your Presence comes to you
     objs.filter(o => o.trap && !o.dead && o.ready()).forEach((o, k) => o.fire(k));   // the Traps held while in it, in the order thrown (KeywordPopups Trap; its short delay between them is not in the data: none here)
     fx.emit(12, { p: { x: pp.x, y: .8, z: pp.z }, r: .3, h: 1.2, v: 1, up: .3, life: rnd(.3, .6), size: .3, grow: 1.6, c: SHD.smoke, smoke: true, a: .45, drag: 2 });
   }
