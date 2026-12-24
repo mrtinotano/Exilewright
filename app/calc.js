@@ -2,7 +2,7 @@
 // The numbers are the game's own (class base life/mana, skill damage per level: skills.json / ascendancies.json,
 // regenerated with poe2_data/_tool after each patch); what the data does not have is null and shown as "—".
 import { t, tn, fmt, cap, lang, termOf } from './i18n.js';
-import { weaponStats, statsOf, classOf, isShield, SLOTS, gearStats, rowReader, flaskRecovery, armourItems, pieceDef, wornItems, newItem, swapSet, grantedSkills, martial, isMelee } from './items.js';
+import { weaponStats, weaponLocals, statsOf, classOf, isShield, SLOTS, gearStats, rowReader, flaskRecovery, armourItems, pieceDef, wornItems, newItem, swapSet, grantedSkills, martial, isMelee } from './items.js';
 import { SK } from './skilldata.js';
 import { statLinesEn, tableLine } from './stats.js';
 import { enemy, spectreOf, spectreSpirit, attackOf, attacksOf, spectreAttacks, monSkill, ENEMIES, deflection, playerHitChance, K as MON_K } from './enemies.js';
@@ -1018,7 +1018,11 @@ export function recovery(c, sum) {
     charmDeflect: !!sum.use_a_random_charm_when_you_deflect_a_hit, noCharms: !!sum.cannot_use_charms, cullCrit: !!sum.crits_have_culling_strike, frozenInv: !!sum.treat_frozen_enemy_monster_resistances_as_inverted, noChaosNear: !!sum.enemies_in_presence_have_no_chaos_resistance,
     comboHeal: { life: v(sum, 'recover_%_maximum_life_when_spending_at_least_10_combo'), mana: v(sum, 'recover_%_maximum_mana_when_spending_at_least_10_combo') }, cryBlind: !!sum.warcries_inflict_blind,
     selfDespair: sum.you_are_cursed_with_despair ? curseOf(gemStats({ name: 'Despair', level: 1 }, {}), {}) : null,   // Coward's Legacy. note: its level is not in the data: the gem's first
-    trigFlask: !!sum.trigger_geyser_on_flask_use, trigAnchor: !!sum.trigger_anchor_drop_on_heavy_stunning_rare_or_unique_enemy, trigScreams: !!sum.trigger_eternal_screams_on_applying_pin,   // Keelhaul, Tidebreaker, Screamcatcher
+    expoKept: !!sum.exposure_does_not_expire_on_enemies_affected_by_elemental_ailments, eleShock: !!sum.enemies_are_shocked_when_electrocuted, noHexes: !!sum.immune_to_curses, tailStealth: v(sum, 'gain_X_tailwind_stacks_when_entering_stealth'),
+    deflSure: sum.always_deflect_if_you_havent_been_hit_recently || sum.deflect_all_hits_while_in_stealth || sum.always_deflect_if_you_have_endurance_charges ? { fresh: !!sum.always_deflect_if_you_havent_been_hit_recently, stealth: !!sum.deflect_all_hits_while_in_stealth, endurance: !!sum.always_deflect_if_you_have_endurance_charges } : null,
+    deflFrenzy: !!sum.gain_a_frenzy_charge_when_you_deflect_if_you_havent_gained_a_frenzy_charge_recently, vampFlask: !!sum.next_strike_is_vampirically_boosted_after_using_life_flask, killIntim: v(sum, 'chance_to_intimidate_enemies_in_presence_on_killing_blow_%'),
+    hurtOn: { ons: v(sum, 'unique_gain_onslaught_when_hit_duration_ms') / 1000, ons3: v(sum, 'gain_onslaught_for_3_seconds_%_chance_when_hit'), glory: v(sum, 'gain_X_glory_when_hit_by_an_enemy') },
+    hitIntim: v(sum, 'intimidate_enemies_for_X_seconds_when_they_hit_you'), trigFlask: !!sum.trigger_geyser_on_flask_use, trigAnchor: !!sum.trigger_anchor_drop_on_heavy_stunning_rare_or_unique_enemy, trigScreams: !!sum.trigger_eternal_screams_on_applying_pin,   // Keelhaul, Tidebreaker, Screamcatcher
     uBlock: { cull: !!sum.culling_strike_enemies_on_block, intim: v(sum, 'intimidate_enemy_on_block_for_duration_ms') / 1000, poison: v(sum, 'poison_as_though_dealing_X_damage_on_block'), mana: v(sum, 'damage_blocked_%_recouped_as_mana'),
       blood: v(sum, 'unique_blood_barrier_corrupted_blood_base_physical_damage_per_minute_as_%_of_maximum_life') / 100, bloodTime: v(sum, 'unique_blood_barrier_corrupted_blood_duration_ms') / 1000,
       // Rondel de Ezo: Enfeeble on Block. note: neither the level nor the duration of that curse are in the data: the glossary's
@@ -1085,7 +1089,7 @@ export function ailmentDefence(c, sum) {
 // 300 a minute once 4 s pass without gaining any. regen: the gem that regenerates it (Eternal Rage, per second, level
 // and quality counted); berserk: its "increased Rage effect" and the life it costs per Rage per second while Rage is not
 // being lost; gain: Rage the build gains on hit / on attack or melee hit / on kill / when hit / on skill use
-const RAGE_GAIN = { hit: ['gain_x_rage_on_hit', 'base_gain_x_rage_on_hit'], attack: ['gain_x_rage_on_attack_hit'], melee: ['gain_x_rage_on_melee_hit'], kill: ['gain_rage_on_kill'], hurt: ['gain_x_rage_when_hit'], use: ['gain_x_rage_on_skill_use'],
+const RAGE_GAIN = { hit: ['gain_x_rage_on_hit', 'base_gain_x_rage_on_hit'], attack: ['gain_x_rage_on_attack_hit', 'local_gain_X_rage_on_hit'], melee: ['gain_x_rage_on_melee_hit'], kill: ['gain_rage_on_kill'], hurt: ['gain_x_rage_when_hit'], use: ['gain_x_rage_on_skill_use'],
   blade: ['gain_x_rage_on_melee_hit_while_buried_blade_in_presence'], frenzy: ['gain_x_rage_on_melee_hit_if_consumed_frenzy_charge_recently'],   // on melee hit while a Buried Blade is in your Presence, if you've spent a Frenzy Charge Recently
   else: ['gain_x_rage_when_you_summon_a_totem', 'gain_x_rage_on_kill_bleeding_enemy', 'gain_x_rage_on_life_flask_effect_ended_if_at_least_200_strength'] };   // else: the scene's own (character totemRage, killOn, flaskMore)
 const rageIsTheirs = n => { const T = GEM[n]?.types || []; return T.includes('minion:Melee') && !T.includes('Melee'); };   // a skill whose melee hits are its minions': a support's Rage is theirs, not yours
@@ -1938,7 +1942,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const addT = addA + addC; if (addT && out.speed) out.addT = addT;   // addT: Energy counts it double (scene.js)
   // crossbow: the clip's bolts (gem + Double Barrel's), fired then reloaded, as PoB2's CalcOffence: the weapon's reload time
   // over (1 + increased reload and attack speed) x the "more" ones; bolts a shot keeps (Ammo Conservation) stretch the clip
-  const bolts = attack && w?.reload && v(st, 'base_number_of_crossbow_bolts') + v(sum, 'support_double_barrel_number_of_crossbow_bolts_+');
+  const bolts = attack && w?.reload && Math.round(v(st, 'base_number_of_crossbow_bolts') * (1 + v(sum, 'number_of_crossbow_bolts_+%') / 100)) + v(sum, 'support_double_barrel_number_of_crossbow_bolts_+');
   if (bolts && out.speed) {
     const reloadMore = Object.entries({ ...finals, 'active_skill_reload_speed_+%_final': v(st, 'active_skill_reload_speed_+%_final') })
       .reduce((m, [k, x]) => { const sign = k.match(/reload_speed_([+-])%_final$/)?.[1]; return sign ? m * (1 + (sign === '-' ? -x : x) / 100) : m; }, 1);
@@ -2162,7 +2166,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const spProj = spell && gt.includes('Projectile');   // Snakepit: Projectiles from Spells chain once more or cannot, Fork or cannot
   out.shape = { chains: (spProj && sum.projectiles_from_spells_cannot_chain ? 0 : 1) * (both('number_of_chains') + (spProj ? v(sum, 'number_of_additional_chains_for_spell_projectiles') : 0) + (attack ? v(sum, 'attacks_num_of_additional_chains') : 0) + (own.includes('lightning') ? v(sum, 'lightning_skill_additional_chains') : 0)) * (1 + (finals['support_dominus_grasp_chain_count_+%_final'] || 0) / 100),   // Dominus' Grasp: 100% more times
     ground: 1 + v(sum, 'ground_effect_duration_+%') / 100,   // Persistent / Lasting Ground
-    projectiles: st.base_number_of_projectiles ? Math.round((st.base_number_of_projectiles + both('number_of_additional_projectiles') + (own.includes('grenade') ? v(sum, 'grenade_skill_number_of_additional_projectiles') : 0)) * (1 + (dual ? v(st, 'active_skill_projectile_count_+%_final_while_dual_wielding') : 0) / 100)) : null,   // Cluster Bombs
+    projectiles: st.base_number_of_projectiles ? Math.round((st.base_number_of_projectiles + both('number_of_additional_projectiles') + (own.includes('grenade') ? v(sum, 'grenade_skill_number_of_additional_projectiles') : 0) + (gt.includes('Rain') ? v(sum, 'rain_skills_fire_X_additional_projectiles') : 0)) * (1 + (gt.includes('Rain') && gt.includes('Bow') ? v(sum, 'bow_rain_skills_number_of_arrows_+%') : 0) / 100) * (1 + (dual ? v(st, 'active_skill_projectile_count_+%_final_while_dual_wielding') : 0) / 100)) : null,   // Cluster Bombs
     shards: part.shard_projectiles ? part.shard_projectiles + both('number_of_additional_projectiles') : null,   // Ice Shot's shards: their own number, plus the added projectiles (PoB2: a stat set of their own)
     // the tree's chances for more projectiles: "Surpassing" (each full 100% one more, the rest a chance), with bow
     // attacks too; spells' chance for 2 more. Hand wraps: "Melee Attacks fire an additional Projectile" (a full 100% each)
@@ -2176,7 +2180,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
     // pierces, else forks (the first time it hits), else chains; chaining reaches 6 m from a projectile, 4 m otherwise
     // (Orb of Storms' own distance), more with increased chaining range. The less damage after piercing or forking
     pierce: flags.has('cannot_pierce') ? 0 : flags.has('always_pierce') ? Infinity : both('projectile_base_number_of_targets_to_pierce')
-      + (gt.includes('Bow') ? both('arrow_base_number_of_targets_to_pierce') : 0) + both('base_chance_to_pierce_%', 'pierce_%') / 100,
+      + (gt.includes('Bow') ? both('arrow_base_number_of_targets_to_pierce') : 0) + (attack && tags.includes('crossbow') && !own.includes('grenade') ? v(sum, 'crossbow_bolt_additional_number_of_targets_to_pierce') : 0) + both('base_chance_to_pierce_%', 'pierce_%') / 100,
     forks: flags.has('projectiles_cannot_fork') || spProj && sum.projectiles_from_spells_cannot_fork || !(flags.has('projectiles_fork') || spProj && sum.projectiles_from_spells_fork || both('projectiles_fork') || gt.includes('Bow') && both('arrows_fork')) ? 0 : Math.min(2, 1 + both('number_of_additional_forks_base')),
     pierceForked: gt.includes('Bow') && both('arrows_always_pierce_after_forking') > 0,   // Slivertongue: arrows fork, then pierce every enemy
     chainRange: (st.arc_chain_distance ? st.arc_chain_distance / 10 : gt.includes('Projectile') ? 6 : 4) * (1 + both('chaining_range_+%') / 100),
@@ -2606,7 +2610,9 @@ function hand(P, s, b, h) {
 }
 // the off hand's hits of an attack while dual wielding: the skill worked out with the off hand weapon in the main hand's place
 export const offHand = (g, b, sum, s = skill(g, b, sum)) => s.attack && weaponStats({ weapon: b.items?.weapon }) && weaponStats({ weapon: b.items?.offhand })
-  ? skill(g, { ...b, items: { ...b.items, weapon: b.items.offhand } }, sum) : null;
+  ? skill(g, { ...b, items: { ...b.items, weapon: b.items.offhand } }, handSum(b, sum)) : null;
+// the total with the off hand weapon's own local stats in place of the main hand's
+function handSum(b, sum) { const o = { ...sum }; for (const [k, x] of Object.entries(weaponLocals(b.items.weapon))) o[k] = (o[k] || 0) - x; for (const [k, x] of Object.entries(weaponLocals(b.items.offhand))) o[k] = (o[k] || 0) + x; return o; }
 
 // What the hits of a skill do with ailments, from the gem's own stats, its supports' and the tree's and gear's (sum): base
 // chances (bleeding and poison need one: the game's glossary), "increased" (inc) and "more" (more) chance, buildup, effect
@@ -2647,7 +2653,7 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
   // buildup of the skill's tags or weapon (melee_, projectile_, quarterstaff_, mace_, ballista_, hazard_, parry_...)
   const tagInc = k => inc(sum, k, tags) - (sum[k] || 0) - (sum['base_' + k] || 0);
   const EX = 1 + all('support_ailment_cooldown_ailment_chance_+%_final') / 100;   // Execrate: more chance to inflict Ailments (ignite, shock, bleeding, poison: PoB2)
-  const ailInc = all('ailment_chance_+%') + tagInc('ailment_chance_+%'), stunInc = all('hit_damage_stun_multiplier_+%') + tagInc('hit_damage_stun_multiplier_+%');
+  const ailInc = all('ailment_chance_+%') + tagInc('ailment_chance_+%'), stunInc = all('hit_damage_stun_multiplier_+%') + tagInc('hit_damage_stun_multiplier_+%') + (tags.includes('attack') ? all('local_hit_damage_stun_multiplier_+%') : 0);
   // with critical hits: more of the ailments' magnitude, with their other increased ([increased, the critical ones])
   const critX = (incs, ...c) => { const i = incs.reduce((t, k) => t + all(k), 0), x = c.reduce((t, k) => t + all(k), 0); return x ? (1 + (i + x) / 100) / (1 + i / 100) : 1; };
   const dmgI = ['ailment_effect_+%', 'base_damaging_ailment_effect_+%'], nonI = ['ailment_effect_+%', 'non_damaging_ailment_effect_+%'];
@@ -2713,7 +2719,7 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
     shockTime: scale(durI.shock, 'shock_duration_+%_final'),
     chillTime: scale(durI.chill, 'chill_duration_+%_final'),
     freezeTime: scale(durI.freeze, 'freeze_duration_+%_final'), pinTime: (1 + all('pin_duration_+%') / 100) * (1 + all('support_pin_pin_duration_+%_final') / 100),
-    igniteTime: scale(durI.ignite, /(?:damaging_ailment|active_skill_ignite)_duration_\+%_final$/) / FB,   // Molten Blast's own more
+    igniteTime: scale(durI.ignite, /(?:damaging_ailment|active_skill_ignite)_duration_\+%_final$/) / FB * (1 + (tags.includes('attack') ? all('local_blackfire_implicit_ignite_duration_+%_final') : 0) / 100) * (1 + all('master_at_arms_ignite_duration_+%_final') / 100),   // Molten Blast's own more
     bleedTime: scale(durI.bleed, 'damaging_ailment_duration_+%_final') / FBl,   // and Bleeding's own faster
     poisonTime: scale(durI.poison, /(?:damaging_ailment|_poison)_duration_\+%_final$/) / FP * (1 + all('pathfinder_poison_duration_+%_final') / 100),   // Overwhelming Toxicity's less (the tree's)   // Escalating Poison's less
     // Armour Break: a flat amount per hit and / or a share of the physical damage dealt

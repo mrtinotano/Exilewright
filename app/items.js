@@ -230,10 +230,13 @@ function localNow(item) {
   }
   if (base.weapon) {
     const w = base.weapon, phys = (1 + (s['local_physical_damage_+%'] || 0) / 100) * q;
-    r.physical = s.local_weapon_no_physical_damage ? [0, 0] : [Math.round((w.min + (s.local_minimum_added_physical_damage || 0)) * phys), Math.round((w.max + (s.local_maximum_added_physical_damage || 0)) * phys)];   // "No Physical Damage" (Skysliver)
-    for (const e of ['fire', 'cold', 'lightning', 'chaos']) if (s[`local_minimum_added_${e}_damage`]) r[e] = [s[`local_minimum_added_${e}_damage`], s[`local_maximum_added_${e}_damage`]];
+    // a base's own elemental or chaos damage: a share of its base damage that is of that type instead (Blackfire Crossbow),
+    // or damage of its own besides (Crackling Quarterstaff); quality and increased Physical Damage are for the physical left
+    const H = ['fire', 'cold', 'lightning', 'chaos'].map(e => [e, (s[`local_weapon_implicit_hidden_%_base_damage_is_${e}`] || 0) / 100, s[`local_weapon_implicit_hidden_added_minimum_${e}_damage`] || 0, s[`local_weapon_implicit_hidden_added_maximum_${e}_damage`] || 0]), left = Math.max(0, 1 - H.reduce((t, x) => t + x[1], 0));
+    r.physical = s.local_weapon_no_physical_damage ? [0, 0] : [Math.round((w.min * left + (s.local_minimum_added_physical_damage || 0)) * phys), Math.round((w.max * left + (s.local_maximum_added_physical_damage || 0)) * phys)];   // "No Physical Damage" (Skysliver)
+    for (const [e, x, lo, hi] of H) { const d = [Math.round(w.min * x + lo) + (s[`local_minimum_added_${e}_damage`] || 0), Math.round(w.max * x + hi) + (s[`local_maximum_added_${e}_damage`] || 0)]; if (d[1]) r[e] = d; }
     r.attacks_per_second = 1000 / w.attack_time_ms * (1 + (s['local_attack_speed_+%'] || 0) / 100);
-    r.crit = s.local_weapon_base_crit_chance_permyriad_override != null ? s.local_weapon_base_crit_chance_permyriad_override / 100 : w.crit + (s.local_critical_strike_chance || 0) / 100;   // Quecholli: its own chance
+    r.crit = s.local_weapon_base_crit_chance_permyriad_override != null ? s.local_weapon_base_crit_chance_permyriad_override / 100 : (w.crit + (s.local_critical_strike_chance || 0) / 100) * (1 + (s['local_critical_strike_chance_+%'] || 0) / 100);   // Quecholli: its own chance
     r.noCritBonus = !!s.local_no_critical_strike_multiplier;
     r.range = w.range * (1 + (s['local_+%_weapon_range'] || 0) / 100); r.critBonus = s['local_critical_strike_multiplier_+'] || 0;   // its own +% to Critical Damage Bonus
     r.accuracy = s.local_accuracy_rating || 0;   // its own accuracy, for attacks with it
@@ -259,6 +262,11 @@ export const pieceDef = (items = {}, slot, k) => items[slot] && baseOf(items[slo
 export const statsOf = it => it && baseOf(it) ? rolled(it) : {};   // every stat of an equipped item, with its rolled values
 export const weaponStats = (items = {}) => items.weapon && baseOf(items.weapon)?.weapon ? local(items.weapon) : null;
 
+// what localNow puts into the weapon's own numbers; the rest of its local stats (Crushes on Hit, Strikes Ancestrally Boosted...)
+// go with the character's, for its attacks (calc.js and scene.js ask for an attack; offHand has the off hand's in their place)
+const WEAPON_OWN = /^local_(?:(?:min|max)imum_added_\w+_damage$|weapon_implicit_hidden|physical_damage_\+%|attack_speed|reload_speed|accuracy_rating|critical_strike|no_critical|\+%_weapon_range|requirements|attribute|(?:strength|dexterity|intelligence)_req|(?:life|mana)_leech|\w+_penetration_%$|maximum_quality|spirit)/;
+export const weaponLocals = it => Object.fromEntries(Object.entries(statsOf(it)).filter(([k]) => k.startsWith('local_') && !WEAPON_OWN.test(k)));
+
 // global stats the gear gives the character (stat id -> value)
 export function gearStats(items = {}) {
   const sum = {};
@@ -266,7 +274,7 @@ export function gearStats(items = {}) {
   for (const [slot, item] of Object.entries(items)) {
     if (!baseOf(item)) continue;
     const side = { ring1: 'local_left_ring_slot_', ring2: 'local_right_ring_slot_' }[slot];   // Snakepit: "Left ring slot: Projectiles from Spells Fork"
-    for (const [k, v] of Object.entries(rolled(item))) if (!k.startsWith('local_') || k.endsWith('charm_slots') || k.startsWith('local_shield_')) add(k, v); else if (side && k.startsWith(side)) add(k.slice(side.length), v);   // the belt's charm slots count for the character, and what a shield does while raised (Dionadair)
+    for (const [k, v] of Object.entries(rolled(item))) if (!k.startsWith('local_') || k.endsWith('charm_slots') || k.startsWith('local_shield_') || slot === 'weapon' && !WEAPON_OWN.test(k)) add(k, v); else if (side && k.startsWith(side)) add(k.slice(side.length), v);   // the belt's charm slots count for the character, and what a shield does while raised (Dionadair)
     const l = local(item);
     add('base_physical_damage_reduction_rating', l.armour);
     add('base_evasion_rating', l.evasion);
@@ -812,6 +820,8 @@ export function known(it) {
   const rare = { base: fb?.base, implicits: [], mods: [{ id: 'Strength1', values: [5] }, { id: 'LocalIncreasedEvasionRating7_', values: [1] }] }, R = fb && rolled({ ...rare, fists: 10 });
   console.assert(gearStats({ body: make('Runeforged Iron Cuirass') }).base_maximum_ward === 43 && gearStats({ body: { ...make('Runeforged Iron Cuirass'), quality: 20, extra: { local_ward: 7, 'local_ward_+%': 100 } } }).base_maximum_ward === 120
     && String(local(make('Skysliver')).physical) === '0,0' && local(make('Nebuloch')).chaos?.[1] > 0, 'an item\'s Runic Ward, No Physical Damage, added chaos damage', local(make('Runeforged Iron Cuirass')), local(make('Nebuloch')));
+  console.assert(String(local(make('Crackling Quarterstaff')).lightning) === '1,35' && String(local(make('Runeforged Gothic Quarterstaff')).physical) === '0,0' && String(local(make('Runeforged Gothic Quarterstaff')).fire) === '72,120'
+    && gearStats({ weapon: make('Forge Maul') }).local_crush_on_hit === 1 && !('local_crush_on_hit' in gearStats({ offhand: make('Forge Maul') })), 'a base\'s own elemental damage, a weapon\'s local stats with the character\'s');
   console.assert(local(make('Splinter of Lorrata')).range === local({ ...make('Splinter of Lorrata'), mods: [] }).range * 1.2, 'a weapon\'s own increased melee range', local(make('Splinter of Lorrata')).range);
   { const r = make('Ruby Ring'), one = gearStats({ ring1: r }), w = items => wornItems({ items }), two = gearStats(w({ ring1: r, ring2: make("Kalandra's Touch") })), tt = gearStats(w({ ring1: r, ring2: make("Thief's Torment") }));
     console.assert(Object.keys(one).length && Object.keys(one).every(k => two[k] === 2 * one[k] && !(k in tt)) && tt.base_life_gain_per_target > 0 && !w({ helmet: make('The Bringer of Rain'), body: make('Iron Cuirass') }).body && w({ ring1: r }).ring1 === r,
