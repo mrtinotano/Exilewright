@@ -268,6 +268,10 @@ const WEAPON_OWN = /^local_(?:(?:min|max)imum_added_\w+_damage$|weapon_implicit_
 export const weaponLocals = it => Object.fromEntries(Object.entries(statsOf(it)).filter(([k]) => k.startsWith('local_') && !WEAPON_OWN.test(k)));
 
 // global stats the gear gives the character (stat id -> value)
+// buffs an item keeps on you, by what they grant (KeywordPopups Executioner and SpiritOfTheBoarPossessedPlayer; the boar's
+// less damage taken is calc.js takenWhile, its spiritual boars have no numbers in the data)
+const ALWAYS_ON = { has_executioner_buff: { 'culling_strike_threshold_+%': 100, 'damage_vs_enemies_on_low_life_+%': 100 },
+  has_spirit_of_the_boar_player: { 'non_skill_base_all_damage_%_to_gain_as_physical': 20, 'base_bleeding_effect_+%': 50 } };
 export function gearStats(items = {}) {
   const sum = {};
   const add = (k, v) => { if (v) sum[k] = (sum[k] || 0) + v; };
@@ -283,6 +287,7 @@ export function gearStats(items = {}) {
     add('base_movement_velocity_+%', l.movement);
     add('base_spirit_from_equipment', l.spirit);
   }
+  for (const [k, B] of Object.entries(ALWAYS_ON)) if (sum[k]) for (const [s, n] of Object.entries(B)) add(s, n);
   return sum;
 }
 

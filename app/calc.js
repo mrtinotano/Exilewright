@@ -430,6 +430,10 @@ const EFFECTS = { impMax: 'number_of_additional_maximum_impale_stacks', impOut: 
   ravenous: 'totems_apply_ravenous_on_hit_ms', totemOns: 'totems_grant_onslaught_to_allies_in_presence_after_X_ms', totemStun: 'totem_stun_buildup_+%_per_rage', totemBoom: 'enemies_killed_by_your_melee_totems_explode_for_25%_of_their_maximum_life_as_fire_chance_%',
   regenOver: 'life_regeneration_can_overcap_life', ferocity: 'unique_shield_redblade_banner_ferocity_duration_ms', ferocityPow: 'unique_shield_redblade_banner_warcry_power_threshold', stormRes: 'enemies_in_your_storms_have_resist_all_elements_%',
   noShock: 'lightning_damage_cannot_shock', dagTwice: 'dagger_skills_%_chance_to_fire_doubled_amount_of_projectiles', mergeTwice: 'merging_skills_%_chance_to_fire_doubled_amount_of_projectiles', lastBleed: 'crossbow_final_bolt_inflicts_bleed',
+  hexPin: 'pinned_enemies_have_hex_time_does_not_tick', hexImpale: 'curse_magnitude_+%_per_stack_of_impale_on_target_up_to_20%', hazFreeze: 'freeze_applied_by_hazards_can_be_consumed_an_additional_time', hazShock: 'electrocute_applied_by_hazards_can_be_consumed_an_additional_time',
+  necroMana: 'recover_%_maximum_mana_on_killing_enemy_afflicted_with_necrotic_poison', necroWither: 'withered_%_chance_to_inflict_per_necrotic_poison_on_targets', necroImp: 'necrosectomy_passive_impale_magnitude_+%_per_necrotic_poison_on_target_up_to_cap', necroImpCap: 'necrosectomy_passive_impale_magnitude_+%_per_necrotic_poison_on_target_cap',
+  reck: 'gain_X_reckoning_when_hit', boostIntim: 'boosted_skills_%_chance_to_intimidate_on_hit', boostOns: 'boosted_skills_grant_onslaught_on_killing_blow_for_x_ms', boostGlory: 'active_skill_generates_X_glory_per_boosted_skill_use', fireDet: 'non_persistent_area_fire_skills_are_detonators',
+  briskwrap: 'unique_body_armour_consume_nearest_corpse_in_presence_every_x_seconds', corpseFrenzy: 'add_frenzy_charge_on_consuming_corpse_%_chance', stolen: 'you_have_stolen_sight_while_blind_enemy_in_your_presence', swordDry: 'insufficient_mana_does_not_prevent_use_of_sword_skills',
   stealthEs: 'energy_shield_recharge_current_delay_+ms_on_entering_stealth', stealthRem: 'collect_all_remnants_in_presence_when_losing_stealth', squall: 'grant_elemental_archon_to_minions_for_x_ms_when_they_revive' };
 
 // "<type> damage (from hits / hit and dot) taken as <type>": { hit: { physical: { fire: 10 } }, dot: {...} }
@@ -972,7 +976,7 @@ export function recovery(c, sum) {
     // The Burrower); more / less damage taken while on Low Life, while not hit recently (The Dancing Mirage)
     dmgRolls: { low: v(sum, 'enemy_extra_damage_rolls_when_on_low_life'), physical: v(sum, 'enemies_extra_damage_rolls_with_physical_damage'), lightning: v(sum, 'enemies_extra_damage_rolls_with_lightning_damage') },
     sumWhile: SUM_WHILE.filter(([k]) => sum[k]).map(([k, cv, to, x = 1]) => ({ cv, to, val: sum[k] * x })),
-    takenWhile: [['knight_damage_taken_+%_final_while_surrounded', 'Surrounded'], ['knight_damage_taken_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence', 'OneRareOrUnique'], ['hand_wraps_damage_taken_+%_final_on_low_life', 'LowLife'], ['damage_taken_+%_if_not_hit_recently_final', 'NotHitRecently'], ['hand_wraps_damage_taken_+%_final_while_cursed', 'Cursed']].filter(([k]) => sum[k]).map(([k, cv]) => ({ cv, val: sum[k] })),
+    takenWhile: [['knight_damage_taken_+%_final_while_surrounded', 'Surrounded'], ['knight_damage_taken_+%_final_when_there_is_exactly_one_rare_or_unique_enemy_in_your_presence', 'OneRareOrUnique'], ['hand_wraps_damage_taken_+%_final_on_low_life', 'LowLife'], ['damage_taken_+%_if_not_hit_recently_final', 'NotHitRecently'], ['hand_wraps_damage_taken_+%_final_while_cursed', 'Cursed']].filter(([k]) => sum[k]).map(([k, cv]) => ({ cv, val: sum[k] })).concat(sum.has_spirit_of_the_boar_player ? [{ cv: 'Always', val: -8 }] : []),   // the Spirit Of The Boar's (KeywordPopups)
     unluckyCrit: !!sum.critical_chance_vs_self_is_unlucky,   // Oracle
     manaFirst: !!sum.hit_damage_remove_from_mana_before_life_while_mana_higher_than_life,
     curseLimit: curseLimit(sum), curseForever: !!sum.curses_never_expire,   // Lich
@@ -1352,7 +1356,8 @@ const REGEN_WHILE = [['life_regeneration_rate_+%_while_ignited', 'l', 'Ignited']
   ['recover_%_life_per_minute_while_you_have_picked_up_a_remnant_recently', 'L', 'RemnantRecently'], ['recover_%_mana_per_minute_while_you_have_picked_up_a_remnant_recently', 'M', 'RemnantRecently']];
 // any other of the character's stats while you are in a state: [stat, the scene's condition, the stat it adds to, x]. The
 // scene adds it to the sum its sheet is made of (scene.js whileOn), the planner once its panel says the state holds
-const SUM_WHILE = [...['fire', 'cold', 'lightning', 'chaos'].map(e => [`${e}_damage_resistance_%_while_totem_active`, 'TotemActive', `base_${e}_damage_resistance_%`]),
+const SUM_WHILE = [['you_have_stolen_sight_while_blind_enemy_in_your_presence', 'BlindNear', 'critical_strike_chance_+%', 30],   // Stolen Sight (KeywordPopups)
+  ...['fire', 'cold', 'lightning', 'chaos'].map(e => [`${e}_damage_resistance_%_while_totem_active`, 'TotemActive', `base_${e}_damage_resistance_%`]),
   ['additional_maximum_all_elemental_resistances_%_while_totem_active', 'TotemActive', 'additional_maximum_all_elemental_resistances_%'],
   ['x%_of_armour_applies_to_elemental_damage_while_totem_active', 'TotemActive', 'armour_%_applies_to_fire_cold_lightning_damage'],
   ['armour_from_equipped_boots_+%_final_while_totem_active', 'TotemActive', 'armour_from_equipped_boots_+%_final'],
@@ -1849,6 +1854,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // type's damage is converted once (note: a type converted on to another, Valako's Vice, is not chained), scaled down past 100%
   const ELE = ['fire', 'cold', 'lightning'], cvOf = (f, t) => f === t ? 0 : v(sum, `non_skill_base_${f}_damage_%_to_convert_to_${t}`) + (ELE.includes(f) ? v(sum, `non_skill_base_elemental_damage_%_to_convert_to_${t}`) : 0)
     + (f === 'fire' && t === 'cold' && tags.includes('mace') ? v(sum, 'unique_mace_fire_damage_with_mace_skills_%_to_convert_to_cold') : 0)
+    + (t === 'lightning' && (tags.includes('wolf') || tags.includes('fragment') && tags.includes('cold')) ? v(sum, 'wolf_and_ice_fragment_non_skill_base_all_damage_%_to_convert_to_lightning') : 0)   // Zalatl's Ire
     + (f === 'physical' && t === 'fire' && tags.includes('bear') ? v(sum, 'non_skill_physical_damage_%_to_convert_to_fire_with_bear_skills') : 0)
     + (f === 'physical' && t === 'cold' && tags.includes('parry') ? v(sum, 'parry_physical_damage_%_to_convert_to_cold') : 0)
     + (f === 'physical' && t === 'fire' ? st['ancestral_cry_non_skill_physical_to_fire_convert_%'] || 0 : 0);   // Ancestral Cry's
@@ -2747,7 +2753,7 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
     bleedBase: sum.keystone_crimson_assault ? 1 : null, bleedAgg: !!(sum.keystone_crimson_assault || sum.aggravate_inflicted_bleeding),   // Crimson Assault: 50% more, a 1 second base duration, always Aggravated (Apron of Emiran: Aggravated)
     shockTime: scale(durI.shock, 'shock_duration_+%_final'),
     chillTime: scale(durI.chill, 'chill_duration_+%_final'),
-    freezeTime: scale(durI.freeze, 'freeze_duration_+%_final'), pinTime: (1 + all('pin_duration_+%') / 100) * (1 + all('support_pin_pin_duration_+%_final') / 100),
+    freezeTime: scale(durI.freeze, 'freeze_duration_+%_final') * (1 + v(sum, 'unique_dagger_freeze_duration_+%_final') / 100), pinTime: (1 + all('pin_duration_+%') / 100) * (1 + all('support_pin_pin_duration_+%_final') / 100),
     igniteTime: scale(durI.ignite, /(?:damaging_ailment|active_skill_ignite)_duration_\+%_final$/) / FB * (1 + (tags.includes('attack') ? all('local_blackfire_implicit_ignite_duration_+%_final') : 0) / 100) * (1 + all('master_at_arms_ignite_duration_+%_final') / 100),   // Molten Blast's own more
     bleedTime: scale(durI.bleed, 'damaging_ailment_duration_+%_final') / FBl,   // and Bleeding's own faster
     poisonTime: scale(durI.poison, /(?:damaging_ailment|_poison)_duration_\+%_final$/) / FP * (1 + all('pathfinder_poison_duration_+%_final') / 100),   // Overwhelming Toxicity's less (the tree's)   // Escalating Poison's less
