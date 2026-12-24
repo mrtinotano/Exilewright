@@ -877,7 +877,7 @@ export function recovery(c, sum) {
     noEvade: { heavy: !!sum.hits_cannot_be_evaded_vs_heavy_stunned_enemies, pin: !!sum.pinned_enemies_cannot_evade_your_attacks }, noCrit: { pin: !!sum.pinned_enemies_cannot_crit, mark: !!sum.marked_enemies_cannot_deal_critical_strikes },
     oneDmgAil: !!sum.cannot_have_more_than_1_damaging_ailment, igniteSelf: !!sum.ignites_reflected_to_self, armBreakTaken: v(sum, 'armour_break_taken_+%'),
     groundTaken: { fire: v(sum, 'enemies_in_chilled_ground_take_+%_fire_damage'), cold: v(sum, 'enemies_in_ignited_ground_take_+%_cold_damage') },
-    cullRecent: v(sum, 'culling_strike_threshold_+%_if_culled_recently'), cullImmob: v(sum, 'culling_strike_threshold_+%_vs_immobilised_enemies'), cullRare: v(sum, 'culling_strike_threshold_+%_vs_rare_or_unique_monsters'), brokeShatter: !!sum.shatter_on_kill_if_fully_broken_armour, freezeFull: !!sum.local_always_freeze_on_full_life,   // Deathblow, Sculpted Suffering, Winter's Bite
+    cullRecent: v(sum, 'culling_strike_threshold_+%_if_culled_recently'), cullImmob: v(sum, 'culling_strike_threshold_+%_vs_immobilised_enemies'), cullRare: v(sum, 'culling_strike_threshold_+%_vs_rare_or_unique_monsters'), brokeShatter: !!sum.shatter_on_kill_if_fully_broken_armour,   // Deathblow, Sculpted Suffering, Winter's Bite
     chillAll: !!sum.base_all_damage_taken_can_chill, chillReversed: !!sum.chill_effect_is_reversed, sprintNoSlow: !!sum.slows_have_no_potency_on_you_while_sprinting, spellNoPierce: !!sum.projectiles_from_spells_cannot_pierce, energyFullMana: v(sum, 'energy_generated_+%_on_full_mana'), energyCrit: v(sum, 'energy_generated_+%_if_crit_recently'), flaskCharm: v(sum, 'flask_life_and_mana_recovery_+%_while_using_charm'),
     endOnStunRare: !!sum.gain_endurance_charge_on_heavy_stunning_rare_or_unique_enemy, flaskCompanions: !!sum.life_recovery_from_flasks_applies_to_companions, flaskMinions: !!sum.your_life_flasks_also_apply_to_your_minions, flaskUndying: !!sum.minions_cannot_die_while_affected_by_life_flask, surgeLife: !!sum.arcane_surge_mana_regen_modifier_on_you_applies_to_life_regen_instead,   // Sierran Inheritance, Ab Aeterno, Snakepit, Idle Hands
     critPierce: v(sum, 'projectiles_crit_chance_+%_for_each_time_they_have_pierced'), spellCritPer: v(sum, 'spell_crit_bonus_+%_per_spell_crit_recently'), noImmob: !!sum.cannot_immobilise_enemies, lioneye: v(sum, 'unique_bow_attacks_repeat_x_times_when_no_enemies_in_your_presence'), thornsLeech: v(sum, 'base_life_leech_from_all_thorns_damage_permyriad'),   // Drillneck, Seed of Cataclysm, The Prisoner's Manacles, Lioneye's Glare, Belly of the Beast
@@ -1805,6 +1805,8 @@ export function skill(g, b, treeGear, foeOnly = false) {
       const r = shield ? [(st[`off_hand_weapon_minimum_${t}_damage`] || 0) + shieldAdd(t, 0), (st[`off_hand_weapon_maximum_${t}_damage`] || 0) + shieldAdd(t, 1)]
         : nonWeapon ? [st[`main_hand_weapon_minimum_${t}_damage`] || 0, st[`main_hand_weapon_maximum_${t}_damage`] || 0] : t === 'physical' ? w.physical : w[t];
       if (r) { lo += r[0]; hi += r[1]; }
+      // Agnar's per character level, Ancestral Arbalest's per 10 Spirit
+      if (w && !nonWeapon && !shield) for (const [k, n] of [[`local_%_added_${t}_damage_per_player_level`, () => b.level || 1], [`local_hits_%_added_${t}_damage_per_10_spirit`, () => Math.floor((character(b, sum).spirit || 0) / 10)]]) { const m = sum[k.replace('%', 'maximum')]; if (m) { const N = n(); lo += N * v(sum, k.replace('%', 'minimum')); hi += N * m; } }
       lo += v(sum, `attack_minimum_added_${t}_damage`); hi += v(sum, `attack_maximum_added_${t}_damage`);
       if (unarmed && tags.includes('melee')) { lo += v(sum, `attack_minimum_added_melee_${t}_damage_while_unarmed`); hi += v(sum, `attack_maximum_added_melee_${t}_damage_while_unarmed`); }   // Thunderfist
     }
@@ -1878,7 +1880,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const compInc = sum.companion_damage_increases_and_reductions_also_affects_you ? v(sum, 'companion_damage_+%') : 0;   // the tree's: your Companion's increased damage yours too
   // increased projectile speed (the scene's projectiles); Vilenta's Propulsion: its share of the increased cast speed too
   const WT = weaponTags(w || weaponStats(b.items) || {});   // what you hold: dagger, sword, onehand, twohand...
-  const projInc = v(sum, 'base_projectile_speed_+%') + (spell ? v(sum, 'spell_skill_projectile_speed_+%') : 0) + (tags.includes('crossbow') ? v(sum, 'projectile_speed_+%_with_crossbow_skills') : 0) + (WT.includes('dagger') ? v(sum, 'projectile_speed_+%_with_daggers') : 0)
+  const projInc = v(sum, 'base_projectile_speed_+%') + (spell ? v(sum, 'spell_skill_projectile_speed_+%') : 0) + (tags.includes('crossbow') ? v(sum, 'projectile_speed_+%_with_crossbow_skills') : 0) + (attack ? v(sum, 'local_projectile_speed_+%') : 0) + (WT.includes('dagger') ? v(sum, 'projectile_speed_+%_with_daggers') : 0)
     + (spell ? (inc(sum, 'cast_speed_+%', tags) + v(sum, 'attack_and_cast_speed_+%', 'skill_speed_+%')) * v(sum, 'cast_speed_additive_modifiers_also_apply_to_projectile_speed_at_%_value') / 100 : 0);
   // Projectile Acceleration III: increases and reductions to projectile speed also apply to damage
   const rathN = r => spell && !own.includes('channelling') && (sum[`spell_damage_+%_per_100_max_${r}_with_non_channelling_skills`] || sum[`spell_critical_strike_chance_+%_per_100_max_${r}_with_non_channelling_skills`] || r === 'life' && sum['spell_ailment_magnitude_+%_per_100_max_life_with_non_channelling_skills']) ? Math.floor((character(b, sum)[r] || 0) / 100) : 0, rath = rathN('life'), rathM = rathN('mana');   // Rathpith Globe: per 100 maximum Life, Non-Channelling Spells
@@ -2125,6 +2127,9 @@ export function skill(g, b, treeGear, foeOnly = false) {
   for (const el of ['fire', 'cold', 'lightning']) if (sum['penetrate_elemental_resistance_%_while_shapeshifted']) out.when.push({ stat: 'penetrate_elemental_resistance_%_while_shapeshifted', cond: [{ type: 'Condition', var: 'Shapeshifted' }], val: sum['penetrate_elemental_resistance_%_while_shapeshifted'], what: 'pen', el });
   if (sum['damage_+%_vs_immobilised_enemies_while_shapeshifted']) out.when.push({ stat: 'damage_+%_vs_immobilised_enemies_while_shapeshifted', cond: [{ type: 'Condition', var: 'Shapeshifted' }, { type: 'ActorCondition', actor: 'enemy', var: 'Immobilised' }], val: sum['damage_+%_vs_immobilised_enemies_while_shapeshifted'], what: 'damage', w: out.incW });
   for (const el of SRC.elemental) if (sum['elemental_penetration_%_during_flask_effect']) out.when.push({ stat: 'elemental_penetration_%_during_flask_effect', cond: [{ type: 'Condition', var: 'FlaskEffect' }], val: sum['elemental_penetration_%_during_flask_effect'], what: 'pen', el });
+  // Agnar's against Frozen enemies; Windripper's infinite against Chilled and Shocked ones (100: no more than all of it)
+  if (attack) for (const [k, st, el, all] of [['local_cold_penetration_%_vs_frozen_enemies', 'Frozen', 'cold'], ['local_hits_with_weapon_penetrate_infinite_cold_resistance_on_chilled_monsters', 'Chilled', 'cold', 100], ['local_hits_with_this_weapon_penetrate_infinite_lightning_resistance_on_shocked_monsters', 'Shocked', 'lightning', 100]])
+    if (sum[k]) out.when.push({ stat: k, cond: [{ type: 'ActorCondition', actor: 'enemy', var: st }], val: all || sum[k], what: 'pen', el });
   if (sum['lightning_penetration_%_while_on_low_mana']) out.when.push({ stat: 'lightning_penetration_%_while_on_low_mana', cond: [{ type: 'Condition', var: 'LowMana' }], val: sum['lightning_penetration_%_while_on_low_mana'], what: 'pen', el: 'lightning' });
   // "increased Spell Damage if you've consumed an Elemental Infusion Recently"
   const infSpell = spell ? v(sum, 'spell_damage_+%_if_have_consumed_infusion_recently') : 0;
@@ -2271,7 +2276,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   const msum = mid && GEM[g.name]?.types?.includes('Companion') ? companion(sum) : sum;
   // Spirit Walker's The Catha's Balance: Companions gain added Attack damage equal to a share of your main hand Weapon's damage;
   // Tactician's aura the same for every Ally in your Presence
-  const cw = (msum !== sum && v(sum, 'weapon_damage_%_granted_to_companions')) + v(sum, 'aura_grant_%_base_main_hand_attack_damage_to_nearby_allies'), W = cw && weaponStats(b.items);
+  const cw = (msum !== sum && v(sum, 'weapon_damage_%_granted_to_companions')) + v(sum, 'aura_grant_%_base_main_hand_attack_damage_to_nearby_allies', 'local_aura_grant_%_base_attack_damage_to_nearby_allies'), W = cw && weaponStats(b.items);
   const wAdd = W ? Object.fromEntries(DMG.filter(t => W[t]).map(t => [t, W[t].map(x => x * cw / 100)])) : null;
   const gsum = mid ? { ...msum } : msum;
   if (mid && (flags.has('minions_are_gigantic') || flags.has('companions_are_gigantic'))) gsum.minions_are_gigantic = 1;   // Hulking Minions, Tangmazu's Thurible
@@ -2660,6 +2665,7 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
   // the increased of each ailment's magnitude and of its duration (the tree's: of Damaging Ailments, of Chill and Freeze)
   const effI = { ignite: ['base_ignite_effect_+%', ...dmgI], poison: ['base_poison_effect_+%', ...dmgI], bleed: ['base_bleeding_effect_+%', ...dmgI], shock: ['shock_effect_+%', ...nonI], chill: ['chill_effect_+%', ...nonI] };
   if (tags.includes('spell')) for (const a of ['ignite', 'shock', 'chill']) effI[a].push('spell_elemental_ailment_magnitude_+%');
+  if (tags.includes('attack')) effI.ignite.push('local_ignite_effect_+%');   // Benevolence
   const elT = ['ignite_shock_chill_duration_+%', 'base_elemental_status_ailment_duration_+%'], dotT = 'damaging_ailment_duration_+%';
   const durI = { shock: ['shock_duration_+%', ...elT], chill: ['chill_duration_+%', 'chill_and_freeze_duration_+%', ...elT], freeze: ['freeze_duration_+%', 'chill_and_freeze_duration_+%', 'base_elemental_status_ailment_duration_+%'],
     ignite: ['ignite_duration_+%', dotT, ...elT], bleed: ['base_bleed_duration_+%', dotT], poison: ['base_poison_duration_+%', dotT] };
@@ -2680,6 +2686,7 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
   const critAil = { ignite: critX(effI.ignite, 'critical_hit_damaging_ailment_effect_+%'), poison: critX(effI.poison, 'critical_hit_damaging_ailment_effect_+%', 'critical_hit_poison_effect_+%'),
     bleed: critX(effI.bleed, 'critical_hit_damaging_ailment_effect_+%', 'critical_hit_bleeding_effect_+%'),
     shock: critX(effI.shock, 'non_damaging_ailment_effect_+%_with_critical_strikes', 'shock_effect_+%_with_critical_strikes'), chill: critX(effI.chill, 'non_damaging_ailment_effect_+%_with_critical_strikes') };
+  const WI = tags.includes('attack') ? all('local_hits_with_this_weapon_inflict_X_impales') + (tags.includes('slam') ? all('local_slams_inflict_X_impales') : 0) : 0;   // Belmund's Bane
   return {
     critAil: Object.values(critAil).some(x => x !== 1) ? critAil : null, ailVs,
     // more chance to inflict them on enemies with Exposure, more Immobilisation buildup on Constructs, more Stun buildup with
@@ -2742,7 +2749,7 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
     // Impale: its chance on hit (any hit, attacks', spells'), its magnitude more and how many it applies; whether the skill extracts them
     // 1.0: no chance to Impale any more: a hit Impales a number of times (on every hit, or on critical hits), and a hit
     // that can Impale cannot Extract (KeywordPopups Impale)
-    impale: { chance: all('inflict_impale_X_times_on_hit') > 0 ? 100 : 0, n: all('inflict_impale_X_times_on_hit') + all('local_impaling_hits_impales_inflicted_+') || all('inflict_impale_X_times_on_critical_hit'),
+    impale: { chance: all('inflict_impale_X_times_on_hit') + WI > 0 ? 100 : 0, n: all('inflict_impale_X_times_on_hit') + WI + all('local_impaling_hits_impales_inflicted_+') || all('inflict_impale_X_times_on_critical_hit'),
       mag: scale(['impale_magnitude_+%', ...tags.includes('spell') ? ['spell_impale_magnitude_+%'] : []], 'active_skill_impale_magnitude_+%_final'),
       keep: F('cannot_extract_impale') || all('inflict_impale_X_times_on_hit') > 0, crit: all('inflict_impale_X_times_on_critical_hit') > 0, critKeep: F('critical_hits_cannot_extract_impale') || all('inflict_impale_X_times_on_critical_hit') > 0 },
     // electrocute and pin from the skill, or from the build's "<type> damage can electrocute / pin" (uniques, passives)
