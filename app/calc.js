@@ -1016,6 +1016,7 @@ export function recovery(c, sum) {
     charmDeflect: !!sum.use_a_random_charm_when_you_deflect_a_hit, noCharms: !!sum.cannot_use_charms, cullCrit: !!sum.crits_have_culling_strike, frozenInv: !!sum.treat_frozen_enemy_monster_resistances_as_inverted, noChaosNear: !!sum.enemies_in_presence_have_no_chaos_resistance,
     comboHeal: { life: v(sum, 'recover_%_maximum_life_when_spending_at_least_10_combo'), mana: v(sum, 'recover_%_maximum_mana_when_spending_at_least_10_combo') }, cryBlind: !!sum.warcries_inflict_blind,
     selfDespair: sum.you_are_cursed_with_despair ? curseOf(gemStats({ name: 'Despair', level: 1 }, {}), {}) : null,   // Coward's Legacy. note: its level is not in the data: the gem's first
+    trigFlask: !!sum.trigger_geyser_on_flask_use, trigAnchor: !!sum.trigger_anchor_drop_on_heavy_stunning_rare_or_unique_enemy, trigScreams: !!sum.trigger_eternal_screams_on_applying_pin,   // Keelhaul, Tidebreaker, Screamcatcher
     uBlock: { cull: !!sum.culling_strike_enemies_on_block, intim: v(sum, 'intimidate_enemy_on_block_for_duration_ms') / 1000, poison: v(sum, 'poison_as_though_dealing_X_damage_on_block'), mana: v(sum, 'damage_blocked_%_recouped_as_mana'),
       blood: v(sum, 'unique_blood_barrier_corrupted_blood_base_physical_damage_per_minute_as_%_of_maximum_life') / 100, bloodTime: v(sum, 'unique_blood_barrier_corrupted_blood_duration_ms') / 1000,
       // Rondel de Ezo: Enfeeble on Block. note: neither the level nor the duration of that curse are in the data: the glossary's

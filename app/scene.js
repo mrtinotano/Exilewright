@@ -1008,6 +1008,7 @@ export function initScene(el, api) {
     const WT = !S.src && raw.chaos && S.dmg?.sum?.['withered_on_hit_chance_%_for_every_100%_target_ailment_threshold_dealt_as_chaos_damage'];
     weaken(d, S.dmg?.stats?.apply_X_stacks_of_critical_weakness_on_hit);   // Kelari, the Tainted Sands
     const CR = !S.src && S.dmg?.sum?.support_knights_ferocity_crush_on_hit_ms; if (CR) d.crushed = Math.max(d.crushed || 0, time + CR / 1000);   // Styrn's Ferocity: Crushes on hit
+    if (Math.random() * 100 < (S.dmg?.stats?.['chance_to_crush_on_hit_%'] || 0)) d.crushed = Math.max(d.crushed || 0, time + 4);   // the skill's own (Anchor Drop): keywords.json Crushed, 4 seconds
     const AW = !S.src && S.dmg?.stats?.apply_x_wither_on_hit;   // Chaos Bolt: its Withered stacks on hit, for its duration
     for (let k = 0; k < AW; k++) withers(d, S.dmg.stats.active_skill_withered_base_duration_ms / 1000);
     if (WT && Math.random() * 100 < WT * raw.chaos / Math.max(1, d.stat.ail)) withers(d, S.dmg.sum.support_withered_base_duration_ms / 1000);
@@ -1347,6 +1348,7 @@ export function initScene(el, api) {
   function inflict(d, a, S, k = 1, raw = null, o = null) {
     if (d.dead || d.imm[a] > 0 || sheet().noEleAil && !S.src && ['ignite', 'chill', 'freeze', 'shock'].includes(a)) return;   // Plaguefinger: no elemental ailments of yours
     if (sheet().noImmob && !/minion|totem/.test(S?.src || '') && ['freeze', 'stun', 'electrocute', 'pin'].includes(a)) return;   // The Prisoner's Manacles: cannot Immobilise
+    if (a === 'stun') later(0, () => onHeavyStun(d, S));
     if (a === 'poison' && !S.src && sheet().blindPoison && !S.dmg?.sum?.cannot_inflict_blind) d.st.blind = BLIND.time;   // Murkshaft: Blind when you poison
     if (a === 'poison' && !S.src && !d.pustule) toxicOn(d);
     if (a === 'ignite' && d.oil > time) { d.oil = 0; if (d.oilSlow) d.oilSlow.until = time; later(0, () => { if (d.st.ignite > 0) d.st.expo = Math.max(d.st.expo || 0, d.st.ignite); }); }   // Covered in Oil, Ignited: the Oil gone, its Exposure as long as the Ignite
@@ -1666,16 +1668,20 @@ export function initScene(el, api) {
     if (d.bar[a] < (['freeze', 'electrocute', 'pin'].includes(a) && sheet().ccAt || 100)) return;   // Sine Aequo: Immobilised at its share of the buildup
     d.bar[a] = 0; d.lock[a] = GC[G + 'ModifierDuration'];
     inflict(d, a, S, 1, null, { dur: a === 'freeze' ? DUR.freeze * A.freezeTime * vsAil(A, 'freeze', 'dur', d, S) : a === 'pin' ? DUR.pin * (A.pinTime || 1) : DUR[a] });
+    if (a === 'pin' && sheet().trigScreams) screams(d);
+  }
+  // what a Heavy Stun of yours sets off, whatever caused it (inflict: its buildup, Boneshatter, Crushing Blow...)
+  function onHeavyStun(d, S) {
     // Smash to Smithereens (its gem: InbuiltTrigger, trigger_on_heavy_stun_%): a hit of yours that Heavy Stuns sets it off
     // around the enemy, within its cooldown, as Molten Shower
-    if (a === 'stun' && !S.src) { const j = byName('Smash to Smithereens'), D = j >= 0 && base(j)?.dmg; if (D && spend({ id: 'Smash to Smithereens', cooldown: D.cooldown, uses: D.uses })) use(j, { at: { x: d.pos.x, z: d.pos.z }, src: 'meta' }); }
+    if (!S.src) { setOff('Smash to Smithereens', d.pos); if (sheet().trigAnchor && ['rare', 'unique'].includes(d.stat.rarity)) setOff('Anchor Drop', d.pos); }   // and Tidebreaker's
     // Impact Shockwave: an Aftershock (keywords.json: the same damage) on the other enemies within its radius of the one it Heavy Stuns
-    const IW = a === 'stun' && !S.src && !S.shockwave && S.dmg?.sum?.support_impact_shockwave_base_non_slam_aftershock_on_heavy_stun_radius;
+    const IW = !S.src && !S.shockwave && S.dmg?.sum?.support_impact_shockwave_base_non_slam_aftershock_on_heavy_stun_radius;
     if (IW) { const c = { x: d.pos.x, z: d.pos.z }; say(t('Aftershock of {0}', S.label), S.el); fx.explode(c, IW / 10, S.el, { soft: true }); for (const e of inside(c, IW / 10)) if (e !== d) hit(e, { ...S, shockwave: true }); }
-    if (a === 'stun' && ['rare', 'unique'].includes(d.stat.rarity)) { if (!S.src) { gainPct('life', recOn('stunRare')); if (sheet().endOnStunRare) gainCharge('endurance', S.label); } }   // Cranial Impact
-    const H = a === 'stun' && (!S.src || S.sq) && S.dmg?.onHit;   // Enduring Impact: endurance charges on heavy stunning
+    if (['rare', 'unique'].includes(d.stat.rarity)) { if (!S.src) { gainPct('life', recOn('stunRare')); if (sheet().endOnStunRare) gainCharge('endurance', S.label); } }   // Cranial Impact
+    const H = (!S.src || S.sq) && S.dmg?.onHit;   // Enduring Impact: endurance charges on heavy stunning
     if (H) for (let k = surpass(H.stunEndurance * pow(d)); k > 0; k--) chargeBy('endurance', S);
-    if (a === 'stun' && !S.src) vanguard(S, true);
+    if (!S.src) vanguard(S, true);
   }
   // Vanguard: stunning with a supported skill grants its Guard for its duration, more on a heavy stun
   function vanguard(S, heavy) {
@@ -19124,6 +19130,20 @@ export function initScene(el, api) {
   };
   // Guard for s seconds, the higher one kept, up to 200% of your maximum life (keywords.json Guard)
   function guardFor(g, s) { g = Math.min(g, 2 * ((sheet().uDef?.guardEs ? me.maxE : me.maxL) || 0));   /* Decree of Flight: of maximum energy shield instead */ if (g > me.guard) { me.guard = g; later(s, () => { if (me.guard === g) me.guard = 0; }); } }
+  // a skill an item sets off, once within its cooldown (its gem: InbuiltTrigger)
+  const setOff = (name, at) => { const j = byName(name), D = j >= 0 && base(j)?.dmg; return D && spend({ id: name, cooldown: D.cooldown, uses: D.uses }) && use(j, { at: { x: at.x, z: at.z }, src: 'meta' }); };
+  // Keelhaul's Geyser: its pulses, each a hit of its area, for its duration, up to its limit of them at once
+  function geyser(p) {
+    const j = byName('Geyser'), S = j >= 0 && base(j), st = S?.dmg?.stats; if (!st) return;
+    const live = objs.filter(o => o.geyser && !o.dead); if (live.length >= st.geyser_base_limit) live[0].dead = true;
+    const c = { x: p.x, z: p.z }, X = { ...S, src: 'orb' }, dt0 = st.solar_orb_base_pulse_frequency_ms / 1000, end = durOf(S); let next = 0;
+    thing(holder(c), end, { geyser: true, tick(dt) { if ((next -= dt) <= 0) { next += dt0; fx.ring(c, .3, X.A, 'cold', .3); area(c, X.A, X); } } });
+  }
+  // Screamcatcher's Eternal Screams: a hit on an enemy you Pin every its interval while it is Pinned
+  function screams(d) {
+    const j = byName('Eternal Screams'), S = j >= 0 && base(j), ms = S?.dmg?.stats?.active_skill_damage_tick_interval_ms; if (!ms || d.screams) return; d.screams = true;
+    const X = { ...S, src: 'trigger' }, on = () => { if (d.dead || !(d.st.pin > 0)) return void (d.screams = false); hit(d, X); later(ms / 1000, on); }; later(ms / 1000, on);
+  }
   function drink(n, auto) {   // auto: used by itself (Opportunity, on Perfect Timing), which a flask that cannot be used manually needs
     const f = flasks()[n];
     if (auto ? !f || flaskLeft(n) < f.per : f?.noManual) return auto || toast(`${flaskName(n)}: ${statLines({ local_flask_cannot_be_used_manually: 1 })[0]}`);
@@ -19136,6 +19156,7 @@ export function initScene(el, api) {
     const LL = (low ? 1 + f.lowMore / 100 : 1) * (1 + (f.inc + (f.k === 'life' && lowLife() ? sheet().lowFlask || 0 : 0) + (me.cu.some(Boolean) ? sheet().flaskCharm || 0 : 0)) / 100) / (1 + f.inc / 100);
     const OC = time < me.chalice && !f.es ? (1 + (f.inc + CHALICE.rec) / 100) / (1 + f.inc / 100) : 1;   // Overflowing Chalice's increased recovery
     me.drink[n] = { k: f.k, es: f.es, over: f.over, overLife: f.overLife, cup: n && low && FM.cup, rate: f.amount * LL * OC / f.time, s: f.time, ...f.nova && { m0: me.spentM || 0, nt: 3 } }; (me.drankAt ||= [])[n] = time; if (n) gainPct('life', recOn('manaFlask')); if (n && sheet().flaskUncurse) uncurse(); if (n && sheet().uDef?.flaskGuard) guardFor(f.amount * sheet().uDef.flaskGuard / 100, 4);   // Glowswarm
+    if (sheet().trigFlask) geyser(dummies.filter(d => !d.dead && inSight(pp, d.pos)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0]?.pos || pp);   // Keelhaul
     if (n && sheet().esOnManaFlask) me.esEarly = 1e9;   // Bitterbloom: a mana flask starts energy shield recharge
     if (FM.ons) me.onsUntil = Math.max(me.onsUntil || 0, time + FM.ons); for (const [k, a] of FM.cure || []) if (k === n) me.st[a] = 0;
     if (n && Math.random() * 100 < FM.inf) infGain(ELEM[Math.floor(Math.random() * 3)], pp); if (n && FM.surge) arcaneSurge(SK.skills['Arcane Surge'].constant.support_arcane_surge_base_duration_ms / 1000);
