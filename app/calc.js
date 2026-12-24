@@ -434,7 +434,13 @@ const EFFECTS = { impMax: 'number_of_additional_maximum_impale_stacks', impOut: 
   necroMana: 'recover_%_maximum_mana_on_killing_enemy_afflicted_with_necrotic_poison', necroWither: 'withered_%_chance_to_inflict_per_necrotic_poison_on_targets', necroImp: 'necrosectomy_passive_impale_magnitude_+%_per_necrotic_poison_on_target_up_to_cap', necroImpCap: 'necrosectomy_passive_impale_magnitude_+%_per_necrotic_poison_on_target_cap',
   reck: 'gain_X_reckoning_when_hit', boostIntim: 'boosted_skills_%_chance_to_intimidate_on_hit', boostOns: 'boosted_skills_grant_onslaught_on_killing_blow_for_x_ms', boostGlory: 'active_skill_generates_X_glory_per_boosted_skill_use', fireDet: 'non_persistent_area_fire_skills_are_detonators',
   briskwrap: 'unique_body_armour_consume_nearest_corpse_in_presence_every_x_seconds', corpseFrenzy: 'add_frenzy_charge_on_consuming_corpse_%_chance', stolen: 'you_have_stolen_sight_while_blind_enemy_in_your_presence', swordDry: 'insufficient_mana_does_not_prevent_use_of_sword_skills',
-  stealthEs: 'energy_shield_recharge_current_delay_+ms_on_entering_stealth', stealthRem: 'collect_all_remnants_in_presence_when_losing_stealth', squall: 'grant_elemental_archon_to_minions_for_x_ms_when_they_revive' };
+  stealthEs: 'energy_shield_recharge_current_delay_+ms_on_entering_stealth', stealthRem: 'collect_all_remnants_in_presence_when_losing_stealth', squall: 'grant_elemental_archon_to_minions_for_x_ms_when_they_revive',
+  valMove: 'gain_X_valour_per_metre_travelled', valBoss: 'gain_X_valour_every_2_seconds_while_rare_unique_monster_in_presence', valGlory: 'gain_X_valour_per_10_glory_consumed', honShrine: 'honourbound_blade_gain_shrine_buff_for_x_seconds_when_honourbound',
+  reaper: 'gain_X_reapers_touch_per_monster_power_of_slain_rare_or_unique_enemies', streak: 'gain_X_killstreak_per_monster_power_on_kill', hauntBlind: 'apply_haunted_for_x_ms_on_blind',
+  bones: 'consume_nearby_corpse_every_3_seconds_to_gain_bones_buff', bonesTaken: 'bones_buff_physical_damage_taken_+', bonesLose: 'lose_x_bones_buff_when_hit_with_physical_damage', bonesCrit: 'skill_consume_bones_buff_to_gain_critical_strike_chance_+%',
+  champBlood: 'gain_bloodthirsty_gladiator_for_x_ms_when_enterring_blood_stance', champSand: 'gain_skilled_gladiator_for_x_ms_when_enterring_sand_stance', champBoth: 'gain_gladiators_prowess_for_x_ms_when_you_have_both_bloodthirsty_gladiator_and_skilled_gladiator',
+  sprig: 'overgrow_next_plant_skill_after_spending_200_mana', rePoison: 'non_necrotic_poison_%_chance_to_reapply_on_expiry', onePoison: 'cannot_poison_enemies_poisoned_by_non_necrotic_poison', boostIntimFx: 'effect_of_initimidate_applied_by_boosted_skills_+%',
+  heatFire: 'non_skill_all_damage_%_as_fire_if_heat_is_consumed', shatterBleed: 'shatter_on_kill_vs_bleeding_enemies', elecFrozen: 'skills_treat_electrocuted_targets_as_frozen', neuro: 'your_impale_explosions_apply_paralysis' };
 
 // "<type> damage (from hits / hit and dot) taken as <type>": { hit: { physical: { fire: 10 } }, dot: {...} }
 function takenAs(sum) {
@@ -613,7 +619,7 @@ export function character(b, sum) {
       r: CHAR.base_presence_radius * Math.sqrt(pct('presence_area_+%')) * (sum.unique_double_presence_radius ? 2 : 1) / 10, archon: v(sum, 'chance_%_to_gain_archon_of_nature_on_overgrowing_plant'),
       // an Archon's time, then its recovery before another (SK.archon_time: the game's Archon keyword); its increased
       // duration, its recovery's faster expiry
-      archonTime: SK.archon_time[0] * pct('archon_duration_+%'), archonDelay: SK.archon_time[1] / pct('archon_delay_expires_x%_faster'), archonEffect: pct('archon_effect_on_you_+%') },
+      archonTime: SK.archon_time[0] * pct('archon_duration_+%'), archonDelay: SK.archon_time[1] / pct('archon_delay_expires_x%_faster'), archonEffect: pct('archon_effect_on_you_+%') * pct('archon_effect_on_you_+%_final_from_passive') },
     // Elemental Infusions (keywords.json): the most of each kind (Verisium's: the most of any one), their duration,
     // the chances of one more on collecting, of not removing it when consumed, and what consuming one grants
     hazRegen: { life: v(sum, 'life_regeneration_rate_+%_per_hazard_triggered_last_8_seconds_up_to_30%'), mana: v(sum, 'mana_regeneration_rate_+%_per_hazard_triggered_last_8_seconds_up_to_30%') }, boon: v(sum, 'gain_spell_damage_+%_for_each_second_shapeshifted_capped_when_reverting_for_duration'),   // Mechanical Genius; Boon of the Beast
@@ -2471,7 +2477,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
     out.hitAt = (out.shape?.reach ? [0, Math.floor((out.shape.reach * 10 + (CHAR.melee_strike_bonus_attack_distance || 0)) * Math.sqrt(Math.max(0, aoe)) + 1e-9) / 10] : [2, 5, 9]).map(m => [m, playerHitChance(Math.floor(acc * (1 - accLoss(m) * AC.falloff / 100)), ev)]);   // [metres, %]
   }
   if (out.avg != null) {
-    const c = (out.crit || 0) / 100, cb = (out.critBonus || 0) / 100, IC = c > 0 && c < 1 && sum['oracle_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll'];
+    const c = (out.crit || 0) / 100, cb = (out.critBonus || 0) / 100, IC = c > 0 && c < 1 && (sum['oracle_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll'] || attack && sum['attack_hits_eventually_crit_with_critical_strike_multiplier_+%_final_per_failed_roll']);
     // Oracle's Inevitable Critical Hits: the hits that fail re-roll until they crit, its less bonus per re-roll (as the scene: up to 99 re-rolls)
     let k = 1 + c * cb;
     if (IC) { k = c * (1 + cb); let q = 1 - c; for (let n = 1; n < 99; n++, q *= 1 - c) k += q * c * (1 + cb * Math.max(0, 1 + IC * n / 100)); k += q * (1 + cb * Math.max(0, 1 + IC * .99)); }
