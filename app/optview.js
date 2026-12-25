@@ -1309,10 +1309,10 @@ export function initOpt(el, ctx) {
     // Blood Rage, which killed it in none)
     const often = (r, ok, most = 4) => { const R = [r], sum = f => R.reduce((t, x) => t + f(x), 0), part = k => sum(x => x.secs[k]) / Math.max(.01, sum(x => x.done[k])); let y = r;
       for (let alt = 1; alt < most && ok(y); alt++) { const s = trialRun(alt); if (!s) break; R.push(s); const packs = part(0), boss = sum(x => x.secs[1]) ? part(1) : 0, map = packs + boss, died = sum(x => x.died);
-        y = { ...r, map, packs, boss: boss || map, deaths: died * map / Math.max(sum(x => x.t), 1e-9), died: died / R.length, cleared: R.every(x => x.cleared), done: [Math.min(...R.map(x => x.done[0]))], runs: R.length }; }
+        y = { ...r, map, packs, boss: boss || map, deaths: died * map / Math.max(sum(x => x.t), 1e-9), died: died / R.length, err2: sum(x => (x.died - died / R.length) ** 2) / R.length / (R.length - 1), cleared: R.every(x => x.cleared), done: [Math.min(...R.map(x => x.done[0]))], runs: R.length }; }
       return y; };
     if (rager) { const h = z.gems.find(x => x.name === rager), s = ctx.sumOf(z); while (h.level > 1 && gapOf(manaOf(z, s, h)) > 0) h.level--; }
-    let r0 = null; const swaps = [], free = [];
+    let r0 = null; const swaps = [], free = [], undo = [];   // undo: the buffs changed, gone over again once the build is whole
     if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = often(trialRun(), x => x); }
     // a skill that needs charges to be used (Eviscerate: Frenzy Charges) with none of the build's skills gaining them: of
     // the skills the weapon in hand can use that gain them, the 3 that deal the most, each with its supports, tried in the
@@ -1497,7 +1497,7 @@ export function initOpt(el, ctx) {
     for (const [p, K] of r0 ? [...why.partners] : []) {
       const keep = { gems: z.gems, conds: z.conds };
       z.gems = z.gems.filter(h => h.name !== p); z.conds = Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k)));
-      const r = often(trialRun(), x => x && x.deaths <= r0.deaths && !better(r0, x));
+      const r = often(trialRun(), () => true, r0.runs);   // as many runs as what it is held against: one run of the same build, against the mean of its 4, had kept a trap the test never used
       if (r && r.deaths <= r0.deaths && !better(r0, r)) { r0 = r; why.partners = why.partners.filter(x => x[0] !== p); why.dropped = [...why.dropped || [], p]; } else Object.assign(z, keep);
       await breath(); if (me.stop) return null;
       // and without what it caused in the tree and the gear either (Freezing Trap: the passives against Frozen enemies), which
@@ -1532,7 +1532,8 @@ export function initOpt(el, ctx) {
       z.gems = was;
       await breath(); if (me.stop) return null;
     }
-    if (focus) { z.gems = focus.gems; r0 = focus.r; swaps.push(focus.swap); why.buffs = focus.buffs; }
+    if (focus) { const [o, n] = focus.swap; undo.push({ out: gems0.find(h => h.name === o), buff: why0.find(x => x[0] === o), now: n, swaps: [focus.swap] });
+      z.gems = focus.gems; r0 = focus.r; swaps.push(focus.swap); why.buffs = focus.buffs; }
     await swapSupports(false); if (me.stop) return null;
     // a Warcry, as players add one to a melee attack's build (poe.ninja, 50 Boneshatter Titans: Infernal Cry with half of
     // them, Seismic and Ancestral Cry): each the weapon in hand can use, cried in the test once it is ready (scene.js
@@ -1579,6 +1580,7 @@ export function initOpt(el, ctx) {
       for (const H of [...opts.slice(0, 3).map(([h]) => [h]), ...set.length > 1 && vs >= .7 * v0 ? [set] : []]) {   // the 3 that keep the most, and the set
         z.gems.splice(i, 1, ...H); const r = often(trialRun(), x => better(x, top?.[1] || r0)); z.gems.splice(i, H.length, old); if (better(r, top?.[1] || r0)) top = [H, r]; await breath(); if (me.stop) return null; }
       if (top) { const [H] = top; z.gems.splice(i, 1, ...H); r0 = top[1]; swaps.push([n, H.map(h => h.name)]);
+        undo.push({ out: old, buff: why.buffs.find(x => x[0] === n), now: H.map(h => h.name), swaps: [swaps.at(-1)] });
         why.buffs = why.buffs.flatMap(x => x[0] === n ? H.map(h => [h.name, 'trial']) : [x]); }
     }
     // Rhoa Mount, for the skills usable on it (a Bow's, a thrown Spear's): in the place of buffs, its Spirit
@@ -1614,6 +1616,22 @@ export function initOpt(el, ctx) {
       for (const h of H) { z.gems = was.map((x, k) => k === GI ? h : x); await supportsFor(z, h, me); if (me.stop) return null;
         const r = roomOf(z) >= 0 ? often(trialRun(), () => true, 8) : null; if (r && better(met(r), met(r0))) { r0 = r; why.gains = [h.name]; was[GI] = h; }
         z.gems = was; await breath(); if (me.stop) return null; } }
+    // the buffs changed on the way, each undone now that the build is whole, the last first: the steps after it change what each
+    // is worth (the Ethereal Knives Acolyte: Iron Ward for Eternal Rage 99 s, undone 90). By 8 runs each, and by 24 when one is
+    // faster and the other dies less: the deaths of 8 runs are luck (that one: 1.1 and 1.5, 1.4 and 1.6 by 24), and those of 24
+    // count as the same when they differ by less than twice the error of their means. One kept that took
+    // the place of another's (Herald of Ice, then Berserk for it) goes with that one's
+    for (let u; r0 && (u = undo.pop());) {
+      const was = z.gems, i = was.findIndex(h => u.now.includes(h.name));
+      if (!u.now.every(n => was.some(h => h.name === n)) || was.some(h => h.name === u.out?.name)) continue;
+      const d0 = dryOf(z).length; z.gems = was.flatMap((h, k) => [...k === i && u.out ? [u.out] : [], ...u.now.includes(h.name) ? [] : [h]]);
+      let r = roomOf(z) >= 0 && lack(z) <= 0 && dryOf(z).length <= d0 ? often(trialRun(), () => true, 8) : null; const mine = z.gems; await breath(); if (me.stop) return null;
+      z.gems = was; if (r && r0.runs !== 8) r0 = often(trialRun(), () => true, 8);
+      if (r && (r.map - r0.map) * (r.deaths - r0.deaths) < 0 && Math.abs(r.map / r0.map - 1) > .03) { r0 = often(trialRun(), () => true, 24); await breath(); z.gems = mine; r = often(trialRun(), () => true, 24); z.gems = was; }
+      const even = r?.runs === 24 && Math.abs(r.deaths - r0.deaths) < 2 * Math.sqrt(r.err2 + r0.err2) ? { deaths: r0.deaths } : {};
+      if (r && better({ ...met(r), ...even }, met(r0))) { z.gems = mine; r0 = r; for (const s of u.swaps) swaps.splice(swaps.indexOf(s), 1); why.buffs = [...why.buffs.filter(x => !u.now.includes(x[0])), ...u.buff ? [u.buff] : []]; }
+      else for (const e of undo) if (e.now.includes(u.out?.name)) { e.now = e.now.flatMap(n => n === u.out.name ? u.now : [n]); e.swaps.push(...u.swaps); }
+      await breath(); if (me.stop) return null; }
     // still dying as made: what costs its damage nothing, all at once, as each alone is lost in the luck of the runs. A belt with
     // a slot (its modifiers kept; a unique one stays) and the charm against its worst ailment, a life flask that recovers part
     // at once, and life in the rings for the prefix Balanced misses the least (not mana, which it does not count: without it
