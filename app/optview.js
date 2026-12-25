@@ -1501,11 +1501,13 @@ export function initOpt(el, ctx) {
       if (r && r.deaths <= r0.deaths && !better(r0, r)) { r0 = r; why.partners = why.partners.filter(x => x[0] !== p); why.dropped = [...why.dropped || [], p]; } else Object.assign(z, keep);
       await breath(); if (me.stop) return null;
       // and without what it caused in the tree and the gear either (Freezing Trap: the passives against Frozen enemies), which
-      // the test above still held: made again, kept when the test is faster
+      // the test above still held: made again, kept when the test is faster, by 8 runs of each, as what follows is built on
+      // it and it was lost to one unlucky run (the Whirling Blades Acolyte: 37 s and half a death without it, 48 and 3 with)
       const out = !z.gems.some(h => h.name === p), was = { ...z, items: structuredClone(z.items) }, had = [why.passes, why.split];
       z.gems = z.gems.filter(h => h.name !== p); z.conds = Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k)));
       same = true; await tune(); same = false; if (me.stop) return null;
-      const q = why.passes[0] && lack(z) <= 0 && roomOf(z) >= 0 ? often(trialRun(), x => better(x, r0)) : null;
+      const q = why.passes[0] && lack(z) <= 0 && roomOf(z) >= 0 ? often(trialRun(), () => true, 8) : null, now = { ...z };
+      if (q && r0.runs !== 8) { Object.assign(z, was); r0 = often(trialRun(), () => true, 8); Object.assign(z, now); }
       if (better(q, r0)) { r0 = q; if (!out) { why.partners = why.partners.filter(x => x[0] !== p); why.dropped = [...why.dropped || [], p]; } } else { for (const k of Object.keys(z)) if (!(k in was)) delete z[k]; Object.assign(z, was); why.split = had[1]; }
       why.passes = had[0]; await breath();
     }
@@ -1600,6 +1602,18 @@ export function initOpt(el, ctx) {
       const r = lack(z) > 0 || roomOf(z) < 0 ? null : often(trialRun(), x => better(x, r0));
       if (better(r, r0)) { why.tough = r.deaths < r0.deaths; r0 = r; } else { Object.assign(z, was); z.gems.forEach((h, i) => { [h.supports, h.sockets] = G[i]; }); why.split = had[1]; }
       why.passes = had[0]; await breath(); }
+    // one whose time ran out at the boss counts by what it did there, for the two steps by 8 runs each
+    const met = r => ({ ...r, cleared: r.done[0] >= 1 });
+    // its source of charges deals nothing (Sniper's Mark, a charge by a critical hit: 5% of Eviscerate's): each other that deals
+    // nothing in its place, now that the build is whole, with the Rage Blood Rage spends (Eviscerate, 8 runs: hardly used
+    // on the boss with the mark, 174 s and 5 maps cleared; 145 s and all 8 with Blood Rage)
+    const GI = r0 && why.gains ? z.gems.findIndex(h => h.name === why.gains[0]) : -1;
+    if (GI >= 0 && !dps(z, z.gems[GI])) {
+      const was = z.gems, H = SKILLS.filter(x => P0.spend.includes(profile(x).gain) && !was.some(h => h.name === x.name) && usable(z, x.name)).map(x => fitted(z, gemOf(x.name))).filter(h => !dps(z, h));
+      if (H.length) r0 = often(trialRun(), () => true, 8);
+      for (const h of H) { z.gems = was.map((x, k) => k === GI ? h : x); await supportsFor(z, h, me); if (me.stop) return null;
+        const r = roomOf(z) >= 0 ? often(trialRun(), () => true, 8) : null; if (r && better(met(r), met(r0))) { r0 = r; why.gains = [h.name]; was[GI] = h; }
+        z.gems = was; await breath(); if (me.stop) return null; } }
     // still dying as made: what costs its damage nothing, all at once, as each alone is lost in the luck of the runs. A belt with
     // a slot (its modifiers kept; a unique one stays) and the charm against its worst ailment, a life flask that recovers part
     // at once, and life in the rings for the prefix Balanced misses the least (not mana, which it does not count: without it
@@ -1616,9 +1630,9 @@ export function initOpt(el, ctx) {
       for (const s of ['ring1', 'ring2']) { const it = z.items[s], R = it?.mods && !it.unique ? rollable(it.base) : [], L = R.filter(m => /^IncreasedLife\d/.test(m.id)).at(-1), keep = z.items;
         const M = L && !it.mods.some(m => /^IncreasedLife\d/.test(m.id)) && top(it.mods.filter(m => /prefix/i.test(R.find(x => x.id === m.id)?.affix) && !/Mana/.test(m.id)), m => { put(s, swap(it, m.id, L)); return f(); });
         z.items = keep; if (M) { put(s, swap(it, M.id, L)); now.push([line(it, M), line(z.items[s], L)]); } }
-      const met = r => ({ ...r, cleared: r.done[0] >= 1 }), ok = now.length && lack(z) <= 0 && roomOf(z) >= 0, r = ok ? often(trialRun(), () => true, 8) : null, mine = z.items;
+      const ok = now.length && lack(z) <= 0 && roomOf(z) >= 0, r = ok ? often(trialRun(), () => true, 8) : null, mine = z.items;
       await breath(); if (me.stop) return null;
-      z.items = was; const o = r ? often(trialRun(), () => true, 8) : null;
+      z.items = was; const o = !r ? null : r0.runs === 8 ? r0 : often(trialRun(), () => true, 8);
       if (r && better(met(r), met(o))) { z.items = mine; r0 = r; swaps.push(...now); if (CH) why.charms = [tn(CH)]; } else if (o) r0 = o; await breath(); }
     why.trial = r0 && { r: r0, swaps, free };
     why.ragers = rager && [rager, ragers(z, ctx.sumOf(z))]; fill(z, crowd()); herding = false;   // made: its minions in whole numbers

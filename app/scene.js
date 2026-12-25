@@ -426,7 +426,8 @@ export function initScene(el, api) {
   // from the nearest point of a wall's line to p: { x, z } and its length l
   const fromWall = (p, w) => { const ax = w.b.x - w.a.x, az = w.b.z - w.a.z, k = clamp(((p.x - w.a.x) * ax + (p.z - w.a.z) * az) / (ax * ax + az * az || 1), 0, 1), x = p.x - w.a.x - ax * k, z = p.z - w.a.z - az * k; return { x, z, l: Math.hypot(x, z) }; };
   const wallAt = (p, r) => walls.find(w => fromWall(p, w).l < r + w.w / 2);
-  function unwall(p, r) {   // a body of radius r pushed out of the walls it is in
+  function unwall(p, r) {   // a body of radius r pushed out of the walls it is in, and held inside the room as you are (a boss knocked past its edge could not be reached)
+    const far = Math.hypot(p.x, p.z); if (far > ROOM) { p.x *= ROOM / far; p.z *= ROOM / far; }
     for (const w of walls) { const q = fromWall(p, w), min = r + w.w / 2; if (q.l >= min) continue;
       if (q.l < 1e-4) { const l = Math.hypot(w.b.x - w.a.x, w.b.z - w.a.z) || 1; q.x = -(w.b.z - w.a.z) / l; q.z = (w.b.x - w.a.x) / l; q.l = 1; }
       p.x += q.x / q.l * (min - q.l); p.z += q.z / q.l * (min - q.l); }
@@ -18427,7 +18428,7 @@ export function initScene(el, api) {
 
   // ---------- frame
   function tickDummy(d, dt) {
-    const f = d.fig, st = d.st; if (walls.length && !d.dead) unwall(d.pos, SIM.body * d.sc);   // your walls: whatever moved it (its walk, a knockback, a pull)
+    const f = d.fig, st = d.st; if (!d.dead) unwall(d.pos, SIM.body * d.sc);   // your walls and the room's: whatever moved it (its walk, a knockback, a pull)
     if (d.visage) {
       if (time > d.until || d.visage.dead) { mvWisps(d, 12, MOV.fade, rnd(.725, 1.25), .14); mvWisps(d, 16, MOV.mote, rnd(.3, 3), .035); d.visage.ripped = 0; d.vMat.dispose(); f.dispose(); dummies.splice(dummies.indexOf(d), 1); }   // fading
       else if (Math.random() < dt * 6) mvWisps(d, 1, MOV.glow, rnd(.5, 1), .1);
@@ -20064,8 +20065,7 @@ export function initScene(el, api) {
       const mx = goal.x - pp.x, mz = goal.z - pp.z, l = Math.hypot(mx, mz), v = Math.min(l, spd() * nimble() * slowed() * maimed() * (acting() ? me.act ?? 0 : 1) * dt);
       if (l > .15) { pp.x += mx / l * v; pp.z += mz / l * v; moving = true; if (time - castAt > .45) facing = Math.atan2(mx, mz); } else if (!walk) goal = null;
     }
-    const far = Math.hypot(pp.x, pp.z); if (far > ROOM) { pp.x *= ROOM / far; pp.z *= ROOM / far; }   // the room's wall
-    unwall(pp, SIM.body);   // and yours
+    unwall(pp, SIM.body);   // the room's wall and yours
     const step = Math.hypot(pp.x - (me.lastX ?? pp.x), pp.z - (me.lastZ ?? pp.z)); me.lastX = pp.x; me.lastZ = pp.z;
     if (step > 1e-4) { me.walked = (me.walked || 0) + step; me.trav += step; me.movedAt = time; if (me.sprint || me.agile > 0) me.sprintAt = time; if (me.agile > 0) me.agile -= step; if (sheet().ef.valMove) gainValour(sheet().ef.valMove * step); }
     kaomStep(me.kaom, step, pp);
