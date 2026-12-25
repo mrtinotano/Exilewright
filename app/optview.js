@@ -1307,9 +1307,10 @@ export function initOpt(el, ctx) {
     // seconds over all they cleared in them, so a run that did not clear the map counts by what it did (one that left the boss
     // at 98% of its life came to 8,400 s and 236 deaths, and with it Engage, which killed Eviscerate's boss in 2 runs of 4, lost to
     // Blood Rage, which killed it in none)
-    const often = (r, ok, most = 4) => { const R = [r], sum = f => R.reduce((t, x) => t + f(x), 0), part = k => sum(x => x.secs[k]) / Math.max(.01, sum(x => x.done[k])); let y = r;
-      for (let alt = 1; alt < most && ok(y); alt++) { const s = trialRun(alt); if (!s) break; R.push(s); const packs = part(0), boss = sum(x => x.secs[1]) ? part(1) : 0, map = packs + boss, died = sum(x => x.died);
-        y = { ...r, map, packs, boss: boss || map, deaths: died * map / Math.max(sum(x => x.t), 1e-9), died: died / R.length, err2: sum(x => (x.died - died / R.length) ** 2) / R.length / (R.length - 1), cleared: R.every(x => x.cleared), done: [Math.min(...R.map(x => x.done[0]))], runs: R.length }; }
+    const often = (r, ok, most = 4) => { const R = r?.R ? [...r.R] : [r],   // more of the same build's: its own go on
+        sum = f => R.reduce((t, x) => t + f(x), 0), part = k => sum(x => x.secs[k]) / Math.max(.01, sum(x => x.done[k])); let y = r;
+      for (let alt = R.length; alt < most && ok(y); alt++) { const s = trialRun(alt); if (!s) break; R.push(s); const packs = part(0), boss = sum(x => x.secs[1]) ? part(1) : 0, map = packs + boss, died = sum(x => x.died);
+        y = { ...r, map, packs, boss: boss || map, deaths: died * map / Math.max(sum(x => x.t), 1e-9), died: died / R.length, err2: sum(x => (x.died - died / R.length) ** 2) / R.length / (R.length - 1), ail: R.reduce((o, x) => { for (const k in x.ail) o[k] = (o[k] || 0) + x.ail[k]; return o; }, {}), cleared: R.every(x => x.cleared), done: [Math.min(...R.map(x => x.done[0]))], runs: R.length, R }; }
       return y; };
     if (rager) { const h = z.gems.find(x => x.name === rager), s = ctx.sumOf(z); while (h.level > 1 && gapOf(manaOf(z, s, h)) > 0) h.level--; }
     let r0 = null; const swaps = [], free = [], undo = [];   // undo: the buffs changed, gone over again once the build is whole
@@ -1507,7 +1508,7 @@ export function initOpt(el, ctx) {
       z.gems = z.gems.filter(h => h.name !== p); z.conds = Object.fromEntries(Object.entries(z.conds || {}).filter(([k]) => !K.includes(k)));
       same = true; await tune(); same = false; if (me.stop) return null;
       const q = why.passes[0] && lack(z) <= 0 && roomOf(z) >= 0 ? often(trialRun(), () => true, 8) : null, now = { ...z };
-      if (q && r0.runs !== 8) { Object.assign(z, was); r0 = often(trialRun(), () => true, 8); Object.assign(z, now); }
+      if (q) { Object.assign(z, was); r0 = often(r0, () => true, 8); Object.assign(z, now); }
       if (better(q, r0)) { r0 = q; if (!out) { why.partners = why.partners.filter(x => x[0] !== p); why.dropped = [...why.dropped || [], p]; } } else { for (const k of Object.keys(z)) if (!(k in was)) delete z[k]; Object.assign(z, was); why.split = had[1]; }
       why.passes = had[0]; await breath();
     }
@@ -1592,66 +1593,75 @@ export function initOpt(el, ctx) {
       z.gems = top?.gems || keep;
       if (top) { r0 = top.r; swaps.push(['', 'Rhoa Mount'], ...top.off.map(n => [n, []])); why.buffs = why.buffs.filter(x => !top.off.includes(x[0])); }
     }
+    // one whose time ran out at the boss counts by what it did there, for the steps by 8 runs or more
+    const met = r => ({ ...r, cleared: r.done[0] >= 1 });
+    // a change (on, off) against the build as it is, by 8 runs each; by 24 when the deaths of 8 runs, mostly luck, could turn it
+    // (the Ethereal Knives Acolyte, Iron Ward or Eternal Rage: 1.1 deaths and 1.5, by 24 1.4 and 1.6). Those of 24 count as the
+    // same when they differ by less than twice the error of their means
+    const duel = async (on, off) => { const all = () => true, err = r => 2 * Math.sqrt(r.err2 + r0.err2);
+      on(); let r = lack(z) <= 0 && roomOf(z) >= 0 ? often(trialRun(), all, 8) : null; off(); await breath(); if (!r || me.stop) return null;
+      r0 = often(r0, all, 8);
+      if (Math.abs(Math.log(slow(r) / slow(r0))) < err(r) * Math.log(1 / .75)) {
+        r0 = often(r0, all, 24); await breath(); on(); r = often(r, all, 24); off(); }
+      const even = r.runs === 24 && Math.abs(r.deaths - r0.deaths) < err(r) ? { deaths: r0.deaths } : {};
+      await breath(); return better({ ...met(r), ...even }, met(r0)) ? r : null; };
     // a build that dies: the tree and the gear gone over again (the supports stay, chosen by the test) with the toughness
     // weighing more, which Balanced trades for damage point by point; the test tells whether what it loses in damage pays.
     // .25, measured with the Pestilent Volley Acolyte of Chayula (1.5 deaths a run in 86 s): none in 105 s; .1: 1 in 94 s,
-    // .5: .7 in 107 s, 1: .2 in 124 s. Not Chaos Inoculation: tried on five
+    // .5: .7 in 107 s, 1: .2 in 124 s
+    // (by 4 runs). .5 since: by 24 runs the Ethereal Knives Acolyte dies 1.4 times in 99 s with none, .4 in 127, and .25 does not
+    // save it; the Whirling Blades one 1.1 in 43 s, .3 in 56, and with .25 1.5 in 65. Not Chaos Inoculation: tried on five
     // builds from pure Energy Shield armour (up to 10,500 of it, as its players have): it lost the test, or left the buffs without
     // their Spirit and the tree over its points
     if (r0?.deaths >= .5 && !HERD) {
-      const was = { nodes: [...z.nodes], attrs: { ...z.attrs }, set1: [...z.set1 || []], set2: [...z.set2 || []], items: structuredClone(z.items) }, G = z.gems.map(h => [h.supports, h.sockets]), had = [why.passes, why.split];
-      guard = .25; same = true; await tune(); guard = 0; same = false; if (me.stop) return null;
-      const r = lack(z) > 0 || roomOf(z) < 0 ? null : often(trialRun(), x => better(x, r0));
-      if (better(r, r0)) { why.tough = r.deaths < r0.deaths; r0 = r; } else { Object.assign(z, was); z.gems.forEach((h, i) => { [h.supports, h.sockets] = G[i]; }); why.split = had[1]; }
-      why.passes = had[0]; await breath(); }
-    // one whose time ran out at the boss counts by what it did there, for the two steps by 8 runs each
-    const met = r => ({ ...r, cleared: r.done[0] >= 1 });
+      const snap = () => structuredClone([{ nodes: z.nodes, attrs: z.attrs, set1: z.set1 || [], set2: z.set2 || [], items: z.items }, z.gems.map(h => [h.supports, h.sockets]), why.split]), was = snap(), had = why.passes;
+      const put = S => { const [x, G, split] = structuredClone(S); Object.assign(z, x); z.gems.forEach((h, i) => { [h.supports, h.sockets] = G[i]; }); why.split = split; };
+      guard = .5; same = true; await tune(); guard = 0; same = false; if (me.stop) return null;
+      const now = snap(); put(was); const r = await duel(() => put(now), () => put(was)); if (me.stop) return null;
+      if (r) { why.tough = r.deaths < r0.deaths; r0 = r; put(now); }
+      why.passes = had; }
     // its source of charges deals nothing (Sniper's Mark, a charge by a critical hit: 5% of Eviscerate's): each other that deals
     // nothing in its place, now that the build is whole, with the Rage Blood Rage spends (Eviscerate, 8 runs: hardly used
     // on the boss with the mark, 174 s and 5 maps cleared; 145 s and all 8 with Blood Rage)
     const GI = r0 && why.gains ? z.gems.findIndex(h => h.name === why.gains[0]) : -1;
     if (GI >= 0 && !dps(z, z.gems[GI])) {
       const was = z.gems, H = SKILLS.filter(x => P0.spend.includes(profile(x).gain) && !was.some(h => h.name === x.name) && usable(z, x.name)).map(x => fitted(z, gemOf(x.name))).filter(h => !dps(z, h));
-      if (H.length) r0 = often(trialRun(), () => true, 8);
+      if (H.length) r0 = often(r0, () => true, 8);
       for (const h of H) { z.gems = was.map((x, k) => k === GI ? h : x); await supportsFor(z, h, me); if (me.stop) return null;
         const r = roomOf(z) >= 0 ? often(trialRun(), () => true, 8) : null; if (r && better(met(r), met(r0))) { r0 = r; why.gains = [h.name]; was[GI] = h; }
         z.gems = was; await breath(); if (me.stop) return null; } }
     // the buffs changed on the way, each undone now that the build is whole, the last first: the steps after it change what each
-    // is worth (the Ethereal Knives Acolyte: Iron Ward for Eternal Rage 99 s, undone 90). By 8 runs each, and by 24 when one is
-    // faster and the other dies less: the deaths of 8 runs are luck (that one: 1.1 and 1.5, 1.4 and 1.6 by 24), and those of 24
-    // count as the same when they differ by less than twice the error of their means. One kept that took
-    // the place of another's (Herald of Ice, then Berserk for it) goes with that one's
+    // is worth (the Ethereal Knives Acolyte: Iron Ward for Eternal Rage 99 s, undone 90). One kept that took the place of
+    // another's (Herald of Ice, then Berserk for it) goes with that one's
     for (let u; r0 && (u = undo.pop());) {
-      const was = z.gems, i = was.findIndex(h => u.now.includes(h.name));
+      const was = z.gems, i = was.findIndex(h => u.now.includes(h.name)), d0 = dryOf(z).length;
       if (!u.now.every(n => was.some(h => h.name === n)) || was.some(h => h.name === u.out?.name)) continue;
-      const d0 = dryOf(z).length; z.gems = was.flatMap((h, k) => [...k === i && u.out ? [u.out] : [], ...u.now.includes(h.name) ? [] : [h]]);
-      let r = roomOf(z) >= 0 && lack(z) <= 0 && dryOf(z).length <= d0 ? often(trialRun(), () => true, 8) : null; const mine = z.gems; await breath(); if (me.stop) return null;
-      z.gems = was; if (r && r0.runs !== 8) r0 = often(trialRun(), () => true, 8);
-      if (r && (r.map - r0.map) * (r.deaths - r0.deaths) < 0 && Math.abs(r.map / r0.map - 1) > .03) { r0 = often(trialRun(), () => true, 24); await breath(); z.gems = mine; r = often(trialRun(), () => true, 24); z.gems = was; }
-      const even = r?.runs === 24 && Math.abs(r.deaths - r0.deaths) < 2 * Math.sqrt(r.err2 + r0.err2) ? { deaths: r0.deaths } : {};
-      if (r && better({ ...met(r), ...even }, met(r0))) { z.gems = mine; r0 = r; for (const s of u.swaps) swaps.splice(swaps.indexOf(s), 1); why.buffs = [...why.buffs.filter(x => !u.now.includes(x[0])), ...u.buff ? [u.buff] : []]; }
-      else for (const e of undo) if (e.now.includes(u.out?.name)) { e.now = e.now.flatMap(n => n === u.out.name ? u.now : [n]); e.swaps.push(...u.swaps); }
-      await breath(); if (me.stop) return null; }
-    // still dying as made: what costs its damage nothing, all at once, as each alone is lost in the luck of the runs. A belt with
-    // a slot (its modifiers kept; a unique one stays) and the charm against its worst ailment, a life flask that recovers part
-    // at once, and life in the rings for the prefix Balanced misses the least (not mana, which it does not count: without it
-    // Eviscerate stopped attacking and its boss lived). By 8 runs each, and one whose time ran out at the boss counts by what it
-    // did (Eviscerate: 4.3 deaths a run in 163 s, 2.1 in 170; the mean of 24, each alone: 2.7 to 2.9 from 4.2)
+      const mine = z.gems = was.flatMap((h, k) => [...k === i && u.out ? [u.out] : [], ...u.now.includes(h.name) ? [] : [h]]), dry = dryOf(z).length > d0; z.gems = was;
+      const r = dry ? null : await duel(() => { z.gems = mine; }, () => { z.gems = was; }); if (me.stop) return null;
+      if (r) { z.gems = mine; r0 = r; for (const s of u.swaps) swaps.splice(swaps.indexOf(s), 1); why.buffs = [...why.buffs.filter(x => !u.now.includes(x[0])), ...u.buff ? [u.buff] : []]; }
+      else for (const e of undo) if (e.now.includes(u.out?.name)) { e.now = e.now.flatMap(n => n === u.out.name ? u.now : [n]); e.swaps.push(...u.swaps); } }
+    // still dying as made: what costs its damage nothing. A belt with a slot (its modifiers kept; a unique one stays) and the charm
+    // against each of the two ailments that cost it the most, as what they cost does not tell which charm saves it (Whirling
+    // Blades, 24 runs: 1.1 deaths, 1.3 with the one against Freeze, its costliest, .6 with the one against Bleeding); then, both
+    // at once, a life flask that recovers part at once, and life in the rings for the prefix Balanced misses the least (not mana,
+    // which it does not count: without it Eviscerate stopped attacking and its boss lived). Eviscerate, the mean of 24: 4.2
+    // deaths a run, 2.9 with the charm, 1.9 with all
     if (r0?.deaths >= .5 && !HERD) {
-      const was = z.items, now = [], put = (slot, it) => { z.items = { ...z.items, [slot]: it }; }, top = (L, v) => L.map(x => [x, v(x)]).sort((p, q) => q[1] - p[1])[0]?.[0];
+      const put = (slot, it) => { z.items = { ...z.items, [slot]: it }; }, top = (L, v) => L.map(x => [x, v(x)]).sort((p, q) => q[1] - p[1])[0]?.[0];
       const swap = (it, from, m) => ({ ...it, mods: it.mods.map(x => x.id === from ? { id: m.id, values: [...m.values] } : x) }), line = (it, m) => modsOf({ item: { base: it.base, mods: it.mods.filter(x => x.id === m.id) }, missed: [] }).at(-1);
-      if (!slotsOf(was) && was.belt && !was.belt.unique) { const B = top(wearable('belt').map(x => ({ ...was.belt, ...newItem(x.name), mods: was.belt.mods })).filter(it => slotsOf({ belt: it })), it => { put('belt', it); return f(); });
-        z.items = was; if (B) { put('belt', B); now.push([was.belt.base, B.base]); } }
-      const CH = !was.charm1 && slotsOf(z.items) && charmsBy(r0)[0]; if (CH) { put('charm1', newItem(CH.name)); now.push(['', CH.name]); }
-      const F1 = z.items.flask1, amount = F1?.mods?.find(m => /^FlaskIncreasedRecoveryAmount/.test(m.id)), IN = amount && rollable(F1.base).filter(m => /^FlaskPartialInstantRecovery/.test(m.id)).at(-1);
+      const was = z.items; let belt = null, best = null;
+      if (!slotsOf(was) && was.belt && !was.belt.unique) { belt = top(wearable('belt').map(x => ({ ...was.belt, ...newItem(x.name), mods: was.belt.mods })).filter(it => slotsOf({ belt: it })), it => { put('belt', it); return f(); }); z.items = was; }
+      for (const CH of !was.charm1 && (belt || slotsOf(was)) ? charmsBy(r0).slice(0, 2) : []) {
+        const on = { ...was, ...belt && { belt }, charm1: newItem(CH.name) }, r = await duel(() => { z.items = on; }, () => { z.items = best?.on || was; }); if (me.stop) return null;
+        if (r) { best = { on, CH }; r0 = r; z.items = on; } }
+      if (best) { if (belt) swaps.push([was.belt.base, belt.base]); swaps.push(['', best.CH.name]); why.charms = [tn(best.CH)]; }
+      const mine = z.items, now = [], F1 = mine.flask1, amount = F1?.mods?.find(m => /^FlaskIncreasedRecoveryAmount/.test(m.id)), IN = amount && rollable(F1.base).filter(m => /^FlaskPartialInstantRecovery/.test(m.id)).at(-1);
       if (IN) { put('flask1', swap(F1, amount.id, IN)); now.push([line(F1, amount), line(z.items.flask1, IN)]); }
       for (const s of ['ring1', 'ring2']) { const it = z.items[s], R = it?.mods && !it.unique ? rollable(it.base) : [], L = R.filter(m => /^IncreasedLife\d/.test(m.id)).at(-1), keep = z.items;
         const M = L && !it.mods.some(m => /^IncreasedLife\d/.test(m.id)) && top(it.mods.filter(m => /prefix/i.test(R.find(x => x.id === m.id)?.affix) && !/Mana/.test(m.id)), m => { put(s, swap(it, m.id, L)); return f(); });
         z.items = keep; if (M) { put(s, swap(it, M.id, L)); now.push([line(it, M), line(z.items[s], L)]); } }
-      const ok = now.length && lack(z) <= 0 && roomOf(z) >= 0, r = ok ? often(trialRun(), () => true, 8) : null, mine = z.items;
-      await breath(); if (me.stop) return null;
-      z.items = was; const o = !r ? null : r0.runs === 8 ? r0 : often(trialRun(), () => true, 8);
-      if (r && better(met(r), met(o))) { z.items = mine; r0 = r; swaps.push(...now); if (CH) why.charms = [tn(CH)]; } else if (o) r0 = o; await breath(); }
+      const on = z.items; z.items = mine; const r = now.length ? await duel(() => { z.items = on; }, () => { z.items = mine; }) : null; if (me.stop) return null;
+      if (r) { z.items = on; r0 = r; swaps.push(...now); } }
     why.trial = r0 && { r: r0, swaps, free };
     why.ragers = rager && [rager, ragers(z, ctx.sumOf(z))]; fill(z, crowd()); herding = false;   // made: its minions in whole numbers
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
