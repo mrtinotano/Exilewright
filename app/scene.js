@@ -255,6 +255,8 @@ export function initScene(el, api) {
   }
   const withArchon = g => { const e = sheet().overgrow.archonEffect; if (archonG.get(g)?.e !== e) archonG.set(g, { e, g: { ...g, add: Object.fromEntries(Object.entries(api.archon || {}).map(([k, x]) => [k, Math.floor(x * e)])) } }); return archonG.get(g).g; };   // with its increased effect on you
   const prof = (g, inf) => { let P = profs.get(g.name); if (!P) profs.set(g.name, P = profile(inf.gem || { name: g.name }, inf.data || {})); return P; };
+  // the gem with the same stats added is the same object, so its damage (app.js dmgCache, by the object) is not worked out again
+  const gs = new WeakMap(), sameG = (g, x) => { const k = JSON.stringify(x); let m = gs.get(g); if (!m) gs.set(g, m = new Map()); if (!m.has(k)) m.set(k, x); return m.get(k); };
   function base(i) {
     const g = api.build().gems[i]; if (!g) return null;
     const c = cache.get(i); if (c && c.g === g && time - c.at < .5) return c.S;
@@ -274,7 +276,7 @@ export function initScene(el, api) {
     if (MN?.length && SH.perMinion) SB['damage_+%'] = (SB['damage_+%'] || 0) + SH.perMinion * MN.length;
     if (MN?.length && SH.chaosUndead) SB['non_skill_base_all_damage_%_to_gain_as_chaos'] = (SB['non_skill_base_all_damage_%_to_gain_as_chaos'] || 0) + SH.chaosUndead * MN.filter(o => o.undead).length;
     for (const [k, n] of Object.entries(SB)) add[k] = (add[k] || 0) + n;
-    const g2 = BA || ST || Object.keys(SB).length ? { ...g1, add } : g1, G = api.geo(g2), dmg = api.damage?.(g2) || null, P0 = prof(g, inf), dur = dmg?.shape?.duration, P = dur ? { ...P0, dur } : P0;   // the level's skill effect duration with the build's modifiers
+    const g2 = BA || ST || Object.keys(SB).length ? sameG(g, { ...g1, add }) : g1, G = api.geo(g2), dmg = api.damage?.(g2) || null, P0 = prof(g, inf), dur = dmg?.shape?.duration, P = dur ? { ...P0, dur } : P0;   // the level's skill effect duration with the build's modifiers
     const R = P.radiusBonus ? SIM.orbBlast + G.radius : G.radius;
     let els = P.els.length ? [...P.els] : P.attack ? ['physical'] : [], ail = [...P.applies], col = P.el;
     // gas and oil only burn once something sets them alight
@@ -8277,6 +8279,7 @@ export function initScene(el, api) {
         }
         if (fi) spd = Math.max(.3, spd * (1 + bst.ball_lightning_infused_acceleration / 100 * dt));
         let stepLeft = Math.min(left, spd * dt); left -= fi ? Math.min(left, spd0 * dt) : stepLeft; trail += stepLeft; shardT += stepLeft;   // note: slowed by its Fire Infusion it still dissipates when it would have flown its range (its lifetime is not in the data; the game's video shows it so)
+        const others = objs.filter(w => !w.proj);   // what it can meet: with many in flight, each going over all the others was a third of a test map's time
         while (stepLeft > 0 && !q.dead) {
           const s = Math.min(.3, stepLeft); stepLeft -= s; if (o.wake && (wk += s) >= o.wake.every) { wk -= o.wake.every; o.wake.at({ x: m.position.x, z: m.position.z }); } m.position.x += dx * s; m.position.z += dz * s;
           const WL = walls.length && wallAt(m.position, cr);
@@ -8288,7 +8291,7 @@ export function initScene(el, api) {
             }
             left = 0; break;
           }
-          if (!cur.fired) for (const w of objs) if (w.wall && w.fire && !w.dead && w.near(m.position) < .45) {   // through a wall of fire
+          if (!cur.fired) for (const w of others) if (w.wall && w.fire && !w.dead && w.near(m.position) < .45) {   // through a wall of fire
             // its added fire damage, and lightning while the wall consumed a Lightning Infusion: the wall's own projectile part
             // (FlameWallProjectileBuffPlayer, by its gem level). note: added as they are, the projectile's modifiers not applied
             const B = w.S?.dmg?.parts?.FlameWallProjectileBuffPlayer?.stats || {}, H = { ...cur.dmg?.hits }, add = (el, lo, hi) => { if (B[lo]) H[el] = [(H[el]?.[0] || 0) + B[lo], (H[el]?.[1] || 0) + B[hi]]; };
@@ -8298,15 +8301,15 @@ export function initScene(el, api) {
             cur = { ...cur, els, el: 'fire', ail: [...new Set([...cur.ail, 'ignite', ...(w.lit ? ['shock'] : [])])], fired: true, ...(cur.dmg ? { dmg: { ...cur.dmg, hits: H } } : {}) }; tint(m, 'fire');
             say(t('{0} gains fire through {1}', S.label, w.label), 'fire'); break;
           }
-          if (!cur.vb) for (const w of objs) if (w.volt && !w.dead && w.near(m.position) < .45) { cur = { ...cur, vb: { ...w.volt, mult: w.S.mult } }; tint(m, 'lightning'); say(t('{0} is energised by {1}', S.label, w.label), 'lightning'); break; }
+          if (!cur.vb) for (const w of others) if (w.volt && !w.dead && w.near(m.position) < .45) { cur = { ...cur, vb: { ...w.volt, mult: w.S.mult } }; tint(m, 'lightning'); say(t('{0} is energised by {1}', S.label, w.label), 'lightning'); break; }
           if (cur.vb && Math.random() < s * 25) fx.emit(1, { p: m.position, r: .08, v: .6, life: rnd(.3, 1.1), size: .03, c: VBAR.trail, c2: 'white', k: 2.4, drag: 2 });
-          if (!cur.copied) for (const w of objs) if (w.onProj && !w.dead && !(o.thrownSeen ||= new Set()).has(w) && inSight(m.position, w.pos) && dist(w.pos, m.position) <= cr + w.r) { o.thrownSeen.add(w); w.onProj(cur, { x: m.position.x, z: m.position.z }, dx, dz, mult()); }   // a thrown weapon's (Master at Arms): once each
-          if (cur.P.attack && !cur.copied) for (const w of objs) if (w.copy && !w.dead && inSight(m.position, w.pos) && dist(w.pos, m.position) <= w.R) { w.spit(cur, mult()); q.dead = true; break; }
+          if (!cur.copied) for (const w of others) if (w.onProj && !w.dead && !(o.thrownSeen ||= new Set()).has(w) && inSight(m.position, w.pos) && dist(w.pos, m.position) <= cr + w.r) { o.thrownSeen.add(w); w.onProj(cur, { x: m.position.x, z: m.position.z }, dx, dz, mult()); }   // a thrown weapon's (Master at Arms): once each
+          if (cur.P.attack && !cur.copied) for (const w of others) if (w.copy && !w.dead && inSight(m.position, w.pos) && dist(w.pos, m.position) <= w.R) { w.spit(cur, mult()); q.dead = true; break; }
           if (q.dead) break;
-          if (cur.P.spell) for (const w of objs) if (w.mirror && !w.dead && inSight(m.position, w.pos) && dist(w.pos, m.position) <= cr + w.r) w.shatter(cur, o);
+          if (cur.P.spell) for (const w of others) if (w.mirror && !w.dead && inSight(m.position, w.pos) && dist(w.pos, m.position) <= cr + w.r) w.shatter(cur, o);
           // an Ice Crystal is attackable and blocking (FrostWallBase.ot): a projectile that reaches one hits it and stops there;
           // Fragmentation Rounds' bolts burst those they reach and fly on
-          for (const w of objs) if (w.ice && !w.dead && (FR || !o.back) && inSight(m.position, w.pos) && dist(w.pos, m.position) <= cr + w.r) { w.touch(cur); if (!FR) { end(null); break; } }
+          for (const w of others) if (w.ice && !w.dead && (FR || !o.back) && inSight(m.position, w.pos) && dist(w.pos, m.position) <= cr + w.r) { w.touch(cur); if (!FR) { end(null); break; } }
           if (q.dead) break;
           for (const d of dummies) if (!EW && UL !== 3 && !d.dead && !seen.has(d) && dist(d.pos, m.position) <= cr + SIM.body && inSight(m.position, d.pos) && (!SPK || spkFree(S.sparkHits, d))) {
             seen.add(d); shrapnel(cur, d); if (ROUND) ROUND.hit(m.position, pierced < pierceN, cur, d); if (INS && !(pierced < pierceN)) incCone(cur, d, dx, dz, ROUND); if (CO) coilHit(m.position, CO); if (cur.icetip) iceFrags(cur.icetip, { x: d.pos.x, z: d.pos.z }, a0);

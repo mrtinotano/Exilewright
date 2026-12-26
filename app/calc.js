@@ -1899,7 +1899,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
       : t === 'fire' ? perX('int', 'non_skill_unarmed_damage_to_gain_as_fire_1%_per_X_intelligence') + (sum['non_skill_all_damage_%_to_gain_as_fire_+_per_1%_attack_block_chance'] ? (character(b, sum).block || 0) * sum['non_skill_all_damage_%_to_gain_as_fire_+_per_1%_attack_block_chance'] : 0) : 0);   // Chernobog's Pillar
   for (const t of DMG) {
     const extra = mod(mods, 'BASE', ['DamageGainAs' + cap(t)], hit) / 100;
-    const from = [0, 1].map(i => Object.entries(SRC).reduce((x, [src, ts]) => x + gain(src, t) / 100 * ts.reduce((y, u) => y + pre[u][i], 0), 0));
+    const gains = Object.entries(SRC).map(([src, ts]) => [gain(src, t), ts]), from = [0, 1].map(i => gains.reduce((x, [n, ts]) => x + n / 100 * ts.reduce((y, u) => y + pre[u][i], 0), 0));
     base[t] = mods.some(m => m[0] === 'DealNo' + cap(t)) || avatar && t !== 'fire' ? [0, 0] : [base[t][0] + all[0] * extra + from[0], (base[t][1] + all[1] * extra + from[1]) * mod(mods, 'MORE', [`Max${cap(t)}Damage`], hit)];
   }
   // a totem's grenade: "increased Grenade Damage" does not count (the game's window, 16/11: the same 4311-9885 without
@@ -2079,7 +2079,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // "hit_damage_+%_vs_chilled_enemies"...), for the skills its prefix fits; the scene checks the state on each hit
   // (most builds have none of these stats: only those that name a state are looked at, and only the states they name)
   const inState = {}; for (const k in sum) if (namesState(k)) inState[k] = sum[k];
-  const named = L => Object.entries(L).filter(([s]) => Object.keys(inState).some(k => k.includes(s)));
+  const states = Object.keys(inState), named = L => states.length ? Object.entries(L).filter(([s]) => states.some(k => k.includes(s))) : [];
   for (const [s, cv] of named(VS_STATE)) for (const sep of ['vs', 'against', 'to']) {
     const val = inc(inState, `damage_+%_${sep}_${s}`, [...dmgTags, 'hit']), cond = [{ type: 'ActorCondition', actor: 'enemy', var: cv }];
     if (val) out.when.push({ stat: `damage_+%_${sep}_${s}`, cond, val, what: 'damage', w: out.incW });
