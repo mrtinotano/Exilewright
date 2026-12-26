@@ -1604,13 +1604,16 @@ export function initOpt(el, ctx) {
       if (Math.abs(Math.log(slow(r) / slow(r0))) < err(r) * Math.log(1 / .75)) {
         r0 = often(r0, all, 24); await breath(); on(); r = often(r, all, 24); off(); }
       const even = r.runs === 24 && Math.abs(r.deaths - r0.deaths) < err(r) ? { deaths: r0.deaths } : {};
-      await breath(); return better({ ...met(r), ...even }, met(r0)) ? r : null; };
+      // and of two as good (3%) the one that dies clearly less (the Ethereal Knives Acolyte, more toughness: 128 s and .6 deaths, 94 and 1.3)
+      const a = { ...met(r), ...even }, o = met(r0); await breath();
+      return better(a, o) || r.deaths < r0.deaths - err(r) && !better(o, a) ? r : null; };
     // a build that dies: the tree and the gear gone over again (the supports stay, chosen by the test) with the toughness
     // weighing more, which Balanced trades for damage point by point; the test tells whether what it loses in damage pays.
     // .25, measured with the Pestilent Volley Acolyte of Chayula (1.5 deaths a run in 86 s): none in 105 s; .1: 1 in 94 s,
     // .5: .7 in 107 s, 1: .2 in 124 s
     // (by 4 runs). .5 since: by 24 runs the Ethereal Knives Acolyte dies 1.4 times in 99 s with none, .4 in 127, and .25 does not
-    // save it; the Whirling Blades one 1.1 in 43 s, .3 in 56, and with .25 1.5 in 65. Not Chaos Inoculation: tried on five
+    // save it; the Whirling Blades one 1.1 in 43 s, .3 in 56, and with .25 1.5 in 65. One found again just as it was (20 passives given
+    // back were not enough for the Ethereal Knives one, 40 made it slower and no safer) stays as it is. Not Chaos Inoculation: tried on five
     // builds from pure Energy Shield armour (up to 10,500 of it, as its players have): it lost the test, or left the buffs without
     // their Spirit and the tree over its points
     if (r0?.deaths >= .5 && !HERD) {

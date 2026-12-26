@@ -23,6 +23,10 @@ import { statLines } from './stats.js';
 import { SK } from './skilldata.js';
 import { onSet, isCompanion, companionLimit, accLoss, moteMax, moteStats, ATTRS, rampAt, STOLEN } from './calc.js';
 
+// a three.js object made takes no number from Math.random (three/three.module.min.js, its uuids): the test map's runs differed
+// with the looks made already (a build's first run 146 s, the same one again 136)
+{ const R = Math.random; let n = 0; Math.random = () => (n++, R()); new THREE.Object3D(); Math.random = R; console.assert(!n, 'three.js: its uuids draw from Math.random (trial)'); }
+
 const TAU = Math.PI * 2, rnd = (a = 1, b) => b === undefined ? Math.random() * a : a + Math.random() * (b - a);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z), dist = (a, b) => Math.hypot(a.x - b.x, a.z - b.z);
 const clamp = (v, a, b) => Math.max(a, Math.min(b, v)), ease = k => 1 - (1 - k) ** 3;
@@ -478,7 +482,7 @@ export function initScene(el, api) {
   // your death, by an enemy or by your own life loss: everything restored
   function died(by) { stats.deaths++; player.fall(); say(t('{0} killed you', by), 'blood'); toast(t('You died: life and energy shield restored')); fx.ring(pp, .3, 2.6, 'blood', .5); heal(); me.safe = 2; }
   function reset() {
-    objs = objs.filter(o => o.keep || (o.remove(), false));
+    objs = objs.filter(o => o.keep && !o.dead || (o.remove(), false));
     grounds.forEach(g => g.decal.remove()); grounds = [];
     hazards.forEach(h => h.decal.remove()); hazards = [];
     divine.forEach(f => f.dec.remove()); divine = [];
@@ -18349,9 +18353,9 @@ export function initScene(el, api) {
       if (fits) { free -= r; unpaid.delete(g.name); if (!tog[g.name]) { const S = mk(i); if (S?.dmg?.noUse) { if (!unpaid.has(g.name + '#weapon')) { unpaid.add(g.name + '#weapon'); say(`${S.label}: ${t(S.dmg.reason)}`, 'dust'); } } else if (S) { unpaid.delete(g.name + '#weapon'); K.toggle(S); } } }   // one the weapon in hand cannot use stays off (a Soul Crystal without His Grave Command), as use(); said once
       else if (!unpaid.has(g.name)) { unpaid.add(g.name); untoggle(g.name); say(t('{0} stays off: it reserves {1} Spirit and {2} is left', api.info(g).label, r, free), 'dust'); }
     });
+    if (bot) return;   // the build creator's test: nobody looks (and no skill bar made for its build, which starts hudT again)
     const list = slots(), at = barNow();
     if (!list.includes(sel)) sel = at.find(i => i >= 0) ?? list[0] ?? 0;
-    if (bot) return;   // the build creator's test: nobody looks
     put(bar, `<span class="s-belt">${flaskHtml(0)}${flaskHtml(1)}${[0, 1, 2].map(charmHtml).join('')}</span>` + (list.length ? at.map((i, k) => {
       if (i == null) return `<button class="s-slot none" data-k="${k}"><b>${keyLabel(k)}</b></button>`;
       if (i === MOVED) return `<button class="s-slot" data-k="${k}" title="${esc(t('Move'))}">${moveImg}<b>${keyLabel(k)}</b></button>`;
@@ -20200,7 +20204,6 @@ export function initScene(el, api) {
   // cooldown, particle or buff left from the one before, its buffs on before its monsters are there (a player turns them on
   // before entering the map; a buff takes its use time to come on). ponytail: the skills that last kept up in the order of the build, no other weaving
   function trial(i, max, map, low, c = -1, alt = 0) {   // alt: another set of its random numbers (optview.js often)
-    fx.update(1e3);   // the particles left: those the run draws come from the same empty pool (its random numbers with them)
     const R0 = Math.random; let seed = 1, frame = 0; Math.random = () => ((seed = seed * 16807 % 2147483647) - 1) / 2147483646;   // Park-Miller
     // each frame its own seed (its number, hashed): what else draws from Math.random (three.js names each object it makes
     // with it, the first time a look is made) shifts that frame's numbers only, not the rest of the run
@@ -20210,9 +20213,12 @@ export function initScene(el, api) {
     const safe = f => { try { f(); } catch (e) { if (e.message !== lastErr) { lastErr = e.message; console.error('scene:', e); } } };   // as the loop does
     const fresh = () => { for (const k in me) delete me[k]; Object.assign(me, JSON.parse(ME0)); Object.keys(tog).forEach(untoggle);
       for (const k in trigReady) delete trigReady[k]; fields.static.length = fields.rift.length = crystals.length = used.length = reloads.length = 0; cd = rollCd = facing = 0; castAt = -9; spdC = { at: -99, v: 0 }; cullHL = { at: -99, S: null };   // and the caches kept by the clock
-      for (const o of [rains, auraD, chanAt, chan0, chanInf, fus, clips, cdReady, castK, remnantAt, chargeAt]) for (const k in o) delete o[k]; gsAt = frgAt = -1; hwfSide = 1; merging.clear(); wolfSlots.clear(); ffs.clear(); };   // cooldowns, cast times, bolts, channels. ponytail: by name; a new table of the scene's that outlives a run goes here too, or runs differ again (remnantAt: from the second run on, no Remnant came until the clock passed the first's). The first use of a skill in the page still draws other numbers: its look is made then
+      for (const o of [rains, auraD, chanAt, chan0, chanInf, fus, clips, cdReady, castK, remnantAt, chargeAt]) for (const k in o) delete o[k]; gsAt = frgAt = -1; hwfSide = 1; powderStep = shake = 0; player.rest(); merging.clear(); wolfSlots.clear(); ffs.clear(); };   // cooldowns, cast times, bolts, channels. ponytail: by name; a new table of the scene's that outlives a run goes here too, or runs differ again (remnantAt: from the second run on, no Remnant came until the clock passed the first's).
     dungeonOn = false; [...walls].forEach(dropWall); wipe(); cache.clear(); shC.at = -99; fresh(); time = 0; safe(reset); pp.x = pp.z = 0; goal = held = null;
+    fx.update(1e3);   // the particles left, those of your minions put away too: the run's come from the same empty pool (its random numbers with them)
+    seed = 1; cursor.set(0, 0, 1);   // what was put away drew numbers, and the last target was left aimed at
     try {
+    bot = { pos: { x: 0, z: 1 } };   // from the start: the page's panels, drawn anew at a build's first run only, put off its buffs by a frame (hudT), and it turned to your mouse
     for (const j of toggles()) { press(j); for (let k = 0; k < 150 && !tog[base(j).name]; k++) tick(); }   // on before the map: at most 5 s each
     loadDungeon(map); dungeonOn = false; [pp.x, pp.z] = map.start || [0, 0];   // not kept as yours
     if (onS('Rhoa Mount') && sheet().mountOk && base(i) && mountable(base(i))) { press(slots().find(j => base(j)?.name === 'Rhoa Mount')); for (let k = 0; k < 150 && !me.mounted; k++) tick(); }   // out, used again: you ride it

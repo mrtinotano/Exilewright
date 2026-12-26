@@ -542,6 +542,8 @@ export function makeHumanoid(fx, file = 'models/mannequin.glb', parts = []) {   
     pace(dur) { if (act && act.t < .05) act.dur = Math.max(.12, dur); },
     ride(h) { ride = h; },   // seated h metres up on a mount (0: on foot)
     flinch(k = 1) { flinch = Math.max(flinch, k); },
+    // as it begins, standing: the test map's runs start from it (scene.js trial), as shots leave the hand, wherever its last move left it
+    rest() { lie = wasLeap = false; time = phase = runW = fullW = flinch = down = energy = holdW = turn = 0; rollT = act = landing = null; cur.set(stance); apply(cur); },
     fall(stay) { down = 1e-4; act = null; lie = !!stay; },   // stay: not getting up (a slain skeleton)
     // s: { moving, speed (m/s), hold (the key is held: the next use follows), charge (0 to 1 while one builds), roll (0 to 1), leap (0 to 1), dash (0 to 1) }
     update(dt, s = {}) {
