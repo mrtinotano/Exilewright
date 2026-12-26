@@ -19203,6 +19203,8 @@ export function initScene(el, api) {
     const RR = !a.unblockable && time < me.reprieve?.until && me.reprieve.st;
     if (RR) { blocked(d, null, a); rrBlock(); const est = wouldTake(c, a); ailed(d, est, est, 'heavy', me.reprieve.S); }
     const HC = hitChance(d.stat.accuracy * (d.st.blind > 0 ? 1 - blindLess() / 100 : 1) * (d.mark ? 1 + (c.markedAcc || 0) / 100 : 1) * (c.cover ? 1 - falloff(d) * .9 : 1), (c.evasion || 0) * (me.st.maim > 0 ? 1 - MAIM.evasion / 100 : 1), c.evadeMax), evd = () => Math.random() * 100 >= HC;
+    // for optimize.js toughness, each weighed by the hit's damage: its accuracy, whether it can be blocked, the share of the mana it finds
+    { const w = Object.values(a.hits).reduce((t, h) => t + h[0] + h[1], 0); for (const [k, v] of [['accuracy', d.stat.accuracy], ['block', blockChance({ block: 100, blockMax: 100 }, a) / 100], ['mana', me.maxM > 0 ? me.mana / me.maxM : 0]]) { const h = stats.hits[k] ||= [0, 0]; h[0] += v * w; h[1] += w; } }
     if (!RR && !heavyStunned() && evd() && (!c.glancing || evd()))   /* Glancing Blows: evading is Unlucky */ return fx.text(above(), t('Evaded'), GREY, .32), record('avoid', d.mon.name, t('Evaded'), 0, GREY);
     if (a.shape === 'projectile' && Math.random() * 100 < (c.avoidProj || 0)) return fx.text(above(), t('Avoided'), GREY, .32), record('avoid', d.mon.name, t('Avoided'), 0, GREY);   // The Sunken Vessel
     const BR = () => Math.random() * 100 < blockChance(c, a), BL = !RR && !frozen() && !(me.st.stun > 0) && (BR() || c.luckyBlock && BR());   // not while Stunned or Frozen (keywords.json Block); Turtle Charm: a blocked hit still deals its share
@@ -19249,7 +19251,6 @@ export function initScene(el, api) {
       dealt[el] = got; total += got; if (el === 'chaos') chaos += got; if (got > best) { best = got; top = el; }
     }
     for (const el in raw) { const h = stats.hits[el] ||= [0, 0]; h[0] += raw[el]; h[1] += raw[el] ** 2; }   // the hits that reached you, before your defences: their damage and its squares (optimize.js toughness)
-    if (me.maxM > 0) { const h = stats.hits.mana ||= [0, 0]; h[0] += me.mana / me.maxM; h[1]++; }   // and the share of the mana they found
     if (me.ghost >= 1) { me.ghost--; me.ghostAt = time; ghostLost(); }   // Ghost Dance
     // a monster modifier's Armour Break: its share of the physical damage it deals; at all of your armour, Fully Broken
     const AB = a.ail?.['armour_break_physical_damage_%_dealt_as_armour_break'];

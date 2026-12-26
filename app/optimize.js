@@ -43,17 +43,17 @@ const clamp = (x, a, b) => Math.max(a, Math.min(b, x));
 export const PACK = (P => P.length ? P.reduce((n, p) => n + p.count + (p.extra || []).reduce((m, e) => m + e[1], 0), 0) / P.length : 1)(MAP.run?.packs || []);
 const MIX = { physical: .4, fire: .15, cold: .15, lightning: .15, chaos: .15 };
 // blows: the hits a test on the Simulator's map landed (scene.js stats.hits: by type, their damage before your defences and its
-// squares, and the share of the mana left at them), in place of that mix: a hit of all the types it came with at once, each as big as
-// those that dealt most of it, against the mana the skills leave.
+// squares; their accuracy, whether they can be blocked and the share of the mana they found), in place of that mix: a hit of all the
+// types it came with at once, each as big as those that dealt most of it.
 // The test map's boss kills with physical hits of over 1,000, where armour does little: a Pestilent Volley Acolyte with 8 times the
 // toughness against the mix died there as often
 export function toughness(c, sum, s, blows) {
   const m = typical(Math.min(c.level, MAP.tiers.at(-1)?.level ?? c.level)), life = c.life || 0;
   if (!m.damage) return life + c.es;
   const count = e => blows?.[e]?.[1] ? blows[e][0] ** 2 / blows[e][1] : 0, most = Math.max(...TYPES.map(count)), of = e => most ? count(e) / most : MIX[e], size = e => most ? blows[e][1] / blows[e][0] : m.damage;
-  const mana = (c.manaPool || 0) * (blows?.mana ? blows.mana[0] / blows.mana[1] : 1);
+  const M = (k, v) => blows?.[k]?.[1] > 0 ? blows[k][0] / blows[k][1] : v, mana = (c.manaPool || 0) * M('mana', 1);
   const lost = TYPES.reduce((s, type) => !of(type) ? s : s + of(type) * playerTakes(c, type, size(type)) / ((life + mana + c.es / (type === 'chaos' ? 2 : 1)) || 1), 0);   // share of the pool an average hit removes
-  const lands = hitChanceExact(m.accuracy, c.evasion * (1 + (c.windEva || 0) / 100), c.evadeMax) / 100 * (1 - clamp(c.block || 0, 0, c.blockMax ?? K.player_max_block ?? 50) / 100 * (1 - (c.blockTaken || 0) / 100));
+  const lands = hitChanceExact(M('accuracy', m.accuracy), c.evasion * (1 + (c.windEva || 0) / 100), c.evadeMax) / 100 * (1 - M('block', 1) * clamp(c.block || 0, 0, c.blockMax ?? K.player_max_block ?? 50) / 100 * (1 - (c.blockTaken || 0) / 100));
   const k = lost * lands; if (!(k > 0)) return 0;
   const r = sum && recovery(c, sum), rec = r && life > 1 ? (r.lifeRegen || 0) + leeched(s, 'life') * (r.recMore ?? 1) : 0;   // (Chaos Inoculation's one life: nothing to recover)
   return (1 + rec / (rec + PACK * k * (life + mana + c.es) || 1)) / k;

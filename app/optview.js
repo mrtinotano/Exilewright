@@ -847,8 +847,12 @@ export function initOpt(el, ctx) {
     { const p = D.find(h => isPack(h.name)); team = p ? teamOf({ ...ctx.blank(), level: LEVEL, gems: [p], items: armed(weapon, null) }, p) : []; }
     // walk: the share of the test map's time spent walking, once measured: a faster character clears that much of it faster
     let walk = 0;
-    let guard = 0, blows = null;   // the toughness' extra weight, for a build that dies in the test, and the hits it took there
-    const g = D[0], all = (z, sum = ctx.sumOf(z)) => geo(D.map(h => worth(z, sum, h))) * (guard ? toughness(character(z, sum), sum, skill(g, z, sum), blows) ** guard : 1) * metOf(z, sum) * Math.max(.1, 1 + (sum['base_movement_velocity_+%'] || 0) / 100) ** walk, F = z => all(z);
+    let guard = 0, bout = null;   // the toughness' extra weight, for a build that dies in the test, and that test: the hits it took, the seconds its boss lasted, the skills used
+    // the share of their uses its mana pays in the boss' time: all of it at first, then what is regenerated and leeched from
+    // one enemy (Eviscerate made tougher lost a quarter of its mana and most of its regeneration: 243 uses unpaid a run, not 13)
+    const paid = (z, sum) => geo(bout.used.map(h => { const c = character(z, sum), m = manaOf(z, sum, h, skill(h, z, sum), c), one = GEM[h.name]?.tags?.includes('area') ? m.leech / PACK : m.leech;
+      return m.spend > 0 ? Math.min(1, ((c.mana || 0) / bout.secs + m.regen + one) / m.spend) : 1; }));
+    const g = D[0], all = (z, sum = ctx.sumOf(z)) => geo(D.map(h => worth(z, sum, h))) * (guard ? toughness(character(z, sum), sum, skill(g, z, sum), bout.hits) ** guard * paid(z, sum) : 1) * metOf(z, sum) * Math.max(.1, 1 + (sum['base_movement_velocity_+%'] || 0) / 100) ** walk, F = z => all(z);
     // a partner is used as the skills are, between their uses: an attack for attacks, a spell for spells (no Comet cast
     // between the sword's slashes)
     const kindOf = n => ['Attack', 'Spell'].find(k => (GEM[n]?.types || []).includes(k)), alike = n => D.some(h => kindOf(h.name) === kindOf(n));
@@ -1611,15 +1615,15 @@ export function initOpt(el, ctx) {
     // a build that dies: the tree and the gear gone over again (the supports stay, chosen by the test) with the toughness
     // weighing more, against the hits the test landed (optimize.js toughness, blows), which Balanced trades for damage point
     // by point; the test tells whether what it loses in damage pays. The lighter dose first, the next while it still dies (by
-    // 24 runs: .25 took Whirling Blades from 1.2 deaths a run to .2, .5 Ethereal Knives from 1.3 to .4; 1 and 2 won for none of
-    // the four builds that die). One found again just as it was stays as it is. Not Chaos Inoculation: tried on five
+    // 24 runs, deaths a run: .25 took Eviscerate from 1.1 to .2, Pestilent Volley from 1.5 to .5 and Ethereal Knives from 1.3 to
+    // .8, .5 Whirling Blades from 1.2 to .5). One found again just as it was stays as it is. Not Chaos Inoculation: tried on five
     // builds from pure Energy Shield armour (up to 10,500 of it, as its players have): it lost the test, or left the buffs without
     // their Spirit and the tree over its points
     if (r0?.deaths >= .5 && !HERD) {
       const snap = () => structuredClone([{ nodes: z.nodes, attrs: z.attrs, set1: z.set1 || [], set2: z.set2 || [], items: z.items }, z.gems.map(h => [h.supports, h.sockets]), why.split]), had = why.passes;
       const put = S => { const [x, G, split] = structuredClone(S); Object.assign(z, x); z.gems.forEach((h, i) => { [h.supports, h.sockets] = G[i]; }); why.split = split; };
       for (const G of [.25, .5]) { if (r0.deaths < .5) break;
-        const was = snap(); guard = G; blows = r0.hits; same = true; await tune(); guard = 0; same = false; if (me.stop) return null;
+        const was = snap(); guard = G; bout = { hits: r0.hits, secs: Math.max(1, r0.boss), used: [...new Set([packer || g, slayer || g])] }; same = true; await tune(); guard = 0; same = false; if (me.stop) return null;
         const now = snap(); put(was); if (JSON.stringify(now) === JSON.stringify(was)) continue;   // found again just as it was
         const r = await duel(() => put(now), () => put(was)); if (me.stop) return null;
         if (r) { why.tough ||= r.deaths < r0.deaths; r0 = r; put(now); } }
