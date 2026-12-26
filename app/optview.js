@@ -847,8 +847,8 @@ export function initOpt(el, ctx) {
     { const p = D.find(h => isPack(h.name)); team = p ? teamOf({ ...ctx.blank(), level: LEVEL, gems: [p], items: armed(weapon, null) }, p) : []; }
     // walk: the share of the test map's time spent walking, once measured: a faster character clears that much of it faster
     let walk = 0;
-    let guard = 0;   // the toughness' extra weight, for a build that dies in the test
-    const g = D[0], all = (z, sum = ctx.sumOf(z)) => geo(D.map(h => worth(z, sum, h))) * (guard ? toughness(character(z, sum), sum, skill(g, z, sum)) ** guard : 1) * metOf(z, sum) * Math.max(.1, 1 + (sum['base_movement_velocity_+%'] || 0) / 100) ** walk, F = z => all(z);
+    let guard = 0, blows = null;   // the toughness' extra weight, for a build that dies in the test, and the hits it took there
+    const g = D[0], all = (z, sum = ctx.sumOf(z)) => geo(D.map(h => worth(z, sum, h))) * (guard ? toughness(character(z, sum), sum, skill(g, z, sum), blows) ** guard : 1) * metOf(z, sum) * Math.max(.1, 1 + (sum['base_movement_velocity_+%'] || 0) / 100) ** walk, F = z => all(z);
     // a partner is used as the skills are, between their uses: an attack for attacks, a spell for spells (no Comet cast
     // between the sword's slashes)
     const kindOf = n => ['Attack', 'Spell'].find(k => (GEM[n]?.types || []).includes(k)), alike = n => D.some(h => kindOf(h.name) === kindOf(n));
@@ -1296,11 +1296,12 @@ export function initOpt(el, ctx) {
     // a run that did not clear the test map in its time loses to one that did (Escape Shot for the Gas Arrow Infiltrator's
     // packs: an eighth of it cleared, so no death), and one that never got to the boss to one that did: its seconds have no
     // boss in them (Eviscerate with Engage, 60% of the packs: 291 s, against 583 with Sniper's Mark, all of them in 93 s and
-    // a fifth of the boss); else the faster, a death a run weighing as much as a clear a quarter faster: the
+    // a fifth of the boss); else the faster, a death a run weighing as much as a clear two fifths faster (DEATH; a quarter until
+    // 2026-12-26, but on the hardest maps a death costs more than that: Eviscerate 146 s and 1.4 deaths with it, 122 and 1.1 with this): the
     // deaths are noise at that size (the Gas Arrow Infiltrator died 2 to 7 times in the same test, and Lifetap, which halved
     // its time, lost to it by half a death), and a build that hardly attacks does not die (the Spark Stormweaver, Lifetap
     // taking its last life at each cast: no death in 320 s, against 2 in 130 without it)
-    const trialRun = (alt = 0) => { const r = play(z, z.gems.indexOf(slayer || g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(slayer ? packer || g : packer), alt); veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, slow = r => pace(r) / .75 ** r.deaths, far = r => r.cleared ? 2 : r.done[0] >= 1 ? 1 : 0, better = (r, o) => r?.map > 0 && (far(r) !== far(o) ? far(r) > far(o) : slow(r) < slow(o) * .97);
+    const DEATH = .6, trialRun = (alt = 0) => { const r = play(z, z.gems.indexOf(slayer || g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(slayer ? packer || g : packer), alt); veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, slow = r => pace(r) / DEATH ** r.deaths, far = r => r.cleared ? 2 : r.done[0] >= 1 ? 1 : 0, better = (r, o) => r?.map > 0 && (far(r) !== far(o) ? far(r) > far(o) : slow(r) < slow(o) * .97);
     // a test that would change the build is run again on other random numbers, up to 4 runs, and counts by their mean: one run is
     // no proof (the same build cleared the test map in 79 to 109 s by them, a death or two the most of it). The build as it
     // is gets all 4 from the start; a test that loses by the mean of its runs so far costs no more of them. The mean: all their
@@ -1310,7 +1311,7 @@ export function initOpt(el, ctx) {
     const often = (r, ok, most = 4) => { const R = r?.R ? [...r.R] : [r],   // more of the same build's: its own go on
         sum = f => R.reduce((t, x) => t + f(x), 0), part = k => sum(x => x.secs[k]) / Math.max(.01, sum(x => x.done[k])); let y = r;
       for (let alt = R.length; alt < most && ok(y); alt++) { const s = trialRun(alt); if (!s) break; R.push(s); const packs = part(0), boss = sum(x => x.secs[1]) ? part(1) : 0, map = packs + boss, died = sum(x => x.died);
-        y = { ...r, map, packs, boss: boss || map, deaths: died * map / Math.max(sum(x => x.t), 1e-9), died: died / R.length, err2: sum(x => (x.died - died / R.length) ** 2) / R.length / (R.length - 1), ail: R.reduce((o, x) => { for (const k in x.ail) o[k] = (o[k] || 0) + x.ail[k]; return o; }, {}), cleared: R.every(x => x.cleared), done: [Math.min(...R.map(x => x.done[0]))], runs: R.length, R }; }
+        y = { ...r, map, packs, boss: boss || map, deaths: died * map / Math.max(sum(x => x.t), 1e-9), died: died / R.length, err2: sum(x => (x.died - died / R.length) ** 2) / R.length / (R.length - 1), ail: R.reduce((o, x) => { for (const k in x.ail) o[k] = (o[k] || 0) + x.ail[k]; return o; }, {}), hits: R.reduce((o, x) => { for (const k in x.hits) o[k] = x.hits[k].map((v, i) => v + (o[k]?.[i] || 0)); return o; }, {}), cleared: R.every(x => x.cleared), done: [Math.min(...R.map(x => x.done[0]))], runs: R.length, R }; }
       return y; };
     if (rager) { const h = z.gems.find(x => x.name === rager), s = ctx.sumOf(z); while (h.level > 1 && gapOf(manaOf(z, s, h)) > 0) h.level--; }
     let r0 = null; const swaps = [], free = [], undo = [];   // undo: the buffs changed, gone over again once the build is whole
@@ -1601,27 +1602,27 @@ export function initOpt(el, ctx) {
     const duel = async (on, off) => { const all = () => true, err = r => 2 * Math.sqrt(r.err2 + r0.err2);
       on(); let r = lack(z) <= 0 && roomOf(z) >= 0 ? often(trialRun(), all, 8) : null; off(); await breath(); if (!r || me.stop) return null;
       r0 = often(r0, all, 8);
-      if (Math.abs(Math.log(slow(r) / slow(r0))) < err(r) * Math.log(1 / .75)) {
+      if (Math.abs(Math.log(slow(r) / slow(r0))) < err(r) * Math.log(1 / DEATH)) {
         r0 = often(r0, all, 24); await breath(); on(); r = often(r, all, 24); off(); }
       const even = r.runs === 24 && Math.abs(r.deaths - r0.deaths) < err(r) ? { deaths: r0.deaths } : {};
       // and of two as good (3%) the one that dies clearly less (the Ethereal Knives Acolyte, more toughness: 128 s and .6 deaths, 94 and 1.3)
       const a = { ...met(r), ...even }, o = met(r0); await breath();
       return better(a, o) || r.deaths < r0.deaths - err(r) && !better(o, a) ? r : null; };
     // a build that dies: the tree and the gear gone over again (the supports stay, chosen by the test) with the toughness
-    // weighing more, which Balanced trades for damage point by point; the test tells whether what it loses in damage pays.
-    // .25, measured with the Pestilent Volley Acolyte of Chayula (1.5 deaths a run in 86 s): none in 105 s; .1: 1 in 94 s,
-    // .5: .7 in 107 s, 1: .2 in 124 s
-    // (by 4 runs). .5 since: by 24 runs the Ethereal Knives Acolyte dies 1.4 times in 99 s with none, .4 in 127, and .25 does not
-    // save it; the Whirling Blades one 1.1 in 43 s, .3 in 56, and with .25 1.5 in 65. One found again just as it was (20 passives given
-    // back were not enough for the Ethereal Knives one, 40 made it slower and no safer) stays as it is. Not Chaos Inoculation: tried on five
+    // weighing more, against the hits the test landed (optimize.js toughness, blows), which Balanced trades for damage point
+    // by point; the test tells whether what it loses in damage pays. The lighter dose first, the next while it still dies (by
+    // 24 runs: .25 took Whirling Blades from 1.2 deaths a run to .2, .5 Ethereal Knives from 1.3 to .4; 1 and 2 won for none of
+    // the four builds that die). One found again just as it was stays as it is. Not Chaos Inoculation: tried on five
     // builds from pure Energy Shield armour (up to 10,500 of it, as its players have): it lost the test, or left the buffs without
     // their Spirit and the tree over its points
     if (r0?.deaths >= .5 && !HERD) {
-      const snap = () => structuredClone([{ nodes: z.nodes, attrs: z.attrs, set1: z.set1 || [], set2: z.set2 || [], items: z.items }, z.gems.map(h => [h.supports, h.sockets]), why.split]), was = snap(), had = why.passes;
+      const snap = () => structuredClone([{ nodes: z.nodes, attrs: z.attrs, set1: z.set1 || [], set2: z.set2 || [], items: z.items }, z.gems.map(h => [h.supports, h.sockets]), why.split]), had = why.passes;
       const put = S => { const [x, G, split] = structuredClone(S); Object.assign(z, x); z.gems.forEach((h, i) => { [h.supports, h.sockets] = G[i]; }); why.split = split; };
-      guard = .5; same = true; await tune(); guard = 0; same = false; if (me.stop) return null;
-      const now = snap(); put(was); const r = await duel(() => put(now), () => put(was)); if (me.stop) return null;
-      if (r) { why.tough = r.deaths < r0.deaths; r0 = r; put(now); }
+      for (const G of [.25, .5]) { if (r0.deaths < .5) break;
+        const was = snap(); guard = G; blows = r0.hits; same = true; await tune(); guard = 0; same = false; if (me.stop) return null;
+        const now = snap(); put(was); if (JSON.stringify(now) === JSON.stringify(was)) continue;   // found again just as it was
+        const r = await duel(() => put(now), () => put(was)); if (me.stop) return null;
+        if (r) { why.tough ||= r.deaths < r0.deaths; r0 = r; put(now); } }
       why.passes = had; }
     // its source of charges deals nothing (Sniper's Mark, a charge by a critical hit: 5% of Eviscerate's): each other that deals
     // nothing in its place, now that the build is whole, with the Rage Blood Rage spends (Eviscerate, 8 runs: hardly used

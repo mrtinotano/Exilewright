@@ -168,7 +168,7 @@ export function initScene(el, api) {
   const ME0 = JSON.stringify(me);   // you as you begin (the build creator's test starts each run from it: trial)
   const camS = { yaw: 0, pitch: .93, dist: 16 }, camT = V(), cursor = V(0, 0, 6);
   const keys = {}, mouse = new THREE.Vector2(), ray = new THREE.Raycaster(), plane = new THREE.Plane(V(0, 1, 0), 0);
-  const stats = { kills: 0, dealt: 0, taken: 0, deaths: 0, ail: {}, dry: 0, on: {} }, charges = { frenzy: 0, power: 0, endurance: 0 }, chargeAt = {}, tog = {};
+  const stats = { kills: 0, dealt: 0, taken: 0, deaths: 0, ail: {}, hits: {}, dry: 0, on: {} }, charges = { frenzy: 0, power: 0, endurance: 0 }, chargeAt = {}, tog = {};
   let sel = 0, time = 0, shake = 0, facing = 0, castAt = -9, cd = 0, rollCd = 0, orbit = false, placing = false, walk = false, goal = null;   // goal: where a click on the ground sends you
   const rains = {};   // Rain of Arrows: the latest rain of each skill
   let archonAt = -Infinity, dummies = [], objs = [], grounds = [], hazards = [], timers = [], empower = [], buffs = [], logs = [], fissures = [], clog = [], frags = [], byS = {}, hover = null, lastHit = null, topD = null, surges = [];
@@ -490,7 +490,7 @@ export function initScene(el, api) {
     timers = []; crystals.length = 0; empower = []; buffs = []; fissures = []; surges = []; archonAt = -Infinity; charge = held = move = null; for (const m of bst) fx.drop(m); bst = []; pp.y = 0; me.pup = []; me.reck = me.comboTail = 0; me.uarch = me.uarchOff = -9; me.thrown = []; me.rbf = 0; me.valour = me.reaper = me.bones = me.streak = me.streakTop = me.chord = me.sprig = me.sated = 0; bloods = [];
     for (const k in charges) charges[k] = 0;
     me.stealth = me.stalk = null; me.dkn = 0; me.dknLog = [];
-    stats.kills = stats.dealt = stats.taken = stats.deaths = stats.dry = 0; stats.ail = {}; stats.on = {}; clog = []; byS = {}; lastHit = null; dummies.forEach(restore); heal(); hudT = 0;
+    stats.kills = stats.dealt = stats.taken = stats.deaths = stats.dry = 0; stats.ail = {}; stats.hits = {}; stats.on = {}; clog = []; byS = {}; lastHit = null; dummies.forEach(restore); heal(); hudT = 0;
   }
   const nearest = (p, n, ok) => dummies.filter(e => !e.dead && ok(e) && inSight(p, e.pos)).sort((a, b) => dist(a.pos, p) - dist(b.pos, p)).slice(0, n);   // the n living enemies nearest p
   function near(p, r, ok) {
@@ -19248,6 +19248,8 @@ export function initScene(el, api) {
       if (AD && ELEM.includes(el)) got *= (1 + AD.less / 100) * (1 + AD.per * me.adapt.filter(u => u.el === el).length / 100);   // Adaptations: less of a type per matching one
       dealt[el] = got; total += got; if (el === 'chaos') chaos += got; if (got > best) { best = got; top = el; }
     }
+    for (const el in raw) { const h = stats.hits[el] ||= [0, 0]; h[0] += raw[el]; h[1] += raw[el] ** 2; }   // the hits that reached you, before your defences: their damage and its squares (optimize.js toughness)
+    if (me.maxM > 0) { const h = stats.hits.mana ||= [0, 0]; h[0] += me.mana / me.maxM; h[1]++; }   // and the share of the mana they found
     if (me.ghost >= 1) { me.ghost--; me.ghostAt = time; ghostLost(); }   // Ghost Dance
     // a monster modifier's Armour Break: its share of the physical damage it deals; at all of your armour, Fully Broken
     const AB = a.ail?.['armour_break_physical_damage_%_dealt_as_armour_break'];
@@ -20285,7 +20287,7 @@ export function initScene(el, api) {
       if (packs == null && dummies.every(e => e.dead || e.rarity === 'unique')) packs = t + d;
     }
     const leftOf = D => D.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, D.length);   // the share of their life left
-    return { t, packs, left: leftOf(dummies), bossLeft: leftOf(dummies.filter(e => e.rarity === 'unique')), deaths: stats.deaths, ail: stats.ail, dry: stats.dry, walk, on: stats.on };   // dry: the uses the mana or the life did not reach
+    return { t, packs, left: leftOf(dummies), bossLeft: leftOf(dummies.filter(e => e.rarity === 'unique')), deaths: stats.deaths, ail: stats.ail, hits: stats.hits, dry: stats.dry, walk, on: stats.on };   // dry: the uses the mana or the life did not reach
     } finally {
       goal = held = bot = charge = null;   // charge: one the run ended in
       wipe(); cache.clear(); shC.at = -99; fresh(); time = T0; safe(reset); pp.x = at.x; pp.z = at.z; loadDungeon(D); logs.length = 0; toastT = Math.min(toastT, .01); Math.random = R0;
