@@ -1625,6 +1625,8 @@ export function initOpt(el, ctx) {
     // their Spirit and the tree over its points
     const snap = () => structuredClone([{ nodes: z.nodes, attrs: z.attrs, set1: z.set1 || [], set2: z.set2 || [], items: z.items }, z.gems.map(h => [h.supports, h.sockets]), why.split]);
     const put = S => { const [x, G, split] = structuredClone(S); Object.assign(z, x); z.gems.forEach((h, i) => { [h.supports, h.sockets] = G[i]; }); why.split = split; };
+    // (up to 12 runs before it is taken for one that does not: Whirling Blades had less than .5 by its first runs, 1 by 72)
+    if (r0 && !HERD) r0 = often(r0, y => y.deaths < .5, 12);
     if (r0?.deaths >= .5 && !HERD) {
       const had = why.passes;
       for (const G of [.25, .5]) { if (r0.deaths < .5) break;
@@ -1663,27 +1665,36 @@ export function initOpt(el, ctx) {
       if (r) { r0 = r; put(now); } }
     // still dying as made: what costs its damage nothing. A belt with a slot (its modifiers kept; for a unique one, a new one) and the charm
     // against each of the two ailments that cost it the most, as what they cost does not tell which charm saves it (Whirling
-    // Blades, 24 runs: 1.1 deaths, 1.3 with the one against Freeze, its costliest, .6 with the one against Bleeding); then, both
-    // at once, a life flask that recovers part at once, and life in the rings for the prefix Balanced misses the least (not mana,
+    // Blades, 24 runs: 1.1 deaths, 1.3 with the one against Freeze, its costliest, .6 with the one against Bleeding), the one it
+    // wears too, picked before the build was whole; then life in the rings for the prefix Balanced misses the least (not mana,
     // which it does not count: without it Eviscerate stopped attacking and its boss lived). Eviscerate, the mean of 24: 4.2
     // deaths a run, 2.9 with the charm, 1.9 with all
     if (r0?.deaths >= .5 && !HERD) {
       const put = (slot, it) => { z.items = { ...z.items, [slot]: it }; }, top = (L, v) => L.map(x => [x, v(x)]).sort((p, q) => q[1] - p[1])[0]?.[0];
       const swap = (it, from, m) => ({ ...it, mods: it.mods.map(x => x.id === from ? { id: m.id, values: [...m.values] } : x) }), line = (it, m) => modsOf({ item: { base: it.base, mods: it.mods.filter(x => x.id === m.id) }, missed: [] }).at(-1);
-      const was = z.items, CH = charmsBy(r0).slice(0, 2); let on0 = was, best = null;
+      const was = z.items, CH = charmsBy(r0).filter(c => c.name !== was.charm1?.base).slice(0, 2); let on0 = was, best = null;
       if (!slotsOf(was) && was.belt?.unique && CH.length) { put('charm1', newItem(CH[0].name)); await dress(z, 'belt', wearable('belt'), f); await meetReqs(z); await meetRes(z); await meetMana(z); if (me.stop) return null; on0 = z.items; z.items = was; }
       else if (!slotsOf(was) && was.belt) { const belt = top(wearable('belt').map(x => ({ ...was.belt, ...newItem(x.name), mods: was.belt.mods })).filter(it => slotsOf({ belt: it })), it => { put('belt', it); return f(); }); z.items = was; if (belt) on0 = { ...was, belt }; }
-      for (const c of !was.charm1 && slotsOf(on0) ? CH : []) {
+      for (const c of !was.charm2 && slotsOf(on0) ? CH : []) {
         const on = { ...on0, charm1: newItem(c.name) }, r = await duel(() => { z.items = on; }, () => { z.items = best?.on || was; }); if (me.stop) return null;
         if (r) { best = { on, c }; r0 = r; z.items = on; } }
-      if (best) { if (on0 !== was) swaps.push([was.belt.base, on0.belt.base]); swaps.push(['', best.c.name]); why.charms = [tn(best.c)]; }
-      const mine = z.items, now = [], F1 = mine.flask1, amount = F1?.mods?.find(m => /^FlaskIncreasedRecoveryAmount/.test(m.id)), IN = amount && rollable(F1.base).filter(m => /^FlaskPartialInstantRecovery/.test(m.id)).at(-1);
-      if (IN) { put('flask1', swap(F1, amount.id, IN)); now.push([line(F1, amount), line(z.items.flask1, IN)]); }
+      if (best) { if (on0 !== was) swaps.push([was.belt.base, on0.belt.base]); swaps.push([was.charm1?.base || '', best.c.name]); why.charms = [tn(best.c)]; }
+      const mine = z.items, now = [];
       for (const s of ['ring1', 'ring2']) { const it = z.items[s], R = it?.mods && !it.unique ? rollable(it.base) : [], L = R.filter(m => /^IncreasedLife\d/.test(m.id)).at(-1), keep = z.items;
         const M = L && !it.mods.some(m => /^IncreasedLife\d/.test(m.id)) && top(it.mods.filter(m => /prefix/i.test(R.find(x => x.id === m.id)?.affix) && !/Mana/.test(m.id)), m => { put(s, swap(it, m.id, L)); return f(); });
         z.items = keep; if (M) { put(s, swap(it, M.id, L)); now.push([line(it, M), line(z.items[s], L)]); } }
       const on = z.items; z.items = mine; const r = now.length ? await duel(() => { z.items = on; }, () => { z.items = mine; }) : null; if (me.stop) return null;
       if (r) { z.items = on; r0 = r; swaps.push(...now); } }
+    // one that dies at all: a life flask that recovers part at once instead of more in all, kept unless 24 runs with it come out
+    // worse. The calculation does not tell them apart and neither is best for all (72 runs with each: Whirling Blades .49 deaths
+    // and .26, Ethereal Knives .28 and .15, Gas Arrow .06 and .33). Last: made with it from the start every choice after it
+    // changed, some for worse
+    const F1 = z.items.flask1, IN = r0?.deaths > 0 && !HERD && F1?.mods?.some(m => /^FlaskIncreasedRecoveryAmount/.test(m.id)) && !flaskOf(F1, ctx.sumOf(z)).always && rollable(F1.base).filter(m => /^FlaskPartialInstantRecovery/.test(m.id)).at(-1);
+    if (IN) {
+      r0 = often(r0, () => true, 24); await breath(); const was = z.items;
+      z.items = { ...was, flask1: { ...F1, mods: F1.mods.map(m => /^FlaskIncreasedRecoveryAmount/.test(m.id) ? { id: IN.id, values: [...IN.values] } : m) } };
+      const r = often(trialRun(), () => true, 24); await breath(); if (me.stop) return null;
+      if (r && !better(met(r0), met(r))) r0 = r; else z.items = was; }
     why.trial = r0 && { r: r0, swaps, free };
     why.ragers = rager && [rager, ragers(z, ctx.sumOf(z))]; fill(z, crowd()); herding = false;   // made: its minions in whole numbers
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
