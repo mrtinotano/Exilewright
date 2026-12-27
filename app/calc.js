@@ -809,7 +809,8 @@ export function character(b, sum) {
   if (sum.lightning_resistance_does_not_apply_to_lighting_damage) c.resOff = 'lightning';   // Doryani's Prototype
   c.selfCrit = sum.self_take_no_extra_damage_from_critical_strikes || sum.no_self_critical_strike_multiplier_if_red_support_count_highest && SN.str && SN.str >= SN.dex && SN.str >= SN.int ? 0 : Math.max(0, 1 - v(sum, 'base_self_critical_strike_multiplier_-%', 'body_armour_grants_x_base_self_critical_strike_multiplier_-%') / 100);
   // Shaman's Sacred Flow: Spirit per charm slot (the belt's, the Ritualist's more) with no charm in it
-  c.emptyCharms = Math.max(0, Math.min(6, v(sum, 'local_charm_slots', 'local_additional_charm_slots', 'num_charm_slots')) - Object.keys(SLOTS).filter(k => k.startsWith('charm')).filter(k => b.items?.[k]).length);
+  c.charmSlots = Math.min(6, v(sum, 'local_charm_slots', 'local_additional_charm_slots', 'num_charm_slots'));
+  c.emptyCharms = Math.max(0, c.charmSlots - Object.keys(SLOTS).filter(k => k.startsWith('charm')).filter(k => b.items?.[k]).length);
   c.spirit += v(sum, 'spirit_+_per_empty_charm_slot') * c.emptyCharms;
   c.spirit += per(pieceDef(b.items, 'body', 'evasion'), sum['+1_spirit_per_X_evasion_rating_on_body_armour']) + per(pieceDef(b.items, 'body', 'energy_shield'), sum['+1_spirit_per_X_energy_shield_on_body_armour']);
   // Acolyte of Chayula's Embrace the Darkness: no Spirit; maximum Darkness, its base and per level, with its increases (per 1% chaos

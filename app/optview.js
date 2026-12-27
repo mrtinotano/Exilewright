@@ -736,12 +736,15 @@ export function initOpt(el, ctx) {
     for (const items of [...A.map(a => ({ ...keep, amulet: a })), ...B.map(c => ({ ...keep, body: c })), ...A.flatMap(a => B.map(c => ({ ...keep, amulet: a, body: c })))]) {
       z.items = items; const ok = roomOf(z) >= 0; z.items = keep; if (ok) yield items; }
   }
+  const slotsOf = items => { const G = gearStats(items); return (G.local_charm_slots || 0) + (G.local_additional_charm_slots || 0) + (G.num_charm_slots || 0); };
+  // the charms z wears fit its slots: no belt that leaves one without (Eviscerate made tougher kept the Staunching Charm on a Plate Belt)
+  const fits = z => slotsOf(z.items) >= Object.keys(z.items).filter(k => k.startsWith('charm') && z.items[k]).length;
   // the base of `slot` among `bases` that raises f the most, then its modifiers; then a unique of those kinds (every roll at
   // its best) that the attributes A allow, in its place when it raises f more
   async function dress(z, slot, bases, f, A) {
     const had = slot === 'weapon' && z.items.weapon;
     let top = null, v = -Infinity;
-    for (const x of bases) { z.items = { ...z.items, [slot]: newItem(x.name) }; const y = f(); if (y > v) { v = y; top = x; } }
+    for (const x of bases) { z.items = { ...z.items, [slot]: newItem(x.name) }; if (slot === 'belt' && !fits(z)) continue; const y = f(); if (y > v) { v = y; top = x; } }
     if (top) z.items = { ...z.items, [slot]: newItem(top.name) };
     else if (!had) { const { [slot]: _, ...rest } = z.items; z.items = rest; return; }
     else z.items = { ...z.items, [slot]: had };   // a weapon of its kind too heavy for the attributes: the one it had
@@ -753,7 +756,7 @@ export function initOpt(el, ctx) {
   function uniqueIn(z, slot, bases, f, A) {
     const kinds = new Set(bases.map(x => x.class)), sp = character(z, ctx.sumOf(z)).spirit || 0; let bv = f(), best = z.items[slot];
     for (const n of uniquesFor(slot)) { const it = newItem(n), x = baseOf(it); if (!x || !kinds.has(x.class) || x.level > LEVEL || !canWear(x, A, it) || statsOf(it).your_elemental_resistances_do_not_exist) continue;   // (nor Veil of the Night: the resistances are made up to their maximum)
-      z.items = { ...z.items, [slot]: it }; fillDrawn(z, slot, f); if ((character(z, ctx.sumOf(z)).spirit || 0) < sp) continue;
+      z.items = { ...z.items, [slot]: it }; fillDrawn(z, slot, f); if ((character(z, ctx.sumOf(z)).spirit || 0) < sp || slot === 'belt' && !fits(z)) continue;
       const y = f(); if (above(y, bv)) { bv = y; best = z.items[slot]; } }
     z.items = { ...z.items, [slot]: best };
   }
@@ -1454,7 +1457,6 @@ export function initOpt(el, ctx) {
     // ponytail: white charms of the highest level the character can use; the slots its belt has. A build that
     // dies with a belt without any: the best belt with a slot (its implicit) and its charm tried, as Balanced does not weigh
     // ailments (the Whirling Blades Acolyte's Goregirdle doubled 335 armour, while a third of its damage came stunned or frozen)
-    const slotsOf = items => { const G = gearStats(items); return (G.local_charm_slots || 0) + (G.local_additional_charm_slots || 0) + (G.num_charm_slots || 0); };
     // the charm against each ailment, from the one that cost it the most life
     const charmsBy = r => { const of = x => { const a = x.charm?.buff?.match(/^utility_charm_(\w+)_immunity$/)?.[1]; return { bleeding: 'bleed', slow: 'maim' }[a] || a; };
       return Object.entries(r.ail || {}).filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1]).map(([a]) => wearable('charm1').filter(x => of(x) === a).sort((p, q) => q.level - p.level)[0]).filter(Boolean); };
@@ -1463,8 +1465,8 @@ export function initOpt(el, ctx) {
         C.forEach((x, k) => z.items = { ...z.items, [`charm${k + 1}`]: newItem(x.name) }); return C.map(x => tn(x)); };
       const C = charms(), was = z.items;
       if (C.length) { why.charms = C; r0 = often(trialRun(), x => x); }
-      else if (r0.deaths >= .5 && !slotsOf(was)) {
-        await dress(z, 'belt', wearable('belt').filter(x => slotsOf({ belt: newItem(x.name) })), f); await meetReqs(z); await meetRes(z); await meetMana(z); if (me.stop) return null;
+      else if (r0.deaths >= .5 && !slotsOf(was) && charmsBy(r0)[0]) {
+        z.items = { ...was, charm1: newItem(charmsBy(r0)[0].name) }; await dress(z, 'belt', wearable('belt'), f); await meetReqs(z); await meetRes(z); await meetMana(z); if (me.stop) return null;   // worn first: a belt with its slot
         const N = charms(), r = N.length && lack(z) <= 0 && roomOf(z) >= 0 ? often(trialRun(), x => better(x, r0)) : null;
         if (better(r, r0)) { r0 = r; why.charms = N; swaps.push([was.belt?.base, z.items.belt.base]); } else z.items = was; await breath();
       }
@@ -1659,7 +1661,7 @@ export function initOpt(el, ctx) {
       const was = snap(); ctx.setNodes(z, z.nodes.filter(id => id !== mind)); await spend(x => x[MIND] ? 0 : all(z, x)); if (me.stop) return null;
       const now = snap(); put(was); const r = await duel(() => put(now), () => put(was)); if (me.stop) return null;
       if (r) { r0 = r; put(now); } }
-    // still dying as made: what costs its damage nothing. A belt with a slot (its modifiers kept; a unique one stays) and the charm
+    // still dying as made: what costs its damage nothing. A belt with a slot (its modifiers kept; for a unique one, a new one) and the charm
     // against each of the two ailments that cost it the most, as what they cost does not tell which charm saves it (Whirling
     // Blades, 24 runs: 1.1 deaths, 1.3 with the one against Freeze, its costliest, .6 with the one against Bleeding); then, both
     // at once, a life flask that recovers part at once, and life in the rings for the prefix Balanced misses the least (not mana,
@@ -1668,12 +1670,13 @@ export function initOpt(el, ctx) {
     if (r0?.deaths >= .5 && !HERD) {
       const put = (slot, it) => { z.items = { ...z.items, [slot]: it }; }, top = (L, v) => L.map(x => [x, v(x)]).sort((p, q) => q[1] - p[1])[0]?.[0];
       const swap = (it, from, m) => ({ ...it, mods: it.mods.map(x => x.id === from ? { id: m.id, values: [...m.values] } : x) }), line = (it, m) => modsOf({ item: { base: it.base, mods: it.mods.filter(x => x.id === m.id) }, missed: [] }).at(-1);
-      const was = z.items; let belt = null, best = null;
-      if (!slotsOf(was) && was.belt && !was.belt.unique) { belt = top(wearable('belt').map(x => ({ ...was.belt, ...newItem(x.name), mods: was.belt.mods })).filter(it => slotsOf({ belt: it })), it => { put('belt', it); return f(); }); z.items = was; }
-      for (const CH of !was.charm1 && (belt || slotsOf(was)) ? charmsBy(r0).slice(0, 2) : []) {
-        const on = { ...was, ...belt && { belt }, charm1: newItem(CH.name) }, r = await duel(() => { z.items = on; }, () => { z.items = best?.on || was; }); if (me.stop) return null;
-        if (r) { best = { on, CH }; r0 = r; z.items = on; } }
-      if (best) { if (belt) swaps.push([was.belt.base, belt.base]); swaps.push(['', best.CH.name]); why.charms = [tn(best.CH)]; }
+      const was = z.items, CH = charmsBy(r0).slice(0, 2); let on0 = was, best = null;
+      if (!slotsOf(was) && was.belt?.unique && CH.length) { put('charm1', newItem(CH[0].name)); await dress(z, 'belt', wearable('belt'), f); await meetReqs(z); await meetRes(z); await meetMana(z); if (me.stop) return null; on0 = z.items; z.items = was; }
+      else if (!slotsOf(was) && was.belt) { const belt = top(wearable('belt').map(x => ({ ...was.belt, ...newItem(x.name), mods: was.belt.mods })).filter(it => slotsOf({ belt: it })), it => { put('belt', it); return f(); }); z.items = was; if (belt) on0 = { ...was, belt }; }
+      for (const c of !was.charm1 && slotsOf(on0) ? CH : []) {
+        const on = { ...on0, charm1: newItem(c.name) }, r = await duel(() => { z.items = on; }, () => { z.items = best?.on || was; }); if (me.stop) return null;
+        if (r) { best = { on, c }; r0 = r; z.items = on; } }
+      if (best) { if (on0 !== was) swaps.push([was.belt.base, on0.belt.base]); swaps.push(['', best.c.name]); why.charms = [tn(best.c)]; }
       const mine = z.items, now = [], F1 = mine.flask1, amount = F1?.mods?.find(m => /^FlaskIncreasedRecoveryAmount/.test(m.id)), IN = amount && rollable(F1.base).filter(m => /^FlaskPartialInstantRecovery/.test(m.id)).at(-1);
       if (IN) { put('flask1', swap(F1, amount.id, IN)); now.push([line(F1, amount), line(z.items.flask1, IN)]); }
       for (const s of ['ring1', 'ring2']) { const it = z.items[s], R = it?.mods && !it.unique ? rollable(it.base) : [], L = R.filter(m => /^IncreasedLife\d/.test(m.id)).at(-1), keep = z.items;
