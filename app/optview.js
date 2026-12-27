@@ -1621,9 +1621,10 @@ export function initOpt(el, ctx) {
     // Whirling Blades from .9 to .5). One found again just as it was stays as it is. Not Chaos Inoculation: tried on five
     // builds from pure Energy Shield armour (up to 10,500 of it, as its players have): it lost the test, or left the buffs without
     // their Spirit and the tree over its points
+    const snap = () => structuredClone([{ nodes: z.nodes, attrs: z.attrs, set1: z.set1 || [], set2: z.set2 || [], items: z.items }, z.gems.map(h => [h.supports, h.sockets]), why.split]);
+    const put = S => { const [x, G, split] = structuredClone(S); Object.assign(z, x); z.gems.forEach((h, i) => { [h.supports, h.sockets] = G[i]; }); why.split = split; };
     if (r0?.deaths >= .5 && !HERD) {
-      const snap = () => structuredClone([{ nodes: z.nodes, attrs: z.attrs, set1: z.set1 || [], set2: z.set2 || [], items: z.items }, z.gems.map(h => [h.supports, h.sockets]), why.split]), had = why.passes;
-      const put = S => { const [x, G, split] = structuredClone(S); Object.assign(z, x); z.gems.forEach((h, i) => { [h.supports, h.sockets] = G[i]; }); why.split = split; };
+      const had = why.passes;
       for (const G of [.25, .5]) { if (r0.deaths < .5) break;
         const was = snap(); guard = G; bout = { hits: r0.hits, secs: Math.max(1, r0.boss), used: [...new Set([packer || g, slayer || g])] }; same = true; await tune(); guard = 0; same = false; if (me.stop) return null;
         const now = snap(); put(was); if (JSON.stringify(now) === JSON.stringify(was)) continue;   // found again just as it was
@@ -1650,6 +1651,14 @@ export function initOpt(el, ctx) {
       const r = dry ? null : await duel(() => { z.gems = mine; }, () => { z.gems = was; }); if (me.stop) return null;
       if (r) { z.gems = mine; r0 = r; for (const s of u.swaps) swaps.splice(swaps.indexOf(s), 1); why.buffs = [...why.buffs.filter(x => !u.now.includes(x[0])), ...u.buff ? [u.buff] : []]; }
       else for (const e of undo) if (e.now.includes(u.out?.name)) { e.now = e.now.flatMap(n => n === u.out.name ? u.now : [n]); e.swaps.push(...u.swaps); } }
+    // Mind Over Matter pays the hits with the mana the skills need: a build that runs out of it in the test is tried without it, its
+    // point spent again. The test tells: Eviscerate lost 115 mana a second to its boss and in 4 runs of 72 never attacked again
+    // (none of 72 without it, the boss in 25 s, not 40); Whirling Blades and Ethereal Knives die far more without it
+    const MIND = 'keystone_mana_shield', mind = z.nodes.find(id => ctx.N[id]?.stats?.[MIND]), dried = r => r.R ? r.R.reduce((n, x) => n + (x.dry || 0), 0) / r.R.length : r.dry || 0;
+    if (r0 && mind && dried(r0) >= 1 && ctx.N[mind].links.filter(id => z.nodes.includes(String(id))).length < 2) {
+      const was = snap(); ctx.setNodes(z, z.nodes.filter(id => id !== mind)); await spend(x => x[MIND] ? 0 : all(z, x)); if (me.stop) return null;
+      const now = snap(); put(was); const r = await duel(() => put(now), () => put(was)); if (me.stop) return null;
+      if (r) { r0 = r; put(now); } }
     // still dying as made: what costs its damage nothing. A belt with a slot (its modifiers kept; a unique one stays) and the charm
     // against each of the two ailments that cost it the most, as what they cost does not tell which charm saves it (Whirling
     // Blades, 24 runs: 1.1 deaths, 1.3 with the one against Freeze, its costliest, .6 with the one against Bleeding); then, both
