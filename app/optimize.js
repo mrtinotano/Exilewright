@@ -45,6 +45,9 @@ const MIX = { physical: .4, fire: .15, cold: .15, lightning: .15, chaos: .15 };
 // blows: the hits a test on the Simulator's map landed (scene.js stats.hits: by type, their damage before your defences and its
 // squares; their accuracy, whether they can be blocked and the share of the mana they found), in place of that mix: a hit of all the
 // types it came with at once, each as big as those that dealt most of it.
+// And the bleeding, poison and ignite each of them left, which armour does nothing against (Whirling Blades with armour in place of
+// evasion: hit 15 times a run, not 5, for as much damage, and 5,100 over time, not 1,300; it died as often with 4 times the toughness)
+// ponytail: bleeding counted against energy shield too, which it goes past; and what the ground deals is left out
 // The test map's boss kills with physical hits of over 1,000, where armour does little: a Pestilent Volley Acolyte with 8 times the
 // toughness against the mix died there as often
 export function toughness(c, sum, s, blows) {
@@ -53,13 +56,16 @@ export function toughness(c, sum, s, blows) {
   const count = e => blows?.[e]?.[1] ? blows[e][0] ** 2 / blows[e][1] : 0, most = Math.max(...TYPES.map(count)), of = e => most ? count(e) / most : MIX[e], size = e => most ? blows[e][1] / blows[e][0] : m.damage;
   const M = (k, v) => blows?.[k]?.[1] > 0 ? blows[k][0] / blows[k][1] : v, mana = (c.manaPool || 0) * M('mana', 1);
   const lost = TYPES.reduce((s, type) => !of(type) ? s : s + of(type) * playerTakes(c, type, size(type)) / ((life + mana + c.es / (type === 'chaos' ? 2 : 1)) || 1), 0);   // share of the pool an average hit removes
+  const over = TYPES.reduce((s, type) => { const n = most && blows['dot ' + type]?.[0] / most; return !n ? s : s + playerTakes(c, type, n, false) / ((life + mana + c.es / (type === 'chaos' ? 2 : 1)) || 1); }, 0);
   const lands = hitChanceExact(M('accuracy', m.accuracy), c.evasion * (1 + (c.windEva || 0) / 100), c.evadeMax) / 100 * (1 - M('block', 1) * clamp(c.block || 0, 0, c.blockMax ?? K.player_max_block ?? 50) / 100 * (1 - (c.blockTaken || 0) / 100));
-  const k = lost * lands; if (!(k > 0)) return 0;
+  const k = (lost + over) * lands; if (!(k > 0)) return 0;
   const r = sum && recovery(c, sum), rec = r && life > 1 ? (r.lifeRegen || 0) + leeched(s, 'life') * (r.recMore ?? 1) : 0;   // (Chaos Inoculation's one life: nothing to recover)
   return (1 + rec / (rec + PACK * k * (life + mana + c.es) || 1)) / k;
 }
 { const c = { level: 80, life: 1000, es: 500, evasion: 2000, armour: 3000, res: {} }, m = typical(Math.min(80, MAP.tiers.at(-1)?.level ?? 80)).damage;
-  console.assert(Math.abs(toughness(c, null, null, Object.fromEntries(TYPES.map(e => [e, [MIX[e] * m, MIX[e] * m * m]]))) / toughness(c) - MIX.physical) < 1e-9, 'toughness: the mix given as blows'); }
+  console.assert(Math.abs(toughness(c, null, null, Object.fromEntries(TYPES.map(e => [e, [MIX[e] * m, MIX[e] * m * m]]))) / toughness(c) - MIX.physical) < 1e-9, 'toughness: the mix given as blows');
+  const hit = { physical: [m, m * m] }, bled = { ...hit, 'dot physical': [m, 1] }, gain = b => toughness({ ...c, armour: 30000 }, null, null, b) / toughness(c, null, null, b);
+  console.assert(toughness(c, null, null, bled) < toughness(c, null, null, hit) && gain(bled) < gain(hit), 'toughness: armour does nothing against the bleeding'); }
 // life or mana (r) a skill's hits leech a second, as the simulator (scene.js leech): of the damage of the types it leeches
 // (and a spell's whole), its increase, each hit counted up to leech_max_damage
 // less the leech resistance of the Simulator's test map's monsters (92% at area level 80: the scene's d.stat.leechRes); the

@@ -19886,7 +19886,8 @@ export function initScene(el, api) {
       me.tick = .5; let n = 0, chaos = 0, worst = 'fire', best = 0, bled = 0, bEl = 'physical';
       // bleeding: its extra damage while you move, and it bypasses energy shield (keywords.json Bleeding)
       for (const a in me.burn) if (me.st[a] > 0) {
-        const B = me.burn[a], got = playerTakes(withCharms(c), B.el, B.dps, false) * .5 * (a === 'bleed' && time - (me.movedAt ?? -9) < .5 && !sheet().uDef?.noBleedMove ? AGGRAVATED : 1);
+        const B = me.burn[a], full = B.dps * .5 * (a === 'bleed' && time - (me.movedAt ?? -9) < .5 && !sheet().uDef?.noBleedMove ? AGGRAVATED : 1), got = playerTakes(withCharms(c), B.el, full, false);
+        { const h = stats.hits['dot ' + B.el] ||= [0, 0]; h[0] += full; h[1]++; }   // what the hits leave on you, before your resistances (optimize.js toughness)
         stats.ail[a] = (stats.ail[a] || 0) + got;
         if (a === 'bleed') { bled += got; bEl = B.el; continue; }
         n += got; if (B.el === 'chaos') chaos += got; if (got > best) { best = got; worst = B.el; }

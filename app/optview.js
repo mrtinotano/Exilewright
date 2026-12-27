@@ -1252,7 +1252,9 @@ export function initOpt(el, ctx) {
       const Az = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc);
       for (const s of ['body', 'helmet', 'gloves', 'boots']) { if (s === 'gloves' && kin(z)) continue; await dress(z, s, tops(wearable(s, Az)), f, Az); if (me.stop) return null; }
       for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await dress(z, s, wearable(s), f); if (me.stop) return null; }
-      // a piece whose new one leaves the buffs without their Spirit: the one it had back
+      // the new pieces leave the buffs without their Spirit: on the amulet, the body armour or both, the way that loses the least; if
+      // none gives enough, the pieces it had back (always so until 2026-12-26: Whirling Blades' toughness, 60 as dressed, came to 34)
+      if (roomOf(z) < 0) { const top = [...spiritRoom(z)].map(items => [items, F({ ...z, items })]).sort((p, q) => q[1] - p[1])[0]; if (top) z.items = top[0]; }
       for (const s of ['amulet', 'body', 'helmet', 'gloves', 'boots', 'ring1', 'ring2', 'belt']) { if (roomOf(z) >= 0) break; z.items = { ...z.items, [s]: snapOf.items[s] }; }
       if (!same) for (const h of D) { await supportsFor(z, h, me); if (me.stop) return null; }
       await meetReqs(z); if (me.stop) return null;
@@ -1615,8 +1617,8 @@ export function initOpt(el, ctx) {
     // a build that dies: the tree and the gear gone over again (the supports stay, chosen by the test) with the toughness
     // weighing more, against the hits the test landed (optimize.js toughness, blows), which Balanced trades for damage point
     // by point; the test tells whether what it loses in damage pays. The lighter dose first, the next while it still dies (by
-    // 24 runs, deaths a run: .25 took Eviscerate from 1.1 to .2, Pestilent Volley from 1.5 to .5 and Ethereal Knives from 1.3 to
-    // .8, .5 Whirling Blades from 1.2 to .5). One found again just as it was stays as it is. Not Chaos Inoculation: tried on five
+    // deaths a run: .25 took Ethereal Knives from 1.5 to .1, Pestilent Volley from 1.5 to .7 and Eviscerate from 3.4 to .1, .5
+    // Whirling Blades from .9 to .5). One found again just as it was stays as it is. Not Chaos Inoculation: tried on five
     // builds from pure Energy Shield armour (up to 10,500 of it, as its players have): it lost the test, or left the buffs without
     // their Spirit and the tree over its points
     if (r0?.deaths >= .5 && !HERD) {
