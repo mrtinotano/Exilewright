@@ -1310,17 +1310,23 @@ export function initOpt(el, ctx) {
     // deaths are noise at that size (the Gas Arrow Infiltrator died 2 to 7 times in the same test, and Lifetap, which halved
     // its time, lost to it by half a death), and a build that hardly attacks does not die (the Spark Stormweaver, Lifetap
     // taking its last life at each cast: no death in 320 s, against 2 in 130 without it)
-    const DEATH = .6, trialRun = (alt = 0) => { const r = play(z, z.gems.indexOf(slayer || g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(slayer ? packer || g : packer), alt); veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, slow = r => pace(r) / DEATH ** r.deaths, far = r => r.cleared ? 2 : r.done[0] >= 1 ? 1 : 0, better = (r, o) => r?.map > 0 && (far(r) !== far(o) ? far(r) > far(o) : slow(r) < slow(o) * .97);
-    // a test that would change the build is run again on other random numbers, up to 4 runs, and counts by their mean: one run is
+    const DEATH = .6, trialRun = (alt = 0) => { const r = play(z, z.gems.indexOf(slayer || g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(slayer ? packer || g : packer), alt); veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, slow = r => pace(r) / DEATH ** r.deaths, far = r => r.cleared ? 2 : r.done[0] >= 1 ? 1 : 0, better = (r, o) => r?.map > 0 && (far(r) !== far(o) ? far(r) > far(o) : slow(r) < slow(o) * .97),
+      // whether r's runs so far leave it a chance to be better than o: its deaths lean on o's, by four runs' worth, and it may be
+      // behind by the luck of so few (a third after one run, 6% after 11). One ahead goes on too: what leads by a run or two is not yet
+      // better (Whirling Blades took Blade of Night for its packs by one run without a death: 1.4 a run by 72, and 64 s, not 27). One run with a death in it lost to luck Boneshatter's
+      // Rolling Slam and Clash (the packs in 57 s, not 33) and Tornado Shot's Rhoa Mount (98 s a map, not 56)
+      may = (r, o) => { const n = r?.runs || 1; return better(r, o) || r?.map > 0 && (far(r) !== far(o) ? far(r) > far(o) : slow({ ...r, deaths: (r.deaths * n + o.deaths * 4) / (n + 4) }) < slow(o) * .97 * Math.exp(.3 / Math.sqrt(n))); };
+    // a test that would change the build is run again on other random numbers, up to 12 runs, and counts by their mean: one run is
     // no proof (the same build cleared the test map in 79 to 109 s by them, a death or two the most of it). The build as it
-    // is gets all 4 from the start; a test that loses by the mean of its runs so far costs no more of them. The mean: all their
+    // is gets all 12 from the start; a test left with no chance (may) costs no more of them. The mean: all their
     // seconds over all they cleared in them, so a run that did not clear the map counts by what it did (one that left the boss
     // at 98% of its life came to 8,400 s and 236 deaths, and with it Engage, which killed Eviscerate's boss in 2 runs of 4, lost to
     // Blood Rage, which killed it in none)
-    const often = (r, ok, most = 4) => { const R = r?.R ? [...r.R] : [r],   // more of the same build's: its own go on
+    // Cleared, as most of its runs were (every one: of two as good, the one with more runs lost); dry: the mean too, not the first's
+    const often = (r, ok, upto = 12) => { const R = r?.R ? [...r.R] : [r], most = f => R.map(f).sort((p, q) => p - q)[R.length >> 1],   // more of the same build's: its own go on
         sum = f => R.reduce((t, x) => t + f(x), 0), part = k => sum(x => x.secs[k]) / Math.max(.01, sum(x => x.done[k])); let y = r;
-      for (let alt = R.length; alt < most && ok(y); alt++) { const s = trialRun(alt); if (!s) break; R.push(s); const packs = part(0), boss = sum(x => x.secs[1]) ? part(1) : 0, map = packs + boss, died = sum(x => x.died);
-        y = { ...r, map, packs, boss: boss || map, deaths: died * map / Math.max(sum(x => x.t), 1e-9), died: died / R.length, err2: sum(x => (x.died - died / R.length) ** 2) / R.length / (R.length - 1), ail: R.reduce((o, x) => { for (const k in x.ail) o[k] = (o[k] || 0) + x.ail[k]; return o; }, {}), hits: R.reduce((o, x) => { for (const k in x.hits) o[k] = x.hits[k].map((v, i) => v + (o[k]?.[i] || 0)); return o; }, {}), cleared: R.every(x => x.cleared), done: [Math.min(...R.map(x => x.done[0]))], runs: R.length, R }; }
+      for (let alt = R.length; alt < upto && ok(y); alt++) { const s = trialRun(alt); if (!s) break; R.push(s); const packs = part(0), boss = sum(x => x.secs[1]) ? part(1) : 0, map = packs + boss, died = sum(x => x.died);
+        y = { ...r, map, packs, boss: boss || map, deaths: died * map / Math.max(sum(x => x.t), 1e-9), died: died / R.length, err2: sum(x => (x.died - died / R.length) ** 2) / R.length / (R.length - 1), ail: R.reduce((o, x) => { for (const k in x.ail) o[k] = (o[k] || 0) + x.ail[k]; return o; }, {}), hits: R.reduce((o, x) => { for (const k in x.hits) o[k] = x.hits[k].map((v, i) => v + (o[k]?.[i] || 0)); return o; }, {}), cleared: most(x => +x.cleared) > 0, done: [most(x => x.done[0])], dry: Math.round(sum(x => x.dry || 0) / R.length), runs: R.length, R }; }
       return y; };
     if (rager) { const h = z.gems.find(x => x.name === rager), s = ctx.sumOf(z); while (h.level > 1 && gapOf(manaOf(z, s, h)) > 0) h.level--; }
     let r0 = null; const swaps = [], free = [], undo = [];   // undo: the buffs changed, gone over again once the build is whole
@@ -1341,7 +1347,7 @@ export function initOpt(el, ctx) {
       for (const [h, v] of C) {
         const pa = PA && skill(h, z, sum).stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && !z.gems.some(y => profile(GEM[y.name]).kind === 'parry') ? [gemOf(PA.name)] : [];
         z.gems.push(h, ...pa); await supportsFor(z, h, me); if (me.stop) return null;
-        const r = often(trialRun(), x => !top || better(x, top.r)); z.gems.splice(-1 - pa.length); if (r && !v) idle = { h, r }; if (r && (!top || better(r, top.r))) top = { h, pa, r };
+        const r = often(trialRun(), x => !top || may(x, top.r)); z.gems.splice(-1 - pa.length); if (r && !v) idle = { h, r }; if (r && (!top || better(r, top.r))) top = { h, pa, r };
         await breath(); if (me.stop) return null;
       }
       if (top) { z.gems.push(top.h, ...top.pa); r0 = top.r; why.gains = [top.h.name, top.pa[0]?.name]; }
@@ -1355,14 +1361,14 @@ export function initOpt(el, ctx) {
         for (let id = M; id;) { const [n, ...more] = links(id); ctx.setNodes(z, z.nodes.filter(x => x !== id));
           id = n && !more.length && n !== ctx.rootOf(z) && !['notable', 'keystone', 'jewel'].includes(ctx.N[n].type) && links(n).length === 1 ? n : null; }
         await spend(x => x.keystone_mana_shield ? 0 : all(z, x)); if (me.stop) return null;
-        const r = lack(z) > 0 || roomOf(z) < 0 ? null : often(trialRun(), x => better(x, r0));
+        const r = lack(z) > 0 || roomOf(z) < 0 ? null : often(trialRun(), x => may(x, r0));
         if (better(r, r0)) { r0 = r; swaps.push([M, []]); } else { ctx.setNodes(z, was.nodes); z.attrs = was.attrs; } } }
     // a second of the one-handed weapon against the shield: Balanced weighs all the shield blocks, the test how the packs
     // and the boss die (poe.ninja, Blade of Night Assassins: 93 to 95% with two daggers; the shield's had 27% more Balanced
     // for 40% less damage). ponytail: the tree is not made again for it
     { const W = r0 && classOf(z.items.offhand) !== classOf(z.items.weapon) && twinOf(z);
       if (W && !W.giant) { const was = z.items; await meetReqs(W.z); await meetRes(W.z); await meetMana(W.z); if (me.stop) return null;
-        z.items = W.z.items; const r = lack(z) > 0 || roomOf(z) < 0 ? null : often(trialRun(), x => better(x, r0));
+        z.items = W.z.items; const r = lack(z) > 0 || roomOf(z) < 0 ? null : often(trialRun(), x => may(x, r0));
         if (better(r, r0)) { r0 = r; swaps.push([was.offhand?.base, was.weapon.base]); } else z.items = was; await breath(); } }
     // each listed skill's support that adds the least to Balanced, swapped for the one that clears the test fastest; dryOnly:
     // only for one that pays or lowers its cost, and the cheapest one in the place of each other support too (Lifetap for the
@@ -1406,7 +1412,7 @@ export function initOpt(el, ctx) {
           if (!dryOnly && profile(GEM[h.name]).spend?.length) cands.push(...B.fit.filter(n => ok(n) && !cands.some(c => c[0] === n) && ['chance_%_to_double_effect_of_removing_charges', 'charge_skip_consume_chance_%'].some(k => SK.skills[n]?.constant?.[k])).map(n => [n]));
           // the estimate of what runs dry skips a support before its test, unless the test already ran dry: then the test says
           // (Lifetap: its life cost, which the estimate saw unpaid, the Gas Arrow Infiltrator's test paid by its leech)
-          for (const [n] of i === spots[0][0] ? cands : cands.slice(0, 1)) { const now = h.supports = at(n); const r = r0.dry || dryOf(z).length <= d0 ? often(trialRun(), x => better(x, top?.[1] || r0)) : null; h.supports = was; if (better(r, top?.[1] || r0)) top = [n, r, now, was[i], met(n)]; await breath(); if (me.stop) return; }
+          for (const [n] of i === spots[0][0] ? cands : cands.slice(0, 1)) { const now = h.supports = at(n); const r = r0.dry || dryOf(z).length <= d0 ? often(trialRun(), x => may(x, top?.[1] || r0)) : null; h.supports = was; if (better(r, top?.[1] || r0)) top = [n, r, now, was[i], met(n)]; await breath(); if (me.stop) return; }
         }
         if (top) { swaps.push([top[3], top[0]]); h.supports = top[2]; r0 = top[1]; z.conds = { ...top[4], ...z.conds }; }   // its condition ticked, as the test showed it holds (the player's own stays)
       }
@@ -1430,7 +1436,7 @@ export function initOpt(el, ctx) {
       let top = null;
       for (const [h, , w] of C) {
         z.gems.push(...w, h); await supportsFor(z, h, me); if (me.stop) return;
-        packer = h; const r = often(trialRun(), x => better(x, top?.r || r0)); packer = null; z.gems.splice(z.gems.length - 1 - w.length); if (better(r, top?.r || r0)) top = { h, r, w };
+        packer = h; const r = often(trialRun(), x => may(x, top?.r || r0)); packer = null; z.gems.splice(z.gems.length - 1 - w.length); if (better(r, top?.r || r0)) top = { h, r, w };
         await breath(); if (me.stop) return;
       }
       if (top) { z.gems.push(...top.w, top.h); packer = top.h; r0 = top.r; why.clear = top.h.name; why.cry = top.w[0]?.name; }
@@ -1446,8 +1452,9 @@ export function initOpt(el, ctx) {
     }
     // a Shield Wall's first of all: with nothing to shatter it the test tells nothing apart (Lifetap lost with none, and with
     // Shield Charge the Smith of Kitava's went from 0 of 3 maps cleared to 3 in 101 s)
-    // and a Tornado Shot's: alone it is one hit, its tornado copies the arrows of another attack
-    if (r0 && (WALL || TSH)) await packSkill(); if (me.stop) return null;
+    // and a Tornado Shot's: alone it is one hit, its tornado copies the arrows of another attack; and one whose packs outlast the
+    // test (Eviscerate: every choice before its skill for the packs was made between maps of 1,600 s, none of them cleared)
+    if (r0 && (WALL || TSH || !far(r0) && !packer && !HERD)) await packSkill(); if (me.stop) return null;
     // the test ran out of mana: the cost first, as every test after it would be lost to it (the Ice Shot Deadeye's, dry and
     // dying 6 times a run, tried Freezing Mark and Herald of Ice to no avail; Lifetap then halved its time and deaths)
     if (r0?.dry) await swapSupports(true); if (me.stop) return null;
@@ -1467,7 +1474,7 @@ export function initOpt(el, ctx) {
       if (C.length) { why.charms = C; r0 = often(trialRun(), x => x); }
       else if (r0.deaths >= .5 && !slotsOf(was) && charmsBy(r0)[0]) {
         z.items = { ...was, charm1: newItem(charmsBy(r0)[0].name) }; await dress(z, 'belt', wearable('belt'), f); await meetReqs(z); await meetRes(z); await meetMana(z); if (me.stop) return null;   // worn first: a belt with its slot
-        const N = charms(), r = N.length && lack(z) <= 0 && roomOf(z) >= 0 ? often(trialRun(), x => better(x, r0)) : null;
+        const N = charms(), r = N.length && lack(z) <= 0 && roomOf(z) >= 0 ? often(trialRun(), x => may(x, r0)) : null;
         if (better(r, r0)) { r0 = r; why.charms = N; swaps.push([was.belt?.base, z.items.belt.base]); } else z.items = was; await breath();
       }
     }
@@ -1478,7 +1485,7 @@ export function initOpt(el, ctx) {
     if (r0 && HERD) for (const x of Object.values(GEM).filter(x => x.source === 'gem_cutting' && (['Pain Offering', 'Bone Offering', 'Ravenous Swarm'].includes(x.name) || HERDS.includes(x) && manyOf(x))).map(x => { const h = gemOf(x.name); return [RS && manyOf(h) ? (dps(z, h) || 0) / reservation(h, ctx.sumOf(z), z) || 0 : 0, x]; }).sort((p, q) => q[0] - p[0]).map(x => x[1])) {
       if (z.gems.some(h => h.name === x.name)) continue;
       const h = fitted(z, gemOf(x.name)), many = RS && !rest && manyOf(h); if (many) rest = h; z.gems.push(h); await supportsFor(z, h, me, dps(z, h) > 0 ? null : inPlace(h)); if (me.stop) return null;
-      const r = roomOf(z) >= 0 ? often(trialRun(), y => better(y, r0)) : null;
+      const r = roomOf(z) >= 0 ? often(trialRun(), y => may(y, r0)) : null;
       if (better(r, r0)) { r0 = r; why.herd = [...why.herd || [], x.name]; } else { z.gems.pop(); if (many) rest = null; }
       await breath(); if (me.stop) return null;
     }
@@ -1494,7 +1501,7 @@ export function initOpt(el, ctx) {
       for (const o of O) {
         const G = GEMS.find(x => x.nodes?.includes(o)); z.ascNodes = [...keep.asc, o];   // not GEM, by name: Fragments Of The Past is also a gem traded for, which hid the ascendancy's
         z.gems = G && !keep.gems.some(x => x.name === G.name) ? [...keep.gems, gemOf(G.name)] : keep.gems;
-        const now = top?.r || r0, r = roomOf(z) >= 0 ? often(trialRun(), x => better(x, now)) : null;
+        const now = top?.r || r0, r = roomOf(z) >= 0 ? often(trialRun(), x => may(x, now)) : null;
         if (better(r, now)) top = { r, asc: z.ascNodes, gems: z.gems, G };
         else if (r && r.deaths <= r0.deaths && pace(r) <= pace(r0) * 1.03) { const v = f(); if ((G?.types?.includes('Persistent') || above(v, v0)) && !(even?.v >= v)) even = { r, asc: z.ascNodes, gems: z.gems, G, v }; }
         z.ascNodes = keep.asc; z.gems = keep.gems; await breath(); if (me.stop) return null;
@@ -1537,7 +1544,7 @@ export function initOpt(el, ctx) {
       let out = ''; z.gems = [...was, ...add];
       if (roomOf(z) < 0) { let tv = -1; for (const [n] of why.buffs) { z.gems = [...was.filter(y => y.name !== n), ...add]; const v = roomOf(z) >= 0 ? f() : -1; if (v > tv) { tv = v; out = n; } }
         z.gems = [...was.filter(y => y.name !== out), ...add]; }
-      const r = roomOf(z) >= 0 && dryOf(z).length <= d0 ? often(trialRun(), x => better(x, focus?.r || r0)) : null;
+      const r = roomOf(z) >= 0 && dryOf(z).length <= d0 ? often(trialRun(), x => may(x, focus?.r || r0)) : null;
       if (better(r, focus?.r || r0)) focus = { r, gems: z.gems, swap: [out, add.map(h => h.name)], buffs: [...why0.filter(x => x[0] !== out), ...H ? [[H.name, 'trial']] : []] };
       z.gems = was;
       await breath(); if (me.stop) return null;
@@ -1552,7 +1559,7 @@ export function initOpt(el, ctx) {
     if (r0 && !me.stop && GEM[g.name]?.types?.includes('Melee')) {
       const sum = ctx.sumOf(z); let top = null;
       for (const x of SKILLS.filter(x => x.types?.includes('Warcry') && !x.tags?.includes('shapeshift') && !z.gems.some(y => y.name === x.name) && usable(z, x.name))) {
-        const c = fitted(z, gemOf(x.name), sum); z.gems.push(c); const r = often(trialRun(), y => better(y, top?.r || r0)); z.gems.pop();
+        const c = fitted(z, gemOf(x.name), sum); z.gems.push(c); const r = often(trialRun(), y => may(y, top?.r || r0)); z.gems.pop();
         if (better(r, top?.r || r0)) top = { c, r }; await breath(); if (me.stop) return null;
       }
       if (top) { z.gems.push(top.c); r0 = top.r; swaps.push(['', top.c.name]); }
@@ -1572,7 +1579,7 @@ export function initOpt(el, ctx) {
       let top = null;
       for (const [h] of C) {
         z.gems.push(h); await supportsFor(z, h, me); if (me.stop) return null;
-        slayer = h; const r = often(trialRun(), x => better(x, top?.r || r0)); slayer = null; z.gems.pop(); if (better(r, top?.r || r0)) top = { h, r };
+        slayer = h; const r = often(trialRun(), x => may(x, top?.r || r0)); slayer = null; z.gems.pop(); if (better(r, top?.r || r0)) top = { h, r };
         await breath(); if (me.stop) return null;
       }
       if (top) { z.gems.push(top.h); slayer = top.h; r0 = top.r; why.slayer = top.h.name; why.clear = why.cry = null; }
@@ -1588,7 +1595,7 @@ export function initOpt(el, ctx) {
       const vs = f(); z.gems = z.gems.filter(h => !set.includes(h)); z.gems.splice(i, 0, old);
       let top = null;
       for (const H of [...opts.slice(0, 3).map(([h]) => [h]), ...set.length > 1 && vs >= .7 * v0 ? [set] : []]) {   // the 3 that keep the most, and the set
-        z.gems.splice(i, 1, ...H); const r = often(trialRun(), x => better(x, top?.[1] || r0)); z.gems.splice(i, H.length, old); if (better(r, top?.[1] || r0)) top = [H, r]; await breath(); if (me.stop) return null; }
+        z.gems.splice(i, 1, ...H); const r = often(trialRun(), x => may(x, top?.[1] || r0)); z.gems.splice(i, H.length, old); if (better(r, top?.[1] || r0)) top = [H, r]; await breath(); if (me.stop) return null; }
       if (top) { const [H] = top; z.gems.splice(i, 1, ...H); r0 = top[1]; swaps.push([n, H.map(h => h.name)]);
         undo.push({ out: old, buff: why.buffs.find(x => x[0] === n), now: H.map(h => h.name), swaps: [swaps.at(-1)] });
         why.buffs = why.buffs.flatMap(x => x[0] === n ? H.map(h => [h.name, 'trial']) : [x]); }
@@ -1598,7 +1605,7 @@ export function initOpt(el, ctx) {
     if (r0 && !me.stop && ['Bows', 'Spears'].includes(classOf(z.items.weapon)) && D.every(h => (GEM[h.name].types || []).some(x => x === 'Bow' || x === 'UsableWhileMounted')) && !z.gems.some(h => h.name === 'Rhoa Mount')) {
       const keep = z.gems, B = why.buffs.map(x => x[0]), rh = fitted(z, gemOf('Rhoa Mount')); const ways = []; let top = null;
       for (let m = 0; m < 1 << B.length; m++) { if (ways.some(w => (w.m & m) === w.m)) continue; const off = B.filter((_, k) => m >> k & 1); z.gems = [...keep.filter(h => !off.includes(h.name)), rh]; if (roomOf(z) >= 0) ways.push({ m, v: f(), off, gems: z.gems }); }
-      for (const w of ways.sort((p, q) => q.v - p.v).slice(0, 3)) { z.gems = w.gems; w.r = often(trialRun(), x => better(x, top?.r || r0)); if (better(w.r, top?.r || r0)) top = w; await breath(); if (me.stop) return null; }
+      for (const w of ways.sort((p, q) => q.v - p.v).slice(0, 3)) { z.gems = w.gems; w.r = often(trialRun(), x => may(x, top?.r || r0)); if (better(w.r, top?.r || r0)) top = w; await breath(); if (me.stop) return null; }
       z.gems = top?.gems || keep;
       if (top) { r0 = top.r; swaps.push(['', 'Rhoa Mount'], ...top.off.map(n => [n, []])); why.buffs = why.buffs.filter(x => !top.off.includes(x[0])); }
     }
@@ -1625,8 +1632,6 @@ export function initOpt(el, ctx) {
     // their Spirit and the tree over its points
     const snap = () => structuredClone([{ nodes: z.nodes, attrs: z.attrs, set1: z.set1 || [], set2: z.set2 || [], items: z.items }, z.gems.map(h => [h.supports, h.sockets]), why.split]);
     const put = S => { const [x, G, split] = structuredClone(S); Object.assign(z, x); z.gems.forEach((h, i) => { [h.supports, h.sockets] = G[i]; }); why.split = split; };
-    // (up to 12 runs before it is taken for one that does not: Whirling Blades had less than .5 by its first runs, 1 by 72)
-    if (r0 && !HERD) r0 = often(r0, y => y.deaths < .5, 12);
     if (r0?.deaths >= .5 && !HERD) {
       const had = why.passes;
       for (const G of [.25, .5]) { if (r0.deaths < .5) break;
@@ -1658,8 +1663,8 @@ export function initOpt(el, ctx) {
     // Mind Over Matter pays the hits with the mana the skills need: a build that runs out of it in the test is tried without it, its
     // point spent again. The test tells: Eviscerate lost 115 mana a second to its boss and in 4 runs of 72 never attacked again
     // (none of 72 without it, the boss in 25 s, not 40); Whirling Blades and Ethereal Knives die far more without it
-    const MIND = 'keystone_mana_shield', mind = z.nodes.find(id => ctx.N[id]?.stats?.[MIND]), dried = r => r.R ? r.R.reduce((n, x) => n + (x.dry || 0), 0) / r.R.length : r.dry || 0;
-    if (r0 && mind && dried(r0) >= 1 && ctx.N[mind].links.filter(id => z.nodes.includes(String(id))).length < 2) {
+    const MIND = 'keystone_mana_shield', mind = z.nodes.find(id => ctx.N[id]?.stats?.[MIND]);
+    if (r0?.dry && mind && ctx.N[mind].links.filter(id => z.nodes.includes(String(id))).length < 2) {
       const was = snap(); ctx.setNodes(z, z.nodes.filter(id => id !== mind)); await spend(x => x[MIND] ? 0 : all(z, x)); if (me.stop) return null;
       const now = snap(); put(was); const r = await duel(() => put(now), () => put(was)); if (me.stop) return null;
       if (r) { r0 = r; put(now); } }
