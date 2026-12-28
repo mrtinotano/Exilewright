@@ -879,9 +879,10 @@ RELEASES = 'mrtinotano/Exilewright'   # the GitHub repository whose latest relea
 # the app lives
 CONTACT_UA = {'User-Agent': f'Exilewright/{VERSION} (contact: https://github.com/{RELEASES})'}
 MAC = sys.platform == 'darwin'
-FROZEN = getattr(sys, 'frozen', False)   # the executable PyInstaller makes (packaging/build_app.py): the files are inside it
+FROZEN = getattr(sys, 'frozen', False)   # the packaged app (packaging/build_app.py; sitecustomize.py on Windows, PyInstaller on macOS)
 HERE = sys._MEIPASS if FROZEN else os.path.dirname(os.path.abspath(__file__))
 APP = os.path.join(HERE, 'app')   # the page: index.html, its scripts, translations and models
+ICON = os.path.join(HERE, 'packaging', 'icon.ico')   # the window's and the notification area's on Windows, where the executable has Python's
 if FROZEN and MAC:
     # macOS: Python's own OpenSSL does not read the system's trusted certificates, so the app takes the copy of them
     # build_app.py puts in it (the trade site, poe2scout, GitHub)
@@ -1483,7 +1484,7 @@ def app(url):
             from System.Drawing import Icon
             from System.Windows.Forms import NotifyIcon
             icon = NotifyIcon()
-            icon.Icon, icon.Text = Icon.ExtractAssociatedIcon(sys.executable), f'Exilewright {VERSION}'
+            icon.Icon, icon.Text = Icon(ICON), f'Exilewright {VERSION}'
             icon.MouseClick += lambda *_: come_back()
         if icon:
             icon.Visible = on
@@ -1510,7 +1511,7 @@ def app(url):
         w.events.minimized += lambda: s['tray'] and w.hide()   # with no taskbar button, minimized is hidden: the icon brings it back
     w.events.maximized += lambda: keep(maximized=True)
     w.events.restored += lambda: keep(maximized=False)
-    webview.start(private_mode=False, storage_path=profile())
+    webview.start(private_mode=False, storage_path=profile(), icon=None if MAC else ICON)
     if icon:
         icon.Dispose()   # else it stays in the notification area until the pointer goes over it
     os._exit(0)

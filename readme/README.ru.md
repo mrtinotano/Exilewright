@@ -386,7 +386,7 @@ Windows может предупредить, что приложение не р
 
 ### Сборка релиза
 `packaging/build_app.py` собирает `dist/Exilewright/Exilewright.exe`, портативный zip и установщик (`packaging/installer.iss`, для которого нужен
-Inno Setup 6). Нужны PyInstaller и pywebview в версиях из `packaging/requirements.txt` (см. начало
+Inno Setup 6). Нужны Python 3.14 (python.org) и pywebview в версиях из `packaging/requirements.txt` (см. начало
 `packaging/build_app.py`). В macOS он собирает `dist/Exilewright.app` и `dist/Exilewright.dmg` с
 `packaging/requirements-mac.txt`: запускаемый вручную workflow `.github/workflows/mac.yml` собирает, подписывает и нотаризует его. Версия — это `VERSION` в
 `serve.py`: заголовок окна, проверка обновлений и установщик берут её оттуда.

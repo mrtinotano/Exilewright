@@ -376,7 +376,7 @@ Windows อาจเตือนว่าไม่รู้จักแอปน
 
 ### สร้างรีลีส
 `packaging/build_app.py` สร้าง `dist/Exilewright/Exilewright.exe` ไฟล์ zip แบบพกพา และตัวติดตั้ง (`packaging/installer.iss` ซึ่งต้องใช้
-Inno Setup 6) ต้องมี PyInstaller และ pywebview ในเวอร์ชันตาม `packaging/requirements.txt` (ดูด้านบนของ
+Inno Setup 6) ต้องมี Python 3.14 (python.org) และ pywebview ในเวอร์ชันตาม `packaging/requirements.txt` (ดูด้านบนของ
 `packaging/build_app.py`) บน macOS จะสร้าง `dist/Exilewright.app` และ `dist/Exilewright.dmg` ด้วย
 `packaging/requirements-mac.txt`: เวิร์กโฟลว์ที่สั่งรันเอง `.github/workflows/mac.yml` สร้าง ลงลายเซ็น และรับรองให้ เวอร์ชันคือ `VERSION` ใน
 `serve.py`: ชื่อหน้าต่าง การตรวจอัปเดต และตัวติดตั้งดึงค่าจากที่นั่น

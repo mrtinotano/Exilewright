@@ -372,7 +372,7 @@ Grinding Gear Games 所有；輔助寶石數值的解讀來自 Path of Building 
 
 ### 建置發行版
 `packaging/build_app.py` 會產生 `dist/Exilewright/Exilewright.exe`、可攜式 zip 與安裝程式（`packaging/installer.iss`，需要
-Inno Setup 6）。它需要 PyInstaller 與 pywebview，版本依 `packaging/requirements.txt`（見
+Inno Setup 6）。它需要 Python 3.14 (python.org) 與 pywebview，版本依 `packaging/requirements.txt`（見
 `packaging/build_app.py` 開頭）。在 macOS 上它會產生 `dist/Exilewright.app` 與 `dist/Exilewright.dmg`，使用
 `packaging/requirements-mac.txt`：手動執行的工作流程 `.github/workflows/mac.yml` 會建置、簽署並公證。版本號是
 `serve.py` 中的 `VERSION`：視窗標題、更新檢查與安裝程式都從這裡取得。

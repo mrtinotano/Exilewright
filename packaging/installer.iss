@@ -11,7 +11,7 @@ PrivilegesRequired=lowest
 OutputDir=..\dist
 OutputBaseFilename=Exilewright-setup
 SetupIconFile=icon.ico
-UninstallDisplayIcon={app}\Exilewright.exe
+UninstallDisplayIcon={app}\_internal\packaging\icon.ico
 SolidCompression=yes
 WizardStyle=modern
 
@@ -41,9 +41,10 @@ Type: filesandordirs; Name: "{app}\_internal"
 Source: "..\dist\Exilewright\*"; DestDir: "{app}"; Flags: recursesubdirs ignoreversion
 
 [Icons]
-Name: "{group}\Exilewright"; Filename: "{app}\Exilewright.exe"
+; its icon from a file: the executable has Python's
+Name: "{group}\Exilewright"; Filename: "{app}\Exilewright.exe"; IconFilename: "{app}\_internal\packaging\icon.ico"
 Name: "{group}\{cm:UninstallProgram,Exilewright}"; Filename: "{uninstallexe}"
-Name: "{autodesktop}\Exilewright"; Filename: "{app}\Exilewright.exe"; Tasks: desktopicon
+Name: "{autodesktop}\Exilewright"; Filename: "{app}\Exilewright.exe"; IconFilename: "{app}\_internal\packaging\icon.ico"; Tasks: desktopicon
 
 [Registry]
 ; "Open with Windows" (Settings) writes this value; uninstalling takes it away

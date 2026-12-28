@@ -384,7 +384,7 @@ Proje pull request kabul etmiyor: kendiliğinden kapanırlar, bu yüzden lütfen
 
 ### Sürümü derleme
 `packaging/build_app.py`; `dist/Exilewright/Exilewright.exe` dosyasını, taşınabilir bir zip'i ve kurulum programını (`packaging/installer.iss`,
-Inno Setup 6 gerektirir) oluşturur. `packaging/requirements.txt` içindeki sürümlerde PyInstaller ve pywebview gerektirir (bkz.
+Inno Setup 6 gerektirir) oluşturur. `packaging/requirements.txt` içindeki sürümlerde Python 3.14 (python.org) ve pywebview gerektirir (bkz.
 `packaging/build_app.py` dosyasının başı). macOS'ta `dist/Exilewright.app` ve `dist/Exilewright.dmg` dosyalarını
 `packaging/requirements-mac.txt` ile oluşturur: elle çalıştırılan `.github/workflows/mac.yml` iş akışı onu derler, imzalar ve onaylatır (notarize). Sürüm,
 `serve.py` içindeki `VERSION` değeridir: pencere başlığı, güncelleme denetimi ve kurulum programı onu oradan alır.

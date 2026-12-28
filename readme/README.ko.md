@@ -371,7 +371,7 @@ macOS에서는 빌드가 `~/Library/Application Support/Exilewright`에 저장�
 
 ### 릴리스 빌드
 `packaging/build_app.py`는 `dist/Exilewright/Exilewright.exe`, 포터블 zip, 설치 프로그램(`packaging/installer.iss`, Inno Setup 6 필요)을 만듭니다.
-`packaging/requirements.txt`에 적힌 버전의 PyInstaller와 pywebview가 필요합니다(`packaging/build_app.py` 맨 위 참고).
+`packaging/requirements.txt`에 적힌 버전의 Python 3.14 (python.org)와 pywebview가 필요합니다(`packaging/build_app.py` 맨 위 참고).
 macOS에서는 `packaging/requirements-mac.txt`로 `dist/Exilewright.app`과 `dist/Exilewright.dmg`를 만들며,
 수동 실행 워크플로 `.github/workflows/mac.yml`이 빌드, 서명, 공증을 수행합니다. 버전은 `serve.py`의 `VERSION`이며,
 창 제목, 업데이트 확인, 설치 프로그램이 모두 여기서 가져옵니다.

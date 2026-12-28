@@ -386,7 +386,7 @@ El proyecto no acepta pull requests: se cierran solas, así que escribe una inci
 
 ### Compilar la versión
 `packaging/build_app.py` genera `dist/Exilewright/Exilewright.exe`, un zip portable y el instalador (`packaging/installer.iss`, que necesita
-Inno Setup 6). Necesita PyInstaller y pywebview, en las versiones de `packaging/requirements.txt` (consulta el principio de
+Inno Setup 6). Necesita Python 3.14 (python.org) y pywebview, en las versiones de `packaging/requirements.txt` (consulta el principio de
 `packaging/build_app.py`). En macOS genera `dist/Exilewright.app` y `dist/Exilewright.dmg`, con
 `packaging/requirements-mac.txt`: el flujo de trabajo manual `.github/workflows/mac.yml` lo compila, firma y notariza. La versión es `VERSION` en
 `serve.py`: el título de la ventana, la comprobación de actualizaciones y el instalador la toman de ahí.

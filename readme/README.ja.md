@@ -366,7 +366,7 @@ macOS ではビルドは `~/Library/Application Support/Exilewright` に保存�
 
 ### リリースのビルド
 `packaging/build_app.py` は `dist/Exilewright/Exilewright.exe`、ポータブル zip、インストーラー（`packaging/installer.iss`、Inno Setup 6 が必要）を作ります。
-PyInstaller と pywebview が必要で、バージョンは `packaging/requirements.txt` のものです（`packaging/build_app.py` の冒頭を参照）。
+Python 3.14 (python.org) と pywebview が必要で、バージョンは `packaging/requirements.txt` のものです（`packaging/build_app.py` の冒頭を参照）。
 macOS では `dist/Exilewright.app` と `dist/Exilewright.dmg` を `packaging/requirements-mac.txt` で作ります。手動実行のワークフロー
 `.github/workflows/mac.yml` がビルド、署名、公証を行います。バージョンは `serve.py` の `VERSION` で、
 ウィンドウのタイトル、アップデート確認、インストーラーはここから取得します。
