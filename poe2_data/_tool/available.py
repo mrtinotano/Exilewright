@@ -138,7 +138,8 @@ trade_gems = {e['type'] for e in trade['gem']}
 # a base's own skill only counts while that base is in the live patch (Abyssal Pact's [DNT] Driftwood Oar, Dark Pact's
 # Dark Staff... are still in the tables)
 granted_by_base = {s for x in load('ItemInherentSkills') if bases[x['BaseItemType']]['Name'] in trade_types for s in x['SkillsGranted']}
-trade_uniques = {e['name']: e['type'] for c in trade.values() for e in reversed(c) if e.get('flags', {}).get('unique')}   # name -> base
+# name -> base: the first listed, its plain base before one made better with Verisium, whatever the order the site lists them in
+trade_uniques = {e['name']: e['type'] for c in trade.values() for e in sorted(reversed(c), key=lambda e: not e['type'].startswith(('Runeforged ', 'Runemastered '))) if e.get('flags', {}).get('unique')}
 json.dump(dict(sorted(trade_uniques.items())), open(os.path.join(ROOT, 'poe2db_cache', 'trade2_uniques.json'), 'w', encoding='utf8'), ensure_ascii=False, indent=1)
 
 # --- gems
@@ -306,6 +307,7 @@ def passive(p, gid, a):
         **({'needs': [str(passives[u]['PassiveSkillGraphId']) for u in p['UnlockedBy']]} if p['UnlockedBy'] else {}),
         **({'granted': True} if p['IsAnointmentOnly'] else {}),
         **({'points': p['SkillPointsGranted']} if p['SkillPointsGranted'] else {}),   # passive points it grants (the Oracle's Passive Point)
+        **({'set_points': p['WeaponPointsGranted']} if p['WeaponPointsGranted'] else {}),   # ...and how many more can be weapon set points (Weapon Master)
         'stats': {stats[s]['Id']: v for s, v in zip(p['Stats'], vals)},
         'grants_skill': bases[skill_gems[p['GrantedSkill']]['BaseItemType']]['Name'] if p['GrantedSkill'] is not None else None,
         'icon': p.get('Icon_DDSFile') or None,
@@ -322,6 +324,10 @@ for gid, n in nodes.items():
     for c in n['links']:
         if gid not in nodes[c]['links']:
             nodes[c]['links'].append(gid)
+# an option still on the graph, as 0.5's were (Traditions of Combat's, Path Seeker's), linked to its notable ('of') as well
+for gid, n in nodes.items():
+    if n.get('option'):
+        n['of'] = next(c for c in n['links'] if by_gid[c]['IsMultipleChoice'])
 # 1.0: an ascendancy notable with a choice (Formative Years, Infernal Covenant, Bannerlord...) has its options as variants
 # (PassiveSkills.VariantType -> PassiveSkillVariants), not on the graph as 0.5's multiple choice options were. Each is
 # added as such an option, linked to its notable ('of'), round it as 0.5 drew them: 126 away, the first above it, the

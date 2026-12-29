@@ -26933,6 +26933,7 @@
    "type": "notable",
    "ascendancy": "Witchhunter",
    "ascendancy_start": false,
+   "set_points": 100,
    "stats": {},
    "grants_skill": null,
    "icon": "Art/2DArt/SkillIcons/passives/Witchhunter/WitchunterSpecPoints.dds",
@@ -98015,7 +98016,8 @@
    "x": 1157,
    "y": 15560,
    "group": 1138,
-   "orbit": 0
+   "orbit": 0,
+   "of": 34566
   },
   "55802": {
    "name": "Attribute",
@@ -98268,7 +98270,8 @@
    "x": 1260,
    "y": 15381,
    "group": 1144,
-   "orbit": 0
+   "orbit": 0,
+   "of": 34566
   },
   "17107": {
    "name": "Spell Area Damage",
@@ -98489,7 +98492,8 @@
    "x": 1363,
    "y": 15560,
    "group": 1151,
-   "orbit": 0
+   "orbit": 0,
+   "of": 34566
   },
   "65468": {
    "name": "Repeating Explosives",
@@ -106265,6 +106269,7 @@
    "type": "notable",
    "ascendancy": "Master at Arms",
    "ascendancy_start": false,
+   "set_points": 6,
    "stats": {
     "enable_third_weapon_set": 1,
     "global_weapon_attribute_requirements_+%": -20
@@ -165489,7 +165494,8 @@
    "x": 16511,
    "y": 6771,
    "group": 2006,
-   "orbit": 0
+   "orbit": 0,
+   "of": 16433
   },
   "16433": {
    "name": "Path Seeker",
@@ -165639,7 +165645,8 @@
    "x": 16647,
    "y": 6772,
    "group": 2011,
-   "orbit": 0
+   "orbit": 0,
+   "of": 16433
   },
   "40": {
    "name": "Sustainable Practices",

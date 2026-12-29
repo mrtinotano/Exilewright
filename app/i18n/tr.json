@@ -1262,5 +1262,8 @@
  "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "Düşmanlara {0} at, sonra {1} becerisini hortumunun içinden geçir: hortum atışları kopyalar.",
  "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "Yapı o testte ölüyordu, bu yüzden pasifleri ve ekipmanı sağlamlığa daha çok ağırlık verilerek yeniden seçildi: artık daha az ölüyor.",
  "Companion limit": "Yoldaş sınırı",
- "You already have as many Companions as you can have at once: in the game this one cannot be on, and the planner counts nothing of it.": "Aynı anda sahip olabileceğin kadar Yoldaşın zaten var: oyunda bu açık olamaz ve planlayıcı ondan hiçbir şey saymaz."
+ "You already have as many Companions as you can have at once: in the game this one cannot be on, and the planner counts nothing of it.": "Aynı anda sahip olabileceğin kadar Yoldaşın zaten var: oyunda bu açık olamaz ve planlayıcı ondan hiçbir şey saymaz.",
+ "Grants {0} Passive Skill Point": "{0} Pasif Yetenek Puanı Kazandırır",
+ "Grants {0} Passive Skill Points": "{0} Pasif Yetenek Puanı Kazandırır",
+ "{0} Passive Skill Points become Weapon Set Skill Points": "{0} pasif yetenek puanı silah seti yetenek puanına dönüşür"
 }

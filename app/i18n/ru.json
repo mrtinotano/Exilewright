@@ -1262,5 +1262,8 @@
  "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "Выпустите {0} по врагам, затем стреляйте {1} через торнадо, которое копирует снаряды.",
  "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "В этом тесте билд погибал, поэтому пассивные умения и снаряжение выбраны заново с большим упором на живучесть: теперь он погибает реже.",
  "Companion limit": "Предел компаньонов",
- "You already have as many Companions as you can have at once: in the game this one cannot be on, and the planner counts nothing of it.": "У вас уже столько компаньонов, сколько можно иметь одновременно: в игре этот не может быть активен, и планировщик ничего от него не учитывает."
+ "You already have as many Companions as you can have at once: in the game this one cannot be on, and the planner counts nothing of it.": "У вас уже столько компаньонов, сколько можно иметь одновременно: в игре этот не может быть активен, и планировщик ничего от него не учитывает.",
+ "Grants {0} Passive Skill Point": "Дарует {0} очко пассивных умений",
+ "Grants {0} Passive Skill Points": "Дарует {0} очка(-ов) пассивных умений",
+ "{0} Passive Skill Points become Weapon Set Skill Points": "Превращает очков пассивных умений в очки умений для набора оружия: {0}"
 }

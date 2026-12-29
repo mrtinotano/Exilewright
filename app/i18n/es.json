@@ -1262,5 +1262,8 @@
  "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "Dispara {0} a los enemigos y luego {1} a través de su tornado, que copia los proyectiles.",
  "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "Moría en esa prueba, así que sus pasivas y su equipo se eligieron otra vez dando más peso al aguante: ahora muere menos.",
  "Companion limit": "Límite de compañeros",
- "You already have as many Companions as you can have at once: in the game this one cannot be on, and the planner counts nothing of it.": "Ya tienes todos los compañeros que puedes tener a la vez: en el juego este no puede estar activo, y el planificador no cuenta nada de él."
+ "You already have as many Companions as you can have at once: in the game this one cannot be on, and the planner counts nothing of it.": "Ya tienes todos los compañeros que puedes tener a la vez: en el juego este no puede estar activo, y el planificador no cuenta nada de él.",
+ "Grants {0} Passive Skill Point": "Otorga {0} punto de habilidades pasivas",
+ "Grants {0} Passive Skill Points": "Otorga {0} puntos de habilidades pasivas",
+ "{0} Passive Skill Points become Weapon Set Skill Points": "{0} puntos de habilidades pasivas se convierten en puntos de habilidad de set de armas"
 }

@@ -1262,5 +1262,8 @@
  "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "Feuert {0} auf die Gegner und schießt dann {1} durch den Tornado, der die Projektile kopiert.",
  "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "Der Build starb in diesem Test, daher wurden seine passiven Fertigkeiten und seine Ausrüstung mit mehr Gewicht auf Zähigkeit neu gewählt: Er stirbt jetzt seltener.",
  "Companion limit": "Gefährtenlimit",
- "You already have as many Companions as you can have at once: in the game this one cannot be on, and the planner counts nothing of it.": "Du hast bereits so viele Gefährten, wie du gleichzeitig haben kannst: Im Spiel kann dieser nicht aktiv sein, und der Planer zählt nichts davon."
+ "You already have as many Companions as you can have at once: in the game this one cannot be on, and the planner counts nothing of it.": "Du hast bereits so viele Gefährten, wie du gleichzeitig haben kannst: Im Spiel kann dieser nicht aktiv sein, und der Planer zählt nichts davon.",
+ "Grants {0} Passive Skill Point": "Gewährt {0} passiven Fertigkeitspunkt",
+ "Grants {0} Passive Skill Points": "Gewährt {0} passive Fertigkeitspunkte",
+ "{0} Passive Skill Points become Weapon Set Skill Points": "{0} passive Fertigkeitspunkte werden zu Waffenset-Fertigkeitspunkten"
 }

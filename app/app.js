@@ -3,7 +3,7 @@ import { initScene } from './scene.js';
 import { profile, chips } from './skillfx.js';
 import { statLines, shownLines, NAMES } from './stats.js';
 import { renderChar, skillTip } from './charpanel.js';
-import { condKey, charConds, useSumOf, overSpirit, condsIn, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, spentOf, pointsOf, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, levelRow, typeSets, fitsGem } from './calc.js';
+import { condKey, charConds, useSumOf, overSpirit, condsIn, gemName, withConds, skill, withSupports, character, attributes, recovery, snapshot, QUESTS, questPick, questStats, requiredLevel, spentOf, pointsOf, setPointsOf, skillStats, auraStats, linkMetas, usedBy, byHand, reservation, rageOf, ailmentDefence, inc, GEM, actGem, actData, tributeOf, subsOf, dealt, gemStats, levelRow, typeSets, fitsGem } from './calc.js';
 import { PLACED, enemy, search as findEnemies, enemyStats, attacksOf, attackOf, versusPlayer, versusEnemy, RARITIES, rarityOf, MON_MODS, MAP, setMap, mapPlayer } from './enemies.js';
 import { SLOTS, SQ_SLOTS, initItems, overAffixes, slotOpen, gearStats, wornItems, statsOf, radiusOf, itemView, setNames, flaskOf, charmOf, swapSet, pieceDef, isQuiver, isFocus, baseOf, known, parseItem, newItem, wear, keep as stashItem, slotType, itemNames, parseWaystone, formsOf, radiusNamed, socketStats, SOCKETABLES, CHAKRA, rollable, itemParts, GIANT_ONE_HAND } from './items.js';
 import { initSkills, supportText, useExtra, tabName, supportTip } from './skills.js';
@@ -100,7 +100,7 @@ function clean(b) {
   const strip = o => { for (const k of Object.keys(o)) { const v = o[k]; if (/[<"]/.test(k)) delete o[k]; else if (typeof v === 'string') o[k] = v.replace(/[<"]/g, ''); else if (v && typeof v === 'object') strip(v); } };
   const { name, notes } = b;
   strip(b); b.name = String(name ?? ''); b.notes = String(notes ?? '');
-  for (const k of ['nodes', 'ascNodes', 'set1', 'set2']) b[k] = Array.isArray(b[k]) ? b[k].filter(id => N[id]) : [];
+  for (const k of ['nodes', 'ascNodes', 'set1', 'set2']) b[k] = Array.isArray(b[k]) ? b[k].filter((id, i, L) => N[id] && (!N[id].of || L.findIndex(x => N[x]?.of === N[id].of) === i)) : [];   // (one option of a choice)
   b.gems = Array.isArray(b.gems) ? b.gems.filter(g => g && typeof g === 'object' && (g.name = gemNow(g.name))) : [];
   for (const g of b.gems) { g.supports = Array.isArray(g.supports) ? g.supports.map(gemNow) : []; if ('count' in g && !(Number.isInteger(g.count) && g.count > 0 && g.count < 100)) delete g.count; }
   for (const k of ['items', 'swap']) if (b[k] && typeof b[k] === 'object') { for (const s of Object.keys(b[k])) if (!known(b[k][s])) delete b[k][s]; } else delete b[k];
@@ -860,14 +860,17 @@ function fixSets(b) {   // set passives must stay linked to the start through no
   }
 }
 // a multiple choice notable's option (Gemling's Implanted Gems: Bolstering Implants) is picked with it, for no point
+// what a passive grants besides its stats, in the game's words: a skill, passive points, points for a weapon set
+const grantLines = n => [n?.grants_skill && t('Grants: {0}', n.grants_skill), n?.points && t(n.points > 1 ? 'Grants {0} Passive Skill Points' : 'Grants {0} Passive Skill Point', n.points),
+  n?.set_points && t('{0} Passive Skill Points become Weapon Set Skill Points', n.set_points)].filter(Boolean);
 const ascPaid = b => b.ascNodes.filter(id => !N[id]?.option).length;
 function renderPoints(b) {
   const box = (label, used, total, m, tip) => `<${m == null ? 'div' : `button data-mode="${m}"`} class="${m === mode ? 'on' : ''}${used > total ? ' over' : ''}" title="${tip}"${m ? ` style="--set:${SET_COL[m]}"` : ''}>${label}<b>${used} / ${total}</b></${m == null ? 'div' : 'button'}>`;
   $('treePts').innerHTML =
     box(t('Tree'), spentOf(b), TOTAL.tree + pointsOf(b), 0, t('Click: allocate normal points (99 from levels + 24 from quests; weapon set points are some of them)'))
     + box(t('Ascendancy'), ascPaid(b), TOTAL.asc, null, t('Ascendancy points (4 trials × 2)'))
-    + box(t('Set 1'), setOf(b, 1).length, TOTAL.set, 1, t('Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree\'s and gives a passive in each set)', 1))
-    + box(t('Set 2'), setOf(b, 2).length, TOTAL.set, 2, t('Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree\'s and gives a passive in each set)', 2))
+    + box(t('Set 1'), setOf(b, 1).length, TOTAL.set + setPointsOf(b), 1, t('Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree\'s and gives a passive in each set)', 1))
+    + box(t('Set 2'), setOf(b, 2).length, TOTAL.set + setPointsOf(b), 2, t('Click: allocate points to weapon set {0} (the panel stats use this set; each point is one of the tree\'s and gives a passive in each set)', 2))
     + `<button data-lvl class="${lvlAt != null ? 'on' : ''}" title="${t('Levelling order: the passives you have by a level, numbered in the order to take them. Click a later passive to take it sooner.')}">${t('Levelling')}<b>${lvlAt != null ? t('Level {0}', lvlAt) : '—'}</b></button>`
     + (lvlAt != null ? `<label class="lvlbar">${t('{0} points', lvlPoints(lvlAt))}<input type="range" min="1" max="100" value="${lvlAt}" data-lvlat></label>` : '')
     + `<button id="treeReset" title="${t('Remove every allocated passive, ascendancy and weapon set point')}">${t('Reset')}<b>⟲</b></button>`;
@@ -928,14 +931,17 @@ function reroot(nodes, root) {
   return have;
 }
 // Split Personality: a jewel in an allocated socket lets passives be allocated from another class start (its stat names
-// the start's attributes; the tree's starts are named by the old classes). The start itself costs no point. (0.5's
-// Pathfinder passives that did the same, Path of the Warrior..., are gone in 1.0)
+// the start's attributes; the tree's starts are named by the old classes). The start itself costs no point. The Pathfinder's
+// Path of the Warrior and Path of the Sorceress do the same (START_OF: their stat's value -> the start)
 const SPLIT = { str: 'MARAUDER', dex: 'RANGER', int: 'WITCH', strdex: 'DUELIST', strint: 'TEMPLAR', dexint: 'SIX' };
 const ROOT_OF = Object.fromEntries([...ROOTS].map(id => [N[id].name, id]));
-const splitRoots = (b, has = new Set(b.nodes)) => Object.entries(b.items || {}).flatMap(([slot, it]) => !slot.startsWith('jewel:') || !has.has(slot.slice(6)) ? []
-  : Object.keys(statsOf(it)).map(k => ROOT_OF[SPLIT[k.match(/^local_jewel_can_allocate_passives_from_(\w+)_start$/)?.[1]]])).filter(Boolean);
+const START_OF = { 1: 'MARAUDER', 3: 'WITCH' };
+const splitRoots = (b, has = new Set(b.nodes)) => (b.ascNodes || []).map(id => ROOT_OF[START_OF[N[id]?.stats?.display_can_take_character_start_point]]).filter(Boolean).concat(Object.entries(b.items || {}).flatMap(([slot, it]) => !slot.startsWith('jewel:') || !has.has(slot.slice(6)) ? []
+  : Object.keys(statsOf(it)).map(k => ROOT_OF[SPLIT[k.match(/^local_jewel_can_allocate_passives_from_(\w+)_start$/)?.[1]]])).filter(Boolean));
 console.assert((items => splitRoots({ nodes: ['26196'], items })[0] === ROOT_OF.MARAUDER && !splitRoots({ nodes: [], items }).length)({ 'jewel:26196': { base: 'Ruby', implicits: [], mods: [{ id: 'UniqueJewelSplitPersonalityClassStart1', values: [1] }], unique: 'Split Personality' } }),
   "Split Personality opens the Warrior's start");
+console.assert(Object.values(N).filter(n => n.stats?.display_can_take_character_start_point).every(n => splitRoots({ nodes: [], ascNodes: [Object.keys(N).find(k => N[k] === n)] })
+  .some(r => N[r].links.some(w => n.links.map(String).includes(String(w))))), "the Pathfinder's paths open the start their passives hang from");
 // the jewels in allocated sockets (has: the allocated passives): its socket, the item, its radius (items.js radiusOf) and
 // in(id): whether a passive is within that radius, or its ring, of the socket or of the keystone it names (From Nothing)
 const radiusScale = b => 1 + (b.ascNodes || []).reduce((a, id) => a + (N[id]?.stats?.['ascendancy_non_unique_jewel_radius_+%'] || 0), 0) / 100;   // Baryanic Leylines: a larger radius for a non-unique jewel
@@ -1065,16 +1071,17 @@ function preview(id, b = B()) {
   return [...(b.nodes.length ? [] : have), ...p];
 }
 // the ascendancy points of b on the notables that raise fs[0](build) the most per point, each with the way to it; when
-// none raises it, those that raise the next of fs (the Optimizer's Surprise me!). tick: awaited after each one taken
+// none raises it, those that raise the next of fs (the Optimizer's Surprise me!). A notable with a choice is worth its best
+// option, taken with it, for no point (one left without, as none raises anything, too once one does). tick: awaited after each one taken
 async function ascBest(b, fs, tick) {
   for (;;) {
     const left = TOTAL.asc - ascPaid(b), ways = new Map();
-    for (const id of ASC[b.asc] || []) if (N[id].type === 'notable' && !N[id].option && !b.ascNodes.includes(id)) {
-      const p = preview(id, b), c = p.filter(n => !N[n].option).length; if (c > 0 && c <= left) ways.set(id, { p, c }); }
+    for (const id of ASC[b.asc] || []) if (N[id].type === 'notable' && !N[id].option && (!b.ascNodes.includes(id) || OPTS[id] && !picked(b, id))) {
+      const own = b.ascNodes.includes(id), p = own ? [] : preview(id, b), c = p.length, O = (OPTS[id] || []).map(o => [...p, o]); if (own || c > 0 && c <= left) ways.set(id, { ps: own ? O : [p, ...O], c: c || 1 }); }
     let pick = null;
     for (const f of fs) {
       const now = f(b);
-      for (const [id, { p, c }] of ways) { const r = (f({ ...b, ascNodes: [...b.ascNodes, ...p] }) - now) / c; if (r > 1e-9 * Math.max(1, Math.abs(now)) && (!pick || r > pick.r)) pick = { id, r }; }
+      for (const [id, { ps, c }] of ways) for (const p of ps) { const r = (f({ ...b, ascNodes: [...b.ascNodes, ...p] }) - now) / c; if (r > 1e-9 * Math.max(1, Math.abs(now)) && (!pick || r > pick.r)) pick = { id, r, opt: OPTS[id]?.find(o => p.includes(o)) }; }
       if (pick) break;
     }
     if (!pick && left > 0) {   // points no notable raises anything with: on what lowers nothing (a small "Energy Shield"), so none is left
@@ -1085,7 +1092,8 @@ async function ascBest(b, fs, tick) {
       }
     }
     if (!pick) return b;
-    toggle(b, pick.id);
+    if (!b.ascNodes.includes(pick.id)) toggle(b, pick.id);
+    if (pick.opt) toggle(b, pick.opt);
     await tick?.();
   }
 }
@@ -1372,7 +1380,7 @@ function drawNode(id, x, y, r, state, tint, pic2, alt) {   // state: on | path |
 const SEARCH_TEXT = {};
 let searchCq = [];   // what timeless jewels changed, worked out once per change of the build
 const searchText = id => { const b = B(), c = clsOf(b.asc), n = N[id].classes?.[c] || N[id], at = cur + ' ' + rev; if (searchCq[0] !== at) searchCq = [at, conquest(b)];
-  const cq = searchCq[1], text = () => fold([n.name, tn(n), n.grants_skill, ...statLines(nodeStats(id, b, cq))].filter(Boolean).join('\n'));
+  const cq = searchCq[1], text = () => fold([n.name, tn(n), ...grantLines(n), ...statLines(nodeStats(id, b, cq))].filter(Boolean).join('\n'));
   return cq.has(id) || b.attrs?.[id] ? text() : SEARCH_TEXT[c + id] ??= text(); };   // one this build changed: not kept
 let found = new Set(), foundAt = -1;
 // with a skill picked (one of a gem's own, calc.js subsOf: Ancestral Cry's Volcanic Steps), only the passives that change
@@ -1637,7 +1645,7 @@ function showTip(id, mx, my) {
 function tipHtml(tip, id, n) {
   const b = B(), jv = n.type === 'jewel' && itemView(b.items?.['jewel:' + id]), cq = conquest(b).get(id);   // a socket: the jewel in it; a timeless jewel's conquest
   const by = cq?.by && itemView(cq.by)?.name, op = N[picked(b, id)];   // op: the option picked of a choice
-  const lines = statLines(nodeStats(id)).concat(n.grants_skill ? [t('Grants: {0}', n.grants_skill)] : [], op ? statLines(op.stats) : [], op?.grants_skill ? [t('Grants: {0}', op.grants_skill)] : [], lacks(id, b).length ? [t('Requires {0}', lacks(id, b).map(x => label(N[x])).join(', '))] : [], jv ? [jv.name || jv.base, ...jv.mods] : [],
+  const lines = statLines(nodeStats(id)).concat(grantLines(n), op ? statLines(op.stats) : [], grantLines(op), lacks(id, b).length ? [t('Requires {0}', lacks(id, b).map(x => label(N[x])).join(', '))] : [], jv ? [jv.name || jv.base, ...jv.mods] : [],
     by && !cq.seed ? [t('Conquered by {0}', by)] : []);
   const cost = preview(id).filter(x => !isRoot(x)).length, start = n.ascendancy_start;
   const sets = [1, 2].filter(k => setOf(b, k).includes(id)), forSet = mode && !n.ascendancy;
@@ -1659,7 +1667,7 @@ let drag = null;
 const pick = $('optPick');
 function optPick(id) {
   const b = B(), mine = picked(b, id), [wx, wy] = WP[id], W = cv.clientWidth, H = cv.clientHeight;
-  const row = o => `<button data-o="${o}"${o === mine ? ' class="on"' : ''}><img src="${esc(artUrl(N[o].icon || ''))}" alt="" data-may-miss><b>${esc(label(N[o]))}</b>${statLines(N[o].stats).concat(N[o].grants_skill ? [t('Grants: {0}', N[o].grants_skill)] : []).map(esc).join('<br>')}</button>`;
+  const row = o => `<button data-o="${o}"${o === mine ? ' class="on"' : ''}><img src="${esc(artUrl(N[o].icon || ''))}" alt="" data-may-miss><b>${esc(label(N[o]))}</b>${statLines(N[o].stats).concat(grantLines(N[o])).map(esc).join('<br>')}</button>`;
   pick.innerHTML = `<div class="th">${esc(label(N[id]))}<small>${esc(t('Pick one: it costs no point'))}</small></div>${OPTS[id].map(row).join('')}<button data-o="" class="rm">${esc(t('Click: remove'))}</button>`;
   pick.dataset.id = id; pick.dataset.b = cur; pick.hidden = false; $('tip').hidden = true;
   const x = (wx - view.x) * view.s + W / 2, y = (wy - view.y) * view.s + H / 2;
@@ -2010,7 +2018,7 @@ useExtra((s, g, b, sum) => { const x = extras(s, g, b, sum); if (!x) return null
   for (const y of x.P) L.push(y.on ? t('{0} on an enemy with {1} (ticked in the Conditions), which it consumes: {2} DPS, at most one use a second.', tabName(y.tab, GEM[g.name]), y.on.map(k => termOf({ shock: 'Shock', freeze: 'Freeze', ignite: 'Ignite', electrocute: 'Electrocute' }[k])).join(' / '), fmt(Math.floor(y.s.dps * y.k * y.w))) : y.k === 1 ? t('{0} in each use: {1} DPS.', tabName(y.tab, GEM[g.name]), fmt(Math.floor(y.s.dps))) : t('{0} in each use: {1} DPS, with {2} more damage against the enemy states ticked in the Conditions.', tabName(y.tab, GEM[g.name]), fmt(Math.floor(y.s.dps * y.k)), fmt((y.k - 1) * 100, 0) + '%'));
   for (const y of x.T) L.push(t('{0} triggers {1}: {2} DPS.', tn(GEM[y.meta]) || y.meta, tn(GEM[y.name]) || y.name, fmt(Math.floor(y.dps))));
   return { v: x.v, why: L.join('\n') }; });
-const renderOpt = initOpt($('opt'), { build: B, id: () => cur, rev: () => rev, sumOf, snap, tree, N, rootOf: b => classRoot(b.asc), clsOf, splitRoots, jewels: optJewels, total: TOTAL.tree, sockets: b => [...sockOn(b)].filter(isSock), setNodes, showOnTree,
+const renderOpt = initOpt($('opt'), { build: B, id: () => cur, rev: () => rev, sumOf, snap, tree, N, rootOf: b => classRoot(b.asc), clsOf, splitRoots, jewels: optJewels, total: TOTAL.tree, sockets: b => [...sockOn(b)].filter(isSock), setNodes, prune, showOnTree,
   change: fn => { fn(B()); save(); renderSide(); drawTree(); },
   // the Build creator's tab and Surprise me!: a new build (the ascendancies with a tree of their own), saved and opened as an imported one is
   maker: $('maker'), blank, trial: trialOf, ascs: ascs.filter(a => ascStart(a.name)), add: addBuild, ascBest });

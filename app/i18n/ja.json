@@ -1262,5 +1262,8 @@
  "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "敵に{0}を放ち、その竜巻に向けて{1}を撃ち込んでください：竜巻が投射物をコピーします。",
  "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "このテストで死亡したため、耐久力をより重視してパッシブと装備を選び直しました：死亡回数が減りました。",
  "Companion limit": "コンパニオンの上限",
- "You already have as many Companions as you can have at once: in the game this one cannot be on, and the planner counts nothing of it.": "同時に連れられるコンパニオンの数に達しています。ゲーム内ではこれを有効にできず、プランナーもその効果を計算しません。"
+ "You already have as many Companions as you can have at once: in the game this one cannot be on, and the planner counts nothing of it.": "同時に連れられるコンパニオンの数に達しています。ゲーム内ではこれを有効にできず、プランナーもその効果を計算しません。",
+ "Grants {0} Passive Skill Point": "{0} パッシブポイントを得る",
+ "Grants {0} Passive Skill Points": "{0} パッシブポイントを得る",
+ "{0} Passive Skill Points become Weapon Set Skill Points": "{0}パッシブスキル ポイントが武器セットスキルポイントとなる"
 }

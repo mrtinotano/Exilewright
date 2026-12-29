@@ -7,7 +7,7 @@ import { t, esc, tn, fmt, termOf } from './i18n.js';
 import { OBJECTIVES, score, toughness, leeched, PACK, whyNot, optimizeTree, bestSupports, windowGoals, foe, infused, perUse, PART_STATE, STATE_COND } from './optimize.js';
 import { GEM, GEMS, colour, supportText, tabName } from './skills.js';
 import { SK } from './skilldata.js';
-import { gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules, condKey, rageOf, perId, manyOf, minionCount, gemName as labelOf, companionLimit, isCompanion, TAMED, tamedShare, spectreDps } from './calc.js';
+import { QUESTS, gemReq, usedBy, skill, curseLimit, condsIn, subsOf, dealt, character, requiredLevel, spentOf, pointsOf, attributes, typeSets, metaAdds, fitsGem, reservation, recovery, ailUptime, ailDot, reqRules, condKey, rageOf, perId, manyOf, minionCount, gemName as labelOf, companionLimit, isCompanion, TAMED, tamedShare, spectreDps } from './calc.js';
 import { BINDABLE, BEASTS, uniqueBeast } from './enemies.js';
 import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, itemNeeds, haveFor, uniquesFor, flaskRecovery, SOCKETABLES, gearStats, grantedSkills } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
@@ -736,7 +736,8 @@ export function initOpt(el, ctx) {
     for (const items of [...A.map(a => ({ ...keep, amulet: a })), ...B.map(c => ({ ...keep, body: c })), ...A.flatMap(a => B.map(c => ({ ...keep, amulet: a, body: c })))]) {
       z.items = items; const ok = roomOf(z) >= 0; z.items = keep; if (ok) yield items; }
   }
-  const slotsOf = items => { const G = gearStats(items); return (G.local_charm_slots || 0) + (G.local_additional_charm_slots || 0) + (G.num_charm_slots || 0); };
+  // (the campaign's Medallion gives one, whichever of its two rewards is taken)
+  const slotsOf = items => { const G = gearStats(items); return Math.min(3, 1 + (G.local_charm_slots || 0) + (G.local_additional_charm_slots || 0) + (G.num_charm_slots || 0)); };
   // the charms z wears fit its slots: no belt that leaves one without (Eviscerate made tougher kept the Staunching Charm on a Plate Belt)
   const fits = z => slotsOf(z.items) >= Object.keys(z.items).filter(k => k.startsWith('charm') && z.items[k]).length;
   // the base of `slot` among `bases` that raises f the most, then its modifiers; then a unique of those kinds (every roll at
@@ -1026,7 +1027,7 @@ export function initOpt(el, ctx) {
         it.socketed[i] = top; await breath(); if (me.stop) return; }
     } };
     for (let pass = 0; ; pass++) {
-    const r = await optimizeTree({ tree: ctx.tree, b, cls: ctx.clsOf(b.asc), base: T?.base || s0, root: ctx.rootOf(b), jewels: ctx.jewels(b), f: tw, points: POINTS + pointsOf(b), pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80,
+    const r = await optimizeTree({ tree: ctx.tree, b, cls: ctx.clsOf(b.asc), base: T?.base || s0, root: ctx.rootOf(b), extra: ctx.splitRoots(b), jewels: ctx.jewels(b), f: tw, points: POINTS + pointsOf(b), pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80,
       tick: p => { veil.say(t('{0} of {1} points placed…', p.spent, POINTS + pointsOf(b))); return breath(); } });
     if (me.stop) return null;
     z = withPath(b, r, false); z.level = LEVEL; z.gems = [...gs, ...b.gems.filter(h => h.name === b.stance || why.partners.some(([n]) => n === h.name))];
@@ -1227,12 +1228,15 @@ export function initOpt(el, ctx) {
     };
     // passes over the finished build, as a player tunes one: with the gear, the buffs and the supports chosen, the tree's
     // ways shortened (reroute; the first pass with Split Personality when it saves passives, again without it when that
-    // pass is not kept) and the passives that give the least (leaves, nothing hangs from them) make room, and the tree
+    // pass is not kept) and the passives that give the least of those nothing hangs from (loose) make room, and the tree
     // search spends the points with all of it counted, then the armour, the jewellery and the supports again for the new
     // tree. A pass is kept when it raises Balanced without lacking Spirit, the weapons' attributes, resistances or mana
-    // the pass before had; they stop at 3, or at a pass that gains less than 1%. ponytail: 8 leaves a pass
+    // the pass before had; they stop at 3, or at a pass that gains less than 1%. ponytail: 8 passives a pass
     let split = null, same = false;   // same: the supports stay, chosen by the test
     const dryOf = y => { const s = ctx.sumOf(y); return D.filter(h => { const m = manaOf(y, s, h); return above(m.spend, m.regen + m.leech) || above(m.life.spend, m.life.regen + m.life.leech); }); };
+    // the passives of z nothing hangs from: a leaf, or one of a loop, whose others hang from its other side (the two attribute
+    // passives beside a notable's own way, which only leaves had kept)
+    const loose = fixed => z.nodes.filter(id => !fixed.has(id) && ctx.prune(z.nodes.filter(x => x !== id), z).length === z.nodes.length - 1);
     // the passive points z has left, spent on what raises v the most
     const spend = async v => { const r = await optimizeTree({ tree: ctx.tree, b: z, cls: ctx.clsOf(z.asc), base: ctx.sumOf(z), root: ctx.rootOf(z), extra: ctx.splitRoots(z), jewels: ctx.jewels(z), f: v, points: POINTS + pointsOf(z) - spentOf(z), pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80, tick: () => breath() });
       if (!me.stop) { ctx.setNodes(z, [...z.nodes, ...r.nodes]); z.attrs = { ...z.attrs, ...r.attrs }; } };
@@ -1247,9 +1251,8 @@ export function initOpt(el, ctx) {
       if (rr) { ctx.setNodes(z, rr); for (const id of rr) if (ctx.N[id].type === 'attribute' && !z.attrs[id]) z.attrs[id] = pref; }
       const root = ctx.rootOf(z), fixed = new Set([root, ...z.set1 || [], ...z.set2 || [], ...ctx.sockets(z)]);
       for (let k = 0; k < (guard && pass === 1 ? 20 : 8); k++) {
-        const has = new Set([...z.nodes, ...ctx.splitRoots(z)]), leaves = z.nodes.filter(id => !fixed.has(id) && ctx.N[id].links.filter(w => has.has(String(w))).length === 1);
         let low = null, lv = Infinity;
-        const had = z.nodes; for (const id of leaves) { z.nodes = had.filter(x => x !== id); const y = f(); if (v0 - y < lv) { lv = v0 - y; low = id; } } z.nodes = had;
+        const had = z.nodes; for (const id of loose(fixed)) { z.nodes = had.filter(x => x !== id); const y = f(); if (v0 - y < lv) { lv = v0 - y; low = id; } } z.nodes = had;
         if (!low) break; ctx.setNodes(z, z.nodes.filter(x => x !== low));
       }
       // made tougher, never by Mind Over Matter if it had not: its mana is counted against the hits and for the skills too, and in the
@@ -1336,6 +1339,8 @@ export function initOpt(el, ctx) {
         y = { ...r, map, packs, boss: boss || map, deaths: died * map / Math.max(sum(x => x.t), 1e-9), died: died / R.length, err2: sum(x => (x.died - died / R.length) ** 2) / R.length / (R.length - 1), ail: R.reduce((o, x) => { for (const k in x.ail) o[k] = (o[k] || 0) + x.ail[k]; return o; }, {}), hits: R.reduce((o, x) => { for (const k in x.hits) o[k] = x.hits[k].map((v, i) => v + (o[k]?.[i] || 0)); return o; }, {}), cleared: most(x => +x.cleared) > 0, done: [most(x => x.done[0])], dry: Math.round(sum(x => x.dry || 0) / R.length), runs: R.length, R }; }
       return y; };
     if (rager) { const h = z.gems.find(x => x.name === rager), s = ctx.sumOf(z); while (h.level > 1 && gapOf(manaOf(z, s, h)) > 0) h.level--; }
+    // the campaign's rewards with a choice (Venom Draught, the Seven Pillars...), free as well: of each, what raises Balanced the most
+    for (const q of QUESTS) if (q.pick) { const V = q.options.map((_, k) => { z.quests = { ...z.quests, [q.key]: k + 1 }; return f(); }); z.quests[q.key] = V.indexOf(Math.max(...V)) + 1; }
     let r0 = null; const swaps = [], free = [], undo = [];   // undo: the buffs changed, gone over again once the build is whole
     if (ctx.trial && !me.stop) { veil.say(t('Testing the build on the Simulator\'s test map…')); await breath(); r0 = often(trialRun(), x => x); }
     // a skill that needs charges to be used (Eviscerate: Frenzy Charges) with none of the build's skills gaining them: of
@@ -1477,13 +1482,8 @@ export function initOpt(el, ctx) {
     if (r0 && !me.stop) {
       const charms = () => { const C = charmsBy(r0).slice(0, slotsOf(z.items));
         C.forEach((x, k) => z.items = { ...z.items, [`charm${k + 1}`]: newItem(x.name) }); return C.map(x => tn(x)); };
-      const C = charms(), was = z.items;
+      const C = charms();
       if (C.length) { why.charms = C; r0 = often(trialRun(), x => x); }
-      else if (r0.deaths >= .5 && !slotsOf(was) && charmsBy(r0)[0]) {
-        z.items = { ...was, charm1: newItem(charmsBy(r0)[0].name) }; await dress(z, 'belt', wearable('belt'), f); await meetReqs(z); await meetRes(z); await meetMana(z); if (me.stop) return null;   // worn first: a belt with its slot
-        const N = charms(), r = N.length && lack(z) <= 0 && roomOf(z) >= 0 ? often(trialRun(), x => may(x, r0)) : null;
-        if (better(r, r0)) { r0 = r; why.charms = N; swaps.push([was.belt?.base, z.items.belt.base]); } else z.items = was; await breath();
-      }
     }
     // beside persistent minions, as players keep more (poe.ninja, 2,667 Skeletal Storm Mage characters: 90% with Pain
     // Offering, 85% with Ravenous Swarm, 40% with a Skeletal Brute): the Offerings for minions, Ravenous Swarm and one of each other
@@ -1499,21 +1499,23 @@ export function initOpt(el, ctx) {
     // an ascendancy notable with a choice (Formative Years: Pit Fighter, Blackguard Training, Slumborn Cunning), which costs
     // no point and was left unpicked: each option tried in the test with the skill it grants (as app.js treeGems), the
     // fastest kept, as players pick one (poe.ninja: 15,500 of 22,400 Sandblast characters take Pit Fighter's Blood of the Arena).
-    // None faster: the one whose skill is always on (a Persistent buff) or whose stats raise Balanced (Traditions of Combat's
-    // Karui Artefacts), the most of them, if it is no slower, being free; one set off by a hit
-    // the build may not deal (Blackguard Training: slams; Slumborn Cunning: Heavy Stuns) is not taken on a tie
+    // None faster: the one whose skill is always on (a Persistent buff) or whose stats raise Balanced, the most of them, if it
+    // is no slower, being free; else the fastest that is not clearly slower, as no player leaves one unpicked. One the
+    // calculation picked with its notable (app.js ascBest: Traditions of Combat's Karui Artefacts) is what the others are held against
     for (const p of r0 ? z.ascNodes : []) {
-      const O = Object.keys(ctx.N).filter(id => String(ctx.N[id].of) === p); if (!O.length || O.some(o => z.ascNodes.includes(o))) continue;
-      const keep = { asc: z.ascNodes, gems: z.gems }, v0 = f(); let top = null, even = null;
-      for (const o of O) {
-        const G = GEMS.find(x => x.nodes?.includes(o)); z.ascNodes = [...keep.asc, o];   // not GEM, by name: Fragments Of The Past is also a gem traded for, which hid the ascendancy's
+      const O = Object.keys(ctx.N).filter(id => String(ctx.N[id].of) === p); if (!O.length) continue;
+      const mine = O.find(o => z.ascNodes.includes(o)), keep = { asc: z.ascNodes, gems: z.gems }, v0 = f(); let top = null, even = null, any = null;
+      for (const o of O) { if (o === mine) continue;
+        const G = GEMS.find(x => x.nodes?.includes(o)); z.ascNodes = [...keep.asc.filter(x => x !== mine), o];   // not GEM, by name: Fragments Of The Past is also a gem traded for, which hid the ascendancy's
+        if (ctx.prune(z.nodes, z).length < z.nodes.length) { z.ascNodes = keep.asc; continue; }   // the tree hangs from the start it opens (Path of the Warrior)
         z.gems = G && !keep.gems.some(x => x.name === G.name) ? [...keep.gems, gemOf(G.name)] : keep.gems;
         const now = top?.r || r0, r = roomOf(z) >= 0 ? often(trialRun(), x => may(x, now)) : null;
         if (better(r, now)) top = { r, asc: z.ascNodes, gems: z.gems, G };
         else if (r && r.deaths <= r0.deaths && pace(r) <= pace(r0) * 1.03) { const v = f(); if ((G?.types?.includes('Persistent') || above(v, v0)) && !(even?.v >= v)) even = { r, asc: z.ascNodes, gems: z.gems, G, v }; }
+        if (r && !better(r0, r) && !(any && slow(any.r) <= slow(r))) any = { r, asc: z.ascNodes, gems: z.gems, G };
         z.ascNodes = keep.asc; z.gems = keep.gems; await breath(); if (me.stop) return null;
       }
-      if (top ||= even) { z.ascNodes = top.asc; z.gems = top.gems; r0 = top.r; if (top.G) (top === even ? free.push(top.G.name) : swaps.push(['', top.G.name])); }
+      const won = !!top; if (top ||= !mine && (even || any)) { z.ascNodes = top.asc; z.gems = top.gems; r0 = top.r; if (top.G) (won ? swaps.push(['', top.G.name]) : free.push(top.G.name)); }
     }
     // a partner the test clears as fast without (and dies no more): out, as players keep their buttons few (no trap from
     // weapon set II for a Boneshatter's Freeze when it does not clear faster for it). ponytail: one the test does not use
@@ -1670,12 +1672,12 @@ export function initOpt(el, ctx) {
     // Mind Over Matter pays the hits with the mana the skills need: a build that runs out of it in the test is tried without it, its
     // point spent again. The test tells: Eviscerate lost 115 mana a second to its boss and in 4 runs of 72 never attacked again
     // (none of 72 without it, the boss in 25 s, not 40); Whirling Blades and Ethereal Knives die far more without it
-    const mind = z.nodes.find(id => ctx.N[id]?.stats?.[MIND]);
+    const mind = z.nodes.find(id => ctx.N[id]?.stats?.[MIND]), kept0 = new Set();
     if (r0?.dry && mind && ctx.N[mind].links.filter(id => z.nodes.includes(String(id))).length < 2) {
       const was = snap(); ctx.setNodes(z, z.nodes.filter(id => id !== mind)); await spend(x => x[MIND] ? 0 : all(z, x)); if (me.stop) return null;
       const now = snap(); put(was); const r = await duel(() => put(now), () => put(was)); if (me.stop) return null;
       if (r) { r0 = r; put(now); } }
-    // still dying as made: what costs its damage nothing. A belt with a slot (its modifiers kept; for a unique one, a new one) and the charm
+    // still dying as made: what costs its damage nothing. The charm
     // against each of the two ailments that cost it the most, as what they cost does not tell which charm saves it (Whirling
     // Blades, 24 runs: 1.1 deaths, 1.3 with the one against Freeze, its costliest, .6 with the one against Bleeding), the one it
     // wears too, picked before the build was whole; then life in the rings for the prefix Balanced misses the least (not mana,
@@ -1684,19 +1686,28 @@ export function initOpt(el, ctx) {
     if (r0?.deaths >= .5 && !HERD) {
       const put = (slot, it) => { z.items = { ...z.items, [slot]: it }; }, top = (L, v) => L.map(x => [x, v(x)]).sort((p, q) => q[1] - p[1])[0]?.[0];
       const swap = (it, from, m) => ({ ...it, mods: it.mods.map(x => x.id === from ? { id: m.id, values: [...m.values] } : x) }), line = (it, m) => modsOf({ item: { base: it.base, mods: it.mods.filter(x => x.id === m.id) }, missed: [] }).at(-1);
-      const was = z.items, CH = charmsBy(r0).filter(c => c.name !== was.charm1?.base).slice(0, 2); let on0 = was, best = null;
-      if (!slotsOf(was) && was.belt?.unique && CH.length) { put('charm1', newItem(CH[0].name)); await dress(z, 'belt', wearable('belt'), f); await meetReqs(z); await meetRes(z); await meetMana(z); if (me.stop) return null; on0 = z.items; z.items = was; }
-      else if (!slotsOf(was) && was.belt) { const belt = top(wearable('belt').map(x => ({ ...was.belt, ...newItem(x.name), mods: was.belt.mods })).filter(it => slotsOf({ belt: it })), it => { put('belt', it); return f(); }); z.items = was; if (belt) on0 = { ...was, belt }; }
-      for (const c of !was.charm2 && slotsOf(on0) ? CH : []) {
-        const on = { ...on0, charm1: newItem(c.name) }, r = await duel(() => { z.items = on; }, () => { z.items = best?.on || was; }); if (me.stop) return null;
+      const was = z.items, CH = charmsBy(r0).filter(c => c.name !== was.charm1?.base).slice(0, 2); let best = null;
+      for (const c of !was.charm2 ? CH : []) {
+        const on = { ...was, charm1: newItem(c.name) }, r = await duel(() => { z.items = on; }, () => { z.items = best?.on || was; }); if (me.stop) return null;
         if (r) { best = { on, c }; r0 = r; z.items = on; } }
-      if (best) { if (on0 !== was) swaps.push([was.belt.base, on0.belt.base]); swaps.push([was.charm1?.base || '', best.c.name]); why.charms = [tn(best.c)]; }
+      if (best) { swaps.push([was.charm1?.base || '', best.c.name]); why.charms = [tn(best.c)]; }
       const mine = z.items, now = [];
       for (const s of ['ring1', 'ring2']) { const it = z.items[s], R = it?.mods && !it.unique ? rollable(it.base) : [], L = R.filter(m => /^IncreasedLife\d/.test(m.id)).at(-1), keep = z.items;
         const M = L && !it.mods.some(m => /^IncreasedLife\d/.test(m.id)) && top(it.mods.filter(m => /prefix/i.test(R.find(x => x.id === m.id)?.affix) && !/Mana/.test(m.id)), m => { put(s, swap(it, m.id, L)); return f(); });
         z.items = keep; if (M) { put(s, swap(it, M.id, L)); now.push([line(it, M), line(z.items[s], L)]); } }
       const on = z.items; z.items = mine; const r = now.length ? await duel(() => { z.items = on; }, () => { z.items = mine; }) : null; if (me.stop) return null;
       if (r) { z.items = on; r0 = r; swaps.push(...now); } }
+    // whole: the attribute passives nothing hangs from, their points spent again on what raises Balanced the most, unless their
+    // attributes are what a weapon, a gem or its supports need, or what they buy is worth less
+    const over = () => { const A = forGems(ctx.sumOf(z), z.asc), n = {}; for (const h of z.gems) for (const s of h.supports || []) { const c = GEM[s] && colour(GEM[s]); if (c) n[c] = (n[c] || 0) + 1; }
+      return Object.entries(n).reduce((t, [k, x]) => t + Math.max(0, x - Math.floor((A[k] || 0) / SK.support_capacity_per_attribute)), 0); };
+    for (let k = 0; k < 6 && !me.stop; k++) {
+      const was = snap(), v0 = f(), o0 = over(), e0 = resLack(z), d0 = dryOf(z).length, fits = () => lack(z) <= 0 && roomOf(z) >= 0 && resLack(z) <= e0 && dryOf(z).length <= d0 && over() <= o0;
+      for (let id; (id = loose(new Set([ctx.rootOf(z), ...z.set1 || [], ...z.set2 || [], ...kept0])).find(x => ctx.N[x].type === 'attribute'));) { const had = snap(); ctx.setNodes(z, z.nodes.filter(x => x !== id)); if (!fits()) { put(had); kept0.add(id); } }
+      if (z.nodes.length === was[0].nodes.length && spentOf(z) >= POINTS + pointsOf(z)) break;
+      await spend(x => !was[0].nodes.includes(mind) && x[MIND] ? 0 : all(z, x)); if (me.stop) return null;
+      if (!(fits() && above(f(), v0))) { put(was); break; }
+    }
     // one that dies at all: a life flask that recovers part at once instead of more in all, kept unless 24 runs with it come out
     // worse. The calculation does not tell them apart and neither is best for all (72 runs with each: Whirling Blades .49 deaths
     // and .26, Ethereal Knives .28 and .15, Gas Arrow .06 and .33). Last: made with it from the start every choice after it
