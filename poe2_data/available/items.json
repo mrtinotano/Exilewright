@@ -24585,7 +24585,10 @@
    "spirit": null,
    "req": {
     "dex": 121
-   }
+   },
+   "for": [
+    "Hyrri's Ire"
+   ]
   },
   {
    "name": "Runemastered Primal Markings",
@@ -24631,7 +24634,10 @@
    "req": {
     "dex": 67,
     "int": 67
-   }
+   },
+   "for": [
+    "Forgotten Warden"
+   ]
   },
   {
    "name": "Molten Shortsword",
@@ -30607,7 +30613,10 @@
    "spirit": null,
    "req": {
     "int": 121
-   }
+   },
+   "for": [
+    "Silks of Veneration"
+   ]
   },
   {
    "name": "Runemastered Vaal Tower Shield",
@@ -30656,7 +30665,10 @@
    "spirit": null,
    "req": {
     "str": 107
-   }
+   },
+   "for": [
+    "The Surrender"
+   ]
   },
   {
    "name": "Runemastered Plumed Focus",
@@ -30702,7 +30714,10 @@
    "spirit": null,
    "req": {
     "int": 91
-   }
+   },
+   "for": [
+    "Rathpith Globe"
+   ]
   },
   {
    "name": "Ornate Longsword",
@@ -31599,7 +31614,10 @@
    "req": {
     "dex": 67,
     "int": 67
-   }
+   },
+   "for": [
+    "Cospri's Will"
+   ]
   },
   {
    "name": "Lithe Blade",
@@ -35068,6 +35086,9 @@
    "req": {
     "str": 163
    },
+   "for": [
+    "Twisted Empyrean"
+   ],
    "variants": {
     "FourTwoHandMaceUnique1VerisiumUnique1": {
      "implicits": [],
@@ -35299,7 +35320,10 @@
    "spirit": null,
    "req": {
     "dex": 103
-   }
+   },
+   "for": [
+    "Yriel's Fostering"
+   ]
   },
   {
    "name": "Runemastered Exquisite Vest",
@@ -35344,7 +35368,10 @@
    "spirit": null,
    "req": {
     "dex": 121
-   }
+   },
+   "for": [
+    "The Auspex"
+   ]
   },
   {
    "name": "Runemastered Havoc Raiment",
@@ -35389,7 +35416,10 @@
    "spirit": null,
    "req": {
     "int": 121
-   }
+   },
+   "for": [
+    "Cloak of Defiance"
+   ]
   },
   {
    "name": "Runemastered Revered Vestments",
@@ -35438,6 +35468,9 @@
     "str": 67,
     "int": 67
    },
+   "for": [
+    "The Unleashed"
+   ],
    "variants": {
     "FourBodyStrInt11VerisiumUnique1": {
      "armour": {
@@ -35460,6 +35493,10 @@
       "movement_speed_%": -400,
       "ward": 86
      },
+     "for": [
+      "Geofri's Sanctuary",
+      "The Unleashed"
+     ],
      "implicits": [
       "BodyArmourImplicitUnaffectedByCurses1",
       "TheUnleashedVerisiumImplicitBypassEnergyShield1"
@@ -35517,7 +35554,10 @@
    "req": {
     "str": 67,
     "int": 67
-   }
+   },
+   "for": [
+    "Sacrosanctum"
+   ]
   },
   {
    "name": "Runemastered Ancient Mail",
@@ -35563,7 +35603,10 @@
    "req": {
     "str": 67,
     "int": 67
-   }
+   },
+   "for": [
+    "Decree of Loyalty"
+   ]
   },
   {
    "name": "Runemastered Glacial Fortress",
@@ -35612,7 +35655,10 @@
    "spirit": null,
    "req": {
     "str": 99
-   }
+   },
+   "for": [
+    "Nightfall"
+   ]
   },
   {
    "name": "Mortuary Sword",
@@ -36974,8 +37020,14 @@
    "req": {
     "str": 124
    },
+   "for": [
+    "Mjölner"
+   ],
    "variants": {
     "FourOneHandMace13VerisiumUnique1": {
+     "for": [
+      "Olrovasara"
+     ],
      "implicits": [
       "OlrovasaraVerisiumImplicitLightningToCold1",
       "OlrovasaraVerisiumWeaponImplicitDamageIsCold1"
@@ -36992,6 +37044,9 @@
      }
     },
     "FourOneHandMace13VerisiumUnique2": {
+     "for": [
+      "Olrovasara"
+     ],
      "implicits": [
       "OlrovasaraVerisiumImplicitDamageAsExtraLightningPerRunicWard1"
      ],
@@ -37007,6 +37062,9 @@
      }
     },
     "FourOneHandMace13VerisiumUnique3": {
+     "for": [
+      "Olrovasara"
+     ],
      "implicits": [
       "OlrovasaraVerisiumImplicitWeaponRange1"
      ],
@@ -37173,6 +37231,9 @@
    "req": {
     "int": 114
    },
+   "for": [
+    "Runeseeker's Call"
+   ],
    "variants": {
     "FourWandUnique2VerisiumUnique1": {
      "implicits": [
@@ -37473,6 +37534,9 @@
    "flask": null,
    "weapon": null,
    "spirit": null,
+   "for": [
+    "Eventide Petals"
+   ],
    "variants": {
     "FourAmuletUnique1VerisiumUnique1": {
      "implicits": [
@@ -37594,6 +37658,9 @@
    "flask": null,
    "weapon": null,
    "spirit": null,
+   "for": [
+    "Waistgate"
+   ],
    "variants": {
     "FourBelt9VerisiumUnique1": {
      "implicits": [
@@ -38166,7 +38233,10 @@
    "spirit": null,
    "req": {
     "str": 114
-   }
+   },
+   "for": [
+    "Seeing Stars"
+   ]
   },
   {
    "name": "Soldier Cuirass",
@@ -41076,6 +41146,9 @@
     "str": 94,
     "dex": 52
    },
+   "for": [
+    "Agnar"
+   ],
    "variants": {
     "FourTwoHandSwordVerisium3a": {
      "implicits": [
@@ -41165,6 +41238,9 @@
     "range": 13
    },
    "spirit": null,
+   "for": [
+    "Serle's Grit"
+   ],
    "variants": {
     "FourOneHandMace14Verisium1": {
      "implicits": [
@@ -41251,7 +41327,10 @@
    "spirit": null,
    "req": {
     "str": 114
-   }
+   },
+   "for": [
+    "Brutus' Lead Sprinkler"
+   ]
   },
   {
    "name": "Runeforged Pointed Maul",
@@ -41300,7 +41379,10 @@
    "spirit": null,
    "req": {
     "str": 114
-   }
+   },
+   "for": [
+    "Tidebreaker"
+   ]
   },
   {
    "name": "Runemastered Dyad Crossbow",
@@ -41352,7 +41434,10 @@
    "req": {
     "str": 63,
     "dex": 63
-   }
+   },
+   "for": [
+    "Double Vision"
+   ]
   },
   {
    "name": "Runeforged Piercing Crossbow",
@@ -41404,7 +41489,10 @@
    "req": {
     "str": 74,
     "dex": 74
-   }
+   },
+   "for": [
+    "Ancestral Arbalest"
+   ]
   },
   {
    "name": "Runeforged Vicious Talisman",
@@ -41452,7 +41540,10 @@
    "req": {
     "str": 74,
     "int": 52
-   }
+   },
+   "for": [
+    "The Flesh Poppet"
+   ]
   },
   {
    "name": "Warding Quarterstaff",
@@ -41550,6 +41641,9 @@
     "dex": 127,
     "int": 50
    },
+   "for": [
+    "Duality"
+   ],
    "variants": {
     "FourQuarterstaffUnique1VerisiumUnique1": {
      "weapon": {
@@ -41718,7 +41812,10 @@
    "spirit": null,
    "req": {
     "dex": 103
-   }
+   },
+   "for": [
+    "Queen of the Forest"
+   ]
   },
   {
    "name": "Runemastered Scholar's Raiment",
@@ -41763,7 +41860,10 @@
    "spirit": null,
    "req": {
     "int": 103
-   }
+   },
+   "for": [
+    "Vis Mortis"
+   ]
   },
   {
    "name": "Runemastered Ancestral Mail",
@@ -41810,7 +41910,10 @@
    "req": {
     "str": 57,
     "dex": 57
-   }
+   },
+   "for": [
+    "Lightning Coil"
+   ]
   },
   {
    "name": "Runemastered Heroic Armour",
@@ -41858,7 +41961,10 @@
    "req": {
     "str": 67,
     "dex": 67
-   }
+   },
+   "for": [
+    "The Coming Calamity"
+   ]
   },
   {
    "name": "Runemastered Maji Platemail",
@@ -41904,7 +42010,10 @@
    "req": {
     "str": 67,
     "dex": 67
-   }
+   },
+   "for": [
+    "Pragmatism"
+   ]
   },
   {
    "name": "Runemastered Tideseer Mantle",
@@ -41951,7 +42060,10 @@
    "req": {
     "str": 57,
     "int": 57
-   }
+   },
+   "for": [
+    "Waveshaper"
+   ]
   },
   {
    "name": "Runemastered Gilded Vestments",
@@ -41997,7 +42109,10 @@
    "req": {
     "str": 57,
     "int": 57
-   }
+   },
+   "for": [
+    "Couture of Crimson"
+   ]
   },
   {
    "name": "Runemastered Reckoner Jacket",
@@ -42045,7 +42160,10 @@
    "req": {
     "dex": 67,
     "int": 67
-   }
+   },
+   "for": [
+    "Zerphi's Serape"
+   ]
   },
   {
    "name": "Runemastered Grand Regalia",
@@ -42092,7 +42210,10 @@
     "str": 41,
     "dex": 41,
     "int": 41
-   }
+   },
+   "for": [
+    "Morior Invictus"
+   ]
   },
   {
    "name": "Runemastered Sacrificial Regalia",
@@ -42141,7 +42262,10 @@
     "str": 72,
     "dex": 72,
     "int": 72
-   }
+   },
+   "for": [
+    "Atziri's Splendour"
+   ]
   },
   {
    "name": "Runemastered Leatherbound Hood",
@@ -42187,7 +42311,10 @@
    "spirit": null,
    "req": {
     "dex": 91
-   }
+   },
+   "for": [
+    "Starkonja's Head"
+   ]
   },
   {
    "name": "Runemastered Velvet Cap",
@@ -42232,7 +42359,10 @@
    "spirit": null,
    "req": {
     "dex": 91
-   }
+   },
+   "for": [
+    "Heatshiver"
+   ]
   },
   {
    "name": "Runemastered Plumed Cap",
@@ -42277,7 +42407,10 @@
    "spirit": null,
    "req": {
     "dex": 91
-   }
+   },
+   "for": [
+    "Alpha's Howl"
+   ]
   },
   {
    "name": "Runemastered Jade Tiara",
@@ -42323,7 +42456,10 @@
    "spirit": null,
    "req": {
     "int": 91
-   }
+   },
+   "for": [
+    "Scold's Bridle"
+   ]
   },
   {
    "name": "Runemastered Magus Tiara",
@@ -42368,7 +42504,10 @@
    "spirit": null,
    "req": {
     "int": 91
-   }
+   },
+   "for": [
+    "Indigon"
+   ]
   },
   {
    "name": "Runemastered Decorated Helm",
@@ -42414,7 +42553,10 @@
    "req": {
     "str": 50,
     "dex": 50
-   }
+   },
+   "for": [
+    "The Bringer of Rain"
+   ]
   },
   {
    "name": "Runemastered Ancient Visor",
@@ -42460,7 +42602,10 @@
    "req": {
     "str": 59,
     "dex": 59
-   }
+   },
+   "for": [
+    "Decree of Acuity"
+   ]
   },
   {
    "name": "Runemastered Spiritbone Crown",
@@ -42510,6 +42655,9 @@
     "str": 50,
     "int": 50
    },
+   "for": [
+    "Keeper of the Arc"
+   ],
    "variants": {
     "FourHelmetStrInt6VerisiumUnique1": {
      "implicits": [
@@ -42570,7 +42718,10 @@
     "str": 36,
     "dex": 36,
     "int": 36
-   }
+   },
+   "for": [
+    "Solus Ipse"
+   ]
   },
   {
    "name": "Runemastered Tenebrous Crown",
@@ -42616,7 +42767,10 @@
    "req": {
     "str": 59,
     "int": 59
-   }
+   },
+   "for": [
+    "Vestige of Darkness"
+   ]
   },
   {
    "name": "Runemastered Death Mask",
@@ -42662,7 +42816,10 @@
    "req": {
     "dex": 50,
     "int": 50
-   }
+   },
+   "for": [
+    "Mind of the Council"
+   ]
   },
   {
    "name": "Runemastered Titan Mitts",
@@ -42707,7 +42864,11 @@
    "spirit": null,
    "req": {
     "str": 80
-   }
+   },
+   "for": [
+    "Caged Mammoth",
+    "Empire's Grasp"
+   ]
   },
   {
    "name": "Runemastered Buckled Wraps",
@@ -42754,7 +42915,10 @@
    "req": {
     "dex": 44,
     "int": 44
-   }
+   },
+   "for": [
+    "Killjoy"
+   ]
   },
   {
    "name": "Runemastered Utility Wraps",
@@ -42800,7 +42964,10 @@
    "req": {
     "dex": 44,
     "int": 44
-   }
+   },
+   "for": [
+    "Thunderfist"
+   ]
   },
   {
    "name": "Runemastered Grand Manchettes",
@@ -42847,7 +43014,10 @@
     "str": 32,
     "dex": 32,
     "int": 32
-   }
+   },
+   "for": [
+    "Sine Aequo"
+   ]
   },
   {
    "name": "Runemastered Cinched Boots",
@@ -42892,7 +43062,10 @@
    "spirit": null,
    "req": {
     "dex": 86
-   }
+   },
+   "for": [
+    "Atziri's Step"
+   ]
   },
   {
    "name": "Runemastered Ancient Leggings",
@@ -42938,7 +43111,10 @@
    "req": {
     "str": 56,
     "int": 56
-   }
+   },
+   "for": [
+    "Decree of Flight"
+   ]
   },
   {
    "name": "Runemastered Velour Shoes",
@@ -42984,7 +43160,8 @@
    "req": {
     "dex": 47,
     "int": 47
-   }
+   },
+   "for": []
   },
   {
    "name": "Runemastered Grand Cuisses",
@@ -43031,7 +43208,10 @@
     "str": 34,
     "dex": 34,
     "int": 34
-   }
+   },
+   "for": [
+    "Ab Aeterno"
+   ]
   },
   {
    "name": "Runemastered Crucible Tower Shield",
@@ -43083,6 +43263,9 @@
    "req": {
     "str": 91
    },
+   "for": [
+    "Svalinn"
+   ],
    "variants": {
     "FourShieldStr9VerisiumUnique1": {
      "armour": {
@@ -43173,7 +43356,10 @@
    "spirit": null,
    "req": {
     "str": 91
-   }
+   },
+   "for": [
+    "Chernobog's Pillar"
+   ]
   },
   {
    "name": "Runemastered Venerable Defender",
@@ -43226,6 +43412,7 @@
     "str": 67,
     "dex": 67
    },
+   "for": [],
    "variants": {
     "FourShieldStrDexUnique1VerisiumUnique1": {
      "armour": {
@@ -43236,6 +43423,9 @@
       "ward": 53
      },
      "block": 26,
+     "for": [
+      "Eyes of the Runefather"
+     ],
      "implicits": [
       "ShieldImplicitDisplayRaiseShield1"
      ],
@@ -43251,6 +43441,9 @@
       "movement_speed_%": 0,
       "ward": 53
      },
+     "for": [
+      "Eyes of the Runefather"
+     ],
      "req": {
       "int": 107
      }
@@ -43264,6 +43457,9 @@
       "ward": 53
      },
      "block": 20,
+     "for": [
+      "Eyes of the Runefather"
+     ],
      "req": {
       "dex": 107
      }
@@ -43319,7 +43515,10 @@
    "req": {
     "str": 50,
     "int": 50
-   }
+   },
+   "for": [
+    "Prism Guardian"
+   ]
   },
   {
    "name": "Runemastered Chieftain Cuirass",
@@ -43367,7 +43566,10 @@
    "spirit": null,
    "req": {
     "str": 103
-   }
+   },
+   "for": [
+    "The Leviathan"
+   ]
   },
   {
    "name": "Runemastered Lamellar Mail",
@@ -43416,7 +43618,10 @@
    "req": {
     "str": 57,
     "dex": 57
-   }
+   },
+   "for": [
+    "The Fallen Formation"
+   ]
   },
   {
    "name": "Runemastered Gladiator Armour",
@@ -43465,7 +43670,10 @@
    "req": {
     "str": 57,
     "dex": 57
-   }
+   },
+   "for": [
+    "Daresso's Defiance"
+   ]
   },
   {
    "name": "Runemastered Ascetic Garb",
@@ -43512,7 +43720,10 @@
    "req": {
     "dex": 57,
     "int": 57
-   }
+   },
+   "for": [
+    "Sorrowshroud"
+   ]
   },
   {
    "name": "Runemastered Goliath Greathelm",
@@ -43558,7 +43769,10 @@
    "spirit": null,
    "req": {
     "str": 91
-   }
+   },
+   "for": [
+    "Abyssus"
+   ]
   },
   {
    "name": "Runemastered Lavish Crown",
@@ -43605,7 +43819,10 @@
    "req": {
     "str": 50,
     "int": 50
-   }
+   },
+   "for": [
+    "The Hallowed Monarch"
+   ]
   },
   {
    "name": "Runemastered Shaded Mask",
@@ -43652,7 +43869,10 @@
    "req": {
     "dex": 50,
     "int": 50
-   }
+   },
+   "for": [
+    "Fidelio"
+   ]
   },
   {
    "name": "Runemastered Destroyer Mitts",
@@ -43698,7 +43918,10 @@
    "spirit": null,
    "req": {
     "str": 80
-   }
+   },
+   "for": [
+    "The Celestial Brace"
+   ]
   },
   {
    "name": "Runemastered Reefsteel Greaves",
@@ -43744,7 +43967,10 @@
    "spirit": null,
    "req": {
     "str": 86
-   }
+   },
+   "for": [
+    "Torchoak Step"
+   ]
   },
   {
    "name": "Runemastered Monument Greaves",
@@ -43790,7 +44016,10 @@
    "spirit": null,
    "req": {
     "str": 86
-   }
+   },
+   "for": [
+    "Kaom's Roots"
+   ]
   },
   {
    "name": "Runemastered Bold Sabatons",
@@ -43837,7 +44066,10 @@
    "req": {
     "str": 47,
     "dex": 47
-   }
+   },
+   "for": [
+    "Duskblight"
+   ]
   },
   {
    "name": "Runemastered Deified Crest Shield",
@@ -43888,7 +44120,10 @@
    "req": {
     "str": 50,
     "int": 50
-   }
+   },
+   "for": [
+    "Aegis Aurora"
+   ]
   },
   {
    "name": "Runemastered Laminate Buckler",
@@ -43938,7 +44173,10 @@
    "spirit": null,
    "req": {
     "dex": 91
-   }
+   },
+   "for": [
+    "Stalwart Ode"
+   ]
   },
   {
    "name": "Dark Blade",
@@ -49019,7 +49257,10 @@
    "spirit": null,
    "req": {
     "dex": 85
-   }
+   },
+   "for": [
+    "Sunsplinter"
+   ]
   },
   {
    "name": "Twilight Tiara",
@@ -54004,7 +54245,10 @@
    "spirit": null,
    "req": {
     "dex": 79
-   }
+   },
+   "for": [
+    "Myris Uxor"
+   ]
   },
   {
    "name": "Howling Talisman",
@@ -54103,7 +54347,10 @@
    "spirit": null,
    "req": {
     "str": 97
-   }
+   },
+   "for": [
+    "Brynhand's Mark"
+   ]
   },
   {
    "name": "Runemastered Felled Greatclub",
@@ -54150,7 +54397,10 @@
    "spirit": null,
    "req": {
     "str": 97
-   }
+   },
+   "for": [
+    "Hoghunt"
+   ]
   },
   {
    "name": "Runemastered Oak Greathammer",
@@ -54199,7 +54449,10 @@
    "spirit": null,
    "req": {
     "str": 97
-   }
+   },
+   "for": [
+    "Hrimnor's Hymn"
+   ]
   },
   {
    "name": "Runemastered Studded Greatclub",
@@ -54248,7 +54501,10 @@
    "spirit": null,
    "req": {
     "str": 97
-   }
+   },
+   "for": [
+    "Brain Rattler"
+   ]
   },
   {
    "name": "Runeforged Temple Maul",
@@ -54296,7 +54552,10 @@
    "req": {
     "str": 76,
     "dex": 40
-   }
+   },
+   "for": [
+    "Shyaba"
+   ]
   },
   {
    "name": "Runeforged Leaden Greathammer",
@@ -54344,7 +54603,10 @@
    "req": {
     "str": 60,
     "int": 50
-   }
+   },
+   "for": [
+    "Chober Chaber"
+   ]
   },
   {
    "name": "Runeforged Crumbling Maul",
@@ -54393,7 +54655,10 @@
    "spirit": null,
    "req": {
     "str": 97
-   }
+   },
+   "for": [
+    "Quecholli"
+   ]
   },
   {
    "name": "Runemastered Ironhead Spear",
@@ -54448,6 +54713,9 @@
    "attacks": [
     "Spear Stab",
     "Spear Throw"
+   ],
+   "for": [
+    "Tyranny's Grip"
    ]
   },
   {
@@ -54503,6 +54771,9 @@
    "attacks": [
     "Spear Stab",
     "Spear Throw"
+   ],
+   "for": [
+    "Tangletongue"
    ]
   },
   {
@@ -54560,6 +54831,9 @@
    "attacks": [
     "Spear Stab",
     "Spear Throw"
+   ],
+   "for": [
+    "Saitha's Spear"
    ]
   },
   {
@@ -54611,7 +54885,10 @@
    "req": {
     "dex": 76,
     "int": 31
-   }
+   },
+   "for": [
+    "Pillar of the Caged God"
+   ]
   },
   {
    "name": "Runemastered Gothic Quarterstaff",
@@ -54662,7 +54939,10 @@
    "req": {
     "dex": 76,
     "int": 31
-   }
+   },
+   "for": [
+    "The Sentry"
+   ]
   },
   {
    "name": "Runeforged Crude Bow",
@@ -54712,7 +54992,10 @@
    "spirit": null,
    "req": {
     "dex": 97
-   }
+   },
+   "for": [
+    "Widowhail"
+   ]
   },
   {
    "name": "Runeforged Shortbow",
@@ -54761,6 +55044,9 @@
    "req": {
     "dex": 68
    },
+   "for": [
+    "Quill Rain"
+   ],
    "variants": {
     "FourBowVerisium2b": {
      "img": "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow03.dds",
@@ -54827,7 +55113,10 @@
    "spirit": null,
    "req": {
     "dex": 97
-   }
+   },
+   "for": [
+    "Doomfletch"
+   ]
   },
   {
    "name": "Runeforged Dualstring Bow",
@@ -54877,7 +55166,10 @@
    "spirit": null,
    "req": {
     "dex": 97
-   }
+   },
+   "for": [
+    "Death's Harp"
+   ]
   },
   {
    "name": "Runeforged Zealot Bow",
@@ -54927,7 +55219,10 @@
    "spirit": null,
    "req": {
     "dex": 97
-   }
+   },
+   "for": [
+    "Slivertongue"
+   ]
   },
   {
    "name": "Runemastered Tense Crossbow",
@@ -54979,7 +55274,10 @@
    "req": {
     "str": 54,
     "dex": 54
-   }
+   },
+   "for": [
+    "Rampart Raptor"
+   ]
   },
   {
    "name": "Runemastered Nettle Talisman",
@@ -55027,7 +55325,10 @@
    "req": {
     "str": 63,
     "int": 45
-   }
+   },
+   "for": [
+    "Spiteful Floret"
+   ]
   },
   {
    "name": "Runemastered Familial Talisman",
@@ -55077,7 +55378,10 @@
    "req": {
     "str": 63,
     "int": 45
-   }
+   },
+   "for": [
+    "Hysseg's Claw"
+   ]
   },
   {
    "name": "Runemastered Vaal Cuirass",
@@ -55123,7 +55427,10 @@
    "spirit": null,
    "req": {
     "str": 87
-   }
+   },
+   "for": [
+    "Greed's Embrace"
+   ]
   },
   {
    "name": "Runemastered Scout's Vest",
@@ -55169,7 +55476,10 @@
    "spirit": null,
    "req": {
     "dex": 87
-   }
+   },
+   "for": [
+    "The Rat Cage"
+   ]
   },
   {
    "name": "Runemastered Serpentscale Coat",
@@ -55215,7 +55525,10 @@
    "spirit": null,
    "req": {
     "dex": 87
-   }
+   },
+   "for": [
+    "Quatl's Molt"
+   ]
   },
   {
    "name": "Runemastered Votive Raiment",
@@ -55261,7 +55574,10 @@
    "spirit": null,
    "req": {
     "int": 87
-   }
+   },
+   "for": [
+    "Tetzlapokal's Desire"
+   ]
   },
   {
    "name": "Runemastered Altar Robe",
@@ -55307,7 +55623,10 @@
    "spirit": null,
    "req": {
     "int": 87
-   }
+   },
+   "for": [
+    "The Covenant"
+   ]
   },
   {
    "name": "Runemastered Elementalist Robe",
@@ -55353,7 +55672,10 @@
    "spirit": null,
    "req": {
     "int": 87
-   }
+   },
+   "for": [
+    "Gloamgown"
+   ]
   },
   {
    "name": "Runemastered Explorer Armour",
@@ -55400,7 +55722,10 @@
    "req": {
     "str": 49,
     "dex": 49
-   }
+   },
+   "for": [
+    "Belly of the Beast"
+   ]
   },
   {
    "name": "Runemastered Scale Mail",
@@ -55447,7 +55772,10 @@
    "req": {
     "str": 49,
     "dex": 49
-   }
+   },
+   "for": [
+    "Doryani's Prototype"
+   ]
   },
   {
    "name": "Runemastered Knight Armour",
@@ -55494,7 +55822,13 @@
    "req": {
     "str": 49,
     "dex": 49
-   }
+   },
+   "for": [
+    "Irongrasp",
+    "Perfidy",
+    "The Sunken Vessel",
+    "Widow's Reign"
+   ]
   },
   {
    "name": "Runemastered Ironclad Vestments",
@@ -55541,7 +55875,10 @@
    "req": {
     "str": 49,
     "int": 49
-   }
+   },
+   "for": [
+    "Voll's Protector"
+   ]
   },
   {
    "name": "Runemastered Sacrificial Mantle",
@@ -55588,7 +55925,10 @@
    "req": {
     "str": 49,
     "int": 49
-   }
+   },
+   "for": [
+    "Soul Mantle"
+   ]
   },
   {
    "name": "Runemastered Cleric Vestments",
@@ -55635,7 +55975,10 @@
    "req": {
     "str": 49,
     "int": 49
-   }
+   },
+   "for": [
+    "The Mutable Star"
+   ]
   },
   {
    "name": "Runemastered Ornate Ringmail",
@@ -55681,7 +56024,10 @@
    "req": {
     "str": 57,
     "int": 57
-   }
+   },
+   "for": [
+    "Loreweave"
+   ]
   },
   {
    "name": "Runemastered Anchorite Garb",
@@ -55728,7 +56074,10 @@
    "req": {
     "dex": 49,
     "int": 49
-   }
+   },
+   "for": [
+    "Redflare Conduit"
+   ]
   },
   {
    "name": "Runemastered Scalper's Jacket",
@@ -55775,7 +56124,8 @@
    "req": {
     "dex": 49,
     "int": 49
-   }
+   },
+   "for": []
   },
   {
    "name": "Runemastered Elite Greathelm",
@@ -55821,7 +56171,10 @@
    "spirit": null,
    "req": {
     "str": 78
-   }
+   },
+   "for": [
+    "Deidbell"
+   ]
   },
   {
    "name": "Runemastered Warrior Greathelm",
@@ -55867,7 +56220,10 @@
    "spirit": null,
    "req": {
     "str": 78
-   }
+   },
+   "for": [
+    "Corona of the Red Sun"
+   ]
   },
   {
    "name": "Runemastered Fierce Greathelm",
@@ -55913,7 +56269,10 @@
    "spirit": null,
    "req": {
     "str": 78
-   }
+   },
+   "for": [
+    "Blood Price"
+   ]
   },
   {
    "name": "Runemastered Viper Cap",
@@ -55959,7 +56318,10 @@
    "spirit": null,
    "req": {
     "dex": 78
-   }
+   },
+   "for": [
+    "Constricting Command"
+   ]
   },
   {
    "name": "Runemastered Corsair Cap",
@@ -56005,7 +56367,10 @@
    "spirit": null,
    "req": {
     "dex": 78
-   }
+   },
+   "for": [
+    "The Black Insignia"
+   ]
   },
   {
    "name": "Runemastered Feathered Tiara",
@@ -56051,7 +56416,10 @@
    "spirit": null,
    "req": {
     "int": 78
-   }
+   },
+   "for": [
+    "Mask of the Stitched Demon"
+   ]
   },
   {
    "name": "Runemastered Gold Circlet",
@@ -56097,7 +56465,10 @@
    "spirit": null,
    "req": {
     "int": 78
-   }
+   },
+   "for": [
+    "Atziri's Disdain"
+   ]
   },
   {
    "name": "Runemastered Vermeil Circlet",
@@ -56143,7 +56514,10 @@
    "spirit": null,
    "req": {
     "int": 78
-   }
+   },
+   "for": [
+    "Crown of Eyes"
+   ]
   },
   {
    "name": "Runemastered Shielded Helm",
@@ -56190,7 +56564,10 @@
    "req": {
     "str": 43,
     "dex": 43
-   }
+   },
+   "for": [
+    "The Vile Knight"
+   ]
   },
   {
    "name": "Runemastered Heavy Crown",
@@ -56237,7 +56614,10 @@
    "req": {
     "str": 43,
     "int": 43
-   }
+   },
+   "for": [
+    "Cornathaum"
+   ]
   },
   {
    "name": "Runemastered Solid Mask",
@@ -56284,7 +56664,10 @@
    "req": {
     "dex": 43,
     "int": 43
-   }
+   },
+   "for": [
+    "The Three Dragons"
+   ]
   },
   {
    "name": "Runemastered Moulded Mitts",
@@ -56330,7 +56713,11 @@
    "spirit": null,
    "req": {
     "str": 68
-   }
+   },
+   "for": [
+    "Atziri's Acuity",
+    "Hateforge"
+   ]
   },
   {
    "name": "Runemastered Intricate Gloves",
@@ -56376,7 +56763,10 @@
    "spirit": null,
    "req": {
     "int": 68
-   }
+   },
+   "for": [
+    "Demon Stitcher"
+   ]
   },
   {
    "name": "Runemastered Pauascale Gloves",
@@ -56422,7 +56812,10 @@
    "spirit": null,
    "req": {
     "int": 68
-   }
+   },
+   "for": [
+    "Nightscale"
+   ]
   },
   {
    "name": "Runemastered Doubled Gauntlets",
@@ -56469,7 +56862,10 @@
    "req": {
     "str": 38,
     "dex": 38
-   }
+   },
+   "for": [
+    "Deathblow"
+   ]
   },
   {
    "name": "Runemastered Plate Gauntlets",
@@ -56516,7 +56912,10 @@
    "req": {
     "str": 38,
     "dex": 38
-   }
+   },
+   "for": [
+    "Valako's Vice"
+   ]
   },
   {
    "name": "Runemastered Goldcast Cuffs",
@@ -56563,7 +56962,10 @@
    "req": {
     "str": 38,
     "int": 38
-   }
+   },
+   "for": [
+    "Blueflame Bracers"
+   ]
   },
   {
    "name": "Runemastered Verisium Cuffs",
@@ -56610,7 +57012,10 @@
    "req": {
     "str": 38,
     "int": 38
-   }
+   },
+   "for": [
+    "The Prisoner's Manacles"
+   ]
   },
   {
    "name": "Runemastered Spiral Wraps",
@@ -56658,6 +57063,9 @@
     "dex": 34,
     "int": 34
    },
+   "for": [
+    "Dreamer's Benediction"
+   ],
    "variants": {
     "FourGlovesDexInt3VerisiumUnique1": {
      "armour": {
@@ -56667,6 +57075,9 @@
       "movement_speed_%": 0,
       "ward": 67
      },
+     "for": [
+      "Hand of Wisdom and Action"
+     ],
      "level": 55,
      "req": {
       "dex": 38,
@@ -56719,7 +57130,10 @@
    "req": {
     "dex": 38,
     "int": 38
-   }
+   },
+   "for": [
+    "Essentia Sanguis"
+   ]
   },
   {
    "name": "Runemastered Stone Greaves",
@@ -56765,7 +57179,10 @@
    "spirit": null,
    "req": {
     "str": 73
-   }
+   },
+   "for": [
+    "Birth of Fury"
+   ]
   },
   {
    "name": "Runemastered Covered Sabatons",
@@ -56812,7 +57229,10 @@
    "req": {
     "str": 41,
     "dex": 41
-   }
+   },
+   "for": [
+    "Shankgonne"
+   ]
   },
   {
    "name": "Runemastered Ornate Buckler",
@@ -56862,7 +57282,10 @@
    "spirit": null,
    "req": {
     "dex": 78
-   }
+   },
+   "for": [
+    "Calgyra's Arc"
+   ]
   },
   {
    "name": "Runemastered Voodoo Focus",
@@ -56908,7 +57331,10 @@
    "spirit": null,
    "req": {
     "int": 78
-   }
+   },
+   "for": [
+    "Apep's Supremacy"
+   ]
   },
   {
    "name": "Runemastered Closed Helm",
@@ -56955,7 +57381,10 @@
    "req": {
     "str": 43,
     "dex": 43
-   }
+   },
+   "for": [
+    "The Honoured Dead"
+   ]
   },
   {
    "name": "Commander Sword",
@@ -62767,7 +63196,11 @@
    "req": {
     "dex": 41,
     "int": 41
-   }
+   },
+   "for": [
+    "Glimpse of Chaos",
+    "The Vertex"
+   ]
   },
   {
    "name": "Runemastered Embroidered Gloves",
@@ -62812,7 +63245,10 @@
    "spirit": null,
    "req": {
     "int": 64
-   }
+   },
+   "for": [
+    "Leopold's Applause"
+   ]
   },
   {
    "name": "Runemastered Burnished Gauntlets",
@@ -62858,7 +63294,10 @@
    "req": {
     "str": 36,
     "dex": 36
-   }
+   },
+   "for": [
+    "Pledge of Absolution"
+   ]
   },
   {
    "name": "Kopis",
@@ -66315,6 +66754,9 @@
    },
    "attacks": [
     "Sword Slash"
+   ],
+   "for": [
+    "Greentusk"
    ]
   },
   {
@@ -66366,7 +66808,10 @@
    "req": {
     "dex": 58,
     "int": 41
-   }
+   },
+   "for": [
+    "Winter's Bite"
+   ]
   },
   {
    "name": "Runeforged Bloodletting Dagger",
@@ -66417,7 +66862,10 @@
    "req": {
     "dex": 58,
     "int": 41
-   }
+   },
+   "for": [
+    "Viper's Pledge"
+   ]
   },
   {
    "name": "Runemastered Heraldric Tower Shield",
@@ -66467,7 +66915,10 @@
    "spirit": null,
    "req": {
     "str": 71
-   }
+   },
+   "for": [
+    "Redblade Banner"
+   ]
   },
   {
    "name": "Jade Club",
@@ -67988,8 +68439,14 @@
     "str": 55,
     "dex": 40
    },
+   "for": [
+    "Edge of Confluence"
+   ],
    "variants": {
     "FourTwoHandSwordVerisium6": {
+     "for": [
+      "Hiltless"
+     ],
      "weapon": {
       "crit": 5.0,
       "attack_time_ms": 714,
@@ -68053,8 +68510,14 @@
    "attacks": [
     "Sword Slash"
    ],
+   "for": [
+    "Bluetongue"
+   ],
    "variants": {
     "FourOneHandSwordVerisium1a": {
+     "for": [
+      "Redbeak"
+     ],
      "weapon": {
       "crit": 5.0,
       "attack_time_ms": 645,
@@ -68114,7 +68577,10 @@
    "req": {
     "dex": 55,
     "int": 55
-   }
+   },
+   "for": [
+    "Seske's Spoon"
+   ]
   },
   {
    "name": "Runemastered Studded Boots",
@@ -68160,7 +68626,10 @@
    "spirit": null,
    "req": {
     "dex": 65
-   }
+   },
+   "for": [
+    "Thunderstep"
+   ]
   },
   {
    "name": "Runemastered Omen Crest Shield",
@@ -68212,7 +68681,10 @@
    "req": {
     "str": 38,
     "int": 38
-   }
+   },
+   "for": [
+    "Rise of the Phoenix"
+   ]
   },
   {
    "name": "Runemastered Frayed Shoes",
@@ -68261,7 +68733,10 @@
    "req": {
     "dex": 36,
     "int": 36
-   }
+   },
+   "for": [
+    "Nightwalker"
+   ]
   },
   {
    "name": "Chieftain Sword",
@@ -68491,7 +68966,10 @@
    "req": {
     "str": 53,
     "dex": 38
-   }
+   },
+   "for": [
+    "Shiversting"
+   ]
   },
   {
    "name": "Cutlass",
@@ -73331,7 +73809,10 @@
    "spirit": null,
    "req": {
     "str": 72
-   }
+   },
+   "for": [
+    "The Biting Gale"
+   ]
   },
   {
    "name": "Runemastered Fine Bracers",
@@ -73377,7 +73858,10 @@
    "spirit": null,
    "req": {
     "dex": 56
-   }
+   },
+   "for": [
+    "Maligaro's Virtuosity"
+   ]
   },
   {
    "name": "Serrated Quiver",
@@ -74485,7 +74969,10 @@
    "spirit": null,
    "req": {
     "str": 72
-   }
+   },
+   "for": [
+    "Trenchtimbre"
+   ]
   },
   {
    "name": "Runeforged Forge Maul",
@@ -74534,7 +75021,10 @@
    "spirit": null,
    "req": {
     "str": 72
-   }
+   },
+   "for": [
+    "Trephina"
+   ]
   },
   {
    "name": "Runeforged Cultist Greathammer",
@@ -74584,7 +75074,10 @@
    "spirit": null,
    "req": {
     "str": 72
-   }
+   },
+   "for": [
+    "The Empty Roar"
+   ]
   },
   {
    "name": "Runeforged Hardwood Spear",
@@ -74639,6 +75132,9 @@
    "attacks": [
     "Spear Stab",
     "Spear Throw"
+   ],
+   "for": [
+    "Splinter of Lorrata"
    ]
   },
   {
@@ -74695,6 +75191,9 @@
    "attacks": [
     "Spear Stab",
     "Spear Throw"
+   ],
+   "for": [
+    "Skysliver"
    ]
   },
   {
@@ -74751,6 +75250,9 @@
    "attacks": [
     "Spear Stab",
     "Spear Throw"
+   ],
+   "for": [
+    "Daevata's Wind"
    ]
   },
   {
@@ -74802,7 +75304,10 @@
    "req": {
     "dex": 56,
     "int": 23
-   }
+   },
+   "for": [
+    "Matsya"
+   ]
   },
   {
    "name": "Runeforged Steelpoint Quarterstaff",
@@ -74850,7 +75355,10 @@
    "req": {
     "dex": 56,
     "int": 23
-   }
+   },
+   "for": [
+    "Nazir's Judgement"
+   ]
   },
   {
    "name": "Runeforged Warden Bow",
@@ -74900,7 +75408,10 @@
    "spirit": null,
    "req": {
     "dex": 72
-   }
+   },
+   "for": [
+    "Ironbound"
+   ]
   },
   {
    "name": "Runeforged Recurve Bow",
@@ -74948,7 +75459,10 @@
    "spirit": null,
    "req": {
     "dex": 72
-   }
+   },
+   "for": [
+    "Splinterheart"
+   ]
   },
   {
    "name": "Runeforged Dyad Crossbow",
@@ -75000,7 +75514,10 @@
    "req": {
     "str": 40,
     "dex": 40
-   }
+   },
+   "for": [
+    "Double Vision"
+   ]
   },
   {
    "name": "Runemastered Steel Plate",
@@ -75046,7 +75563,10 @@
    "spirit": null,
    "req": {
     "str": 65
-   }
+   },
+   "for": [
+    "Wandering Reliquary"
+   ]
   },
   {
    "name": "Runemastered Studded Vest",
@@ -75092,7 +75612,10 @@
    "spirit": null,
    "req": {
     "dex": 65
-   }
+   },
+   "for": [
+    "Dustbloom"
+   ]
   },
   {
    "name": "Runemastered Cloaked Mail",
@@ -75139,7 +75662,10 @@
    "req": {
     "str": 36,
     "dex": 36
-   }
+   },
+   "for": [
+    "Pariah's Embrace"
+   ]
   },
   {
    "name": "Runemastered Wayfarer Jacket",
@@ -75186,7 +75712,10 @@
    "req": {
     "dex": 36,
     "int": 36
-   }
+   },
+   "for": [
+    "Vow of Naoma"
+   ]
   },
   {
    "name": "Runemastered Spired Greathelm",
@@ -75232,7 +75761,10 @@
    "spirit": null,
    "req": {
     "str": 58
-   }
+   },
+   "for": [
+    "Thrillsteel"
+   ]
   },
   {
    "name": "Runemastered Hunter Hood",
@@ -75278,7 +75810,10 @@
    "spirit": null,
    "req": {
     "dex": 58
-   }
+   },
+   "for": [
+    "Elevore"
+   ]
   },
   {
    "name": "Runemastered Chain Tiara",
@@ -75323,7 +75858,10 @@
    "spirit": null,
    "req": {
     "int": 58
-   }
+   },
+   "for": [
+    "Sandstorm Visage"
+   ]
   },
   {
    "name": "Runemastered Cowled Helm",
@@ -75370,7 +75908,10 @@
    "req": {
     "str": 32,
     "dex": 32
-   }
+   },
+   "for": [
+    "The Smiling Knight"
+   ]
   },
   {
    "name": "Runemastered Martyr Crown",
@@ -75417,7 +75958,10 @@
    "req": {
     "str": 32,
     "int": 32
-   }
+   },
+   "for": [
+    "Veil of the Night"
+   ]
   },
   {
    "name": "Runemastered Veiled Mask",
@@ -75464,7 +76008,10 @@
    "req": {
     "dex": 32,
     "int": 32
-   }
+   },
+   "for": [
+    "Atsak's Sight"
+   ]
   },
   {
    "name": "Runemastered Trimmed Greaves",
@@ -75512,7 +76059,10 @@
    "spirit": null,
    "req": {
     "str": 54
-   }
+   },
+   "for": [
+    "Trampletoe"
+   ]
   },
   {
    "name": "Runemastered Lizardscale Boots",
@@ -75558,7 +76108,10 @@
    "spirit": null,
    "req": {
     "dex": 54
-   }
+   },
+   "for": [
+    "Bushwhack"
+   ]
   },
   {
    "name": "Runemastered Feathered Sandals",
@@ -75604,7 +76157,10 @@
    "spirit": null,
    "req": {
     "int": 54
-   }
+   },
+   "for": [
+    "Windscream"
+   ]
   },
   {
    "name": "Runemastered Stacked Sabatons",
@@ -75653,7 +76209,10 @@
    "req": {
     "str": 30,
     "dex": 30
-   }
+   },
+   "for": [
+    "Obern's Bastion"
+   ]
   },
   {
    "name": "Runemastered Hunting Shoes",
@@ -75700,7 +76259,10 @@
    "req": {
     "dex": 30,
     "int": 30
-   }
+   },
+   "for": [
+    "Powertread"
+   ]
   },
   {
    "name": "Runemastered Rampart Tower Shield",
@@ -75750,7 +76312,10 @@
    "spirit": null,
    "req": {
     "str": 58
-   }
+   },
+   "for": [
+    "Lycosidae"
+   ]
   },
   {
    "name": "Runemastered Blazon Crest Shield",
@@ -75802,7 +76367,10 @@
    "req": {
     "str": 32,
     "int": 32
-   }
+   },
+   "for": [
+    "Alkem Eira"
+   ]
   },
   {
    "name": "Runemastered Sigil Crest Shield",
@@ -75854,7 +76422,10 @@
    "req": {
     "str": 32,
     "int": 32
-   }
+   },
+   "for": [
+    "Oaksworn"
+   ]
   },
   {
    "name": "Runemastered Ridged Buckler",
@@ -75905,7 +76476,10 @@
    "spirit": null,
    "req": {
     "dex": 58
-   }
+   },
+   "for": [
+    "Kaltenhalt"
+   ]
   },
   {
    "name": "Runemastered Spiked Buckler",
@@ -75956,7 +76530,10 @@
    "spirit": null,
    "req": {
     "dex": 58
-   }
+   },
+   "for": [
+    "Silverthorne"
+   ]
   },
   {
    "name": "Runemastered Crystal Focus",
@@ -76002,7 +76579,10 @@
    "spirit": null,
    "req": {
     "int": 58
-   }
+   },
+   "for": [
+    "The Eternal Spark"
+   ]
   },
   {
    "name": "Bloodletting Dagger",
@@ -76372,7 +76952,10 @@
    "spirit": null,
    "req": {
     "int": 49
-   }
+   },
+   "for": [
+    "Candlemaker"
+   ]
   },
   {
    "name": "Crumbling Maul",
@@ -76716,6 +77299,9 @@
       "movement_speed_%": -500,
       "ward": 69
      },
+     "for": [
+      "Blackbraid"
+     ],
      "level": 38,
      "name_fr": "Plastron en fourrure runeforgé",
      "req": {
@@ -76768,7 +77354,10 @@
    "spirit": null,
    "req": {
     "dex": 54
-   }
+   },
+   "for": [
+    "Radiant Grief"
+   ]
   },
   {
    "name": "Runeforged Wooden Club",
@@ -76818,7 +77407,10 @@
    "spirit": null,
    "req": {
     "str": 68
-   }
+   },
+   "for": [
+    "Brynhand's Mark"
+   ]
   },
   {
    "name": "Runeforged Slim Mace",
@@ -76868,7 +77460,10 @@
    "spirit": null,
    "req": {
     "str": 68
-   }
+   },
+   "for": [
+    "Frostbreath"
+   ]
   },
   {
    "name": "Runeforged Warpick",
@@ -76919,7 +77514,10 @@
    "spirit": null,
    "req": {
     "str": 68
-   }
+   },
+   "for": [
+    "Sculpted Suffering"
+   ]
   },
   {
    "name": "Runeforged Felled Greatclub",
@@ -76966,7 +77564,10 @@
    "spirit": null,
    "req": {
     "str": 68
-   }
+   },
+   "for": [
+    "Hoghunt"
+   ]
   },
   {
    "name": "Runeforged Oak Greathammer",
@@ -77015,7 +77616,10 @@
    "spirit": null,
    "req": {
     "str": 68
-   }
+   },
+   "for": [
+    "Hrimnor's Hymn"
+   ]
   },
   {
    "name": "Runeforged Studded Greatclub",
@@ -77064,7 +77668,10 @@
    "spirit": null,
    "req": {
     "str": 68
-   }
+   },
+   "for": [
+    "Brain Rattler"
+   ]
   },
   {
    "name": "Runeforged Ironhead Spear",
@@ -77119,6 +77726,9 @@
    "attacks": [
     "Spear Stab",
     "Spear Throw"
+   ],
+   "for": [
+    "Tyranny's Grip"
    ]
   },
   {
@@ -77175,6 +77785,9 @@
    "attacks": [
     "Spear Stab",
     "Spear Throw"
+   ],
+   "for": [
+    "Chainsting"
    ]
   },
   {
@@ -77225,7 +77838,10 @@
    "req": {
     "dex": 54,
     "int": 23
-   }
+   },
+   "for": [
+    "The Blood Thorn"
+   ]
   },
   {
    "name": "Runeforged Long Quarterstaff",
@@ -77275,7 +77891,10 @@
    "req": {
     "dex": 54,
     "int": 23
-   }
+   },
+   "for": [
+    "Pillar of the Caged God"
+   ]
   },
   {
    "name": "Runeforged Gothic Quarterstaff",
@@ -77325,7 +77944,10 @@
    "req": {
     "dex": 54,
     "int": 23
-   }
+   },
+   "for": [
+    "The Sentry"
+   ]
   },
   {
    "name": "Runeforged Makeshift Crossbow",
@@ -77377,7 +77999,10 @@
    "req": {
     "str": 39,
     "dex": 39
-   }
+   },
+   "for": [
+    "Mist Whisper"
+   ]
   },
   {
    "name": "Runeforged Tense Crossbow",
@@ -77429,7 +78054,10 @@
    "req": {
     "str": 39,
     "dex": 39
-   }
+   },
+   "for": [
+    "Rampart Raptor"
+   ]
   },
   {
    "name": "Runeforged Sturdy Crossbow",
@@ -77482,7 +78110,10 @@
    "req": {
     "str": 39,
     "dex": 39
-   }
+   },
+   "for": [
+    "Gatecrasher"
+   ]
   },
   {
    "name": "Runeforged Changeling Talisman",
@@ -77530,7 +78161,10 @@
    "req": {
     "str": 45,
     "int": 32
-   }
+   },
+   "for": [
+    "Amor Mandragora"
+   ]
   },
   {
    "name": "Runeforged Nettle Talisman",
@@ -77578,7 +78212,10 @@
    "req": {
     "str": 45,
     "int": 32
-   }
+   },
+   "for": [
+    "Spiteful Floret"
+   ]
   },
   {
    "name": "Runeforged Familial Talisman",
@@ -77628,7 +78265,10 @@
    "req": {
     "str": 45,
     "int": 32
-   }
+   },
+   "for": [
+    "Hysseg's Claw"
+   ]
   },
   {
    "name": "Runemastered Rusted Cuirass",
@@ -77674,7 +78314,10 @@
    "spirit": null,
    "req": {
     "str": 61
-   }
+   },
+   "for": [
+    "Bramblejack"
+   ]
   },
   {
    "name": "Runemastered Iron Cuirass",
@@ -77720,7 +78363,10 @@
    "spirit": null,
    "req": {
     "str": 61
-   }
+   },
+   "for": [
+    "Edyrn's Tusks"
+   ]
   },
   {
    "name": "Runemastered Maraketh Cuirass",
@@ -77766,7 +78412,10 @@
    "spirit": null,
    "req": {
     "str": 61
-   }
+   },
+   "for": [
+    "Titanrot Cataphract"
+   ]
   },
   {
    "name": "Runemastered Leather Vest",
@@ -77810,6 +78459,9 @@
    "flask": null,
    "weapon": null,
    "spirit": null,
+   "for": [
+    "The Wanderer"
+   ],
    "variants": {
     "FourBodyDex1VerisiumUnique1": {
      "armour": {
@@ -77819,6 +78471,9 @@
       "movement_speed_%": -300,
       "ward": 165
      },
+     "for": [
+      "Bristleboar"
+     ],
      "level": 38,
      "req": {
       "dex": 61
@@ -77870,7 +78525,10 @@
    "spirit": null,
    "req": {
     "dex": 61
-   }
+   },
+   "for": [
+    "Foxshade"
+   ]
   },
   {
    "name": "Runemastered Pathfinder Coat",
@@ -77916,7 +78574,10 @@
    "spirit": null,
    "req": {
     "dex": 61
-   }
+   },
+   "for": [
+    "Ashrend"
+   ]
   },
   {
    "name": "Runemastered Shrouded Vest",
@@ -77962,7 +78623,10 @@
    "spirit": null,
    "req": {
     "dex": 61
-   }
+   },
+   "for": [
+    "Sands of Silk"
+   ]
   },
   {
    "name": "Runemastered Rhoahide Coat",
@@ -78008,7 +78672,10 @@
    "spirit": null,
    "req": {
     "dex": 61
-   }
+   },
+   "for": [
+    "Briskwrap"
+   ]
   },
   {
    "name": "Runemastered Tattered Robe",
@@ -78054,7 +78721,10 @@
    "spirit": null,
    "req": {
     "int": 61
-   }
+   },
+   "for": [
+    "Ghostwrithe"
+   ]
   },
   {
    "name": "Runemastered Feathered Robe",
@@ -78100,7 +78770,10 @@
    "spirit": null,
    "req": {
     "int": 61
-   }
+   },
+   "for": [
+    "Bitterbloom"
+   ]
   },
   {
    "name": "Runemastered Hexer's Robe",
@@ -78146,7 +78819,10 @@
    "spirit": null,
    "req": {
     "int": 61
-   }
+   },
+   "for": [
+    "The Black Doubt"
+   ]
   },
   {
    "name": "Runemastered Bone Raiment",
@@ -78192,7 +78868,10 @@
    "spirit": null,
    "req": {
     "int": 61
-   }
+   },
+   "for": [
+    "Necromantle"
+   ]
   },
   {
    "name": "Runemastered Silk Robe",
@@ -78238,7 +78917,11 @@
    "spirit": null,
    "req": {
     "int": 61
-   }
+   },
+   "for": [
+    "Cloak of Flame",
+    "Temporalis"
+   ]
   },
   {
    "name": "Runemastered Keth Raiment",
@@ -78284,7 +78967,10 @@
    "spirit": null,
    "req": {
     "int": 61
-   }
+   },
+   "for": [
+    "Prayers for Rain"
+   ]
   },
   {
    "name": "Runemastered Chain Mail",
@@ -78331,7 +79017,10 @@
    "req": {
     "str": 35,
     "dex": 35
-   }
+   },
+   "for": [
+    "Coat of Red"
+   ]
   },
   {
    "name": "Runemastered Rogue Armour",
@@ -78378,7 +79067,10 @@
    "req": {
     "str": 35,
     "dex": 35
-   }
+   },
+   "for": [
+    "The Barrow Dweller"
+   ]
   },
   {
    "name": "Runemastered Vagabond Armour",
@@ -78425,7 +79117,8 @@
    "req": {
     "str": 35,
     "dex": 35
-   }
+   },
+   "for": []
   },
   {
    "name": "Runemastered Pilgrim Vestments",
@@ -78472,7 +79165,10 @@
    "req": {
     "str": 35,
     "int": 35
-   }
+   },
+   "for": [
+    "Enfolding Dawn"
+   ]
   },
   {
    "name": "Runemastered Mail Vestments",
@@ -78519,7 +79215,10 @@
    "req": {
     "str": 35,
     "int": 35
-   }
+   },
+   "for": [
+    "Icetomb"
+   ]
   },
   {
    "name": "Runemastered Shaman Mantle",
@@ -78566,7 +79265,10 @@
    "req": {
     "str": 35,
     "int": 35
-   }
+   },
+   "for": [
+    "Reverie"
+   ]
   },
   {
    "name": "Runemastered Hermit Garb",
@@ -78613,7 +79315,10 @@
    "req": {
     "dex": 35,
     "int": 35
-   }
+   },
+   "for": [
+    "Apron of Emiran"
+   ]
   },
   {
    "name": "Runemastered Waxed Jacket",
@@ -78660,7 +79365,10 @@
    "req": {
     "dex": 35,
     "int": 35
-   }
+   },
+   "for": [
+    "Gloomform"
+   ]
   },
   {
    "name": "Runemastered Marabout Garb",
@@ -78707,7 +79415,10 @@
    "req": {
     "dex": 35,
     "int": 35
-   }
+   },
+   "for": [
+    "Sierran Inheritance"
+   ]
   },
   {
    "name": "Runemastered Rusted Greathelm",
@@ -78753,7 +79464,11 @@
    "spirit": null,
    "req": {
     "str": 54
-   }
+   },
+   "for": [
+    "Horns of Brynden",
+    "Wings of Caelyn"
+   ]
   },
   {
    "name": "Runemastered Soldier Greathelm",
@@ -78799,7 +79514,10 @@
    "spirit": null,
    "req": {
     "str": 54
-   }
+   },
+   "for": [
+    "Ezomyte Peak"
+   ]
   },
   {
    "name": "Runemastered Wrapped Greathelm",
@@ -78845,7 +79563,10 @@
    "spirit": null,
    "req": {
     "str": 54
-   }
+   },
+   "for": [
+    "Black Sun Crest"
+   ]
   },
   {
    "name": "Runemastered Shabby Hood",
@@ -78891,7 +79612,10 @@
    "spirit": null,
    "req": {
     "dex": 54
-   }
+   },
+   "for": [
+    "Innsmouth"
+   ]
   },
   {
    "name": "Runemastered Felt Cap",
@@ -78937,7 +79661,10 @@
    "spirit": null,
    "req": {
     "dex": 54
-   }
+   },
+   "for": [
+    "Goldrim"
+   ]
   },
   {
    "name": "Runemastered Twig Circlet",
@@ -78983,7 +79710,10 @@
    "spirit": null,
    "req": {
     "int": 54
-   }
+   },
+   "for": [
+    "Crown of Thorns"
+   ]
   },
   {
    "name": "Runemastered Wicker Tiara",
@@ -79029,7 +79759,10 @@
    "spirit": null,
    "req": {
     "int": 54
-   }
+   },
+   "for": [
+    "The Devouring Diadem"
+   ]
   },
   {
    "name": "Runemastered Beaded Circlet",
@@ -79075,7 +79808,10 @@
    "spirit": null,
    "req": {
     "int": 54
-   }
+   },
+   "for": [
+    "Visage of Ayah"
+   ]
   },
   {
    "name": "Runemastered Brimmed Helm",
@@ -79122,7 +79858,10 @@
    "req": {
     "str": 31,
     "dex": 31
-   }
+   },
+   "for": [
+    "Greymake"
+   ]
   },
   {
    "name": "Runemastered Guarded Helm",
@@ -79169,7 +79908,10 @@
    "req": {
     "str": 31,
     "dex": 31
-   }
+   },
+   "for": [
+    "Erian's Cobble"
+   ]
   },
   {
    "name": "Runemastered Visored Helm",
@@ -79216,7 +79958,10 @@
    "req": {
     "str": 31,
     "dex": 31
-   }
+   },
+   "for": [
+    "Ironride"
+   ]
   },
   {
    "name": "Runemastered Iron Crown",
@@ -79263,7 +80008,10 @@
    "req": {
     "str": 31,
     "int": 31
-   }
+   },
+   "for": [
+    "Crown of the Victor"
+   ]
   },
   {
    "name": "Runemastered Horned Crown",
@@ -79310,7 +80058,10 @@
    "req": {
     "str": 31,
     "int": 31
-   }
+   },
+   "for": [
+    "Bronzebeard"
+   ]
   },
   {
    "name": "Runemastered Cultist Crown",
@@ -79357,7 +80108,10 @@
    "req": {
     "str": 31,
     "int": 31
-   }
+   },
+   "for": [
+    "Crown of the Pale King"
+   ]
   },
   {
    "name": "Runemastered Hewn Mask",
@@ -79404,7 +80158,10 @@
    "req": {
     "dex": 31,
     "int": 31
-   }
+   },
+   "for": [
+    "The Hollow Mask"
+   ]
   },
   {
    "name": "Runemastered Face Mask",
@@ -79451,7 +80208,10 @@
    "req": {
     "dex": 31,
     "int": 31
-   }
+   },
+   "for": [
+    "Mask of the Sanguimancer"
+   ]
   },
   {
    "name": "Runemastered Hooded Mask",
@@ -79498,7 +80258,10 @@
    "req": {
     "dex": 31,
     "int": 31
-   }
+   },
+   "for": [
+    "Leer Cast"
+   ]
   },
   {
    "name": "Runemastered Stocky Mitts",
@@ -79544,7 +80307,10 @@
    "spirit": null,
    "req": {
     "str": 48
-   }
+   },
+   "for": [
+    "Facebreaker"
+   ]
   },
   {
    "name": "Runemastered Riveted Mitts",
@@ -79590,7 +80356,10 @@
    "spirit": null,
    "req": {
     "str": 48
-   }
+   },
+   "for": [
+    "Treefingers"
+   ]
   },
   {
    "name": "Runemastered Tempered Mitts",
@@ -79636,7 +80405,10 @@
    "spirit": null,
    "req": {
     "str": 48
-   }
+   },
+   "for": [
+    "Lochtonial Caress"
+   ]
   },
   {
    "name": "Runemastered Bolstered Mitts",
@@ -79682,7 +80454,10 @@
    "spirit": null,
    "req": {
     "str": 48
-   }
+   },
+   "for": [
+    "Dreadfist"
+   ]
   },
   {
    "name": "Runemastered Suede Bracers",
@@ -79728,7 +80503,10 @@
    "spirit": null,
    "req": {
     "dex": 48
-   }
+   },
+   "for": [
+    "Northpaw"
+   ]
   },
   {
    "name": "Runemastered Firm Bracers",
@@ -79774,7 +80552,10 @@
    "spirit": null,
    "req": {
     "dex": 48
-   }
+   },
+   "for": [
+    "Grip of Winter"
+   ]
   },
   {
    "name": "Runemastered Sectioned Bracers",
@@ -79820,7 +80601,10 @@
    "spirit": null,
    "req": {
     "dex": 48
-   }
+   },
+   "for": [
+    "Idle Hands"
+   ]
   },
   {
    "name": "Runemastered Spined Bracers",
@@ -79866,7 +80650,10 @@
    "spirit": null,
    "req": {
     "dex": 48
-   }
+   },
+   "for": [
+    "Snakebite"
+   ]
   },
   {
    "name": "Runemastered Torn Gloves",
@@ -79912,7 +80699,10 @@
    "spirit": null,
    "req": {
     "int": 48
-   }
+   },
+   "for": [
+    "Painter's Servant"
+   ]
   },
   {
    "name": "Runemastered Stitched Gloves",
@@ -79958,7 +80748,10 @@
    "spirit": null,
    "req": {
     "int": 48
-   }
+   },
+   "for": [
+    "Doedre's Tenure"
+   ]
   },
   {
    "name": "Runemastered Jewelled Gloves",
@@ -80004,7 +80797,10 @@
    "spirit": null,
    "req": {
     "int": 48
-   }
+   },
+   "for": [
+    "Kitoko's Current"
+   ]
   },
   {
    "name": "Runemastered Ringmail Gauntlets",
@@ -80051,7 +80847,10 @@
    "req": {
     "str": 27,
     "dex": 27
-   }
+   },
+   "for": [
+    "Jarngreipr"
+   ]
   },
   {
    "name": "Runemastered Layered Gauntlets",
@@ -80098,7 +80897,10 @@
    "req": {
     "str": 27,
     "dex": 27
-   }
+   },
+   "for": [
+    "Aurseize"
+   ]
   },
   {
    "name": "Runemastered Rope Cuffs",
@@ -80145,7 +80947,10 @@
    "req": {
     "str": 27,
     "int": 27
-   }
+   },
+   "for": [
+    "Gravebind"
+   ]
   },
   {
    "name": "Runemastered Aged Cuffs",
@@ -80192,7 +80997,10 @@
    "req": {
     "str": 27,
     "int": 27
-   }
+   },
+   "for": [
+    "Shackles of the Wretched"
+   ]
   },
   {
    "name": "Runemastered Gauze Wraps",
@@ -80239,7 +81047,10 @@
    "req": {
     "dex": 27,
     "int": 27
-   }
+   },
+   "for": [
+    "Plaguefinger"
+   ]
   },
   {
    "name": "Runemastered Linen Wraps",
@@ -80286,7 +81097,8 @@
    "req": {
     "dex": 27,
     "int": 27
-   }
+   },
+   "for": []
   },
   {
    "name": "Runemastered Rough Greaves",
@@ -80334,7 +81146,10 @@
    "spirit": null,
    "req": {
     "str": 51
-   }
+   },
+   "for": [
+    "Legionstride"
+   ]
   },
   {
    "name": "Runemastered Iron Greaves",
@@ -80382,7 +81197,10 @@
    "spirit": null,
    "req": {
     "str": 51
-   }
+   },
+   "for": [
+    "Corpsewade"
+   ]
   },
   {
    "name": "Runemastered Bronze Greaves",
@@ -80430,7 +81248,10 @@
    "spirit": null,
    "req": {
     "str": 51
-   }
+   },
+   "for": [
+    "The Infinite Pursuit"
+   ]
   },
   {
    "name": "Runemastered Laced Boots",
@@ -80478,7 +81299,10 @@
    "spirit": null,
    "req": {
     "dex": 51
-   }
+   },
+   "for": [
+    "Briarpatch"
+   ]
   },
   {
    "name": "Runemastered Embossed Boots",
@@ -80526,7 +81350,10 @@
    "spirit": null,
    "req": {
     "dex": 51
-   }
+   },
+   "for": [
+    "Gamblesprint"
+   ]
   },
   {
    "name": "Runemastered Straw Sandals",
@@ -80574,7 +81401,10 @@
    "spirit": null,
    "req": {
     "int": 51
-   }
+   },
+   "for": [
+    "Luminous Pace"
+   ]
   },
   {
    "name": "Runemastered Wrapped Sandals",
@@ -80622,7 +81452,10 @@
    "spirit": null,
    "req": {
     "int": 51
-   }
+   },
+   "for": [
+    "Wanderlust"
+   ]
   },
   {
    "name": "Runemastered Lattice Sandals",
@@ -80670,7 +81503,10 @@
    "spirit": null,
    "req": {
     "int": 51
-   }
+   },
+   "for": [
+    "Bones of Ullr"
+   ]
   },
   {
    "name": "Runemastered Silk Slippers",
@@ -80716,7 +81552,10 @@
    "spirit": null,
    "req": {
     "int": 51
-   }
+   },
+   "for": [
+    "Wondertrap"
+   ]
   },
   {
    "name": "Runemastered Mail Sabatons",
@@ -80765,7 +81604,10 @@
    "req": {
     "str": 29,
     "dex": 29
-   }
+   },
+   "for": [
+    "The Knight-errant"
+   ]
   },
   {
    "name": "Runemastered Braced Sabatons",
@@ -80814,7 +81656,10 @@
    "req": {
     "str": 29,
     "dex": 29
-   }
+   },
+   "for": [
+    "Darkray Vectors"
+   ]
   },
   {
    "name": "Runemastered Secured Leggings",
@@ -80863,7 +81708,10 @@
    "req": {
     "str": 29,
     "int": 29
-   }
+   },
+   "for": [
+    "Wake of Destruction"
+   ]
   },
   {
    "name": "Runemastered Threaded Shoes",
@@ -80912,7 +81760,11 @@
    "req": {
     "dex": 29,
     "int": 29
-   }
+   },
+   "for": [
+    "Beetlebite",
+    "Ghostmarch"
+   ]
   },
   {
    "name": "Runemastered Splintered Tower Shield",
@@ -80962,7 +81814,10 @@
    "spirit": null,
    "req": {
     "str": 54
-   }
+   },
+   "for": [
+    "Dionadair"
+   ]
   },
   {
    "name": "Runemastered Painted Tower Shield",
@@ -81012,7 +81867,10 @@
    "spirit": null,
    "req": {
     "str": 54
-   }
+   },
+   "for": [
+    "Wulfsbane"
+   ]
   },
   {
    "name": "Runemastered Braced Tower Shield",
@@ -81062,7 +81920,10 @@
    "spirit": null,
    "req": {
     "str": 54
-   }
+   },
+   "for": [
+    "Doomgate"
+   ]
   },
   {
    "name": "Runemastered Barricade Tower Shield",
@@ -81112,7 +81973,10 @@
    "spirit": null,
    "req": {
     "str": 54
-   }
+   },
+   "for": [
+    "Window to Paradise"
+   ]
   },
   {
    "name": "Runemastered Hardwood Targe",
@@ -81164,7 +82028,10 @@
    "req": {
     "str": 31,
     "dex": 31
-   }
+   },
+   "for": [
+    "Arvil's Wheel"
+   ]
   },
   {
    "name": "Runemastered Crescent Targe",
@@ -81216,7 +82083,10 @@
    "req": {
     "str": 31,
     "dex": 31
-   }
+   },
+   "for": [
+    "Feathered Fortress"
+   ]
   },
   {
    "name": "Runemastered Emblem Crest Shield",
@@ -81268,7 +82138,10 @@
    "req": {
     "str": 31,
     "int": 31
-   }
+   },
+   "for": [
+    "Saffell's Frame"
+   ]
   },
   {
    "name": "Runemastered Jingling Crest Shield",
@@ -81320,7 +82193,10 @@
    "req": {
     "str": 31,
     "int": 31
-   }
+   },
+   "for": [
+    "Crest of Ardura"
+   ]
   },
   {
    "name": "Runemastered Leather Buckler",
@@ -81371,7 +82247,10 @@
    "spirit": null,
    "req": {
     "dex": 54
-   }
+   },
+   "for": [
+    "Dunkelhalt"
+   ]
   },
   {
    "name": "Runemastered Wooden Buckler",
@@ -81422,7 +82301,10 @@
    "spirit": null,
    "req": {
     "dex": 54
-   }
+   },
+   "for": [
+    "Nocturne"
+   ]
   },
   {
    "name": "Runemastered Plated Buckler",
@@ -81473,7 +82355,10 @@
    "spirit": null,
    "req": {
     "dex": 54
-   }
+   },
+   "for": [
+    "Rondel de Ezo"
+   ]
   },
   {
    "name": "Runemastered Iron Buckler",
@@ -81524,7 +82409,10 @@
    "spirit": null,
    "req": {
     "dex": 54
-   }
+   },
+   "for": [
+    "Bloodbarrier"
+   ]
   },
   {
    "name": "Runemastered Twig Focus",
@@ -81570,7 +82458,10 @@
    "spirit": null,
    "req": {
     "int": 54
-   }
+   },
+   "for": [
+    "Deathrattle"
+   ]
   },
   {
    "name": "Runemastered Woven Focus",
@@ -81616,7 +82507,10 @@
    "spirit": null,
    "req": {
     "int": 54
-   }
+   },
+   "for": [
+    "Threaded Light"
+   ]
   },
   {
    "name": "Runemastered Antler Focus",
@@ -81662,7 +82556,10 @@
    "spirit": null,
    "req": {
     "int": 54
-   }
+   },
+   "for": [
+    "Effigy of Cruelty"
+   ]
   },
   {
    "name": "Runemastered Engraved Focus",
@@ -81708,7 +82605,10 @@
    "spirit": null,
    "req": {
     "int": 54
-   }
+   },
+   "for": [
+    "Carrion Call"
+   ]
   },
   {
    "name": "Runemastered Tonal Focus",
@@ -81754,7 +82654,10 @@
    "spirit": null,
    "req": {
     "int": 54
-   }
+   },
+   "for": [
+    "Serpent's Lesson"
+   ]
   },
   {
    "name": "Treasured Blade",
@@ -103101,7 +104004,11 @@
    ],
    "flask": null,
    "weapon": null,
-   "spirit": null
+   "spirit": null,
+   "for": [
+    "Skin of the Loyal",
+    "Tabula Rasa"
+   ]
   },
   {
    "name": "Runeforged Rusted Greathelm",
@@ -103764,7 +104671,10 @@
    ],
    "flask": null,
    "weapon": null,
-   "spirit": null
+   "spirit": null,
+   "for": [
+    "Seven-League Step"
+   ]
   }
  ],
  "implicits": {

@@ -1874,17 +1874,6 @@
   "base": "Spiked Club",
   "mods": [
    {
-    "id": "SwordImplicitWeaponRange1",
-    "text": "25% increased Melee Strike Range with this weapon",
-    "stats": [
-     [
-      "local_+%_weapon_range",
-      25,
-      25
-     ]
-    ]
-   },
-   {
     "id": "UniqueLocalAddedPhysicalDamage10",
     "text": "Adds (13—15) to (22—25) Physical Damage",
     "stats": [
@@ -9122,17 +9111,6 @@
   "name_tr": "Haham",
   "base": "Grand Spear",
   "mods": [
-   {
-    "id": "SwordImplicitWeaponRange1",
-    "text": "25% increased Melee Strike Range with this weapon",
-    "stats": [
-     [
-      "local_+%_weapon_range",
-      25,
-      25
-     ]
-    ]
-   },
    {
     "id": "UniqueRighteousDescentSkill1",
     "text": "",
@@ -35434,17 +35412,6 @@
   "base": "Prismatic Ring",
   "mods": [
    {
-    "id": "AmuletImplicitAllElementalResistances",
-    "text": "+(7—10)% to all Elemental Resistances",
-    "stats": [
-     [
-      "base_resist_all_elements_%",
-      7,
-      10
-     ]
-    ]
-   },
-   {
     "id": "UniqueCriticalStrikeChance1",
     "text": "(20—30)% increased Critical Hit Chance",
     "stats": [
@@ -35689,17 +35656,6 @@
   "base": "Prismatic Ring",
   "mods": [
    {
-    "id": "AmuletImplicitAllElementalResistances",
-    "text": "+(7—10)% to all Elemental Resistances",
-    "stats": [
-     [
-      "base_resist_all_elements_%",
-      7,
-      10
-     ]
-    ]
-   },
-   {
     "id": "UniqueDamagePerElementalAilment1",
     "text": "(10—20)% increased Damage for each type of Elemental Ailment on Enemy",
     "stats": [
@@ -35942,17 +35898,6 @@
   "name_tr": "Kulemak'ın Kontrolü",
   "base": "Abyssal Signet",
   "mods": [
-   {
-    "id": "UniqueLoreweaveKulemak1",
-    "text": "Inflict Abyssal Wasting on Hit",
-    "stats": [
-     [
-      "abyssal_wasting_on_hit",
-      1,
-      1
-     ]
-    ]
-   },
    {
     "id": "TokenOfPassageReducedPresenceUnique_1",
     "text": "(30—20)% reduced Presence Area of Effect",

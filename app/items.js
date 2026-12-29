@@ -18,6 +18,10 @@ const fistOf = it => BASE[(baseOf(it).tags.includes('runeforged') ? D.fists.rune
 // uniques: unique -> mods link from poe2db, every mod matched to the game's Mods table (see _tool/uniques.py)
 const UNIQUES = await fetch('poe2_data/available/unique_items.json').then(r => r.ok ? r.json() : []).catch(() => []);
 const UNIQ = Object.fromEntries(UNIQUES.filter(u => baseOf(u)).map(u => [u.name, u]));
+// what Verisium makes a unique's base into (a base's `for`: the uniques only that craft gives it), and its name for make
+const RUNIC = {};
+for (const b of D.bases) for (const v of [b, ...Object.values(b.variants || {})]) for (const n of v.for || []) (RUNIC[n] ||= []).push(v);
+const runicOf = u => RUNIC[u.name] || [], keyOf = (b, u) => (u ? u.name + '#' : '') + b.name + (b.variant ? '#' + b.variant : '');
 // a unique's modifier that is one of several, each item with its own (Split Personality: a class start each): all of
 // them by each one's id (available.py mod_forms); the data names one, the item's own line says which
 const FORMS = Object.fromEntries((D.mod_forms || []).flatMap(g => g.map(m => [m.id, g])));
@@ -548,7 +552,7 @@ export function parseItem(text) {
   for (let i = ri + 1; i < raw.length && head.length < 2 && !META.test(raw[i]); i++) head.push(raw[i]);
   const strip = n => n.replace(/^Superior /, '').toLowerCase();
   let u = head.map(n => UNIQ[n]).find(Boolean) || (head.length > 1 ? uniqNamed(head) : undefined);
-  let base = u ? baseOf(u) : head.map(n => NAMED.get(strip(n))).find(Boolean)   // a magic item's name has the base's in it
+  let base = u ? head.map(n => NAMED.get(strip(n))).find(b => b && runicOf(u).some(v => v.name === b.name)) || baseOf(u) : head.map(n => NAMED.get(strip(n))).find(Boolean)   // a magic item's name has the base's in it
     || [...NAMED].filter(([n]) => head.some(h => h.toLowerCase().includes(n))).sort((a, b) => b[0].length - a[0].length)[0]?.[1];
   if (!base) return null;
   // "{…}" opens a line in Path of Building (its tags) and is a whole line in the game's detailed text (the modifier's
@@ -594,7 +598,7 @@ export function parseItem(text) {
   if (base.variants) { const kinds = [['armour', 'Armour:'], ['evasion', 'Evasion'], ['energy_shield', 'Energy Shield:']], shown = kinds.map(([, l]) => raw.some(x => x.startsWith(l)));
     const score = v => matchLines([...impl, ...expl], v.implicits.flatMap((id, i) => shapes(i, D.implicits[id]))).found.length * 4 - v.implicits.length
       + (v.grants || []).filter(g => raw.some(l => l.includes(g))).length * 4 + (v.armour && shown.includes(true) ? kinds.filter(([k], i) => !!v.armour[k] === shown[i]).length : 0);
-    base = [base, ...Object.values(base.variants)].reduce((a, v) => score(v) > score(a) ? v : a); }
+    base = [base, ...Object.values(base.variants)].filter((v, _, L) => !u || !L.some(x => x.for?.includes(u.name)) || v.for?.includes(u.name)).reduce((a, v) => score(v) > score(a) ? v : a); }
   const item = { base: base.name, ...(base.variant && { variant: base.variant }), implicits: base.implicits.map(id => fixVals(D.implicits[id])), mods: [] };
   // given as Fists of Stone already (Way of the Stonefist): that form's implicits are its own, with no roll, and its
   // modifiers are read as that form's (item.fistVals). A unique stays the unique it is; of any other, which gloves it
@@ -728,12 +732,12 @@ function socketsOf(item, names, n) {
 // nothing here depends on how a line is worded or in which language.
 const TRADE = await fetch('poe2_data/available/trade_mods.json').then(r => r.ok ? r.json() : {}).then(j => j.mods || {}).catch(() => ({}));
 // a base or unique as it is when first equipped: every roll at its best
-export const itemNames = () => [...Object.keys(UNIQ), ...D.bases.map(b => b.name)];   // what newItem makes (the AI chat's find)
+export const itemNames = () => [...Object.keys(UNIQ), ...D.bases.filter(b => !b.for).map(b => b.name)];   // what newItem makes (the AI chat's find)
 export const newItem = name => make(name);   // a base or unique as first equipped, for the optimizer's suggestions
 // a unique whose modifiers are drawn from a list (Morior Invictus, Heart of the Well...): how many it has of each affix
 // (picks: { any: 3 }) and the list, [affix, modifier] each at its best roll; null for the others
 export const drawnMods = name => { const u = UNIQ[name]; return u?.picks ? { picks: u.picks, mods: u.pool.map(m => [m.affix || 'any', { id: m.id, values: fixVals(m.stats) }]) } : null; };
-const make = name => { const [n, variant] = name.split('#'), u = UNIQ[n], b = baseOf({ base: u ? u.base : n, variant });
+const make = name => { const [n, ...of] = name.split('#'), u = UNIQ[n], b = baseOf({ base: u ? of.shift() || u.base : n, variant: of[0] });   // 'Unique#base#variant': one made better with Verisium
   return b && { ...(u && { unique: u.name }), base: b.name, ...(b.variant && { variant: b.variant }), implicits: b.implicits.map(id => fixVals(D.implicits[id])), mods: u ? u.mods.map(m => ({ id: m.id, values: fixVals(m.stats) })) : [] }; };
 export const classOf = it => baseOf(it)?.class;
 export const martial = it => !!baseOf(it)?.tags?.includes('weapon');   // keywords MartialWeapon: the weapons tagged so (no wands, staves, sceptres)
@@ -840,8 +844,8 @@ export function rollable(name) {
   for (const a of D.affixes) if (canRoll(a, base) && !(top.get(fk(a))?.level >= a.level)) top.set(fk(a), a);
   return [...top.values()].map(a => ({ id: a.id, affix: a.affix, family: a.family, values: fixVals(a.stats) }));
 }
-export const basesFor = slot => D.bases.filter(b => b.slots.includes(slotType(slot)));   // every base a slot can hold (the Optimizer's Surprise me!)
-export const uniquesFor = slot => UNIQUES.filter(u => baseOf(u)?.slots.includes(slotType(slot))).map(u => u.name);   // every unique a slot can hold (the build creator's)
+export const basesFor = slot => D.bases.filter(b => !b.for && b.slots.includes(slotType(slot)));   // every base a slot can hold (the Optimizer's Surprise me!)
+export const uniquesFor = slot => UNIQUES.filter(u => baseOf(u)?.slots.includes(slotType(slot))).flatMap(u => [u.name, ...runicOf(u).map(b => keyOf(b, u))]);   // every unique a slot can hold, those made better with Verisium too (the build creator's)
 export const slotClasses = (slot, giant) => [...new Set(D.bases.filter(b => b.slots.includes(slotType(slot)) || giant && slot === 'offhand' && GIANT_ONE_HAND.test(b.class)).map(b => b.class))];   // giant: Giant's Blood's two-handed ones in the off hand too
 // Which stat each number of a modifier's lines is: the one with that range, as shown (reduced: negated; per second:
 // stored per minute...). -> [{ hash, at: [{ k (index in stats), scale (shown / stored) } | null per number shown] }]
@@ -892,7 +896,7 @@ export function priceLines(it) {
 // bare = the base alone, item = the base with only this modifier: what the line is worth is the difference.
 export function affixLines(cls, first) {
   const kind = b => b.tags.filter(x => !/_basetype$|^runeforged$|^default$/.test(x)).sort().join(), seen = new Set(), out = new Map();
-  const bases = [BASE[first], ...D.bases.filter(b => b.class === cls).sort((a, b) => b.level - a.level)]
+  const bases = [BASE[first], ...D.bases.filter(b => b.class === cls && !b.for).sort((a, b) => b.level - a.level)]
     .filter(b => b && b.class === cls && !seen.has(kind(b)) && seen.add(kind(b)));
   for (const base of bases) {
     const top = new Map(), fk = a => a.family + '|' + a.stats.map(([id]) => id);   // family and stats -> its highest tier this base rolls (a family holds several: +# to Level of all Melee / Spell / Projectile Skills)
@@ -1114,9 +1118,9 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
     ...DEFS.filter(([k]) => b.armour?.[k]).map(([k, l]) => `${t(l)} ${b.armour[k]}`), ...b.weapon ? [`${b.weapon.min}–${b.weapon.max}`] : []].join(' · ');
   const lists = Object.fromEntries(types.map(s => [s, [
     ...Object.values(UNIQ).filter(u => baseOf(u).slots.includes(s)).sort((a, b) => a.name.localeCompare(b.name))
-      .map(u => ({ v: u.name, c: baseOf(u).class, cls: 'unique', name: tn(u), sub: t('Unique') + ' · ' + (tn(baseOf(u)) || u.base), img: D.unique_img[u.name] || baseOf(u).img })),
-    ...D.bases.filter(b => b.slots.includes(s)).flatMap(b => [b, ...Object.values(b.variants || {})]).sort((a, b) => a.level - b.level)
-      .map(b => ({ v: b.name + (b.variant ? '#' + b.variant : ''), c: b.class, cls: 'normal', name: tn(b), sub: (tn(b) !== b.name ? b.name + ' · ' : '') + t('lv {0}', b.level) + (b.variants ? ' · ' + tell(b) : ''), img: b.img })),
+      .flatMap(u => [baseOf(u), ...runicOf(u)].map((b, k) => ({ v: k ? keyOf(b, u) : u.name, c: b.class, cls: 'unique', name: tn(u), sub: t('Unique') + ' · ' + tn(b) + (k ? ' · ' + tell(b) : ''), img: D.unique_img[u.name] || baseOf(u).img }))),
+    ...D.bases.filter(b => b.slots.includes(s)).flatMap(b => [b, ...Object.values(b.variants || {})]).filter(b => !b.for).sort((a, b) => a.level - b.level)
+      .map(b => ({ v: keyOf(b), c: b.class, cls: 'normal', name: tn(b), sub: (tn(b) !== b.name ? b.name + ' · ' : '') + t('lv {0}', b.level) + (b.variants ? ' · ' + tell(b) : ''), img: b.img })),
   ].map(o => ({ ...o, key: (o.name + ' ' + o.sub + ' ' + o.v).toLowerCase(),
     html: `<li class="${o.cls}" data-base="${esc(o.v)}"><img src="${img(o.img)}" alt="" loading="lazy"><span>${esc(o.name)}<small>${esc(o.sub)}</small>` }))]));
   // what the build would gain or lose with `it` in `slot`, against how it is now; kept until the next render
@@ -1412,6 +1416,9 @@ export function initItems(el, getReal, changed, jewelSockets, snapOf0, tree, tra
 }
 
 // self-check, a rare as the game copies it (detailed text): two plain modifiers, not the two-line one of another tier
+{ const r = parseItem('Rarity: Unique\nTrenchtimbre\nRuneforged Spiked Club\n--------\nItem Level: 80')?.item, h = ['Hiltless', 'Edge of Confluence'].map(n => baseOf(parseItem(`Rarity: Unique\n${n}\nRuneforged Arced Blade`)?.item)?.weapon.crit);
+  console.assert(r?.unique === 'Trenchtimbre' && r.base === 'Runeforged Spiked Club' && h + '' === '5,10' && parseItem('Rarity: Unique\nTrenchtimbre\nSpiked Club')?.item.base === 'Spiked Club'
+    && !basesFor('weapon').some(b => /^Rune/.test(b.name)), 'a unique made better with Verisium keeps that base, and no base of it is one of its own', r, h); }
 console.assert(parseItem('\n\t\t\tRarity: RARE\nNew Item\nDeath Mail\nImplicits: 0\n')?.item.base === 'Death Mail', 'indented Path of Building item (poe2db)');
 console.assert(parseItem('Rarity: Rare\nWoe Crusher\nOmen Sceptre\n--------\nSpirit: 134 (augmented)\n--------\nItem Level: 80\n--------\n{ Prefix Modifier "Viscount\'s" (Tier: 6) }\n34(33-38)% increased Spirit\n{ Prefix Modifier "Blue" (Tier: 1) — Mana }\n+159(150-164) to maximum Mana')
   ?.item.mods.map(m => m.values).join() === '34,159', 'parseItem: detailed item text');

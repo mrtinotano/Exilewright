@@ -144,7 +144,7 @@ for page, name, _ in entries:
             cands = pool[:1] or [m for m in cands if m['Id'] not in granted]
         if len(cands) >= 1 and len({json.dumps(mod_stats(c)) for c in cands}) == 1:  # same stats/values: any of them is the same mod
             m = cands[0]
-            if m['Id'] in base_implicits.get(base, ()):
+            if any(c['Id'] in base_implicits.get(base, ()) for c in cands):
                 total -= 1; continue
             found.append({'id': m['Id'], 'text': text(header),
                           'stats': [[stats[m[f'Stat{k}']]['Id'], *m[f'Stat{k}Value']] for k in range(1, 9) if m[f'Stat{k}'] is not None]})

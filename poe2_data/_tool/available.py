@@ -1014,6 +1014,11 @@ inherent = {x['BaseItemType']: [gem_name(sg) for sg in x['SkillsGranted']] for x
 # spear's Spear Stab and Spear Throw); a cannon's Grenade instead (GRENADE_STAT)
 own_attack = {classes[wieldable[r['MainHand']]['ItemClass']]['Name']: [gem_name(sg) for sg in r['SkillGems']] for r in load('CharacterMeleeSkills') if r['OffHand'] == 0}
 grenade = [gem_name(i) for i in grenade_ids]
+# what a base is made into with Verisium (Expedition2VerisiumCrafts): one made only from a unique is no base of its own
+# (its uniques' names, by `for`); one no craft gives, neither
+runic = {}
+for r in load('Expedition2VerisiumCrafts'): runic.setdefault(r['NewBaseType'], set()).add(words[r['UniqueName']]['Text2'])
+runic_for = lambda i, b: sorted(runic.get(i, ())) if 'Void' not in runic.get(i, ()) and b['Name'].startswith(('Runeforged ', 'Runemastered ')) else None
 attacks_of = lambda b, cls: grenade if any(GRENADE_STAT in (s[0] for s in mod_stats(mods[m])) for m in b['Implicit_Mods']) else own_attack.get(cls)
 for i, b in enumerate(base_types):
     cls = classes[b['ItemClass']]['Name']
@@ -1037,13 +1042,14 @@ for i, b in enumerate(base_types):
         **({'req': req[i]} if req.get(i) else {}),
         **({'grants': inherent[i]} if i in inherent else {}),
         **({'attacks': at} if (at := attacks_of(b, cls)) else {}),
+        **({'for': only} if (only := runic_for(i, b)) is not None else {}),
     })
 # bases of one name (a Two-Stone Ring's three pairs of resistances, a Runeforged Grasping Mail's kinds of defence): one is
-# kept, the last of the lowest drop level, with what each other has otherwise in its 'variants', by the game's id
+# kept, the last of the lowest drop level (one of its own before a unique's), with what each other has otherwise in its 'variants', by the game's id
 def one_name(bases):
     out = {}
     for b in sorted(bases, key=lambda b: -b['level']): out.setdefault((b['class'], b['name']), []).append(b)
-    for (*rest, kept) in out.values():
+    for (*rest, kept) in (sorted(L, key=lambda b: 'for' not in b) for L in out.values()):
         var = {b['id']: {f: b.get(f) for f in sorted(set(b) | set(kept)) if f != 'id' and b.get(f) != kept.get(f)} for b in rest}
         if var := {k: d for k, d in var.items() if d}: kept['variants'] = var
     return [{k: v for k, v in g[-1].items() if k != 'id'} for g in out.values()]
