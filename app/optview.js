@@ -1253,8 +1253,12 @@ export function initOpt(el, ctx) {
       }
       await spend(x => all(z, x)); if (me.stop) return null;
       const Az = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc);
-      for (const s of ['body', 'helmet', 'gloves', 'boots']) { if (s === 'gloves' && kin(z)) continue; await dress(z, s, tops(wearable(s, Az)), f, Az); if (me.stop) return null; }
-      for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await dress(z, s, wearable(s), f); if (me.stop) return null; }
+      // a build made tougher wears finished pieces: each new one finished too, and the one it had back when that is better (without
+      // it Eviscerate's new armour lost 40% to the runes and quality of the old, and all its toughness was thrown away)
+      const redo = async (s, ...a) => { const had = z.items[s]; await dress(z, s, ...a); if (!guard || !had || !canWear(baseOf(had), Az, had)) return;
+        await finish(); const now = z.items, v = f(); z.items = { ...now, [s]: had }; if (!above(f(), v)) z.items = now; };
+      for (const s of ['body', 'helmet', 'gloves', 'boots']) { if (s === 'gloves' && kin(z)) continue; await redo(s, tops(wearable(s, Az)), f, Az); if (me.stop) return null; }
+      for (const s of ['amulet', 'ring1', 'ring2', 'belt']) { await redo(s, wearable(s), f); if (me.stop) return null; }
       // the new pieces leave the buffs without their Spirit: on the amulet, the body armour or both, the way that loses the least; if
       // none gives enough, the pieces it had back (always so until 2026-12-26: Whirling Blades' toughness, 60 as dressed, came to 34)
       if (roomOf(z) < 0) { const top = [...spiritRoom(z)].map(items => [items, F({ ...z, items })]).sort((p, q) => q[1] - p[1])[0]; if (top) z.items = top[0]; }
