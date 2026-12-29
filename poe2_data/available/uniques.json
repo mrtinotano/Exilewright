@@ -168,6 +168,20 @@
   "hidden_in_stash_tab": false
  },
  {
+  "name": "Anoint in Blood",
+  "name_es": "Unción con sangre",
+  "name_pt": "Ungir com Sangue",
+  "name_fr": "Anoint in Blood",
+  "name_de": "Mit Blut gesalbt",
+  "name_ru": "Anoint in Blood",
+  "name_ja": "血の塗油",
+  "name_ko": "피의 성유",
+  "name_th": "Anoint in Blood",
+  "name_zh": "鮮血祝聖",
+  "name_tr": "Anoint in Blood",
+  "hidden_in_stash_tab": false
+ },
+ {
   "name": "Apep's Supremacy",
   "name_es": "La supremacía de Apep",
   "name_pt": "Supremacia de Apep",
@@ -1957,7 +1971,7 @@
   "name_th": "Echo of Kalandra",
   "name_zh": "卡蘭德的迴響",
   "name_tr": "Kalandra'nın Yankısı",
-  "hidden_in_stash_tab": false
+  "hidden_in_stash_tab": true
  },
  {
   "name": "Edge of Confluence",
@@ -2698,7 +2712,7 @@
   "name_ko": "불사의 손아귀",
   "name_th": "Grasp of Undeath",
   "name_zh": "不死之握",
-  "name_tr": "Güçsüzleştirme Değneği",
+  "name_tr": "Hortlaklığın Kavrayışı",
   "hidden_in_stash_tab": false
  },
  {
@@ -4247,12 +4261,12 @@
   "name_pt": "Exigência do Soberano Pálido",
   "name_fr": "Exigence de la Souveraine pâle",
   "name_de": "Forderung der Blassen Herrscherin",
-  "name_ru": "Pale Sovereign's Demand",
+  "name_ru": "Наказ Бледного владыки",
   "name_ja": "青白い君主の要求",
   "name_ko": "창백한 군주의 요구",
   "name_th": "Pale Sovereign's Demand",
   "name_zh": "蒼白君主的號令",
-  "name_tr": "Pale Sovereign's Demand",
+  "name_tr": "Solgun Hükümdarın Talebi",
   "hidden_in_stash_tab": false
  },
  {
@@ -5085,7 +5099,7 @@
   "name": "Seske's Spoon",
   "name_es": "Cuchara de Seske",
   "name_pt": "Colher de Seske",
-  "name_fr": "Seske's Spoon",
+  "name_fr": "Cuillère de Seske",
   "name_de": "Seskes Löffel",
   "name_ru": "Ложка Сеске",
   "name_ja": "セスケのスプーン",
@@ -5246,8 +5260,8 @@
   "name_ko": "은 늑대 가보",
   "name_th": "Silver Wolves Heirloom",
   "name_zh": "銀狼傳家寶",
-  "name_tr": "Gümüş Kurtlar Aile Yadigârı",
-  "hidden_in_stash_tab": false
+  "name_tr": "Gümüş Kurtlar Yadigârı",
+  "hidden_in_stash_tab": true
  },
  {
   "name": "Silverthorne",
@@ -5372,7 +5386,7 @@
   "name_ko": "솔레라이의 광휘",
   "name_th": "Solerai's Radiance",
   "name_zh": "索拉萊的輝耀",
-  "name_tr": "Solerai'nin Işıltısı",
+  "name_tr": "Solerai'ın Işıltısı",
   "hidden_in_stash_tab": false
  },
  {
@@ -6758,7 +6772,7 @@
   "name_ko": "우레걸음",
   "name_th": "Thunderstep",
   "name_zh": "雷霆步伐",
-  "name_tr": "Yıldırım Adımı",
+  "name_tr": "Gürleyen Adım",
   "hidden_in_stash_tab": false
  },
  {
@@ -7500,7 +7514,7 @@
   "name_ko": "잘라틀의 노여움",
   "name_th": "Zalatl's Ire",
   "name_zh": "札爾特之怒",
-  "name_tr": "Zalatl's Ire",
+  "name_tr": "Zalatl'ın Gazabı",
   "hidden_in_stash_tab": false
  },
  {

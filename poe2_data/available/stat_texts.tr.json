@@ -1473,6 +1473,30 @@
  },
  {
   "stats": [
+   "support_multithrow_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills deal {0}% more Damage",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills deal {0}% less Damage",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "vicious_hex_explosion_delay_ms_maximum"
   ],
   "rows": [
@@ -2099,7 +2123,7 @@
      "#",
      "table_only"
     ],
-    "t": "[AncestralBoost|Atasal güçlendirme] sıklığı@{0}sn.",
+    "t": "[AncestralBoost|Atasal geliştirme] aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -2117,7 +2141,7 @@
      "#",
      "table_only"
     ],
-    "t": "[AncestralBoost|Atasal güçlendirme] sıklığı@{0}sn.",
+    "t": "[AncestralBoost|Atasal geliştirme] aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -2820,14 +2844,14 @@
     "c": [
      "1"
     ],
-    "t": "Non-Instant Skills with Cooldowns have {0:+d} Cooldown Use",
+    "t": "Non-Instant Skills with Cooldowns have {0:+d} Cooldown use",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Non-Instant Skills with Cooldowns have {0:+d} Cooldown Uses",
+    "t": "Non-Instant Skills with Cooldowns have {0:+d} Cooldown uses",
     "h": []
    }
   ]
@@ -3479,6 +3503,27 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_added_cooldown_count"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-1|1"
+    ],
+    "t": "{0:+d} bekleme süresi kullanımı",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} bekleme süresi kullanımı",
+    "h": []
    }
   ]
  },
@@ -11158,30 +11203,6 @@
  },
  {
   "stats": [
-   "support_clustertrap_damage_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "Supported Skills deal {0}% more Damage",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "Supported Skills deal {0}% less Damage",
-    "h": [
-     "negate",
-     "1"
-    ]
-   }
-  ]
- },
- {
-  "stats": [
    "support_cold_and_fire_damage_+%_final"
   ],
   "rows": [
@@ -15102,6 +15123,44 @@
  },
  {
   "stats": [
+   "support_scattered_fragments_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Supported Skills have {0}% more [Projectile] speed",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Supported Skills have {0}% less [Projectile] speed",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_scattered_fragments_projectile_speed_+%_variation_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Each [Fragment] fired by Supported Skills has random\\n[Projectile] speed and angle variation",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_scattershot_skill_speed_+%_final"
   ],
   "rows": [
@@ -15956,7 +16015,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Enemies within radius of Supported [Banner|Banners] have {0}% [Exposure|Elemental Exposure] per 1000 player [Armour], up to a maximum of 50%",
+    "t": "Enemies within radius of Supported [Banner|Banners] you place have {0}% [Exposure|Elemental Exposure] per 1000 player [Armour], up to a maximum of 50%",
     "h": []
    }
   ]
@@ -16071,6 +16130,30 @@
      "#|-1"
     ],
     "t": "Thrill of the Kill [Buff] grants {0}% reduced [Shock] chance",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_toxic_residue_poison_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Projectile|Projectiles] that have passed through gas clouds created by Supported Skills [Poison] on [Hit], with {0}% more [BuffMagnitude|Magnitude]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Projectile|Projectiles] that have passed through gas clouds created by Supported Skills [Poison] on [Hit], with {0}% less [BuffMagnitude|Magnitude]",
     "h": [
      "negate",
      "1"
@@ -18560,21 +18643,21 @@
      "#",
      "gem_quality"
     ],
-    "t": "[Hit|Hits] up to {0:+d} targets per [Attack] time",
+    "t": "Bir kılıç oluşturmak için [Attack|saldırı] süresi başına bir [Impale|saplanmış] düşmana [Hit|vuruş] yapar\\nHiçbir hedefe [Hit|vuruş] yapılmadıysa bir [Corpse|cesetten] bir [Impale|saplanma] kaldırır",
     "h": []
    },
    {
     "c": [
      "1"
     ],
-    "t": "[Hit|Hits] one [Impale|Impaled] target per [Attack] time to create a blade\\nRemoves an [Impale] from a [Corpse] instead if no target was [Hit]",
+    "t": "Bir kılıç oluşturmak için [Attack|saldırı] süresi başına bir [Impale|saplanmış] hedefe [Hit|vuruş yapar]\\nHiçbir hedef [Hit|vuruş] almazsa bunun yerine bir [Corpse|cesetten] bir [Impale|saplanmayı] kaldırır",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Hit|Hits] up to {0} targets per [Attack] time\\nRemoves [Impale|Impales] from [Corpse|Corpses] instead if no target was [Hit]",
+    "t": "[Attack|Saldırı] süresi başına en fazla {0} hedefe [Hit|vuruş yapar]\\nHiçbir hedef [Hit|vuruş] almazsa bunun yerine [Corpse|cesetlerden] [Impale|saplanmayı] kaldırır",
     "h": []
    }
   ]
@@ -18943,14 +19026,14 @@
     "c": [
      "1|#"
     ],
-    "t": "%{0} daha fazla hasar vermek için düşmanlar üzerindeki [Freeze|donmayı] [Consume|tüketir]",
+    "t": "%{0} daha fazla hasar vermek için düşmanların üzerindeki [Freeze|donmayı] [Consume|tüketir]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "%{0} daha az hasar vermek için düşmanlar üzerindeki [Freeze|donmayı] [Consume|tüketir]",
+    "t": "%{0} daha az hasar vermek için düşmanların üzerindeki [Freeze|donmayı] [Consume|tüketir]",
     "h": [
      "negate",
      "1"
@@ -19406,21 +19489,21 @@
      "#",
      "gem_quality"
     ],
-    "t": "Deals {0}% more Fire Damage",
+    "t": "%{0} daha fazla ateş hasarı verir",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "Deals {0}% more Fire Damage",
+    "t": "%{0} daha fazla ateş hasarı verir",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Deals {0}% less Fire Damage",
+    "t": "%{0} daha az ateş hasarı verir",
     "h": [
      "negate",
      "1"
@@ -20246,7 +20329,7 @@
      "1|#",
      "table_only"
     ],
-    "t": "Chayula'nın İradesi [Trigger|tetiklenme] sıklığı@{0}sn.",
+    "t": "Chayula'nın İradesi [Trigger|tetiklenme] aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -20878,7 +20961,7 @@
      "#",
      "table_only"
     ],
-    "t": "[FlamesOfChayula|Chayula'nın Alevi] ortaya çıkarma sıklığı@{0}sn.",
+    "t": "[FlamesOfChayula|Chayula'nın Alevi] ortaya çıkarma aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -20912,7 +20995,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Conduit can be [Hit] up to {0} times",
+    "t": "Aktarıcının temel dayanıklılığı {0}",
     "h": []
    }
   ]
@@ -24223,35 +24306,6 @@
  },
  {
   "stats": [
-   "number_of_additional_chains_when_ambushing"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "[Chain|Chains] when [Ambushing]@{0:+d}",
-    "h": []
-   },
-   {
-    "c": [
-     "1"
-    ],
-    "t": "[Chain|Chains] {0:+d} time when [Ambushing]",
-    "h": []
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "[Chain|Chains] {0:+d} times when [Ambushing]",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
    "number_of_additional_poison_stacks_while_dual_wielding"
   ],
   "rows": [
@@ -25561,7 +25615,7 @@
     "c": [
      "2|#"
     ],
-    "t": "Tempest can be [Hit] up to {0} times",
+    "t": "Fırtına {0} temel dayanıklılığa sahiptir",
     "h": []
    }
   ]
@@ -25575,7 +25629,7 @@
     "c": [
      "2|#"
     ],
-    "t": "[Slam|Slamming] the Tempest counts as {0} [Hit|Hits]",
+    "t": "[Slam|Çarpmalar] fırtınanın dayanıklılığını {0} azaltır\\n[Projectile|Atışlar] fırtınanın dayanıklılığını 1 azaltır",
     "h": []
    }
   ]
@@ -25589,7 +25643,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Kopyalanan [Projectile|atışlar], fırlatılan silah hasarının %{0} kadarına eşit ek [Cold|soğuk] hasara sahiptir",
+    "t": "Kopyalanan [Projectile|atışlar], fırlatılan silah hasarının %{0} kadarına eşit ek [Cold|soğuk] hasarı [Gain|kazanır]",
     "h": []
    }
   ]
@@ -27206,7 +27260,7 @@
     "c": [
      "#"
     ],
-    "t": "Minyon yerleştirilmiş farklı yetenek başına %{0} daha fazla hasar verir",
+    "t": "Minyon yuvalanmış farklı yetenek başına %{0} daha fazla hasar verir",
     "h": []
    }
   ]
@@ -37677,7 +37731,7 @@
     "c": [
      "#"
     ],
-    "t": "Tuzaklarla [CriticalDamageBonus|Kritik Hasar Bonusuna] %{0:+d}",
+    "t": "{0}% increased [CriticalDamageBonus|Critical Damage Bonus] with [Trap|Traps]",
     "h": []
    }
   ]
@@ -39876,7 +39930,7 @@
     "c": [
      "#"
     ],
-    "t": "Requires no charge to use",
+    "t": "Requires no charge to use\\nCannot be used more than once per second",
     "h": []
    }
   ]
@@ -44606,6 +44660,20 @@
      "#"
     ],
     "t": "Bleeding cannot be inflicted on you",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_unaffected_by_poison"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Poison|Zehirden] [Unaffected|etkilenmezsin]",
     "h": []
    }
   ]
@@ -51906,7 +51974,7 @@
     "c": [
      "#"
     ],
-    "t": "Düşmanları birbirine yakın öldürmek, bu diyarın ötesinden canavarları çekebilir",
+    "t": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "h": []
    }
   ]
@@ -61103,6 +61171,27 @@
  },
  {
   "stats": [
+   "local_apply_%_damage_as_corrupted_blood_on_crit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Critical|Critical Hits] with this weapon are [Corrupting]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Critical|Critical Hits] with this weapon inflicts [CorruptedBlood|Corrupted Blood] on\\n[Hit] equal to {0}% of Damage Dealt",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "area_of_effect_+%_per_25_rampage_stacks"
   ],
   "rows": [
@@ -63068,14 +63157,14 @@
     "c": [
      "-1|1"
     ],
-    "t": "Non-Instant skills with Cooldowns have {0:+d} Cooldown Use if you have at least 100 Tribute",
+    "t": "Non-Instant skills with Cooldowns have {0:+d} Cooldown use if you have at least 100 Tribute",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Non-Instant skills with Cooldowns have {0:+d} Cooldown Uses if you have at least 100 Tribute",
+    "t": "Non-Instant skills with Cooldowns have {0:+d} Cooldown uses if you have at least 100 Tribute",
     "h": []
    }
   ]
@@ -65518,6 +65607,20 @@
  },
  {
   "stats": [
+   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Detonator|Patlatıcılar] tarafından patlatılan yetenekler %{0} daha fazla hasar verir",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
   ],
   "rows": [
@@ -65533,6 +65636,30 @@
      "#|-1"
     ],
     "t": "[Charges|Güç yükü] tüketmeyen [Spell|büyüler] mümkünse bir [Charges|güç yükü] tüketerek %{0} daha az hasar verir",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ascendancy_martial_artist_rage_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% more [Rage] effect",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% less [Rage] effect",
     "h": [
      "negate",
      "1"
@@ -68243,6 +68370,20 @@
  },
  {
   "stats": [
+   "base_mana_cost_+_with_non_channelling_spells_%_maximum_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Odaklanma gerektirmeyen [Spell|büyüler] ek olarak maksimum mananın %{0} kadarını harcar",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_mana_cost_efficiency_+%_of_channelling_skills"
   ],
   "rows": [
@@ -68931,6 +69072,20 @@
      "per_minute_to_per_second_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "bat_idol_drop_blood_ground_while_moving"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Drop [BloodGround|Blood Ground] while moving, dealing 25% of your\\nmaximum Life per second as [Physical] Damage",
+    "h": []
    }
   ]
  },
@@ -70336,6 +70491,30 @@
      "#|-1"
     ],
     "t": "{0}% reduced Cast Speed for each different [Spell] you've Cast in the last eight seconds",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "cast_speed_+%_per_spell_echoed_recently_up_to_30%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased Cast Speed per [Spell|Spell] Echoed [Recently], up to 30%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% reduced Cast Speed per [Spell|Spell] Echoed [Recently], up to 30%",
     "h": [
      "negate",
      "1"
@@ -77911,6 +78090,27 @@
  },
  {
   "stats": [
+   "empowered_spells_inflict_%_of_damage_as_corrupted_blood_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Empowered] [Spell|Spells] are [Corrupting]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Empowered] [Spell|Spells] inflict [CorruptedBlood|Corrupted Blood] on\\n[Hit] equal to {0}% of Damage Dealt",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "enable_chakras"
   ],
   "rows": [
@@ -80970,6 +81170,20 @@
  },
  {
   "stats": [
+   "gain_X_glory_on_reaching_maximum_rage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Gain a {0} [Glory] on reaching Maximum [Rage]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gain_X_glory_when_a_shade_is_created"
   ],
   "rows": [
@@ -83509,6 +83723,20 @@
      "1|#"
     ],
     "t": "You have [Executioner]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "has_hulking_form"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[HulkingForm|Hulking Form]",
     "h": []
    }
   ]
@@ -89318,6 +89546,23 @@
  },
  {
   "stats": [
+   "life_regeneration_per_minute_%_while_sprinting"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Regenerate {0}% of maximum Life per second while Sprinting",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "life_regeneration_per_minute_per_active_buff"
   ],
   "rows": [
@@ -90294,7 +90539,7 @@
     "c": [
      "#"
     ],
-    "t": "[Freeze|Freezes] targets with [OpeningBlow|Opening Blows]",
+    "t": "[Freeze|Freezes] targets with [OpeningBlow|Opening Blows], no more than once per enemy",
     "h": []
    }
   ]
@@ -92636,14 +92881,14 @@
     "c": [
      "1"
     ],
-    "t": "[Impales] {0} time on [Hit] with [Slam|Slam] Skills",
+    "t": "[Impale|Impales] {0} time on [Hit] with [Slam|Slam] Skills",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Impales] {0} times on [Hit] with [Slam|Slam] Skills",
+    "t": "[Impale|Impales] {0} times on [Hit] with [Slam|Slam] Skills",
     "h": []
    }
   ]
@@ -92686,6 +92931,20 @@
      "#"
     ],
     "t": "{0:+d} to [StunThreshold|Stun Threshold] per Socket filled",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "local_tablet_cannot_be_applied_to_hunting_grounds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Cannot be applied to Hunting Grounds",
     "h": []
    }
   ]
@@ -95052,6 +95311,41 @@
  },
  {
   "stats": [
+   "map_azmeri_spirit_spawn_x_vampiric_spirits"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains a [VampiricAzmeriSpirit|Bloodbound Feeder]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} [VampiricAzmeriSpirit|Bloodbound Feeders]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_azmeri_spirit_vampiric_spirits_enabled"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "All [ExtraContent|Extra Content] in Map has a chance to be infuenced by the Sanguar",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_bestiary_monster_damage_+%_final"
   ],
   "rows": [
@@ -96990,6 +97284,20 @@
  },
  {
   "stats": [
+   "map_essence_monsters_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Essence] Monsters in Map are Bloodbound",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_expedition2_remnant_generation_has_x_lucky_rolls"
   ],
   "rows": [
@@ -98517,6 +98825,118 @@
  },
  {
   "stats": [
+   "map_monster_additional_standalone_boss-chimerawetlands"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-crowbell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Black Crow and many packs of bramble beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-greatwhiteone"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Sandstrider and many packs aquatic mutations",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mudburrowerhead"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Gorian, the Moving Earth and many packs of their brood of vermin",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mutantbird2"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Chetza, the Feathered Plague and many packs of mutated wildlife",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-quadrilla"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Zekoa, the Headcrusher and many packs of brutish quadrapeds",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-rathbreaker"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Caedron, the Hyena Lord and many packs of lesser beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-shakari"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Karash, The Dune Dweller and many packs of arachnoids",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_monster_attack_cast_and_movement_speed_+%"
   ],
   "rows": [
@@ -99656,6 +100076,27 @@
      "subtract_one",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_num_extra_vampire_shrines"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Contains an additional [Shrine|Shrine] to Romira",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Contains {} additional [Shrine|Shrines] to Romira",
+    "h": []
    }
   ]
  },
@@ -101695,6 +102136,27 @@
  },
  {
   "stats": [
+   "map_rogue_exile_spawn_x_vampiric_exiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains an additional Bloodbound [RogueExile|Rogue Exile]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} additional Bloodbound [RogueExile|Rogue Exiles]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_rogue_exiles_damage_+%"
   ],
   "rows": [
@@ -101998,6 +102460,20 @@
  },
  {
   "stats": [
+   "map_stone_circle_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[StoneSummoningCircle|Summoning Circles] are bent to the will of Romira",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_stone_circle_chance_+%"
   ],
   "rows": [
@@ -102041,6 +102517,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_strongbox_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Strongbox|Strongboxes] in Map summon Bloodbound [Rarity|Rare] monsters",
+    "h": []
    }
   ]
  },
@@ -103883,6 +104373,20 @@
  },
  {
   "stats": [
+   "map_wildwood_is_vampiric"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Crimson Wildwood",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "maps_with_powerful_bosses_additional_essence_+"
   ],
   "rows": [
@@ -105555,6 +106059,23 @@
  },
  {
   "stats": [
+   "minion_base_life_leech_from_physical_attack_damage_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Minions [LifeLeech|Leech] {0}% of [Physical] [Attack] Damage as Life",
+    "h": [
+     "divide_by_one_hundred",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_base_maximum_cold_damage_resistance_%"
   ],
   "rows": [
@@ -106028,6 +106549,20 @@
      "#"
     ],
     "t": "[Minion|Minions] cause {0}% increased [Stun] Buildup",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_life_leeched_from_hits_also_leeches_x%_to_parent"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Minions [LifeLeech|Leeching] Life from their [Hit|Hits] also causes\\nyou to [LifeLeech|Leech] {0}% of that much Life",
     "h": []
    }
   ]
@@ -106805,6 +107340,30 @@
  },
  {
   "stats": [
+   "movement_speed_penalty_+%_while_performing_lightning_skills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased Movement Speed Penalty from using Lightning Skills while moving",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% reduced Movement Speed Penalty from using Lightning Skills while moving",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "movement_speed_penalty_+%_while_performing_ready_stance"
   ],
   "rows": [
@@ -107306,6 +107865,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "non_skill_base_all_damage_%_to_gain_as_fire_with_non_channelling_spells_per_100_current_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Odaklanma gerektirmeyen [Spell|büyüler] mevcut her 100 manan için hasarın %{0} kadarını ekstra [Fire|ateş] hasarı olarak [Gain|kazanır]",
+    "h": []
    }
   ]
  },
@@ -115773,6 +116346,30 @@
  },
  {
   "stats": [
+   "trap_arming_duration_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "{0}% reduced [Trap] [DetonationTime|Detonation Time]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased [Trap] [DetonationTime|Detonation Time]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "trap_implicit_trap_rearm_time_override_ms"
   ],
   "rows": [
@@ -119975,7 +120572,7 @@
     "c": [
      "#"
     ],
-    "t": "[LowLife|düşük candayken] bir düşman tarafından [Hit|vuruş] aldığında 8 saniye boyunca %20 daha fazla hasar uygularsın\\nSana isabet eden vuruşlar %50 daha fazla [CriticalDamageBonus|kritik hasar bonusuna] sahiptir",
+    "t": "[LowLife|Düşük candayken] bir düşman tarafından [Hit|vuruş] aldığında 8 saniye boyunca %20 daha fazla hasar verirsin\\nSana yapılan vuruşlar %50 daha fazla [CriticalDamageBonus|kritik hasar bonusuna] sahiptir",
     "h": []
    }
   ]
@@ -120694,20 +121291,6 @@
      "#"
     ],
     "t": "Taş [Quality|kalitesi], takılı yeteneklere fazladan bir etki kazandırır",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "[Detonator|Patlatıcılar] tarafından patlatılan yetenekler %{0} daha fazla hasar verir",
     "h": []
    }
   ]
@@ -122029,14 +122612,7 @@
     "c": [
      "100"
     ],
-    "t": "Molten Eruptions grant Redblade-Forged on [Hit]",
-    "h": []
-   },
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "Molten Eruptions have a {0}% chance to grant Redblade-Forged on [Hit]",
+    "t": "Erimiş patlamalar bir düşmana [Hit|vurduğunda] bir kızılbıçak dövümlü birikimi kazandırmak için %{0} şansa sahiptir",
     "h": []
    }
   ]
@@ -122174,7 +122750,7 @@
     "c": [
      "#"
     ],
-    "t": "Feda ettiğin silahın [Cold|soğuk] hasarının %{0} kadarına eşit ek [Cold|soğuk] [Attack|saldırı] hasarı kazan",
+    "t": "Fırlatılan silahın [Cold|soğuk] hasarının %{0} kadarına eşit ek [Cold|soğuk] [Attack|saldırı] hasarı kazan",
     "h": []
    }
   ]
@@ -122188,7 +122764,7 @@
     "c": [
      "#"
     ],
-    "t": "Feda ettiğin silahın [Fire|ateş] hasarının %{0} kadarına eşit ek [Fire|ateş] [Attack|saldırı] hasarı kazan",
+    "t": "Fırlatılan silahın [Fire|ateş] hasarının %{0} kadarına eşit ek [Fire|ateş] [Attack|saldırı] hasarı kazan",
     "h": []
    }
   ]
@@ -122202,7 +122778,7 @@
     "c": [
      "#"
     ],
-    "t": "Feda ettiğin silahın [Lightning|yıldırım] hasarının %{0} kadarına eşit ek [Lightning|yıldırım] [Attack|saldırı] hasarı kazan",
+    "t": "Fırlatılan silahın [Lightning|yıldırım] hasarının %{0} kadarına eşit ek [Lightning|yıldırım] [Attack|saldırı] hasarı kazan",
     "h": []
    }
   ]
@@ -122412,6 +122988,21 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "trap_critical_strike_multiplier_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Tuzaklarla [CriticalDamageBonus|Kritik Hasar Bonusuna] %{0:+d}",
+    "h": []
    }
   ],
   "item": true
@@ -123127,7 +123718,7 @@
     "c": [
      "10"
     ],
-    "t": "Cloud radius is {0} metre",
+    "t": "Bulut yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -123137,7 +123728,7 @@
     "c": [
      "#"
     ],
-    "t": "Cloud radius is {0} metres",
+    "t": "Bulut yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -123534,7 +124125,7 @@
      "#",
      "table_only"
     ],
-    "t": "Impact Radius@{0}m",
+    "t": "Çarpma yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -123544,7 +124135,7 @@
     "c": [
      "10"
     ],
-    "t": "Impact Radius is {0} metre",
+    "t": "Çarpma yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -123554,7 +124145,7 @@
     "c": [
      "#"
     ],
-    "t": "Impact Radius is {0} metres",
+    "t": "Çarpma yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -123604,7 +124195,7 @@
      "0",
      "gem_quality"
     ],
-    "t": "Fires {0:+d} Molten [Projectile]",
+    "t": "{0:+d} erimiş [Projectile|atış] fırlatır",
     "h": []
    },
    {
@@ -123614,7 +124205,7 @@
      "0",
      "gem_quality"
     ],
-    "t": "Fires {0:+d} Molten [Projectile|Projectiles]",
+    "t": "{0:+d} erimiş [Projectile|atışlar] fırlatır",
     "h": []
    },
    {
@@ -123623,7 +124214,7 @@
      "#",
      "#"
     ],
-    "t": "Fires {0} Molten [Projectile]",
+    "t": "{0} erimiş [Projectile|atış] fırlatır",
     "h": []
    },
    {
@@ -123632,7 +124223,7 @@
      "#",
      "#"
     ],
-    "t": "Fires {0} Molten [Projectile|Projectiles]",
+    "t": "{0} erimiş [Projectile|atış] fırlatır",
     "h": []
    }
   ],
@@ -124749,7 +125340,7 @@
      "1|#",
      "table_only"
     ],
-    "t": "Aşama kazanma sıklığı@{0} sn.",
+    "t": "Aşama kazanma aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -124780,7 +125371,7 @@
      "#",
      "table_only"
     ],
-    "t": "More [Armour|Armour] per stage@{0}%",
+    "t": "Aşama başına daha fazla [Armour|zırh]@%{0}",
     "h": []
    },
    {
@@ -124788,21 +125379,21 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0:+d}% more [Armour|Armour] per stage",
+    "t": "Aşama başına %{0:+d} daha fazla [Armour|zırh]",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "{0}% more [Armour|Armour] per stage\\nLose all stages when [Hit] by an Enemy to [Trigger] Arctic Force",
+    "t": "Aşama başına %{0:+d} daha fazla [Armour|zırh]\\nBir düşman tarafından [Hit|vurulduğunda] Arktik Gücü [Trigger|tetiklemek] için tüm aşamaları kaybet",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less [Armour|Armour] per stage\\nLose all stages when [Hit] by an Enemy to [Trigger] Arctic Force",
+    "t": "Aşama başına %{0:+d} daha az [Armour|zırh]\\nBir düşman tarafından [Hit|vurulduğunda] Arktik Gücü [Trigger|tetiklemek] için tüm aşamaları kaybet",
     "h": [
      "negate",
      "1"
@@ -124983,14 +125574,14 @@
      "#",
      "table_only"
     ],
-    "t": "[CullingStrike|Culling Strike] time in [Presence] requirement@{0}s",
+    "t": "[CullingStrike|İnfaz darbesi] için [Presence|varlığında] gereken süre@{0}sn",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "You have [CullingStrike|Culling Strike] against [Rarity|Rare] and [Rarity|Unique] enemies that have been in your [Presence] for a total of at least {0} seconds",
+    "t": "[Presence|Varlığında] toplam en az {0} saniye geçirmiş [Rarity|nadir] ve [Rarity|eşsiz] düşmanlara karşı [CullingStrike|infaz darbesine] sahipsin",
     "h": []
    }
   ],
@@ -125693,7 +126284,7 @@
      "#",
      "table_only"
     ],
-    "t": "[Storm|Fırtına] [Hit|vuruş] sıklığı@{0} sn.",
+    "t": "[Storm|Fırtına] [Hit|vuruş] aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -125848,7 +126439,7 @@
      "#",
      "table_only"
     ],
-    "t": "[Storm|Fırtına] sınırı@{0}",
+    "t": "[Storm|Fırtına] limiti@{0}",
     "h": []
    },
    {
@@ -125909,14 +126500,14 @@
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} Fissure",
+    "t": "Çatlak [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} Fissures",
+    "t": "Çatlak [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -127658,7 +128249,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "Girdapların [Limit|sınırına] +{0}",
+    "t": "Girdap [Limit|limitine] +{0}",
     "h": []
    },
    {
@@ -128953,7 +129544,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "Damage reduction lingers for {0:+d} seconds after Shield is lost",
+    "t": "Hasar azaltımı kalkan kaybedildikten sonra {0:+d} saniyeliğine kalır",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -128963,7 +129554,7 @@
     "c": [
      "1000"
     ],
-    "t": "Damage reduction lingers for {0} second after Shield is lost",
+    "t": "Hasar azaltımı kalkan kaybedildikten sonra {0} saniyeliğine kalır",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -128973,7 +129564,7 @@
     "c": [
      "#"
     ],
-    "t": "Damage reduction lingers for {0} seconds after Shield is lost",
+    "t": "Hasar azaltımı kalkan kaybedildikten sonra {0} saniyeliğine kalır",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -129003,7 +129594,7 @@
     "c": [
      "#"
     ],
-    "t": "Şok Dalgası yarıçapı {0} metredir",
+    "t": "Şok dalgası yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -129613,7 +130204,7 @@
     "c": [
      "#"
     ],
-    "t": "Damage is dealt by your thrown weapon",
+    "t": "Hasar, fırlatılan silahın tarafından verilir",
     "h": []
    }
   ],
@@ -129630,14 +130221,14 @@
     "c": [
      "1"
     ],
-    "t": "Canlı Aktarıcı [Limit|limiti] {0}",
+    "t": "Yaşayan aktarıcı [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Canlı Aktarıcı [Limit|limiti] {0}",
+    "t": "Yaşayan aktarıcı [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -129654,7 +130245,7 @@
     "c": [
      "1000"
     ],
-    "t": "Canlı Aktarıcı süresi {0} saniyedir",
+    "t": "Yaşayan aktarıcı süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -129664,7 +130255,7 @@
     "c": [
      "#"
     ],
-    "t": "Canlı Aktarıcı süresi {0} saniyedir",
+    "t": "Yaşayan aktarıcı süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -129684,14 +130275,14 @@
     "c": [
      "1"
     ],
-    "t": "Canlı aktarıcılar {0} oktan sonra dağılır",
+    "t": "Yaşayan aktarıcılar {0} atımdan sonra dağılır",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Canlı Aktarıcılar {0} atımdan sonra dağılır",
+    "t": "Yaşayan aktarıcılar {0} atımdan sonra dağılır",
     "h": []
    }
   ],
@@ -129725,7 +130316,7 @@
     "c": [
      "#"
     ],
-    "t": "Damage is dealt by your thrown weapon",
+    "t": "Hasar, fırlatılan silahın tarafından verilir",
     "h": []
    }
   ],
@@ -129833,7 +130424,7 @@
     "c": [
      "#"
     ],
-    "t": "Chosen [Minion|Minion] takes {0}% less Damage",
+    "t": "Seçilen [Minion|minyon] %{0} daha az hasar alır",
     "h": [
      "negate",
      "1"
@@ -130720,7 +131311,7 @@
      "#",
      "table_only"
     ],
-    "t": "[Charges|Yük] tüketim sıklığı@{0} sn.",
+    "t": "[Charges|Yük] tüketim aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -130805,7 +131396,7 @@
     "c": [
      "10"
     ],
-    "t": "Dalga uzunluğu {0} metredir",
+    "t": "Dalga boyu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -130815,7 +131406,7 @@
     "c": [
      "#"
     ],
-    "t": "Dalga uzunluğu {0} metredir",
+    "t": "Dalga boyu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131069,7 +131660,7 @@
      "#",
      "table_only"
     ],
-    "t": "Viper attach interval@{0}s",
+    "t": "Engerek bağlama aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -131079,7 +131670,7 @@
     "c": [
      "1000"
     ],
-    "t": "Vipers attach every second",
+    "t": "Engerekler her saniye bağlanır",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -131089,7 +131680,7 @@
     "c": [
      "#"
     ],
-    "t": "Vipers attach every {0} seconds",
+    "t": "Engerekler {0} saniyede bir bağlanır",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -131109,7 +131700,7 @@
     "c": [
      "#|-1"
     ],
-    "t": "Each attached Viper [Slow|Slows] enemy by {0}%",
+    "t": "Bağlı her engerek düşmanı %{0} [Slow|yavaşlatır]",
     "h": [
      "negate",
      "1"
@@ -131130,21 +131721,21 @@
      "#",
      "table_only"
     ],
-    "t": "Maximum Vipers attached@{0}",
+    "t": "Bağlı maksimum engerek sayısı@{0}",
     "h": []
    },
    {
     "c": [
      "1"
     ],
-    "t": "Can attach {0} Viper to each enemy",
+    "t": "Her düşmana {0} engerek bağlayabilir",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Can attach up to {0} Vipers to each enemy",
+    "t": "Her düşmana en fazla {0} engerek bağlayabilir",
     "h": []
    }
   ],
@@ -131162,7 +131753,7 @@
      "#",
      "table_only"
     ],
-    "t": "Maximum viper attachment time@{0}s",
+    "t": "Maksimum engerek bağlanma süresi@{0} sn",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -131172,7 +131763,7 @@
     "c": [
      "1000"
     ],
-    "t": "Vipers remain attached for up to {0} second",
+    "t": "Engerekler en fazla {0} saniyeliğine bağlı kalabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -131182,7 +131773,7 @@
     "c": [
      "#"
     ],
-    "t": "Vipers remain attached for up to {0} seconds",
+    "t": "Engerekler en fazla {0} saniyeliğine bağlı kalabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -131368,7 +131959,7 @@
     "c": [
      "#"
     ],
-    "t": "Şok Dalgası yarıçapı {0} metredir",
+    "t": "Şok dalgası yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131398,7 +131989,7 @@
     "c": [
      "#"
     ],
-    "t": "Şok Dalgası yarıçapı {0} metredir",
+    "t": "Şok dalgası yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131418,7 +132009,7 @@
     "c": [
      "#"
     ],
-    "t": "[Consume|Consumes] [Freeze] on [Hit] to cause an icy blast\\n[Consume|Consumes] [Ignite] on [Hit] to create a burst of embers",
+    "t": "[Consume|Consumes] [Freeze] on [Hit] to cause an icy blast\\n[Consume|Consumes] [Ignite] on [Hit] to fire [Projectile|Projectiles]",
     "h": []
    }
   ],
@@ -131490,7 +132081,7 @@
     "c": [
      "10"
     ],
-    "t": "[IgnitedGround|Tutuşmuş zemin] yarıçapı {0} metredir",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131500,7 +132091,7 @@
     "c": [
      "#"
     ],
-    "t": "[IgnitedGround|Tutuşmuş zemin] yarıçapı {0} metredir",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metres",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131942,6 +132533,38 @@
  },
  {
   "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Number of enemies to [Poison]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[AilmentSpread|Spreads] [Poison] to {0} enemy",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[AilmentSpread|Spreads] [Poison] to {0} enemies",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Contagion"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration"
   ],
   "rows": [
@@ -132012,7 +132635,7 @@
      "#",
      "table_only"
     ],
-    "t": "Kazanılan fazladan [Trap|tuzak] [Limit|sınırı]@{0}",
+    "t": "Kazanılan fazladan [Trap|tuzak] [Limit|limiti]@{0}",
     "h": []
    },
    {
@@ -132325,7 +132948,7 @@
     "c": [
      "#"
     ],
-    "t": "Sacrifices your [Undead] [Minion|Minions] when Cast to grant [BeidatBuff|Tribute of Beidat] for {0} seconds",
+    "t": "{0} saniyeliğine Beidat'a haraç güçlendirmesini kazandırmak için büyü kullandığında [Undead|hortlak] [Minion|minyonlarını] feda eder",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -132965,6 +133588,36 @@
  },
  {
   "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Shade|Karaltı] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Shade|Karaltı] süresi {0} saniyedir",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shadow Illusion"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius"
   ],
   "rows": [
@@ -133293,7 +133946,7 @@
     "c": [
      "#"
     ],
-    "t": "Socketed [Curse] Skills ignore [Attributes|Attribute] Requirements",
+    "t": "Yuvalanmış [Curse|lanet] yetenekleri [Attributes|nitelik] gereksinimlerini yok sayar",
     "h": []
    }
   ],
@@ -134448,7 +135101,7 @@
      "#",
      "table_only"
     ],
-    "t": "Ardıl görüntü oluşturma sıklığı@{0} sn.",
+    "t": "Ardıl görüntü oluşturma aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -134479,14 +135132,14 @@
      "#",
      "table_only"
     ],
-    "t": "[Tailwind] gained on use@{0}",
+    "t": "Kullanımda kazanılan [Tailwind|art rüzgârı]@{0}",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Gain {0} [Tailwind] on Skill use",
+    "t": "Yetenek kullanımında {0} [Tailwind|art rüzgârı] kazanırsın",
     "h": []
    }
   ],
@@ -134837,6 +135490,36 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[Trigger|Tetik] yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Trigger|Tetik] yarıçapı {0} metredir",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Detonate"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius",
    "quality_display_active_skill_base_area_of_effect_radius_is_gem"
   ],
@@ -135035,7 +135718,7 @@
     "c": [
      "#"
     ],
-    "t": "Şok Dalgası yarıçapı {0} metredir",
+    "t": "Şok dalgası yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -135324,7 +136007,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger|Triggers] Grasp of Darkness on enemies within {0} metre radius",
+    "t": "{0} metre yarıçaptaki düşmanlardaki Karanlıkla Kapla'yı [Trigger|tetikler]",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -135406,7 +136089,7 @@
      "#",
      "0"
     ],
-    "t": "[JaggedGround|Kırılmış Zemin] alanı [Limit|sınırına] {0:+d}",
+    "t": "[JaggedGround|Kırılmış zemin] alanı [Limit|limitine] {0:+d}",
     "h": []
    },
    {
@@ -136025,14 +136708,14 @@
     "c": [
      "1"
     ],
-    "t": "Fires {0} [Projectile]",
+    "t": "{0} [Projectile|atış] fırlatır",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Fires {0} [Projectile|Projectiles]",
+    "t": "{0} [Projectile|atış] fırlatır",
     "h": []
    }
   ],
@@ -136135,7 +136818,7 @@
      "10",
      "0"
     ],
-    "t": "Darbe yarıçapına {0:+d} metre",
+    "t": "Dalga yarıçapına {0:+d} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -136146,7 +136829,7 @@
      "#",
      "0"
     ],
-    "t": "Darbe yarıçapına {0:+d} metre",
+    "t": "Dalga yarıçapına {0:+d} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -136651,7 +137334,7 @@
     "c": [
      "1000"
     ],
-    "t": "[Buff|Buff] duration is {0} second",
+    "t": "[Buff|Güçlendirme] süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -136661,7 +137344,7 @@
     "c": [
      "#"
     ],
-    "t": "[Buff|Buff] duration is {0} seconds",
+    "t": "[Buff|Güçlendirme] süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -136681,7 +137364,7 @@
     "c": [
      "#"
     ],
-    "t": "[Buff] grants {0}% increased bonuses gained from [Equipped] Amulet per Stage",
+    "t": "[Buff|Güçlendirme], kuşanılan kolyeden %{0} artırılmış bonus kazandırır",
     "h": []
    }
   ],
@@ -137133,21 +137816,21 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0:+d} to Fissure [Limit]",
+    "t": "Çatlak [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} Fissure",
+    "t": "Çatlak [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} Fissures",
+    "t": "Çatlak [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -137615,7 +138298,7 @@
      "#",
      "#"
     ],
-    "t": "[KillingBlow|Killing Blows] grant [EviscerateAdditionalStrikes|Additional Strikes]",
+    "t": "[Rarity|Normal] canavarlar fazladan {0} [Strike|darbe] kazandırır\\n[Rarity|Büyülü] canavarlar fazladan {1} [Strike|darbe] kazandırır\\n[Rarity|Nadir ve eşsiz] canavarlar fazladan {2} [Strike|darbe] kazandırır",
     "h": []
    }
   ],
@@ -137931,7 +138614,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Deals {0}% of [Ignite] [BuffMagnitude|Magnitude] as unscalable [Fire] damage",
+    "t": "[Ignite|Tutuşma] [BuffMagnitude|etki gücünün] %{0} kadarını ölçeklenemeyen [Fire|ateş] hasarı olarak verir",
     "h": []
    }
   ],
@@ -137955,7 +138638,7 @@
     "c": [
      "2|#"
     ],
-    "t": "Saplı Mızrak [Limit|limiti] {0}",
+    "t": "Saplanmış mızrak [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -137972,7 +138655,7 @@
     "c": [
      "1000"
     ],
-    "t": "Saplı mızrak süresi {0} saniyedir",
+    "t": "Saplanmış mızrak süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -139445,7 +140128,7 @@
      "0",
      "table_only"
     ],
-    "t": "Darbe sıklığı@{0} sn.",
+    "t": "Darbe aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -139520,21 +140203,21 @@
      "1|#",
      "table_only"
     ],
-    "t": "More Damage from [ElementalInfusion|Fire Infusion]@{0}%",
+    "t": "[ElementalInfusion|Ateş aşılamasından] gelen daha fazla hasar@%{0}",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "[ElementalInfusion|Fire Infusion] grants {0}% more Damage",
+    "t": "[ElementalInfusion|Ateş aşılaması] %{0} daha fazla hasar kazandırır",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[ElementalInfusion|Fire Infusion] grants {0}% less Damage",
+    "t": "[ElementalInfusion|Ateş aşılaması] %{0} daha az hasar kazandırır",
     "h": [
      "negate",
      "1"
@@ -139677,7 +140360,7 @@
      "0",
      "table_only"
     ],
-    "t": "Darbe sıklığı@{0} sn.",
+    "t": "Darbe aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -139774,7 +140457,7 @@
      "0",
      "table_only"
     ],
-    "t": "Darbe sıklığı@{0} sn.",
+    "t": "Darbe aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -140223,14 +140906,14 @@
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} Fissure",
+    "t": "Çatlak [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} Fissures",
+    "t": "Çatlak [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -140248,14 +140931,14 @@
      "#",
      "gem_quality"
     ],
-    "t": "Molten Sphere can be [Slam|Slammed] {0:+d} times",
+    "t": "Erimiş küre {0:+d} temel dayanıklılığa sahiptir",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Molten Sphere can be [Slam|Slammed] up to {0} times",
+    "t": "Erimiş küre, temel {0} dayanıklılığa sahiptir\\n[Slam|Çarpmalar] kürenin dayanıklılığını 1 azaltır",
     "h": []
    }
   ],
@@ -140274,7 +140957,7 @@
      "1000",
      "10"
     ],
-    "t": "Gain Redblade-Forged every second while within {1} metre of your Molten Sphere",
+    "t": "Erimiş kürenin {1} metre içindeyken her saniye Kızılbıçak dövümlü kazanırsın",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -140285,7 +140968,7 @@
      "1000",
      "#"
     ],
-    "t": "Gain Redblade-Forged every second while within {1} metres of your Molten Sphere",
+    "t": "Erimiş kürenin {1} metre içindeyken her saniye Kızılbıçak dövümlü kazanırsın",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -140296,7 +140979,7 @@
      "#",
      "10"
     ],
-    "t": "Gain Redblade-Forged every {0} seconds while within {1} metre of your Molten Sphere",
+    "t": "Erimiş kürenin {1} metre içindeyken her {0} saniyede Kızılbıçak dövümlü kazanırsın",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1",
@@ -140309,7 +140992,7 @@
      "#",
      "#"
     ],
-    "t": "Gain Redblade-Forged every {0} seconds while within {1} metres of your Molten Sphere",
+    "t": "Erimiş kürenin {1} metre içindeyken her {0} saniyede Kızılbıçak dövümlü kazanırsın",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1",
@@ -140408,7 +141091,7 @@
     "c": [
      "#"
     ],
-    "t": "Damage is dealt by your thrown weapon",
+    "t": "Hasar, fırlatılan silahın tarafından verilir",
     "h": []
    }
   ],
@@ -140425,7 +141108,7 @@
     "c": [
      "10"
     ],
-    "t": "Flare length is {0} metre",
+    "t": "Parlama uzunluğu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -140435,7 +141118,7 @@
     "c": [
      "#"
     ],
-    "t": "Flare length is {0} metres",
+    "t": "Parlama uzunluğu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -140455,7 +141138,7 @@
     "c": [
      "#"
     ],
-    "t": "Damage is dealt by your thrown weapon",
+    "t": "Hasar, fırlatılan silahın tarafından verilir",
     "h": []
    }
   ],
@@ -140606,7 +141289,7 @@
     "c": [
      "#"
     ],
-    "t": "Şok Dalgası yarıçapı {0} metredir",
+    "t": "Şok dalgası yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -140865,7 +141548,7 @@
      "#",
      "table_only"
     ],
-    "t": "Buz Parçası [Trigger|tetiklenme] sıklığı@{0} sn.",
+    "t": "Buz Parçası [Trigger|tetiklenme] aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -141787,7 +142470,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0}% more [Cold] Damage",
+    "t": "%{0} daha fazla [Cold|soğuk] hasarı",
     "h": []
    }
   ],
@@ -142226,7 +142909,7 @@
     "c": [
      "#"
     ],
-    "t": "Şok Dalgası yarıçapı {0} metredir",
+    "t": "Şok dalgası yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -142651,7 +143334,7 @@
     "c": [
      "#"
     ],
-    "t": "Şok Dalgası yarıçapı {0} metredir",
+    "t": "Şok dalgası yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -142681,7 +143364,7 @@
     "c": [
      "#"
     ],
-    "t": "Şok Dalgası yarıçapı {0} metredir\\n[ShockedGround|Şoklanmış Zemin] yarıçapı {0} metredir",
+    "t": "Şok dalgası yarıçapı {0} metredir\\n[ShockedGround|Şoklanmış zemin] yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -143041,7 +143724,7 @@
     "c": [
      "10"
     ],
-    "t": "Dalga uzunluğu {0} metredir",
+    "t": "Dalga boyu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -143051,7 +143734,7 @@
     "c": [
      "#"
     ],
-    "t": "Dalga uzunluğu {0} metredir",
+    "t": "Dalga boyu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -144804,37 +145487,6 @@
  },
  {
   "stats": [
-   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "Öldürmede [Poison|zehir] [AilmentSpread|yayılma] yarıçapı@{0} m",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "Öldürdüğün düşmanları etkileyen her [Poison|zehir], {0} metre içindeki bir düşmana [AilmentSpread|yayılır]",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   }
-  ],
-  "skill": [
-   "Herald of Plague"
-  ]
- },
- {
-  "stats": [
    "hinder_chance_%_on_spreading_poioson"
   ],
   "rows": [
@@ -144860,6 +145512,73 @@
  },
  {
   "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons",
+   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Poison] [AilmentSpread|Spread] radius on kill\\nNumber of enemies to [Poison]@{1}m\\n{0}",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   }
+  ],
+  "skill": [
+   "Herald of Plague"
+  ]
+ },
+ {
+  "stats": [
    "herald_of_thunder_storm_max_hits"
   ],
   "rows": [
@@ -144875,7 +145594,7 @@
     "c": [
      "#"
     ],
-    "t": "[Shock|Şoklanmış] bir düşmanı [Attack|saldırı] hasarıyla öldürdükten sonra\\nyıldırım okları sonraki {0} [Attack|saldırı] [Hit|vuruşunun] hedeflerine darbe indirir",
+    "t": "[Shock|Şoklanmış] bir düşmanı [Attack|saldırı] hasarıyla öldürdükten sonra\\nyıldırım atımları sonraki {0} [Attack|saldırı] [Hit|vuruşunun] hedeflerine darbe uygular",
     "h": []
    }
   ],
@@ -144993,14 +145712,14 @@
      "#",
      "table_only"
     ],
-    "t": "More area if 50% of [Curse] duration expired@{0}%",
+    "t": "[Curse|Lanet] süresinin %50'si dolduysa daha fazla alan@%{0}",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "{0}% more explosion area of effect if at least 50% of\\nremoved [Curse] duration had expired",
+    "t": "Kaldırılan [Curse|lanet] süresinin en az %50'si dolduysa\\n%{0} daha fazla patlama etki alanı",
     "h": []
    }
   ],
@@ -145018,14 +145737,14 @@
      "#",
      "table_only"
     ],
-    "t": "More Damage if 50% of [Curse] duration expired@{0}%",
+    "t": "[Curse|Lanet] süresinin %50'si dolduysa daha fazla hasar@%{0}",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Deals {0}% more damage if at least 50% of\\nremoved [Curse] duration had expired",
+    "t": "Kaldırılan [Curse|lanet] süresinin en az %50'si dolduysa\\n%{0} daha fazla hasar",
     "h": []
    }
   ],
@@ -145237,7 +145956,7 @@
     "c": [
      "#"
     ],
-    "t": "Şok Dalgası yarıçapı {0} metredir",
+    "t": "Şok dalgası yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -145514,7 +146233,7 @@
     "c": [
      "#"
     ],
-    "t": "Şok Dalgası yarıçapı {0} metredir",
+    "t": "Şok dalgası yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -146271,7 +146990,7 @@
      "0",
      "table_only"
     ],
-    "t": "Darbe sıklığı@{0} sn.",
+    "t": "Darbe aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -147521,7 +148240,7 @@
     "c": [
      "#"
     ],
-    "t": "Deals {0}% more Damage per 5% [HeavyStunPlayer|Heavy Stun] buildup on you",
+    "t": "Üzerindeki %5 [HeavyStunPlayer|ağır sersemletme] birikimi başına %{0} daha fazla hasar verir",
     "h": []
    }
   ],
@@ -147899,7 +148618,7 @@
      "1|#",
      "table_only"
     ],
-    "t": "[Hit|Vuruşta] [Remnant|kalıntı] belirme sıklığı@{0} sn.",
+    "t": "[Hit|Vuruşta] [Remnant|kalıntı] belirme aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -148430,7 +149149,7 @@
      "1",
      "#"
     ],
-    "t": "{0} ok fırlatır",
+    "t": "{0} atım fırlatır",
     "h": []
    },
    {
@@ -148438,7 +149157,7 @@
      "1|#",
      "#"
     ],
-    "t": "{0} ok fırlatır",
+    "t": "{0} atım fırlatır",
     "h": []
    }
   ],
@@ -148977,7 +149696,7 @@
      "1|#",
      "table_only"
     ],
-    "t": "[Critical|Kritik vuruşta] [Remnant|kalıntı] belirme sıklığı@{0} sn.",
+    "t": "[Critical|Kritik vuruşta] [Remnant|kalıntı] belirme aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -149089,7 +149808,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "Verisyum Tezahürü [Limit|sınırına] {0:+d}",
+    "t": "Verisyum tezahürü [Limit|limitine] {0:+d}",
     "h": []
    },
    {
@@ -149484,14 +150203,14 @@
     "c": [
      "1|#"
     ],
-    "t": "While [DualWield|Dual Wielding], fires twice as many [Projectile|Projectiles] distributed between your weapons, with {0}% more attack speed",
+    "t": "[DualWield|Çift kuşanırken] %{0} daha fazla saldırı hızıyla iki kat daha fazla [Projectile|atışı] silahlarına dağıtılmış olarak fırlatır",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "While [DualWield|Dual Wielding], fires twice as many [Projectile|Projectiles] distributed between your weapons, with {0}% less attack speed",
+    "t": "[DualWield|Çift kuşanırken] %{0} daha az saldırı hızıyla iki kat daha fazla [Projectile|atışı] silahlarına dağıtılmış olarak fırlatır",
     "h": [
      "negate",
      "1"
@@ -149653,14 +150372,14 @@
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} Fissure",
+    "t": "Çatlak [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} Fissures",
+    "t": "Çatlak [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -149712,7 +150431,7 @@
     "c": [
      "#"
     ],
-    "t": "Şok Dalgası yarıçapı {0} metredir",
+    "t": "Şok dalgası yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -150201,7 +150920,7 @@
     "c": [
      "10"
     ],
-    "t": "Dalga uzunluğu {0} metredir",
+    "t": "Dalga boyu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -150211,7 +150930,7 @@
     "c": [
      "#"
     ],
-    "t": "Dalga uzunluğu {0} metredir",
+    "t": "Dalga boyu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -150283,7 +151002,7 @@
     "c": [
      "#"
     ],
-    "t": "Şok Dalgası yarıçapı {0} metredir",
+    "t": "Şok dalgası yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -151428,7 +152147,7 @@
     "c": [
      "1000"
     ],
-    "t": "Fırtına her hedefe {0} saniyede\\nen fazla bir kez [Hit|vurabilir]",
+    "t": "Fırtına her hedefe {0} saniyede\\nen fazla bir kez [Hit|vuruş] yapabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -151438,7 +152157,7 @@
     "c": [
      "#"
     ],
-    "t": "Fırtına her hedefe {0} saniyede\\nen fazla bir kez [Hit|vurabilir]",
+    "t": "Fırtına her hedefe {0} saniyede\\nen fazla bir kez [Hit|vuruş] yapabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -151585,7 +152304,7 @@
     "c": [
      "1000"
     ],
-    "t": "Aynı anda fırlatılan fırtınalar aynı hedefe\\nsaniyede en fazla bir kez [Hit|vurabilir]",
+    "t": "Aynı anda fırlatılan fırtınalar aynı hedefe\\nsaniyede en fazla bir kez [Hit|vuruş] yapabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -151595,7 +152314,7 @@
     "c": [
      "#"
     ],
-    "t": "Aynı anda fırlatılan fırtınalar aynı hedefe\\n{0} saniyede en fazla bir kez [Hit|vurabilir]",
+    "t": "Aynı anda fırlatılan fırtınalar aynı hedefe\\n{0} saniyede en fazla bir kez [Hit|vuruş] yapabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -151745,7 +152464,7 @@
      "#",
      "1"
     ],
-    "t": "Sends out {1} wave in a nova",
+    "t": "Bir nova hâlinde {1} dalga gönderir",
     "h": []
    },
    {
@@ -151753,7 +152472,7 @@
      "#",
      "1"
     ],
-    "t": "Sends out {1} wave in a nova",
+    "t": "Bir nova hâlinde {1} dalga gönderir",
     "h": []
    },
    {
@@ -151761,7 +152480,7 @@
      "#",
      "#"
     ],
-    "t": "Sends out {1} waves in a nova",
+    "t": "Bir nova hâlinde {1} dalga gönderir",
     "h": []
    },
    {
@@ -151769,7 +152488,7 @@
      "#",
      "#"
     ],
-    "t": "Sends out {1} waves in a nova",
+    "t": "Bir nova hâlinde {1} dalga gönderir",
     "h": []
    }
   ],
@@ -152661,7 +153380,7 @@
     "c": [
      "1000"
     ],
-    "t": "Disk yarıçapı {0} metredir",
+    "t": "Disk süresi {0} metredir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -152671,7 +153390,7 @@
     "c": [
      "#"
     ],
-    "t": "Disk yarıçapı {0} metredir",
+    "t": "Disk süresi {0} metredir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -152788,7 +153507,7 @@
     "c": [
      "#"
     ],
-    "t": "Hedefin [Poison|zehirden] aldığı her {0} hasar için püstüller %1 daha hızlı [DetonationTime|patlar]",
+    "t": "Püstüller, hedefin [Poison|zehirden] aldığı her {0} hasar başına %1 daha hızlı [DetonationTime|patlar]",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -153948,6 +154667,23 @@
  },
  {
   "stats": [
+   "husk_decay_rate_increase_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Kabuklar her saniye %{0} daha fazla can kaybeder",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
    "zombie_base_decay_rate_permyriad"
   ],
   "rows": [
@@ -153960,23 +154696,6 @@
      "divide_by_one_hundred_0dp",
      "1"
     ]
-   }
-  ],
-  "skill": [
-   "Raise Husk"
-  ]
- },
- {
-  "stats": [
-   "zombie_decay_rate_increase_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "Kabuklar her saniye %{0} daha fazla can kaybeder",
-    "h": []
    }
   ],
   "skill": [
@@ -154299,7 +155018,7 @@
     "c": [
      "#"
     ],
-    "t": "Summons {0} Swarms",
+    "t": "{0} sürü çağırır",
     "h": []
    }
   ],
@@ -155777,7 +156496,7 @@
      "1000",
      "gem_quality"
     ],
-    "t": "{0:+d} second to Disk Duration",
+    "t": "Disk süresine {0:+d} saniye",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -155788,7 +156507,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0:+d} seconds to Disk Duration",
+    "t": "Disk süresine {0:+d} saniye",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -155798,7 +156517,7 @@
     "c": [
      "1000"
     ],
-    "t": "Disk duration is {0} second",
+    "t": "Disk süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -155808,7 +156527,7 @@
     "c": [
      "#"
     ],
-    "t": "Disk duration is {0} seconds",
+    "t": "Disk süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -155924,7 +156643,7 @@
      "1000",
      "gem_quality"
     ],
-    "t": "{0:+d} second to Disk Duration",
+    "t": "Disk süresine {0:+d} saniye",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -155935,7 +156654,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0:+d} seconds to Disk Duration",
+    "t": "Disk süresine {0:+d} saniye",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -155945,7 +156664,7 @@
     "c": [
      "1000"
     ],
-    "t": "Disk duration is {0} second",
+    "t": "Disk süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -155955,7 +156674,7 @@
     "c": [
      "#"
     ],
-    "t": "Disk duration is {0} seconds",
+    "t": "Disk süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -156000,7 +156719,7 @@
      "#",
      "table_only"
     ],
-    "t": "Disk [Hit] interval@{0}s",
+    "t": "Disk [Hit|vuruş] aralığı@{0}sn",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -156010,7 +156729,7 @@
     "c": [
      "1000"
     ],
-    "t": "Disk [Hit|Hits] once per second",
+    "t": "Disk, saniyede bir kez [Hit|vuruş] yapar",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -156020,7 +156739,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Disk [Hit|Hits] every {0} seconds",
+    "t": "Disk, her {0} saniyede bir [Hit|vuruş] yapar",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -156042,7 +156761,7 @@
      "1|#",
      "#"
     ],
-    "t": "Disk gains {0}% more duration per 1.0 metre radius of Sand Disks created during effect, up to {1}% more",
+    "t": "Disk, etki süresince oluşturulan kum disklerinin her 1,0 metre yarıçapı için %{0} daha fazla süre kazanır, en fazla %{1}",
     "h": []
    },
    {
@@ -156050,7 +156769,7 @@
      "#|1",
      "#"
     ],
-    "t": "Disk gains {0}% less duration per 1.0 metre radius of Sand Disks created during effect, up to {1}% less",
+    "t": "Disk, etki süresince oluşturulan kum disklerinin her 1,0 metre yarıçapı için %{0} daha az süre kazanır, en fazla %{1}",
     "h": []
    }
   ],
@@ -157289,14 +158008,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased [Exposure] Effect",
+    "t": "%{0} artırılmış [Exposure|maruziyet] etkisi",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% reduced [Exposure] Effect",
+    "t": "%{0} azaltılmış [Exposure|maruziyet] etkisi",
     "h": [
      "negate",
      "1"
@@ -157825,7 +158544,7 @@
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less Area of Effect per [Merging|Merged] fragment that generated the pulse",
+    "t": "Dalgayı üreten [Merging|birleşmiş] parça başına %{0} daha az etki alanı",
     "h": [
      "negate",
      "1"
@@ -157835,7 +158554,7 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more Area of Effect per [Merging|Merged] fragment that generated the pulse",
+    "t": "Dalgayı üreten [Merging|birleşmiş] parça başına %{0} daha fazla etki alanı",
     "h": []
    }
   ],
@@ -158929,7 +159648,7 @@
     "c": [
      "1000"
     ],
-    "t": "[Buff] duration is {0} second per [Charges|Frenzy Charge] consumed",
+    "t": "[Buff|Güçlendirme] süresi tüketilen [Charges|coşku yükü] başına {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -158939,7 +159658,7 @@
     "c": [
      "#"
     ],
-    "t": "[Buff] duration is {0} seconds per [Charges|Frenzy Charge] consumed",
+    "t": "[Buff|Güçlendirme] süresi tüketilen [Charges|coşku yükü] başına {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -158962,7 +159681,7 @@
      "#",
      "table_only"
     ],
-    "t": "[Physical] damage added @{0}–{1}",
+    "t": "Eklenen [Physical|fiziksel] hasar@{0}–{1}",
     "h": []
    },
    {
@@ -158970,7 +159689,7 @@
      "#",
      "#"
     ],
-    "t": "[Buff] grants {0} to {1} Added [Sword] [Attack|Attack] [Physical] damage per [Charges|Frenzy Charge] Consumed, up to your maximum [Charges|Frenzy Charges]",
+    "t": "[Buff|Güçlendirme], tüketilen [Charges|coşku yükü] başına {0} ila {1} ek [Sword|kılıç] [Attack|Attack|saldırı] [Physical|fiziksel] hasarı kazandırır, en fazla maksimum [Charges|coşku yükün] kadar",
     "h": []
    }
   ],
@@ -158987,7 +159706,7 @@
     "c": [
      "10"
     ],
-    "t": "Dalga uzunluğu {0} metredir",
+    "t": "Dalga boyu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -158997,7 +159716,7 @@
     "c": [
      "#"
     ],
-    "t": "Dalga uzunluğu {0} metredir",
+    "t": "Dalga boyu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -159077,7 +159796,7 @@
     "c": [
      "10"
     ],
-    "t": "Frostbolt explosion radius is {0} metre",
+    "t": "Buz Atımı patlama yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -159087,7 +159806,7 @@
     "c": [
      "#"
     ],
-    "t": "Frostbolt explosion radius is {0} metres",
+    "t": "Buz Atımı patlama yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -159227,7 +159946,7 @@
     "c": [
      "1000"
     ],
-    "t": "Maximum [Mark] duration is {0} second",
+    "t": "Maksimum [Mark|işaret] süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159237,7 +159956,7 @@
     "c": [
      "#"
     ],
-    "t": "Maximum [Mark] duration is {0} seconds",
+    "t": "Maksimum [Mark|işaret] süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159258,14 +159977,14 @@
      "#",
      "table_only"
     ],
-    "t": "Increased [CriticalDamageBonus|Critical Damage Bonus] applied@{0}%",
+    "t": "Uygulanan artırılmış [CriticalDamageBonus|kritik hasar bonusu]@%{0}",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Next [Critical|Critical Hit] against Marked Enemy has {0}% increased [CriticalDamageBonus|Critical Damage Bonus]",
+    "t": "İşaretlenmiş düşmana yapılan sonraki [Critical|kritik vuruş] %{0} artırılmış [CriticalDamageBonus|kritik hasar bonusuna] sahiptir",
     "h": []
    }
   ],
@@ -159282,7 +160001,7 @@
     "c": [
      "#"
     ],
-    "t": "[Rarity|Normal and Magic] monsters grant 1 [Charges|Frenzy Charge]\\n[Rarity|Rare] monsters grant 2 [Charges|Frenzy Charges]\\n[Rarity|Unique] monsters grant 3 [Charges|Frenzy Charges]",
+    "t": "[Rarity|Normal ve büyülü] canavarlar 1 [Charges|coşku yükü] kazandırır\\n[Rarity|Nadir] canavarlar 2 [Charges|coşku yükü] kazandırır\\n[Rarity|Eşsiz] canavarlar 3 [Charges|coşku yükü] kazandırır",
     "h": []
    }
   ],
@@ -159329,7 +160048,7 @@
     "c": [
      "1000"
     ],
-    "t": "[Orb] duration is {0} second",
+    "t": "[Orb|Küre] süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159339,7 +160058,7 @@
     "c": [
      "#"
     ],
-    "t": "[Orb] duration is {0} seconds",
+    "t": "[Orb|Küre] süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159359,14 +160078,14 @@
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} Solar Orb",
+    "t": "Güneş Küresi [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} Solar Orbs",
+    "t": "Güneş Küresi [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -159383,7 +160102,7 @@
     "c": [
      "10"
     ],
-    "t": "[Ignite] radius is {0} metre",
+    "t": "[Ignite|Tutuşma] yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -159393,7 +160112,7 @@
     "c": [
      "#"
     ],
-    "t": "[Ignite] radius is {0} metres",
+    "t": "[Ignite|Tutuşma] yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -159433,7 +160152,7 @@
      "1|#",
      "table_only"
     ],
-    "t": "Barrier recharge delay@{0}s",
+    "t": "Bariyer yeniden dolum gecikmesi@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159443,7 +160162,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Barrier recharges after {0} seconds",
+    "t": "Bariyer {0} saniye sonra yeniden dolar",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159464,14 +160183,14 @@
      "1|#",
      "gem_quality"
     ],
-    "t": "Barrier can take [ElementalDamage|Elemental Damage] equal to {0:+d}% of your [Armour] and [Evasion|Evasion Rating]",
+    "t": "Bariyer, [Armour|zırhının] ve [Evasion|kaçınma oranının] %{0:+d} kadarına eşit miktarda [ElementalDamage|elemental hasar] alabilir",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "[ElementalDamage|Elemental Damage] from [Hit|Hits] is taken from the Barrier before your Life, Mana or [EnergyShield|Energy Shield]\\nBarrier can take [ElementalDamage|Elemental Damage] equal to {0}% of your [Armour] and [Evasion|Evasion Rating], up to a maximum of 5000",
+    "t": "[Hit|Vuruşlardan] gelen [ElementalDamage|elemental hasar] canından, manandan veya [EnergyShield|enerji kalkanından] önce bariyerden alınır\\nBariyer, [Armour|zırhının] ve [Evasion|kaçınma oranının] %{0} kadarına eşit miktarda [ElementalDamage|elemental hasar] alabilir, maksimum 5000'e kadar",
     "h": []
    }
   ],
@@ -159490,7 +160209,7 @@
      "1000",
      "0"
     ],
-    "t": "{0:+d} second to Spike duration",
+    "t": "Diken süresine {0:+d} saniye",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159501,7 +160220,7 @@
      "#",
      "0"
     ],
-    "t": "{0:+d} seconds to Spike duration",
+    "t": "Diken süresine {0:+d} saniye",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159512,7 +160231,7 @@
      "1000",
      "#"
     ],
-    "t": "Spike duration is {0} second",
+    "t": "Diken süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159523,7 +160242,7 @@
      "#",
      "#"
     ],
-    "t": "Spike duration is {0} seconds",
+    "t": "Diken süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159543,14 +160262,14 @@
     "c": [
      "1|#"
     ],
-    "t": "[Buff] grants you {0}% increased [Spell] damage",
+    "t": "[Buff|Güçlendirme], sana %{0} artırılmış [Spell|büyü] hasarı kazandırır",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[Buff] grants you {0}% reduced [Spell] damage",
+    "t": "[Buff|Güçlendirme], sana %{0} azaltılmış [Spell|büyü] hasarı kazandırır",
     "h": [
      "negate",
      "1"
@@ -159620,7 +160339,7 @@
     "c": [
      "1000"
     ],
-    "t": "[Projectile] duration is {0} second",
+    "t": "[Projectile|Atış] süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159630,7 +160349,7 @@
     "c": [
      "#"
     ],
-    "t": "[Projectile] duration is {0} seconds",
+    "t": "[Projectile|Atış] süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159652,7 +160371,7 @@
      "#",
      "table_only"
     ],
-    "t": "Target re-[Hit] interval @{0}s",
+    "t": "Hedefin yeniden [Hit|vuruş] aralığı @{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159662,7 +160381,7 @@
     "c": [
      "1000"
     ],
-    "t": "Projectiles fired at the same time can [Hit] the same\\ntarget no more than once per second",
+    "t": "Aynı anda fırlatılan atışlar aynı hedefe\\nsaniyede en fazla bir kez [Hit|vuruş] yapabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159672,7 +160391,7 @@
     "c": [
      "#"
     ],
-    "t": "Projectiles fired at the same time can [Hit] the same\\ntarget no more than once every {0} seconds",
+    "t": "Aynı anda fırlatılan atışlar aynı hedefe\\n{0} saniyede bir en fazla bir kez [Hit|vuruş] yapabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159697,7 +160416,7 @@
      "0",
      "#"
     ],
-    "t": "Fires {0} [Projectile|Projectiles] in a circle",
+    "t": "Çember şeklinde {0} [Projectile|atış] fırlatır",
     "h": []
    }
   ],
@@ -159715,7 +160434,7 @@
     "c": [
      "1000"
     ],
-    "t": "[Projectile] duration is {0} second",
+    "t": "[Projectile|Atış] süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159725,7 +160444,7 @@
     "c": [
      "#"
     ],
-    "t": "[Projectile] duration is {0} seconds",
+    "t": "[Projectile|Atış] süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159768,7 +160487,7 @@
      "#",
      "table_only"
     ],
-    "t": "Target re-[Hit] interval @{0}s",
+    "t": "Hedefin yeniden [Hit|vuruş] aralığı @{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159778,7 +160497,7 @@
     "c": [
      "1000"
     ],
-    "t": "Projectiles fired at the same time can [Hit] the same\\ntarget no more than once per second",
+    "t": "Aynı anda fırlatılan atışlar aynı hedefe\\nsaniyede en fazla bir kez [Hit|vuruş] yapabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159788,7 +160507,7 @@
     "c": [
      "#"
     ],
-    "t": "Projectiles fired at the same time can [Hit] the same\\ntarget no more than once every {0} seconds",
+    "t": "Aynı anda fırlatılan atışlar aynı hedefe\\n{0} saniyede bir en fazla bir kez [Hit|vuruş] yapabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159841,7 +160560,7 @@
      "#",
      "#"
     ],
-    "t": "This Skill generates {0} [Glory] when you [Shock] or [Ignite] a target",
+    "t": "Bu yetenek bir hedefe [Shock|şok] veya [Ignite|tutuşma] uyguladığında {0} [Glory|görkem] üretir",
     "h": [
      "divide_by_one_hundred_2dp_if_required",
      "1"
@@ -159921,14 +160640,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Gains Radius over the Ground Spear's lifetime, up to {0}% more at the end of the Spear's lifetime",
+    "t": "Zemin mızrağının yarıçapı ömrü boyunca artar ve ömrünün sonunda en fazla %{0} daha fazla olur",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Loses Radius over the Ground Spear's lifetime, up to {0}% less at the end of the Spear's lifetime",
+    "t": "Zemin mızrağının yarıçapı ömrü boyunca azalır ve ömrünün sonunda en fazla %{0} daha az olur",
     "h": [
      "negate",
      "1"
@@ -159948,7 +160667,7 @@
     "c": [
      "#"
     ],
-    "t": "Spears emerge within a {0} metre length cone",
+    "t": "Mızraklar {0} metre uzunluğundaki bir koni içinde belirir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -159968,7 +160687,7 @@
     "c": [
      "1000"
     ],
-    "t": "Spear duration is {0} second",
+    "t": "Mızrak süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159978,7 +160697,7 @@
     "c": [
      "#"
     ],
-    "t": "Spear duration is {0} seconds",
+    "t": "Mızrak süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -159999,14 +160718,14 @@
      "1|#",
      "table_only"
     ],
-    "t": "Maximum active spears@{0}",
+    "t": "Maksimum aktif mızrak sayısı@{0}",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "Maximum {0} active spears",
+    "t": "Maksimum {0} aktif mızrak",
     "h": []
    }
   ],
@@ -160054,21 +160773,21 @@
      "#",
      "table_only"
     ],
-    "t": "[Chain|Chains] per [Charges|Frenzy Charge] Consumed@{0}",
+    "t": "Tüketilen [Charges|coşku yükü] başına [Chain|zincirlenme] sayısı@{0}",
     "h": []
    },
    {
     "c": [
      "1"
     ],
-    "t": "[Chain|Chains] once per [Charges|Frenzy Charge] Consumed",
+    "t": "Tüketilen her [Charges|coşku yükü] başına bir kez [Chain|zincirlenir]",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Chain|Chains] {0} times per [Charges|Frenzy Charge] Consumed",
+    "t": "Tüketilen her [Charges|coşku yükü] başına {0} kez [Chain|zincirlenir]",
     "h": []
    }
   ],
@@ -160086,21 +160805,21 @@
      "#",
      "table_only"
     ],
-    "t": "More Damage per [Charges|Frenzy Charge] Consumed@{0}%",
+    "t": "Tüketilen [Charges|coşku yükü] başına daha fazla hasar@%{0}",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "{0}% more Damage per [Charges|Frenzy Charge] Consumed",
+    "t": "Tüketilen [Charges|coşku yükü] başına %{0} daha fazla hasar",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less Damage per [Charges|Frenzy Charge] Consumed",
+    "t": "Tüketilen [Charges|coşku yükü] başına %{0} daha az hasar",
     "h": [
      "negate",
      "1"
@@ -160121,21 +160840,21 @@
      "#",
      "table_only"
     ],
-    "t": "More Damage if [Charges|Frenzy Charge] Consumed@{0}%",
+    "t": "[Charges|Coşku yükü] tüketildiğinde daha fazla hasar@%{0}",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "{0}% more Damage if a [Charges|Frenzy Charge] was Consumed",
+    "t": "Bir [Charges|coşku yükü] tüketildiğinde %{0} daha fazla hasar",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less Damage if a [Charges|Frenzy Charge] was Consumed",
+    "t": "Bir [Charges|coşku yükü] tüketildiğinde %{0} daha az hasar",
     "h": [
      "negate",
      "1"
@@ -160156,21 +160875,21 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0:+d} to Spirit [Limit]",
+    "t": "[Spirit|Ruh] [Limit|limitine] {0:+d}",
     "h": []
    },
    {
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} Spirit",
+    "t": "Ruh [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} Spirits",
+    "t": "Ruh [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -160187,7 +160906,7 @@
     "c": [
      "1000"
     ],
-    "t": "Spirit duration is {0} second",
+    "t": "Ruh süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -160197,7 +160916,7 @@
     "c": [
      "#"
     ],
-    "t": "Spirit duration is {0} seconds",
+    "t": "Ruh süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -160217,7 +160936,7 @@
     "c": [
      "1"
     ],
-    "t": "[Fire] Area [Spell|Spells] summon a Spirit on use\\n[Fire] [Projectile] [Spell|Spells] summon a Spirit on first target [Hit]",
+    "t": "[Fire|Ateş] alan [Spell|büyüleri] kullanımda bir ruh çağırır\\n[Fire|Ateş] [Projectile|atış] [Spell|büyüleri] ilk hedef [Hit|vuruşunda] bir ruh çağırır",
     "h": []
    }
   ],
@@ -160264,7 +160983,7 @@
     "c": [
      "#"
     ],
-    "t": "Squire has {0} to all [Attributes|Attributes]",
+    "t": "Yaver tüm [Attributes|niteliklere] {0} sahiptir",
     "h": []
    }
   ],
@@ -160281,7 +161000,7 @@
     "c": [
      "#"
     ],
-    "t": "Squire has {0:+d} to each [Attributes|Attribute] per Socketed Gem which requires that [Attributes|Attribute], doubled for Single-[Attributes|Attribute] Gems",
+    "t": "Yaver, her bir [Attributes|nitelik] için o [Attributes|niteliği] gerektiren her yuvalanmış taş başına {0:+d} kazanır ve tek [Attributes|nitelikli] taşlar için bu değer ikiye katlanır",
     "h": []
    }
   ],
@@ -160298,7 +161017,7 @@
     "c": [
      "#"
     ],
-    "t": "Squire deals {0}% more Damage for each different Skill they have used in the past 8 seconds",
+    "t": "Yaver son 8 saniye içinde kullandığı her farklı yetenek başına %{0} daha fazla hasar verir",
     "h": []
    }
   ],
@@ -160315,14 +161034,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Squire takes {0}% more Damage",
+    "t": "Yaver %{0} daha fazla hasar alır",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Squire takes {0}% less Damage",
+    "t": "Yaver %{0} daha az hasar alır",
     "h": [
      "negate",
      "1"
@@ -160342,14 +161061,14 @@
     "c": [
      "100"
     ],
-    "t": "Increases and Reductions to Squire's maximum Life instead apply to [Toughness]",
+    "t": "Yaverin maksimum canına yönelik artışlar ve azalışlar bunun yerine [Toughness|dayanırlık] uygulanır",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Increases and Reductions to Squire's maximum Life instead apply to [Toughness] at {0}% of their value",
+    "t": "Yaverin maksimum canına yönelik artışlar ve azalışlar, değerlerinin %{0} kadarıyla bunun yerine [Toughness|dayanırlığa] uygulanır",
     "h": []
    }
   ],
@@ -160437,7 +161156,7 @@
     "c": [
      "10"
     ],
-    "t": "Impact and [JaggedGround|Jagged Ground] radius are {0} metre",
+    "t": "Çarpma ve [JaggedGround|kırılmış zemin] yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -160447,7 +161166,7 @@
     "c": [
      "#"
     ],
-    "t": "Impact and [JaggedGround|Jagged Ground] radius are {0} metres",
+    "t": "Çarpma ve [JaggedGround|kırılmış zemin] yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -160497,7 +161216,7 @@
     "c": [
      "#"
     ],
-    "t": "Explodes [JaggedGround|Jagged Ground] within {0} metre radius of Slam and each patch of [JaggedGround|Jagged Ground] exploded",
+    "t": "Çarpmanın ve patlayan her [JaggedGround|kırılmış zemin] alanının {0} metre yarıçapındaki [JaggedGround|kırılmış zemini] patlatır",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -160602,7 +161321,7 @@
     "c": [
      "#"
     ],
-    "t": "Calls down {0} Stars",
+    "t": "{0} yıldız indirir",
     "h": []
    }
   ],
@@ -160619,14 +161338,14 @@
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} Fissure",
+    "t": "Çatlak [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} Fissures",
+    "t": "Çatlak [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -160706,7 +161425,7 @@
      "#",
      "table_only"
     ],
-    "t": "Mitigated [Physical] damage stored (cap)@{0}% ({1})",
+    "t": "Depolanmış azaltılan [Physical|fiziksel] hasar (sınır)@%{0} ({1})",
     "h": []
    },
    {
@@ -160714,7 +161433,7 @@
      "#",
      "#"
     ],
-    "t": "Stores {0}% of mitigated [Physical] damage, up to {1}\\nGain [Guard] equal to the stored mitigated damage",
+    "t": "Azaltılan [Physical|fiziksel] hasarın %{0} kadarını depolar, en fazla {1}\\nDepolanmış azaltılan hasara eşit miktarda [Guard|muhafaza] kazanırsın",
     "h": []
    }
   ],
@@ -160761,7 +161480,7 @@
     "c": [
      "#"
     ],
-    "t": "Fires bolts at enemies within a {0} metre radius",
+    "t": "{0} metre yarıçap içindeki düşmanlara atım fırlatır",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -160811,7 +161530,7 @@
     "c": [
      "1000"
     ],
-    "t": "Saplı mızrak süresi {0} saniyedir",
+    "t": "Saplanmış mızrak süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -160842,7 +161561,7 @@
      "#",
      "table_only"
     ],
-    "t": "Bolt interval@{0}s",
+    "t": "Atım aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -160852,14 +161571,14 @@
     "c": [
      "1000"
     ],
-    "t": "Fires a bolt every second",
+    "t": "Her saniye bir atım fırlatır",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Fires a bolt every {0} seconds",
+    "t": "{0} saniyede bir atım fırlatır",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -160879,7 +161598,7 @@
     "c": [
      "#"
     ],
-    "t": "Fires bolts at enemies within a {0} metre radius",
+    "t": "{0} metre yarıçap içindeki düşmanlara atım fırlatır",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -160899,14 +161618,14 @@
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} lodged spear",
+    "t": "Saplanmış mızrak [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} lodged spears",
+    "t": "Saplanmış mızrak [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -160923,7 +161642,7 @@
     "c": [
      "1000"
     ],
-    "t": "Saplı mızrak süresi {0} saniyedir",
+    "t": "Saplanmış mızrak süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -160953,14 +161672,14 @@
     "c": [
      "1"
     ],
-    "t": "Bolts [Chain] to {0} enemy",
+    "t": "Atımlar {0} düşmana [Chain|zincirlenir]",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Bolts [Chain] to {0} enemies",
+    "t": "Atımlar {0} düşmana [Chain|zincirlenir]",
     "h": []
    }
   ],
@@ -160978,7 +161697,7 @@
      "#",
      "table_only"
     ],
-    "t": "Bolt interval@{0}s",
+    "t": "Atım aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -160988,14 +161707,14 @@
     "c": [
      "1000"
     ],
-    "t": "Fires a bolt every second",
+    "t": "Her saniye bir atım fırlatır",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Fires a bolt every {0} seconds",
+    "t": "{0} saniyede bir atım fırlatır",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -161015,7 +161734,7 @@
     "c": [
      "#"
     ],
-    "t": "Fires bolts at enemies within a {0} metre radius",
+    "t": "{0} metre yarıçap içindeki düşmanlara atım fırlatır",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -161036,21 +161755,21 @@
      "#",
      "table_only"
     ],
-    "t": "Number of bolts fired@{0}",
+    "t": "Fırlatılan atım sayısı@{0}",
     "h": []
    },
    {
     "c": [
      "1"
     ],
-    "t": "Fires {0} bolt",
+    "t": "{0} atım fırlatır",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Fires {0} bolts",
+    "t": "{0} atım fırlatır",
     "h": []
    }
   ],
@@ -161068,7 +161787,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "Wave length is +{0} metres",
+    "t": "Dalga boyu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -161078,7 +161797,7 @@
     "c": [
      "10"
     ],
-    "t": "Wave length is {0} metre",
+    "t": "Dalga boyu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -161088,7 +161807,7 @@
     "c": [
      "#"
     ],
-    "t": "Wave length is {0} metres",
+    "t": "Dalga boyu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -161110,7 +161829,7 @@
      "10",
      "0"
     ],
-    "t": "Wave width is {0:+d} metre",
+    "t": "Dalga genişliği {0:+d} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -161121,7 +161840,7 @@
      "#",
      "0"
     ],
-    "t": "Wave width is {0:+d} metres",
+    "t": "Dalga genişliği {0:+d} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -161132,7 +161851,7 @@
      "10",
      "#"
     ],
-    "t": "Wave width is {0} metre",
+    "t": "Dalga genişliği {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -161143,7 +161862,7 @@
      "#",
      "#"
     ],
-    "t": "Wave width is {0} metres",
+    "t": "Dalga genişliği {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -161195,7 +161914,7 @@
      "2|#",
      "#"
     ],
-    "t": "Fires {0} Bolts",
+    "t": "{0} atım fırlatır",
     "h": []
    }
   ],
@@ -161212,7 +161931,7 @@
     "c": [
      "1000"
     ],
-    "t": "Charged Bolt duration is {0} second",
+    "t": "Yüklü Ok süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -161222,7 +161941,7 @@
     "c": [
      "#"
     ],
-    "t": "Charged Bolt duration is {0} seconds",
+    "t": "Yüklü Ok süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -161302,7 +162021,7 @@
     "c": [
      "#"
     ],
-    "t": "If any target [Hit] by Bolt is [Shock|Shocked], also [Shock|Shocks] all Enemies within a {0} metre radius",
+    "t": "Atımın [Hit|vuruş] yaptığı herhangi bir hedef [Shock|şoklanmışsa] {0} metre yarıçapındaki tüm düşmanları da [Shock|şoklar]",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -161352,7 +162071,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger|Triggers] Stormshroud when used with [PerfectTiming|Perfect Timing]",
+    "t": "[PerfectTiming|Kusursuz zamanlama] ile kullanıldığında Fırtına Örtüsü yeteneğini [Trigger|tetikler]",
     "h": []
    }
   ],
@@ -161482,7 +162201,7 @@
      "#",
      "table_only"
     ],
-    "t": "Hit interval@{0}s",
+    "t": "[Hit|Vuruş] aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -161492,7 +162211,7 @@
     "c": [
      "1000"
     ],
-    "t": "Hits one target every {0} second",
+    "t": "Her {0} saniyede bir hedefe vuruş yapar",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -161502,7 +162221,7 @@
     "c": [
      "#"
     ],
-    "t": "Hits one target every {0} seconds",
+    "t": "Her {0} saniyede bir hedefe vuruş yapar",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -161523,7 +162242,7 @@
      "#",
      "table_only"
     ],
-    "t": "Target re-[Hit] interval @{0}s",
+    "t": "Hedefin yeniden [Hit|vuruş] aralığı @{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -161533,7 +162252,7 @@
     "c": [
      "1000"
     ],
-    "t": "Can Hit each enemy only once every {0} second",
+    "t": "Her düşmana yalnızca {0} saniyede bir vuruş yapabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -161543,7 +162262,7 @@
     "c": [
      "#"
     ],
-    "t": "Can Hit each enemy only once every {0} seconds",
+    "t": "Her düşmana yalnızca {0} saniyede bir vuruş yapabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -161563,14 +162282,14 @@
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} Stormshroud",
+    "t": "Fırtına Örtüsü [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} Stormshrouds",
+    "t": "Fırtına Örtüsü [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -161587,7 +162306,7 @@
     "c": [
      "#"
     ],
-    "t": "You and [Allies] take {0}% of [Physical] damage from [Hit|Hits] as [Lightning] damage while in the [Storm]",
+    "t": "[Storm|Fırtına] içindeyken sen ve [Allies|müttefikler], [Hit|vuruşlardan] gelen [Physical|fiziksel] hasarın %{0} kadarını [Lightning|yıldırım] hasarı olarak alırsınız",
     "h": []
    }
   ],
@@ -161604,7 +162323,7 @@
     "c": [
      "#"
     ],
-    "t": "You and [Allies] inflict {0}% more [Electrocute] buildup while in the [Storm]",
+    "t": "[Storm|Fırtına] içindeyken sen ve [Allies|müttefikler], %{0} daha fazla [Electrocute|çarpılma] birikimi uygularsınız",
     "h": []
    }
   ],
@@ -161621,14 +162340,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Spells cast by Minion cost {0}% more",
+    "t": "Minyonların kullandığı büyüler %{0} daha fazla bedel gerektirir",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Spells cast by Minion cost {0}% less",
+    "t": "Minyonların kullandığı büyüler %{0} daha az bedel gerektirir",
     "h": [
      "negate",
      "1"
@@ -161648,7 +162367,7 @@
     "c": [
      "#"
     ],
-    "t": "Minion deals {0}% more Damage per different socketed Skill",
+    "t": "Minyon yuvalanmış farklı yetenek başına %{0} daha fazla hasar verir",
     "h": []
    }
   ],
@@ -161666,14 +162385,14 @@
      "1|#",
      "table_only"
     ],
-    "t": "More damage per damaging Skill you've used [Recently]@{0}%",
+    "t": "[Recently|Yakın zamanda] kullandığın hasar veren yetenek başına daha fazla hasar@%{0}",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "Ruzhan deals {0}% more damage for each damaging Skill you've used [Recently]",
+    "t": "Ruzhan, [Recently|yakın zamanda] kullandığın hasar veren yetenek başına %{0} daha fazla hasar verir",
     "h": []
    }
   ],
@@ -161690,7 +162409,7 @@
     "c": [
      "#"
     ],
-    "t": "[Attack|Attacks] with Ruzhan's Zealotry when you use a\\ndamaging Skill with a 4 second cooldown, inflicting\\nenemies [Strike|Struck] with [Exposure]",
+    "t": "Hasar veren, 4 saniye bekleme süreli bir yetenek kullandığında\\nRuzhan'ın Fanatizmi ile [Attack|saldırır]\\nve [Strike|darbe] alan düşmanlara [Exposure|maruziyet] uygular",
     "h": []
    }
   ],
@@ -161709,7 +162428,7 @@
      "#",
      "10"
     ],
-    "t": "Minions [Ignite|Ignite] Enemies within a radius of {1} metre as though dealt Base [Fire] Damage equal to {0}% of Minion's Maximum Life",
+    "t": "Minyonlar, {1} metre yarıçap içindeki düşmanlara minyonun maksimum canının %{0} kadarına eşit temel [Fire|ateş] hasarı vermiş gibi [Ignite|tutuşma] uygular",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -161720,7 +162439,7 @@
      "#",
      "#"
     ],
-    "t": "Minions [Ignite|Ignite] Enemies within a radius of {1} metres as though dealt Base [Fire] Damage equal to {0}% of Minion's Maximum Life",
+    "t": "Minyonlar, {1} metre yarıçap içindeki düşmanlara minyonun maksimum canının %{0} kadarına eşit temel [Fire|ateş] hasarı vermiş gibi [Ignite|tutuşma] uygular",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -161741,14 +162460,14 @@
      "#",
      "table_only"
     ],
-    "t": "Damage per [Charges|Power Charge] Consumed@{0}",
+    "t": "Tüketilen [Charges|güç yükü] başına hasar@{0}",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Socketed Skills deal {0}% more\\ndamage per [Charges|Power Charge] Consumed",
+    "t": "Yuvalanmış yetenekler, tüketilen [Charges|güç yükü]\\nbaşına %{0} daha fazla hasar verir",
     "h": []
    }
   ],
@@ -161766,14 +162485,14 @@
      "#",
      "table_only"
     ],
-    "t": "Life per [Charges|Endurance Charge] Consumed@{0}%",
+    "t": "Tüketilen [Charges|dayanıklılık yükü] başına can@%{0}",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "{0}% more [Totem] life per [Charges|Endurance Charge] Consumed",
+    "t": "Tüketilen [Charges|dayanıklılık yükü] başına %{0} daha fazla [Totem|totem] canı",
     "h": []
    }
   ],
@@ -161791,14 +162510,14 @@
      "#",
      "table_only"
     ],
-    "t": "Duration per [Charges|Endurance Charge] Consumed@{0}%",
+    "t": "Tüketilen [Charges|dayanıklılık yükü] başına süre@%{0}",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "{0}% more [Totem] duration per [Charges|Endurance Charge] Consumed",
+    "t": "Tüketilen [Charges|dayanıklılık yükü] başına %{0} daha fazla [Totem|totem] süresi",
     "h": []
    }
   ],
@@ -161816,7 +162535,7 @@
      "1|#",
      "gem_quality"
     ],
-    "t": "Raven Flock's Skills have {0}% increased Area of Effect",
+    "t": "Kuzgun Sürüsü'nün yetenekleri %{0} artırılmış etki alanına sahiptir",
     "h": []
    },
    {
@@ -161824,7 +162543,7 @@
      "#|-1",
      "gem_quality"
     ],
-    "t": "Raven Flock's Skills have {0}% reduced Area of Effect",
+    "t": "Kuzgun Sürüsü'nün yetenekleri %{0} azaltılmış etki alanına sahiptir",
     "h": [
      "negate",
      "1"
@@ -161845,7 +162564,7 @@
      "#",
      "table_only"
     ],
-    "t": "Raven gain time while Rare or Unique in [Presence]@{0}s",
+    "t": "Kuzgun, [Presence|varlığında] nadir veya eşsiz varken süre kazanır@{0} sn.",
     "h": [
      "divide_by_one_thousand",
      "1"
@@ -161855,7 +162574,7 @@
     "c": [
      "1000"
     ],
-    "t": "A Raven joins the Flock every {0} second while a Rare or Unique enemy is in your [Presence]",
+    "t": "[Presence|Varlığında] bir nadir veya eşsiz düşman varken sürüye {0} saniyede bir kuzgun katılır",
     "h": [
      "divide_by_one_thousand",
      "1"
@@ -161865,7 +162584,7 @@
     "c": [
      "#"
     ],
-    "t": "A Raven joins the Flock every {0} seconds while a Rare or Unique enemy is in your [Presence]",
+    "t": "[Presence|Varlığında] bir nadir veya eşsiz düşman varken sürüye {0} saniyede bir kuzgun katılır",
     "h": [
      "divide_by_one_thousand",
      "1"
@@ -161886,14 +162605,14 @@
      "#",
      "table_only"
     ],
-    "t": "[Power] of slain enemies to gain a Raven@{0}",
+    "t": "Bir kuzgun kazanmak için gereken katledilen düşman [Power|gücü]@{0}",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "A Raven joins the Flock for every {0} total [Power] of enemies slain by you or your [Minion|Minions]",
+    "t": "Senin veya [Minion|minyonların] tarafından katledilen her {0} toplam düşman [Power|gücü] başına sürüye bir kuzgun katılır",
     "h": []
    }
   ],
@@ -161910,7 +162629,7 @@
     "c": [
      "#"
     ],
-    "t": "Up to {0} Ravens may join your Flock",
+    "t": "Sürüne en fazla {0} kuzgun katılabilir",
     "h": []
    }
   ],
@@ -161927,14 +162646,14 @@
     "c": [
      "100"
     ],
-    "t": "Summons a Spirit of Ngamahu when you [Hit] with an [AncestralBoost|Ancestrally Boosted] [Fire] [Spell]",
+    "t": "[AncestralBoost|Atasal olarak geliştirilmiş] bir [Fire|ateş] [Spell|büyüsü] ile [Hit|vuruş] yaptığında bir Ngamahu ruhu çağırır",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "{0}% chance to summon a Spirit of Ngamahu when you [Hit] with an [AncestralBoost|Ancestrally Boosted] [Fire] [Spell]",
+    "t": "[AncestralBoost|Atasal olarak geliştirilmiş] bir [Fire|ateş] [Spell|büyüsü] ile [Hit|vuruş] yaptığında bir Ngamahu ruhu çağırma şansı %{0}",
     "h": []
    }
   ],
@@ -161981,7 +162700,7 @@
     "c": [
      "#"
     ],
-    "t": "Maximum number of Spirits of Ngamahu is equal to your maximum [ElementalInfusion|Fire Infusions]",
+    "t": "Maksimum Ngamahu ruhu sayısı, maksimum [ElementalInfusion|ateş aşılaması] sayına eşittir",
     "h": []
    }
   ],
@@ -162028,7 +162747,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Triggers Navira's Calming when [Command|Commanded] to\\nuse a Skill, granting nearby [Allies] {0}% increased\\nMana Regeneration for 4 seconds",
+    "t": "Bir yetenek kullanması için [Command|emir] verildiğinde Navira'nın Sükûnetini\\ntetikler, yakındaki [Allies|müttefiklere] 4 saniyeliğine\\n%{0} artırılmış mana yenilenmesi kazandırır",
     "h": []
    }
   ],
@@ -162076,21 +162795,21 @@
      "#",
      "table_only"
     ],
-    "t": "More [Hit] damage per stage@{0}%",
+    "t": "Aşama başına [Hit|vuruşlarla] %{0} daha fazla hasar",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "{0}% more Damage with [Hit|Hits] for each stage",
+    "t": "Aşama başına [Hit|vuruşlarla] %{0} daha az hasar",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less Damage with [Hit|Hits] for each stage",
+    "t": "Aşama başına [Hit|vuruşlarla] %{0} daha az hasar",
     "h": [
      "negate",
      "1"
@@ -162112,7 +162831,7 @@
      "1",
      "0"
     ],
-    "t": "{0:+d} maximum Stage",
+    "t": "{0:+d} maksimum aşama",
     "h": []
    },
    {
@@ -162120,7 +162839,7 @@
      "#",
      "0"
     ],
-    "t": "{0:+d} maximum Stages",
+    "t": "{0:+d} maksimum aşama",
     "h": []
    },
    {
@@ -162128,7 +162847,7 @@
      "#",
      "#"
     ],
-    "t": "Maximum {0} Stages\\nChannelling ends 1 second after reaching maximum Stages\\nReleases 1 [Aftershock|Aftershock] per Stage",
+    "t": "Maksimum {0} aşama\\nOdaklanma, maksimum aşamaya ulaştıktan 1 saniye sonra sona erer\\nAşama başına 1 [Aftershock|artçı şok] salar",
     "h": []
    }
   ],
@@ -162146,7 +162865,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0:+d} maximum Stage",
+    "t": "{0:+d} maksimum aşama",
     "h": []
    }
   ],
@@ -162194,7 +162913,7 @@
      "#",
      "table_only"
     ],
-    "t": "Radius per successive aftershock@{0:+d}m",
+    "t": "Ardışık artçı şok başına yarıçap@{0:+d} m",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -162204,7 +162923,7 @@
     "c": [
      "10"
     ],
-    "t": "Each successive aftershock gains {0:+d} metre to radius, up to 3 metres",
+    "t": "Her ardışık artçı şok, yarıçapına {0:+d} metre kazanır, en fazla 3 metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -162214,7 +162933,7 @@
     "c": [
      "#"
     ],
-    "t": "Each successive aftershock gains {0:+d} metres to radius, up to 3 metres",
+    "t": "Her ardışık artçı şok, yarıçapına {0:+d} metre kazanır, en fazla 3 metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -162235,21 +162954,21 @@
      "#",
      "table_only"
     ],
-    "t": "More [Hit] damage per stage@{0}%",
+    "t": "Aşama başına [Hit|vuruşlarla] %{0} daha fazla hasar",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "{0}% more damage with [Hit|Hits] for each stage",
+    "t": "Aşama başına [Hit|vuruşlarla] %{0} daha fazla hasar",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less damage with [Hit|Hits] for each stage",
+    "t": "Aşama başına [Hit|vuruşlarla] %{0} daha az hasar",
     "h": [
      "negate",
      "1"
@@ -162269,7 +162988,7 @@
     "c": [
      "10"
     ],
-    "t": "Sand Mimics are created within {0} metre",
+    "t": "Kum taklitleri {0} metre içinde oluşturulur",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -162279,7 +162998,7 @@
     "c": [
      "#"
     ],
-    "t": "Sand Mimics are created within {0} metres",
+    "t": "Kum taklitleri {0} metre içinde oluşturulur",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -162299,7 +163018,7 @@
     "c": [
      "1000"
     ],
-    "t": "Sand Mimic duration is {0} second",
+    "t": "Kum taklidi süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -162309,7 +163028,7 @@
     "c": [
      "#"
     ],
-    "t": "Sand Mimic duration is {0} seconds",
+    "t": "Kum taklidi süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -162329,14 +163048,14 @@
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} Sand Mimic",
+    "t": "Kum taklidi [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} Sand Mimics",
+    "t": "Kum taklidi [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -162353,7 +163072,7 @@
     "c": [
      "#|-1"
     ],
-    "t": "Sand Mimic [Spell|Spells] deal {0}% less Damage",
+    "t": "Kum taklidi [Spell|büyüleri] %{0} daha az hasar verir",
     "h": [
      "negate",
      "1"
@@ -162375,7 +163094,7 @@
      "1000",
      "0"
     ],
-    "t": "{0:+d} second to Wisp duration",
+    "t": "Pırıltı süresine {0:+d} saniye",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -162386,7 +163105,7 @@
      "#",
      "0"
     ],
-    "t": "{0:+d} seconds to Wisp duration",
+    "t": "Pırıltı süresine {0:+d} saniye",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -162397,7 +163116,7 @@
      "1000",
      "#"
     ],
-    "t": "Wisp duration is {0} second",
+    "t": "Pırıltı süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -162408,7 +163127,7 @@
      "#",
      "#"
     ],
-    "t": "Wisp duration is {0} seconds",
+    "t": "Pırıltı süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -162428,7 +163147,7 @@
     "c": [
      "10"
     ],
-    "t": "Implosion radius is {0} metre",
+    "t": "Göçertme yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -162438,7 +163157,7 @@
     "c": [
      "#"
     ],
-    "t": "Implosion radius is {0} metres",
+    "t": "Göçertme yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -162488,7 +163207,7 @@
     "c": [
      "#"
     ],
-    "t": "[Drenched|Drenches] targets for {0} seconds on [Hit]",
+    "t": "[Hit|Vuruşta] hedefleri {0} saniyeliğine [Drenched|ıslatır]",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -162508,7 +163227,7 @@
     "c": [
      "#"
     ],
-    "t": "Explosion deals {0}% more Damage per [Power] of target",
+    "t": "Patlama, hedefin [Power|gücü] başına %{0} daha fazla hasar verir",
     "h": []
    }
   ],
@@ -162577,7 +163296,7 @@
     "c": [
      "10"
     ],
-    "t": "Tear width is {0} metre",
+    "t": "Yırtma genişliği {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -162587,7 +163306,7 @@
     "c": [
      "#"
     ],
-    "t": "Tear width is {0} metres",
+    "t": "Yırtma genişliği {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -162607,7 +163326,7 @@
     "c": [
      "1000"
     ],
-    "t": "Tear duration is {0} second",
+    "t": "Yırtma süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -162617,7 +163336,7 @@
     "c": [
      "#"
     ],
-    "t": "Tear duration is {0} seconds",
+    "t": "Yırtma süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -162698,14 +163417,14 @@
      "1|#",
      "gem_quality"
     ],
-    "t": "Bell is destroyed after {0:+d} [Hit|Hits]",
+    "t": "Çan, {0:+d} [Hit|vuruştan] sonra yok edilir",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "Bell is destroyed after {0} [Hit|Hits]",
+    "t": "Çan, {0} [Hit|vuruştan] sonra yok edilir",
     "h": []
    }
   ],
@@ -162722,7 +163441,7 @@
     "c": [
      "#"
     ],
-    "t": "Can be [AncestralBoost|Ancestrally Boosted] as though a [Strike]",
+    "t": "Bir [Strike|darbeymiş] gibi [AncestralBoost|atasal olarak geliştirilebilir]",
     "h": []
    }
   ],
@@ -162826,7 +163545,7 @@
     "c": [
      "10"
     ],
-    "t": "Icy Slam targets enemies within radius of {0} metre",
+    "t": "Buzlu çarpma {0} metre yarıçap içindeki düşmanları hedefler",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -162836,7 +163555,7 @@
     "c": [
      "#"
     ],
-    "t": "Icy Slam targets enemies within radius of {0} metres",
+    "t": "Buzlu çarpma {0} metre yarıçap içindeki düşmanları hedefler",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -162856,7 +163575,7 @@
     "c": [
      "1000"
     ],
-    "t": "Tempest duration is {0} second",
+    "t": "Fırtına süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -162866,7 +163585,7 @@
     "c": [
      "#"
     ],
-    "t": "Tempest duration is {0} seconds",
+    "t": "Fırtına süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -162916,7 +163635,7 @@
     "c": [
      "#"
     ],
-    "t": "Damage is dealt by your thrown weapon",
+    "t": "Hasar, fırlatılan silahın tarafından verilir",
     "h": []
    }
   ],
@@ -162963,7 +163682,7 @@
     "c": [
      "#|-1"
     ],
-    "t": "[Curse] [Slow|Slows] targets by {0}%",
+    "t": "[Curse|Lanet], hedefleri %{0} [Slow|yavaşlatır]",
     "h": [
      "negate",
      "1"
@@ -163013,14 +163732,14 @@
     "c": [
      "1|#"
     ],
-    "t": "[Curse] makes other effects on targets expire {0}% faster",
+    "t": "[Curse|Lanet], hedeflerin üzerindeki diğer etkilerin %{0} daha hızlı sona ermesini sağlar",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[Curse] makes other effects on targets expire {0}% slower",
+    "t": "[Curse|Lanet], hedeflerin üzerindeki diğer etkilerin %{0} daha yavaş sona ermesini sağlar",
     "h": [
      "negate",
      "1"
@@ -163040,7 +163759,7 @@
     "c": [
      "#"
     ],
-    "t": "Removes damage delayed by [PhasedForm|Phased Form]",
+    "t": "[PhasedForm|Saydam form] ile geciktirilen hasarı kaldırır",
     "h": []
    }
   ],
@@ -163083,7 +163802,7 @@
      "#",
      "table_only"
     ],
-    "t": "Ardıl görüntü oluşturma sıklığı@{0} sn.",
+    "t": "Ardıl görüntü oluşturma aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -163113,7 +163832,7 @@
     "c": [
      "#"
     ],
-    "t": "Cannot be cast if you have less than {0} Mana\\nCannot be cast if already active",
+    "t": "{0} manadan azına sahipsen kullanılamaz\\nZaten aktifse kullanılamaz",
     "h": []
    }
   ],
@@ -163130,7 +163849,7 @@
     "c": [
      "1000"
     ],
-    "t": "Targeting radius is {0} metre",
+    "t": "Hedefleme yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -163140,7 +163859,7 @@
     "c": [
      "#"
     ],
-    "t": "Targeting radius is {0} metres",
+    "t": "Hedefleme yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -163161,7 +163880,7 @@
      "#",
      "table_only"
     ],
-    "t": "Starfall [Trigger] interval@{0}s",
+    "t": "Yıldız düşüşü [Trigger|tetiklenme] aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -163171,14 +163890,14 @@
     "c": [
      "1000"
     ],
-    "t": "[Trigger|Triggers] Starfall every second, targeting enemies if able",
+    "t": "Her saniye yıldız düşüşü [Trigger|tetikler] ve mümkün olduğunda düşmanları hedefler",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "[Trigger|Triggers] Starfall every {0} seconds, targeting enemies if able",
+    "t": "Her {0} saniyede yıldız düşüşü [Trigger|tetikler] ve mümkün olduğunda düşmanları hedefler",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -163201,7 +163920,7 @@
      "1|#",
      "table_only"
     ],
-    "t": "[Trigger] frequency per extra enemy in radius (max)@{0}% ({1}%)",
+    "t": "Yarıçaptaki ilave düşman başına [Trigger|tetik] sıklığı (maks)@%{0} (%{1})",
     "h": []
    },
    {
@@ -163209,7 +163928,7 @@
      "1|#",
      "1|#"
     ],
-    "t": "{0}% increased Starfall [Trigger] frequency per enemy in radius after the first, up to a maximum of {1}%",
+    "t": "Yarıçaptaki ilk düşmandan sonraki her düşman başına %{0} artırılmış yıldız düşüşü [Trigger|tetiklenme] sıklığı, en fazla maksimum %{1}",
     "h": []
    }
   ],
@@ -163227,7 +163946,7 @@
      "#",
      "table_only"
     ],
-    "t": "Starfall [Trigger|Triggers] required per large star@{0}",
+    "t": "Büyük yıldız başına gereken yıldız düşüşü [Trigger|tetiklenme] sayısı@{0}",
     "h": []
    },
    {
@@ -163235,14 +163954,14 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0:+d} Starfall [Trigger|Triggers] required per large star",
+    "t": "Büyük yıldız başına {0:+d} gereken yıldız düşüşü [Trigger|tetiklenme] sayısı",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Starfall creates a large star every {0} times [Trigger|Triggered]",
+    "t": "Yıldız düşüşü, her {0} [Trigger|tetiklenmede] bir büyük yıldız oluşturur",
     "h": []
    }
   ],
@@ -163260,7 +163979,7 @@
      "#",
      "table_only"
     ],
-    "t": "Large star retarget interval@{0}s",
+    "t": "Büyük yıldız yeniden hedefleme aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -163270,7 +163989,7 @@
     "c": [
      "1000"
     ],
-    "t": "Cannot [Trigger] Starfall for more than one large star per target every {0} second",
+    "t": "Yıldız düşüşü, hedef başına her {0} saniyede birden fazla büyük yıldız için [Trigger|tetiklenemez]",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -163280,7 +163999,7 @@
     "c": [
      "#"
     ],
-    "t": "Starfall cannot target the same enemy with large stars more than once every {0} seconds",
+    "t": "Yıldız düşüşü, aynı düşmanı her {0} saniyede birden fazla kez büyük yıldızlarla hedefleyemez",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -163361,14 +164080,14 @@
      "1|#",
      "table_only"
     ],
-    "t": "More [Plant|Overgrown] vine damage@{0}%",
+    "t": "Daha fazla [Plant|aşırı büyümüş] sarmaşık hasarı@%{0}",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "[Plant|Overgrown] vines deal {0}% more damage",
+    "t": "[Plant|Aşırı büyümüş] sarmaşıklar %{0} daha fazla hasar verir",
     "h": []
    }
   ],
@@ -163386,7 +164105,7 @@
      "10",
      "gem_quality"
     ],
-    "t": "{0:+d} metre to vine length",
+    "t": "Sarmaşık uzunluğuna {0:+d} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -163397,7 +164116,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0:+d} metres to vine length",
+    "t": "Sarmaşık uzunluğuna {0:+d} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -163407,7 +164126,7 @@
     "c": [
      "10"
     ],
-    "t": "Vine length is {0} metre",
+    "t": "Sarmaşık uzunluğu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -163417,7 +164136,7 @@
     "c": [
      "#"
     ],
-    "t": "Vine length is {0} metres",
+    "t": "Sarmaşık uzunluğu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -163437,7 +164156,7 @@
     "c": [
      "10"
     ],
-    "t": "Vine growth area radius is {0} metre",
+    "t": "Sarmaşık büyüme alanı yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -163447,7 +164166,7 @@
     "c": [
      "#"
     ],
-    "t": "Vine growth area radius is {0} metres",
+    "t": "Sarmaşık büyüme alanı yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -163468,14 +164187,14 @@
      "1|#",
      "table_only"
     ],
-    "t": "More [Plant|Overgrown] vine size@{0}%",
+    "t": "Daha fazla [Plant|aşırı büyümüş] sarmaşık boyutu@%{0}",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "[Plant|Overgrown] vines are {0}% larger",
+    "t": "[Plant|Aşırı büyümüş] sarmaşıklar %{0} daha büyüktür",
     "h": []
    }
   ],
@@ -163492,7 +164211,7 @@
     "c": [
      "#"
     ],
-    "t": "Vines grow for {0} second duration",
+    "t": "Sarmaşıklar {0} saniye süreyle büyür",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -163513,14 +164232,14 @@
      "#",
      "table_only"
     ],
-    "t": "Vine spawn interval from Cast Time@{0}%",
+    "t": "Büyü kullanma süresine göre sarmaşık ortaya çıkma aralığı@%{0}",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Time between vine growths is {0}% of this Skill's Cast Time",
+    "t": "Sarmaşık büyümeleri arasındaki süre, bu yeteneğin büyü kullanma süresinin %{0} kadarıdır",
     "h": []
    }
   ],
@@ -163537,7 +164256,7 @@
     "c": [
      "1000"
     ],
-    "t": "Vines grow facing nearby targets, no more than once per\\nsecond for each target",
+    "t": "Sarmaşıklar, her hedef başına saniyede en fazla bir kez\\nolmak üzere yakındaki hedeflere yönelerek büyür",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -163547,7 +164266,7 @@
     "c": [
      "#"
     ],
-    "t": "Vines grow facing nearby targets, no more than once per\\n{0} seconds for each target",
+    "t": "Sarmaşıklar, her hedef başına {0} saniyede en fazla bir kez\\nolmak üzere yakındaki hedeflere yönelerek büyür",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -163567,7 +164286,7 @@
     "c": [
      "#"
     ],
-    "t": "Modifiers to Cast Speed also apply to per-target vine facing interval",
+    "t": "Büyü kullanma hızına yönelik değiştiriciler aynı zamanda hedef başına sarmaşık yönelme aralığına da uygulanır",
     "h": []
    }
   ],
@@ -163584,14 +164303,14 @@
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} vine growth area",
+    "t": "{0} sarmaşık büyüme alanı [Limit|limiti]",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} vine growth areas",
+    "t": "{0} sarmaşık büyüme alanı [Limit|limiti]",
     "h": []
    }
   ],
@@ -163610,7 +164329,7 @@
      "10",
      "0"
     ],
-    "t": "{0:+d} metre to Shockwave radius",
+    "t": "Şok dalgası yarıçapına {0:+d} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -163621,7 +164340,7 @@
      "#",
      "0"
     ],
-    "t": "{0:+d} metres to Shockwave radius",
+    "t": "Şok dalgası yarıçapına {0:+d} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -163632,7 +164351,7 @@
      "10",
      "#"
     ],
-    "t": "Shockwave radius is {0} metre",
+    "t": "Şok dalgası yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -163643,7 +164362,7 @@
      "#",
      "#"
     ],
-    "t": "Shockwave radius is {0} metres",
+    "t": "Şok dalgası yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -163776,7 +164495,7 @@
      "#",
      "table_only"
     ],
-    "t": "Hit interval@{0}s",
+    "t": "Vuruş aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -163786,7 +164505,7 @@
     "c": [
      "1000"
     ],
-    "t": "Hits one target every {0} second",
+    "t": "Her {0} saniyede bir hedefe vuruş yapar",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -163796,7 +164515,7 @@
     "c": [
      "#"
     ],
-    "t": "Hits one target every {0} seconds",
+    "t": "Her {0} saniyede bir hedefe vuruş yapar",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -163817,7 +164536,7 @@
      "#",
      "table_only"
     ],
-    "t": "Target re-[Hit] interval @{0}s",
+    "t": "Hedefin yeniden [Hit|vuruş] aralığı @{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -163827,7 +164546,7 @@
     "c": [
      "1000"
     ],
-    "t": "Can Hit each enemy only once every {0} second",
+    "t": "Her düşmana yalnızca {0} saniyede bir vuruş yapabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -163837,7 +164556,7 @@
     "c": [
      "#"
     ],
-    "t": "Can Hit each enemy only once every {0} seconds",
+    "t": "Her düşmana yalnızca {0} saniyede bir vuruş yapabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -163858,14 +164577,14 @@
      "#",
      "table_only"
     ],
-    "t": "Cannot [Drenched|Drench] enemies above level@{0}",
+    "t": "Şu seviyenin üzerindeki düşmanları [Drenched|ıslatamaz]@{0}",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Cannot [Drenched|Drench] enemies above level {0}",
+    "t": "{0}. seviyenin üzerindeki düşmanları [Drenched|ıslatamaz]",
     "h": []
    }
   ],
@@ -163882,7 +164601,7 @@
     "c": [
      "#"
     ],
-    "t": "[Drenched] lingers on targets for a {0} second duration",
+    "t": "[Drenched|Islanmış], hedeflerde {0} saniye süreyle etkisini sürdürür",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -163902,14 +164621,14 @@
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} Thunderstorm",
+    "t": "Gürleyen Fırtına [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} Thunderstorms",
+    "t": "Gürleyen Fırtına [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -164006,7 +164725,7 @@
     "c": [
      "#"
     ],
-    "t": "{0} seconds between Blessings",
+    "t": "Kutsamalar arasında {0} saniye",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -164027,14 +164746,14 @@
      "#",
      "table_only"
     ],
-    "t": "Blessing Life recovery@{0}",
+    "t": "Kutsama can geri kazanımı@{0}",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Blessing recovers {0} Life and removes [Curse|Curses] and [ElementalAilments|Elemental Ailments]",
+    "t": "Kutsama, {0} can geri kazandırır ve [Curse|lanet] ile [ElementalAilments|elemental durum etkilerini] kaldırır",
     "h": []
    }
   ],
@@ -164081,7 +164800,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Deals {0} damage per second of each absorbed\\n[ElementalDamage|Elemental Damage] type",
+    "t": "Emilen her [ElementalDamage|elemental hasar] türü\\nbaşına saniyede {0} hasar verir",
     "h": [
      "per_minute_to_per_second",
      "1"
@@ -164154,21 +164873,21 @@
      "#",
      "gem_quality"
     ],
-    "t": "+{0} to [Limit] of Tornadoes",
+    "t": "Hortum [Limit|limitine] +{0}",
     "h": []
    },
    {
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} Tornado",
+    "t": "Hortum [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "[Limit] {0} Tornadoes",
+    "t": "Hortum [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -164217,7 +164936,7 @@
      "2|#",
      "#"
     ],
-    "t": "Tornado spits out {0} copies of [Projectile|Projectiles] fired into it",
+    "t": "Hortum, içine fırlatılan [Projectile|atışların] {0} kopyasını püskürtür",
     "h": []
    }
   ],
@@ -164235,21 +164954,21 @@
      "#",
      "gem_quality"
     ],
-    "t": "+{0} to [Limit] of Tornadoes",
+    "t": "Hortum [Limit|limitine] +{0}",
     "h": []
    },
    {
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} Tornado",
+    "t": "Hortum [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} Tornadoes",
+    "t": "Hortum [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -164266,7 +164985,7 @@
     "c": [
      "1000"
     ],
-    "t": "Maximum Tornado duration is {0} second",
+    "t": "Maksimum hortum süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -164276,7 +164995,7 @@
     "c": [
      "#"
     ],
-    "t": "Maximum Tornado duration is {0} seconds",
+    "t": "Maksimum hortum süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -164296,14 +165015,14 @@
     "c": [
      "1"
     ],
-    "t": "Tornado disappears after being [Hit] once",
+    "t": "Hortum, bir [Hit|vuruş] aldıktan sonra yok olur",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Tornado disappears after being [Hit] {0} times",
+    "t": "Hortum, {0} [Hit|vuruş] aldıktan sonra yok olur",
     "h": []
    }
   ],
@@ -164441,7 +165160,7 @@
      "10",
      "gem_quality"
     ],
-    "t": "{0:+d} metre to Toxic Bloom radius",
+    "t": "Toksik yeşerme yarıçapına {0:+d} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -164452,7 +165171,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0:+d} metres to Toxic Bloom radius",
+    "t": "Toksik yeşerme yarıçapına {0:+d} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -164462,7 +165181,7 @@
     "c": [
      "10"
     ],
-    "t": "Toxic Bloom Radius is {0} metre\\n[Plant] skills used within the domain are [Plant|Overgrown]",
+    "t": "Toksik yeşerme yarıçapı {0} metredir\\nBölgede kullanılan [Plant|bitki] yetenekleri [Plant|aşırı büyümüştür]",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -164472,7 +165191,7 @@
     "c": [
      "#"
     ],
-    "t": "Toxic Bloom Radius is {0} metres\\n[Plant] skills used within the domain are [Plant|Overgrown]",
+    "t": "Toksik yeşerme yarıçapı {0} metredir\\nBölgede kullanılan [Plant|bitki] yetenekleri [Plant|aşırı büyümüştür]",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -164492,7 +165211,7 @@
     "c": [
      "1000"
     ],
-    "t": "Toxic Bloom duration is {0} second",
+    "t": "Toksik yeşerme süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -164502,7 +165221,7 @@
     "c": [
      "#"
     ],
-    "t": "Toxic Bloom duration is {0} seconds",
+    "t": "Toksik yeşerme süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -164539,14 +165258,14 @@
     "c": [
      "1000"
     ],
-    "t": "Effects of Toxic Bloom Linger on you for 1 second",
+    "t": "Toksik yeşermenin etkileri üzerinde 1 saniyeliğine kalır",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Effects of Toxic Bloom Linger on you for {0} seconds",
+    "t": "Toksik yeşermenin etkileri üzerinde {0} saniyeliğine kalır",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -164567,7 +165286,7 @@
      "#",
      "table_only"
     ],
-    "t": "Life regeneration per second @{0}",
+    "t": "Saniye başına can yenilenmesi@{0}",
     "h": [
      "per_minute_to_per_second_2dp_if_required",
      "1"
@@ -164577,7 +165296,7 @@
     "c": [
      "#"
     ],
-    "t": "Regenerate {0} life per second",
+    "t": "Saniye başına {0} can yenilersin",
     "h": [
      "per_minute_to_per_second_2dp_if_required",
      "1"
@@ -164598,7 +165317,7 @@
      "#|-1",
      "table_only"
     ],
-    "t": "Skill cost reduction@{0}%",
+    "t": "Yetenek bedel azaltımı@%{0}",
     "h": [
      "negate",
      "1"
@@ -164609,14 +165328,14 @@
      "1|#",
      "table_only"
     ],
-    "t": "Skill cost increase@{0}%",
+    "t": "Yetenek bedel artışı@%{0}",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Skill costs are reduced by {0}%",
+    "t": "Yetenek bedelleri %{0} azaltılmıştır",
     "h": [
      "negate",
      "1"
@@ -164626,7 +165345,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Skill costs are increased by {0}%",
+    "t": "Yetenek bedelleri %{0} artırılmıştır",
     "h": []
    }
   ],
@@ -164644,7 +165363,7 @@
      "100",
      "table_only"
     ],
-    "t": "[Projectile] [Hit|Hits] attach a Pustule",
+    "t": "[Projectile|Atış] [Hit|vuruşları] bir püstül yapıştırır",
     "h": []
    },
    {
@@ -164652,21 +165371,21 @@
      "#",
      "table_only"
     ],
-    "t": "Chance for [Projectile] [Hit|Hits] to attach a Pustule@{0}%",
+    "t": "[Projectile|Atış] [Hit|vuruşlarının] bir püstül yapıştırma şansı@%{0}",
     "h": []
    },
    {
     "c": [
      "100"
     ],
-    "t": "[Projectile] [Hit|Hits] attach a Pustule",
+    "t": "[Projectile|Atış] [Hit|vuruşları] bir püstül yapıştırır",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "{0}% chance for [Projectile] [Hit|Hits] to attach a Pustule",
+    "t": "[Projectile|Atış] [Hit|vuruşlarının] bir püstül yapıştırma şansı %{0}",
     "h": []
    }
   ],
@@ -164684,7 +165403,7 @@
      "10",
      "gem_quality"
     ],
-    "t": "{0:+d} metre to Pustule [DetonationTime|Detonation] radius",
+    "t": "Püstül [DetonationTime|patlama] yarıçapına {0:+d} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -164695,7 +165414,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0:+d} metres to Pustule [DetonationTime|Detonation] radius",
+    "t": "Püstül [DetonationTime|patlama] yarıçapına {0:+d} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -164705,7 +165424,7 @@
     "c": [
      "10"
     ],
-    "t": "Pustule[DetonationTime|Detonation] radius is {0} metre",
+    "t": "Püstül [DetonationTime|patlama] yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -164715,7 +165434,7 @@
     "c": [
      "#"
     ],
-    "t": "Pustule [DetonationTime|Detonation] radius is {0} metres",
+    "t": "Püstül [DetonationTime|patlama] yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -164736,7 +165455,7 @@
      "1000",
      "table_only"
     ],
-    "t": "Pustule [DetonationTime|Detonation Time]@{0}s",
+    "t": "Püstül [DetonationTime|patlama süresi]@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -164747,7 +165466,7 @@
      "#",
      "table_only"
     ],
-    "t": "Pustule [DetonationTime|Detonation Time]@{0}s",
+    "t": "Püstül [DetonationTime|patlama süresi]@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -164757,7 +165476,7 @@
     "c": [
      "1000"
     ],
-    "t": "Pustule [DetonationTime|Detonates] after {0} second",
+    "t": "Püstül, {0} saniye sonra [DetonationTime|patlar]",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -164767,7 +165486,7 @@
     "c": [
      "#"
     ],
-    "t": "Pustule [DetonationTime|Detonates] after {0} seconds",
+    "t": "Püstül, {0} saniye sonra [DetonationTime|patlar]",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -164807,7 +165526,7 @@
     "c": [
      "#"
     ],
-    "t": "Hedefin [Poison|zehirden] aldığı her {0} hasar için püstüller %1 daha hızlı [DetonationTime|patlar]",
+    "t": "Püstüller, hedefin [Poison|zehirden] aldığı her {0} hasar başına %1 daha hızlı [DetonationTime|patlar]",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -165000,7 +165719,7 @@
     "c": [
      "1000"
     ],
-    "t": "Cloud Duration is {0} second",
+    "t": "Bulut süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -165010,7 +165729,7 @@
     "c": [
      "#"
     ],
-    "t": "Cloud Duration is {0} seconds",
+    "t": "Bulut süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -165034,7 +165753,7 @@
      "#",
      "0"
     ],
-    "t": "Fires {0:+d} Pustule",
+    "t": "{0:+d} püstül fırlatır",
     "h": []
    },
    {
@@ -165043,7 +165762,7 @@
      "#",
      "0"
     ],
-    "t": "Fires {0:+d} Pustules",
+    "t": "{0:+d} püstül fırlatır",
     "h": []
    },
    {
@@ -165052,7 +165771,7 @@
      "#",
      "#"
     ],
-    "t": "Fires {0} Pustule",
+    "t": "{0} püstül fırlatır",
     "h": []
    },
    {
@@ -165061,7 +165780,7 @@
      "#",
      "#"
     ],
-    "t": "Fires {0} Pustules",
+    "t": "{0} püstül fırlatır",
     "h": []
    }
   ],
@@ -165079,7 +165798,7 @@
      "1",
      "gem_quality"
     ],
-    "t": "[Limit] {0:+d} pustule",
+    "t": "Püstül [Limit|limitine] {0:+d}",
     "h": []
    },
    {
@@ -165087,21 +165806,21 @@
      "2|#",
      "gem_quality"
     ],
-    "t": "[Limit] {0:+d} pustules",
+    "t": "Püstül [Limit|limitine] {0:+d}",
     "h": []
    },
    {
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} pustule",
+    "t": "Püstül [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} pustules",
+    "t": "Püstül [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -165148,7 +165867,7 @@
     "c": [
      "#"
     ],
-    "t": "[Plant|Overgrown] Pustules count as taking {0} additional [Poison] damage per second",
+    "t": "[Plant|Aşırı büyümüş] püstüller, saniyede {0} fazladan [Poison|zehir] hasarı alıyormuş gibi sayılır",
     "h": [
      "per_minute_to_per_second_1dp",
      "1"
@@ -165168,7 +165887,7 @@
     "c": [
      "#"
     ],
-    "t": "Pustules [DetonationTime|Detonate] 1% faster per {0} damage taken from [Poison]",
+    "t": "Püstüller, [Poison|zehirden] alınan her {0} hasar başına %1 daha hızlı [DetonationTime|patlar]",
     "h": [
      "milliseconds_to_seconds_2dp",
      "1"
@@ -165254,7 +165973,7 @@
     "c": [
      "#"
     ],
-    "t": "Pustules have maximum bonus to damage and radius after taking {0} total damage from [Poison]",
+    "t": "Püstüller, [Poison|zehirden] toplam {0} hasar aldıktan sonra maksimum hasar ve yarıçap bonusuna sahip olur",
     "h": []
    }
   ],
@@ -165271,7 +165990,7 @@
     "c": [
      "1|#"
     ],
-    "t": "[Aura] grants {0}% increased [CooldownRecovery|Cooldown Recovery Rate]",
+    "t": "[Aura] %{0} artırılmış [CooldownRecovery|bekleme süresi yenilenme hızı] sağlar",
     "h": []
    }
   ],
@@ -165288,7 +166007,7 @@
     "c": [
      "1|#"
     ],
-    "t": "[Aura] grants {0}% increased [SkillSpeed|Skill Speed]",
+    "t": "[Aura] %{0} artırılmış [SkillSpeed|yetenek hızı] sağlar",
     "h": []
    }
   ],
@@ -165305,7 +166024,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger] Transmutation Explosion on picking up a [Remnant]",
+    "t": "Bir [Remnant|kalıntı] topladığında Dönüşüm Patlaması [Trigger|tetikler]",
     "h": []
    }
   ],
@@ -165408,21 +166127,21 @@
      "#",
      "table_only"
     ],
-    "t": "More area of effect per stage lost@{0}%",
+    "t": "Kaybedilen aşama başına daha fazla etki alanı@%{0}",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "{0}% more area of effect per stage lost",
+    "t": "Kaybedilen aşama başına %{0} daha fazla etki alanı",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less area of effect per stage lost",
+    "t": "Kaybedilen aşama başına %{0} daha az etki alanı",
     "h": [
      "negate",
      "1"
@@ -165496,7 +166215,7 @@
     "c": [
      "1000"
     ],
-    "t": "Blade duration is {0} second",
+    "t": "Kılıç süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -165506,7 +166225,7 @@
     "c": [
      "#"
     ],
-    "t": "Blade duration is {0} seconds",
+    "t": "Kılıç süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -165528,14 +166247,14 @@
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} active Blade",
+    "t": "Aktif kılıç [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} active Blades",
+    "t": "Aktif kılıç [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -165554,7 +166273,7 @@
     "c": [
      "1000"
     ],
-    "t": "Blades charge for {0} second when [Hit] by [Lightning] beams",
+    "t": "Kılıçlar [Lightning|yıldırım] ışınlarından [Hit|vuruş] aldığında {0} saniyeliğine yüklü hâle gelir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -165564,7 +166283,7 @@
     "c": [
      "#"
     ],
-    "t": "Blades charge for {0} seconds when [Hit] by [Lightning] beams",
+    "t": "Kılıçlar [Lightning|yıldırım] ışınlarından [Hit|vuruş] aldığında {0} saniyeliğine yüklü hâle gelir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -165587,7 +166306,7 @@
      "#",
      "table_only"
     ],
-    "t": "Zap interval@{0}s",
+    "t": "Çarpma aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -165597,7 +166316,7 @@
     "c": [
      "1000"
     ],
-    "t": "Zaps once per second",
+    "t": "Saniye başına bir kez çarpar",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -165607,7 +166326,7 @@
     "c": [
      "#"
     ],
-    "t": "Zaps every {0} seconds",
+    "t": "Her {0} saniyede bir çarpar",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -165726,14 +166445,14 @@
     "c": [
      "1"
     ],
-    "t": "Maximum {0} Bloodmoon Crystal [Fragment|Fragment]",
+    "t": "Maksimum {0} kan ayı kristali [Fragment|parçası]",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Maximum {0} Bloodmoon Crystal [Fragment|Fragments]",
+    "t": "Maksimum {0} kan ayı kristali [Fragment|parçası]",
     "h": []
    }
   ],
@@ -165750,7 +166469,7 @@
     "c": [
      "100"
     ],
-    "t": "Deals unscalable [Physical] Damage equal to the highest expected remaining Damage of [Bleeding] on target",
+    "t": "Hedefteki [Bleeding|kanamanın] vermesi beklenen en yüksek kalan hasara eşit, ölçeklenemeyen [Physical|fiziksel] hasar verir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -165760,7 +166479,7 @@
     "c": [
      "#"
     ],
-    "t": "Deals unscalable [Physical] Damage equal to {0}% of the highest expected remaining Damage of [Bleeding] on target",
+    "t": "Hedefteki [Bleeding|kanamanın] vermesi beklenen en yüksek kalan hasarın %{0} kadarına eşit, ölçeklenemeyen [Physical|fiziksel] hasar verir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -165800,7 +166519,7 @@
     "c": [
      "#"
     ],
-    "t": "Consumes {0}% of current Life to deal that much base [Physical] [Attack] damage",
+    "t": "Mevcut canın %{0} kadarını tüketerek aynı miktarda temel [Physical|fiziksel] [Attack|saldırı] hasarı verir",
     "h": []
    }
   ],
@@ -165817,7 +166536,7 @@
     "c": [
      "#"
     ],
-    "t": "Blood ground radius is {0} metres",
+    "t": "Kan zemini yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -165837,7 +166556,7 @@
     "c": [
      "#"
     ],
-    "t": "Blood ground duration is {0} seconds",
+    "t": "Kan zemini süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -165887,7 +166606,7 @@
     "c": [
      "#"
     ],
-    "t": "This skill is [Trigger|Triggered] when Witchtoads leap at enemies",
+    "t": "Bu yetenek, cadı kurbağaları düşmanlara sıçradığında [Trigger|tetiklenir]",
     "h": []
    }
   ],
@@ -165937,7 +166656,7 @@
      "#",
      "table_only"
     ],
-    "t": "Number of additional Moonbeam targets@{0}",
+    "t": "Fazladan ayışını hedef sayısı@{0}",
     "h": []
    },
    {
@@ -165945,7 +166664,7 @@
      "1",
      "10"
     ],
-    "t": "Calls down a Moonbeam on a target and up to {0} other target, all within {1} metre of you",
+    "t": "{1} metre mesafendeki bir hedefe ve en fazla {0} diğer hedefe bir ayışını indirir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -165956,7 +166675,7 @@
      "1",
      "#"
     ],
-    "t": "Calls down a Moonbeam on a target and up to {0} other target, all within {1} metres of you",
+    "t": "{1} metre mesafendeki bir hedefe ve en fazla {0} diğer hedefe bir ayışını indirir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -165967,7 +166686,7 @@
      "2|#",
      "10"
     ],
-    "t": "Calls down a Moonbeam on a target and up to {0} other targets, all within {1} metre of you",
+    "t": "{1} metre mesafendeki bir hedefe ve en fazla {0} diğer hedefe bir ayışını indirir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -165978,7 +166697,7 @@
      "2|#",
      "#"
     ],
-    "t": "Calls down a Moonbeam on a target and up to {0} other targets, all within {1} metres of you",
+    "t": "{1} metre mesafendeki bir hedefe ve en fazla {0} diğer hedefe bir ayışını indirir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -166028,14 +166747,14 @@
     "c": [
      "1"
     ],
-    "t": "Creates {0} Skittering Stone",
+    "t": "{0} hışırtı taşı oluşturur",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Creates {0} Skittering Stones",
+    "t": "{0} hışırtı taşı oluşturur",
     "h": []
    }
   ],
@@ -166052,7 +166771,7 @@
     "c": [
      "1000"
     ],
-    "t": "[Minion] duration is {0} second",
+    "t": "[Minion|Minyon] süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -166062,7 +166781,7 @@
     "c": [
      "#"
     ],
-    "t": "[Minion] duration is {0} seconds",
+    "t": "[Minion|Minyon] süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -166082,14 +166801,14 @@
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} Skittering Stone",
+    "t": "Hışırtı taşı [Limit|limiti] {0}",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Limit] {0} Skittering Stones",
+    "t": "Hışırtı taşı [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -166106,7 +166825,7 @@
     "c": [
      "10"
     ],
-    "t": "Blade length is {0} metre",
+    "t": "Kılıç uzunluğu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -166116,7 +166835,7 @@
     "c": [
      "#"
     ],
-    "t": "Blade length is {0} metres",
+    "t": "Kılıç uzunluğu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -166227,7 +166946,7 @@
      "1000",
      "gem_quality"
     ],
-    "t": "{0:+d} second to Disk Duration",
+    "t": "Disk süresine {0:+d} saniye",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -166238,7 +166957,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0:+d} seconds to Disk Duration",
+    "t": "Disk süresine {0:+d} saniye",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -166248,7 +166967,7 @@
     "c": [
      "1000"
     ],
-    "t": "Disk duration is {0} second",
+    "t": "Disk süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -166258,7 +166977,7 @@
     "c": [
      "#"
     ],
-    "t": "Disk duration is {0} seconds",
+    "t": "Disk süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -166338,14 +167057,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more Area of Effect if you've [Sprint|Sprinted] [Recently]",
+    "t": "[Recently|Yakın zamanda] [Sprint|koştuysan] %{0} daha fazla etki alanı",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less Area of Effect if you've [Sprint|Sprinted] [Recently]",
+    "t": "[Recently|Yakın zamanda] [Sprint|koştuysan] %{0} daha az etki alanı",
     "h": [
      "negate",
      "1"
@@ -166365,14 +167084,14 @@
     "c": [
      "1"
     ],
-    "t": "Causes {0} additional [Aftershock] if you've [Sprint|Sprinted] [Recently]",
+    "t": "[Recently|Yakın zamanda] [Sprint|koştuysan] {0} fazladan [Aftershock|artçı şoka] neden olur",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Causes {0} additional [Aftershock|Aftershocks] if you've [Sprint|Sprinted] [Recently]",
+    "t": "[Recently|Yakın zamanda] [Sprint|koştuysan] {0} fazladan [Aftershock|artçı şoka] neden olur",
     "h": []
    }
   ],
@@ -166475,21 +167194,21 @@
      "#",
      "table_only"
     ],
-    "t": "More area of effect per stage lost@{0}%",
+    "t": "Kaybedilen aşama başına daha fazla etki alanı@%{0}",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "{0}% more area of effect per stage lost",
+    "t": "Kaybedilen aşama başına %{0} daha fazla etki alanı",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less area of effect per stage lost",
+    "t": "Kaybedilen aşama başına %{0} daha az etki alanı",
     "h": [
      "negate",
      "1"
@@ -166510,21 +167229,21 @@
      "#",
      "table_only"
     ],
-    "t": "More damage per stage lost@{0}%",
+    "t": "Kaybedilen aşama başına daha fazla hasar@%{0}",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "{0}% more damage per stage lost",
+    "t": "Kaybedilen aşama başına %{0} daha fazla hasar",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less damage per stage lost",
+    "t": "Kaybedilen aşama başına %{0} daha az hasar",
     "h": [
      "negate",
      "1"
@@ -166545,21 +167264,21 @@
      "#",
      "table_only"
     ],
-    "t": "More [Knockback] distance per stage lost@{0}%",
+    "t": "Kaybedilen aşama başına daha fazla [Knockback|geri savurma] mesafesi@%{0}",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "{0}% more [Knockback] distance per stage lost",
+    "t": "Kaybedilen aşama başına %{0} daha fazla [Knockback|geri savurma] mesafesi",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less [Knockback] distance per stage lost",
+    "t": "Kaybedilen aşama başına %{0} daha az [Knockback|geri savurma] mesafesi",
     "h": [
      "negate",
      "1"
@@ -166579,7 +167298,7 @@
     "c": [
      "10"
     ],
-    "t": "Pillar radius is {0} metre",
+    "t": "Sütun yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -166589,7 +167308,7 @@
     "c": [
      "#"
     ],
-    "t": "Pillar radius is {0} metres",
+    "t": "Sütun yarıçapı {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -166609,14 +167328,14 @@
     "c": [
      "100"
     ],
-    "t": "Grisly Pyres deal unscalable [Fire] damage equal to the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "t": "Dehşet ateşi, [Consume|tüketilen] [Ignite|tutuşmaların] vermesi beklenen en yüksek kalan hasara eşit, ölçeklenemeyen [Fire|ateş] hasar verir",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Grisly Pyres deal unscalable [Fire] damage equal to {0}% of the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "t": "Dehşet ateşi, [Consume|tüketilen] [Ignite|tutuşmaların] vermesi beklenen en yüksek kalan hasarın %{0} kadarına eşit, ölçeklenemeyen [Fire|ateş] hasar verir",
     "h": []
    }
   ],
@@ -166633,7 +167352,7 @@
     "c": [
      "#"
     ],
-    "t": "{0}% of [Empowered] Skill's cast time is added to this Skill's cooldown",
+    "t": "[Empowered|Kuvvetlendirilmiş] yeteneğin büyü kullanma süresinin %{0} kadarı bu yeteneğin bekleme süresine eklenir",
     "h": []
    }
   ],
@@ -166651,7 +167370,7 @@
      "1|#",
      "table_only"
     ],
-    "t": "[Empowered] Skill more area of effect@{0}%",
+    "t": "[Empowered|Kuvvetlendirilmiş] yetenek için daha fazla etki alanı@%{0}",
     "h": []
    },
    {
@@ -166659,7 +167378,7 @@
      "#|-1",
      "table_only"
     ],
-    "t": "[Empowered] Skill less area of effect@{0}%",
+    "t": "[Empowered|Kuvvetlendirilmiş] yetenek için daha az etki alanı@%{0}",
     "h": [
      "negate",
      "1"
@@ -166669,14 +167388,14 @@
     "c": [
      "1|#"
     ],
-    "t": "[Empowered] Skill has {0}% more area of effect",
+    "t": "[Empowered|Kuvvetlendirilmiş] yetenek %{0} daha fazla etki alanına sahiptir",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[Empowered] Skill has {0}% less area of effect",
+    "t": "[Empowered|Kuvvetlendirilmiş] yetenek %{0} daha az etki alanına sahiptir",
     "h": [
      "negate",
      "1"
@@ -166697,7 +167416,7 @@
      "1|#",
      "table_only"
     ],
-    "t": "[Empowered] Skill more damage@{0}%",
+    "t": "[Empowered|Kuvvetlendirilmiş] yetenek için daha fazla hasar@%{0}",
     "h": []
    },
    {
@@ -166705,7 +167424,7 @@
      "#|-1",
      "table_only"
     ],
-    "t": "[Empowered] Skill less damage@{0}%",
+    "t": "[Empowered|Kuvvetlendirilmiş] yetenek için daha az hasar@%{0}",
     "h": [
      "negate",
      "1"
@@ -166715,14 +167434,14 @@
     "c": [
      "1|#"
     ],
-    "t": "[Empowered] Skill deals {0}% more damage",
+    "t": "[Empowered|Kuvvetlendirilmiş] yetenek %{0} daha fazla hasar verir",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[Empowered] Skill deals {0}% less damage",
+    "t": "[Empowered|Kuvvetlendirilmiş] yetenek %{0} daha az hasar verir",
     "h": [
      "negate",
      "1"
@@ -166803,14 +167522,14 @@
      "#",
      "table_only"
     ],
-    "t": "Additional twisters per [Whirlwind] stage\\nMore damage per [Whirlwind] stage@1\\n{0}%",
+    "t": "[Whirlwind|Kasırga] aşaması başına fazladan burgaç\\n[Whirlwind|Kasırga] aşaması başına daha fazla hasar@1\\n%{0}",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Consumes [Whirlwind|Whirlwinds] to create an additional twister and deal {0}% more damage per [Whirlwind] stage",
+    "t": "Fazladan bir burgaç oluşturmak için [Whirlwind|kasırgaları] tüketir ve [Whirlwind|kasırga] aşaması başına %{0} daha fazla hasar verir",
     "h": []
    }
   ],
@@ -166853,7 +167572,7 @@
      "#",
      "table_only"
     ],
-    "t": "Target re-[Hit] interval @{0}s",
+    "t": "Hedefin yeniden [Hit|vuruş] aralığı @{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -166863,7 +167582,7 @@
     "c": [
      "1000"
     ],
-    "t": "Twisters fired at the same time can [Hit] the same\\ntarget no more than once per second",
+    "t": "Aynı anda fırlatılan burgaçlar aynı hedefe\\nsaniyede en fazla bir kez [Hit|vuruş] yapabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -166873,7 +167592,7 @@
     "c": [
      "#"
     ],
-    "t": "Twisters fired at the same time can [Hit] the same\\ntarget no more than once every {0} seconds",
+    "t": "Aynı anda fırlatılan burgaçlar aynı hedefe\\n{0} saniyede bir en fazla bir kez [Hit|vuruş] yapabilir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -166918,7 +167637,7 @@
     "c": [
      "1000"
     ],
-    "t": "Unbound duration is {0} second",
+    "t": "Zincirsiz süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -166928,7 +167647,7 @@
     "c": [
      "#"
     ],
-    "t": "Unbound duration is {0} seconds",
+    "t": "Zincirsiz süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -166979,7 +167698,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0}% more Minion Attack Speed",
+    "t": "%{0} daha fazla minyon saldırı hızı",
     "h": []
    }
   ],
@@ -166998,7 +167717,7 @@
      "1000",
      "0"
     ],
-    "t": "{0:+d} second to Bone Construct duration",
+    "t": "Kemik yapıtı süresine {0:+d} saniye",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -167009,7 +167728,7 @@
      "#",
      "0"
     ],
-    "t": "{0:+d} seconds to Bone Construct duration",
+    "t": "Kemik yapıtı süresine {0:+d} saniye",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -167020,7 +167739,7 @@
      "1000",
      "#"
     ],
-    "t": "Bone Construct duration is {0} second",
+    "t": "Kemik yapıtı süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -167031,7 +167750,7 @@
      "#",
      "#"
     ],
-    "t": "Bone Construct duration is {0} seconds",
+    "t": "Kemik yapıtı süresi {0} saniyedir",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -167052,21 +167771,21 @@
      "#",
      "gem_quality"
     ],
-    "t": "[Minion|Minions] have {0}% increased Movement Speed",
+    "t": "[Minion|Minyonlar] %{0} artırılmış hareket hızına sahiptir",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "[Minion|Minions] have {0}% increased Movement Speed",
+    "t": "[Minion|Minyonlar] %{0} artırılmış hareket hızına sahiptir",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[Minion|Minions] have {0}% reduced Movement Speed",
+    "t": "[Minion|Minyonlar] %{0} azaltılmış hareket hızına sahiptir",
     "h": [
      "negate",
      "1"
@@ -167086,7 +167805,7 @@
     "c": [
      "#"
     ],
-    "t": "[Reviving] [Minion|Minions] can only create\\n one Bone Construct per death",
+    "t": "[Reviving|Canlanan] [Minion|minyonlar], ölüm başına yalnızca bir kemik yapıtı oluşturabilir",
     "h": []
    }
   ],
@@ -167103,7 +167822,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger|Triggers] after you take a total of {0} [Lightning] [Hit|Hit Damage]",
+    "t": "Toplam {0} [Lightning|yıldırım] [Hit|vuruş hasarı] aldıktan sonra [Trigger|tetiklenir]",
     "h": []
    }
   ],
@@ -167120,7 +167839,7 @@
     "c": [
      "10"
     ],
-    "t": "Can target Enemies within {0} metre",
+    "t": "{0} metre içindeki düşmanları hedefleyebilir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -167130,7 +167849,7 @@
     "c": [
      "#"
     ],
-    "t": "Can target Enemies within {0} metres",
+    "t": "{0} metre içindeki düşmanları hedefleyebilir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -167180,7 +167899,7 @@
     "c": [
      "#"
     ],
-    "t": "Applies [BrokenStance|Broken Stance] on [Hit] against [Daze|Dazed] enemies",
+    "t": "[Daze|Afallamış] düşmanlara karşı [Hit|vuruşta] [BrokenStance|bozulmuş duruş] uygular",
     "h": []
    }
   ],
@@ -167198,14 +167917,14 @@
      "#",
      "gem_quality"
     ],
-    "t": "[BrokenStance|Broken Stance] is removed after the affected enemy takes {0:+d} [Hit|Hits]",
+    "t": "[BrokenStance|Bozulmuş duruş], etkilenen düşman {0:+d} [Hit|vuruş] aldıktan sonra kaldırılır",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "[BrokenStance|Broken Stance] is removed after the affected enemy takes {0} [Hit|Hits]",
+    "t": "[BrokenStance|Bozulmuş duruş], etkilenen düşman {0} [Hit|vuruş] aldıktan sonra kaldırılır",
     "h": []
    }
   ],
@@ -167222,7 +167941,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger] Manifest Rune on [Hit|Hitting] with an [Attack]",
+    "t": "Bir [Attack|saldırıyla] [Hit|vuruş] yapıldığında Rün Ortaya Çıkarma'yı [Trigger|tetikler]",
     "h": []
    }
   ],
@@ -167329,7 +168048,7 @@
     "c": [
      "#"
     ],
-    "t": "Vines attach to enemies within a {0} metre radius",
+    "t": "Sarnaşıklar, {0} metre yarıçap içindeki düşmanlara bağlanır",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -167349,7 +168068,7 @@
     "c": [
      "#|-1"
     ],
-    "t": "Vines [Slow] enemy movement speed by {0}%",
+    "t": "Sarmaşıklar, düşman hareket hızını %{0} [Slow|yavaşlatır]",
     "h": [
      "negate",
      "1"
@@ -168044,14 +168763,7 @@
     "c": [
      "1"
     ],
-    "t": "[Limit] {0} Fissure",
-    "h": []
-   },
-   {
-    "c": [
-     "2|#"
-    ],
-    "t": "[Limit] {0} Fissures",
+    "t": "Çatlak [Limit|limiti] {0}",
     "h": []
    }
   ],
@@ -168359,17 +169071,7 @@
     "c": [
      "10"
     ],
-    "t": "Wall length is {0} metre",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "Wall length is {0} metres",
+    "t": "Duvar uzunluğu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -168926,17 +169628,7 @@
      "#",
      "table_only"
     ],
-    "t": "[Rage] regeneration granted@{0}/s",
-    "h": [
-     "per_minute_to_per_second_2dp_if_required",
-     "1"
-    ]
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "[Buff] grants {0} [Rage] regenerated per second",
+    "t": "Kazandırılan [Rage|Öfke] yenilenmesi@{0}/sn.",
     "h": [
      "per_minute_to_per_second_2dp_if_required",
      "1"
@@ -169444,7 +170136,7 @@
     "c": [
      "10"
     ],
-    "t": "Dalga uzunluğu {0} metredir",
+    "t": "Dalga boyu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -169454,7 +170146,7 @@
     "c": [
      "#"
     ],
-    "t": "Dalga uzunluğu {0} metredir",
+    "t": "Dalga boyu {0} metredir",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -169925,14 +170617,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "Elemental [Whirlwind|Whirlwinds] [Gain] +{0}% of damage as damage of the corresponding [DamageTypes|Type]",
-    "h": []
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "Elemental [Whirlwind|Whirlwinds] [Gain] {0}% of damage as damage of the corresponding [ElementalDamage|Type]",
+    "t": "Elemental [Whirlwind|kasırgalar], hasarın %{0} kadarını ilgili [ElementalDamage|türün] hasarı olarak [Gain|kazanır]",
     "h": []
    }
   ],
@@ -170214,7 +170899,7 @@
      "1|#",
      "table_only"
     ],
-    "t": "Aşama kazanma sıklığı@{0} sn.",
+    "t": "Aşama kazanma aralığı@{0} sn.",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -170846,14 +171531,7 @@
      "1|#",
      "gem_quality"
     ],
-    "t": "[Buff] grants {0:+d}% of damage [Gain|Gained] as [Cold] damage",
-    "h": []
-   },
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "[Buff] grants {0}% of damage [Gain|Gained] as [Cold] damage",
+    "t": "[Buff|Güçlendirme], [Gain|kazanılan] hasarın %{0} kadarını [Cold|soğuk] hasarı olarak kazandırır",
     "h": []
    }
   ],

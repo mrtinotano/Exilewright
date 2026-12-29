@@ -701,7 +701,7 @@
      "1000",
      "gem_quality"
     ],
-    "t": "{0:+d} segundo à duração dos [Totem|totens]",
+    "t": "{0:+d} s à duração dos [Totem|totens]",
     "h": [
      "milliseconds_to_seconds",
      "1"
@@ -712,7 +712,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0:+d} segundos à duração dos [Totem|totens]",
+    "t": "{0:+d} s à duração dos [Totem|totens]",
     "h": [
      "milliseconds_to_seconds",
      "1"
@@ -722,7 +722,7 @@
     "c": [
      "1000"
     ],
-    "t": "[Totem] dura {0} segundo",
+    "t": "[Totem] dura {0} s",
     "h": [
      "milliseconds_to_seconds",
      "1"
@@ -732,7 +732,7 @@
     "c": [
      "#"
     ],
-    "t": "[Totem] dura {0} segundos",
+    "t": "[Totem] dura {0} s",
     "h": [
      "milliseconds_to_seconds",
      "1"
@@ -1473,6 +1473,30 @@
  },
  {
   "stats": [
+   "support_multithrow_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Habilidades reforçadas causam +{0}% de dano",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Habilidades reforçadas causam -{0}% de dano",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "vicious_hex_explosion_delay_ms_maximum"
   ],
   "rows": [
@@ -1490,7 +1514,7 @@
     "c": [
      "#"
     ],
-    "t": "A ativação de Explosão Destruidora tem um atraso de até {0} segundos",
+    "t": "A ativação de Explosão Destruidora tem um atraso de até {0} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -1728,7 +1752,7 @@
      "#",
      "1000"
     ],
-    "t": "Ganha [ArcaneSurge|Fúria Arcana] por {1} segundo após gastar um total de {0}% do seu mana máximo em habilidades reforçadas",
+    "t": "Ganha [ArcaneSurge|Fúria Arcana] por {1} s após gastar um total de {0}% do seu mana máximo em habilidades reforçadas",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -1739,7 +1763,7 @@
      "#",
      "8000"
     ],
-    "t": "Ganha [ArcaneSurge|Fúria Arcana] por {1} segundos após gastar um total de {0}% do seu mana máximo em habilidades reforçadas",
+    "t": "Ganha [ArcaneSurge|Fúria Arcana] por {1} s após gastar um total de {0}% do seu mana máximo em habilidades reforçadas",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -1750,7 +1774,7 @@
      "#",
      "#"
     ],
-    "t": "Ganha [ArcaneSurge|Fúria Arcana] por {1} segundos após gastar um total de {0}% do seu mana máximo em habilidades reforçadas",
+    "t": "Ganha [ArcaneSurge|Fúria Arcana] por {1} s após gastar um total de {0}% do seu mana máximo em habilidades reforçadas",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -1767,7 +1791,7 @@
     "c": [
      "1000"
     ],
-    "t": "[Withered|Atrofia] dura {0} segundo",
+    "t": "[Withered|Atrofia] dura {0} s",
     "h": [
      "milliseconds_to_seconds",
      "1"
@@ -1777,7 +1801,7 @@
     "c": [
      "#"
     ],
-    "t": "[Withered|Atrofia] dura {0} segundos",
+    "t": "[Withered|Atrofia] dura {0} s",
     "h": [
      "milliseconds_to_seconds",
      "1"
@@ -2161,7 +2185,7 @@
     "c": [
      "#"
     ],
-    "t": "[Spell|Magias] de [Fire|fogo] reforçadas recebem [AncestralBoost|Impulso Ancestral], limitado a uma vez a cada {0} segundo(s)",
+    "t": "[Spell|Magias] de [Fire|fogo] reforçadas recebem [AncestralBoost|Impulso Ancestral], limitado a uma vez a cada {0} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -2178,7 +2202,7 @@
     "c": [
      "1000"
     ],
-    "t": "Habilidades reforçadas recebem [VampiricBoost|Reforço Vampírico]\\numa vez a cada {0} segundo",
+    "t": "Habilidades reforçadas recebem [VampiricBoost|Reforço Vampírico]\\numa vez a cada {0} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -2188,7 +2212,7 @@
     "c": [
      "#"
     ],
-    "t": "Habilidades reforçadas recebem [VampiricBoost|Reforço Vampírico]\\numa vez a cada {0} segundos",
+    "t": "Habilidades reforçadas recebem [VampiricBoost|Reforço Vampírico]\\numa vez a cada {0} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -2393,7 +2417,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Habilidades reforçadas concedem [OverflowingChalice|Cálice Transbordante] por {0} segundos, por 1 segundo de tempo de recarga",
+    "t": "Habilidades reforçadas concedem [OverflowingChalice|Cálice Transbordante] por {0} s, por 1 segundo de tempo de recarga",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -2515,7 +2539,7 @@
     "c": [
      "1000"
     ],
-    "t": "Projéteis Espectrais são disparados se nenhum Projétil Espectral foi criado no último {0} segundo",
+    "t": "Projéteis Espectrais são disparados se nenhum Projétil Espectral foi criado no último {0} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -2525,7 +2549,7 @@
     "c": [
      "#"
     ],
-    "t": "Projéteis Espectrais são disparados se nenhum Projétil Espectral foi criado no último {0} segundos",
+    "t": "Projéteis Espectrais são disparados se nenhum Projétil Espectral foi criado no último {0} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -2549,7 +2573,7 @@
     "c": [
      "400|#"
     ],
-    "t": "Um Projétil Espectral é disparado a cada {0} segundos",
+    "t": "Um Projétil Espectral é disparado a cada {0} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -2566,7 +2590,7 @@
     "c": [
      "1000"
     ],
-    "t": "Ganhe Corte Afiado por {0} segundo quando uma habilidade reforçada [Dismember|desmembrar] um alvo",
+    "t": "Ganhe Corte Afiado por {0} s quando uma habilidade reforçada [Dismember|desmembrar] um alvo",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -2576,7 +2600,7 @@
     "c": [
      "#"
     ],
-    "t": "Ganhe Corte Afiado por {0} segundos quando uma habilidade reforçada [Dismember|desmembrar] um alvo",
+    "t": "Ganhe Corte Afiado por {0} s quando uma habilidade reforçada [Dismember|desmembrar] um alvo",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -2986,7 +3010,7 @@
     "c": [
      "1000"
     ],
-    "t": "Habilidades reforçadas aplicam [Exposure|Exposição] por {0} segundo ao [Hit|atingir]",
+    "t": "Habilidades reforçadas aplicam [Exposure|Exposição] por {0} s ao [Hit|atingir]",
     "h": [
      "milliseconds_to_seconds",
      "1"
@@ -2996,7 +3020,7 @@
     "c": [
      "#"
     ],
-    "t": "Habilidades reforçadas aplicam [Exposure|Exposição] por {0} segundos ao [Hit|atingir]",
+    "t": "Habilidades reforçadas aplicam [Exposure|Exposição] por {0} s ao [Hit|atingir]",
     "h": [
      "milliseconds_to_seconds",
      "1"
@@ -3088,7 +3112,7 @@
      "1",
      "#"
     ],
-    "t": "[Consume|Consumir] [ParriedDebuff|aparos] com uma habilidade reforçada faz com que seu próximo [Strike|golpe] ou [Slam|pancada] receba [AncestralBoost|Impulso Ancestral], limitado a uma vez a cada {1} segundo(s)",
+    "t": "[Consume|Consumir] [ParriedDebuff|aparos] com uma habilidade reforçada faz com que seu próximo [Strike|golpe] ou [Slam|pancada] receba [AncestralBoost|Impulso Ancestral], limitado a uma vez a cada {1} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -3099,7 +3123,7 @@
      "2|#",
      "#"
     ],
-    "t": "[Consume|Consumir] [ParriedDebuff|aparos] com uma habilidade reforçada faz com que seus próximos {0} [Strike|golpes] ou [Slam|pancadas] recebam [AncestralBoost|Impulso Ancestral], limitado a uma vez a cada {1} segundo(s)",
+    "t": "[Consume|Consumir] [ParriedDebuff|aparos] com uma habilidade reforçada faz com que seus próximos {0} [Strike|golpes] ou [Slam|pancadas] recebam [AncestralBoost|Impulso Ancestral], limitado a uma vez a cada {1} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -3195,7 +3219,7 @@
     "c": [
      "1000"
     ],
-    "t": "Inimigos [Pacify|pacificados] dessa maneira não podem ser [Pacify|pacificados] novamente por {0} segundo",
+    "t": "Inimigos [Pacify|pacificados] dessa maneira não podem ser [Pacify|pacificados] novamente por {0} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -3205,7 +3229,7 @@
     "c": [
      "#"
     ],
-    "t": "Inimigos [Pacify|pacificados] dessa maneira não podem ser [Pacify|pacificados] novamente por {0} segundos",
+    "t": "Inimigos [Pacify|pacificados] dessa maneira não podem ser [Pacify|pacificados] novamente por {0} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -3480,6 +3504,27 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_added_cooldown_count"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-1|1"
+    ],
+    "t": "{0:+d} ao uso da recarga",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} aos usos da recarga",
+    "h": []
    }
   ]
  },
@@ -5226,7 +5271,7 @@
      "1",
      "1"
     ],
-    "t": "Após cumprir os requisitos, as habilidades [Conditional|condicionais] reforçadas podem ser utilizadas mais uma vez em até {1} segundo",
+    "t": "Após cumprir os requisitos, as habilidades [Conditional|condicionais] reforçadas podem ser utilizadas mais uma vez em até {1} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -5237,7 +5282,7 @@
      "1",
      "2|#"
     ],
-    "t": "Após cumprir os requisitos, as habilidades [Conditional|condicionais] reforçadas podem ser utilizadas mais uma vez em até {1} segundos",
+    "t": "Após cumprir os requisitos, as habilidades [Conditional|condicionais] reforçadas podem ser utilizadas mais uma vez em até {1} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -5248,7 +5293,7 @@
      "2|#",
      "1"
     ],
-    "t": "Após cumprir os requisitos, as habilidades [Conditional|condicionais] reforçadas podem ser utilizadas mais {0} vezes em até {1} segundo",
+    "t": "Após cumprir os requisitos, as habilidades [Conditional|condicionais] reforçadas podem ser utilizadas mais {0} vezes em até {1} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -5259,7 +5304,7 @@
      "2|#",
      "2|#"
     ],
-    "t": "Após cumprir os requisitos, as habilidades [Conditional|condicionais] reforçadas podem ser utilizadas mais {0} vezes em até {1} segundos",
+    "t": "Após cumprir os requisitos, as habilidades [Conditional|condicionais] reforçadas podem ser utilizadas mais {0} vezes em até {1} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -5402,7 +5447,7 @@
      "#",
      "#"
     ],
-    "t": "Habilidades reforçadas têm {0}% de chance de criar um [Remnant|Vestígio] de Sangue ao causar um golpe fatal em um inimigo [Bleeding|sangrando]\\n[Remnant|Vestígios] criados dessa forma aumentam a regeneração de vida em {1}% por {2} segundos quando coletados, até 100%",
+    "t": "Habilidades reforçadas têm {0}% de chance de criar um [Remnant|Vestígio] de Sangue ao causar um golpe fatal em um inimigo [Bleeding|sangrando]\\n[Remnant|Vestígios] criados dessa forma aumentam a regeneração de vida em {1}% por {2} s quando coletados, até 100%",
     "h": [
      "milliseconds_to_seconds_0dp",
      "3"
@@ -5414,7 +5459,7 @@
      "#",
      "#"
     ],
-    "t": "Habilidades reforçadas criam um [Remnant|Vestígio] de Sangue ao causar um golpe fatal em um inimigo [Bleeding|sangrando]\\n[Remnant|Vestígios] criados dessa forma aumentam a regeneração de vida em {1}% por {2} segundos quando coletados, até 100%",
+    "t": "Habilidades reforçadas criam um [Remnant|Vestígio] de Sangue ao causar um golpe fatal em um inimigo [Bleeding|sangrando]\\n[Remnant|Vestígios] criados dessa forma aumentam a regeneração de vida em {1}% por {2} s quando coletados, até 100%",
     "h": [
      "milliseconds_to_seconds_0dp",
      "3"
@@ -5969,7 +6014,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Pode [Trigger|ativar] Determinação Mortal uma vez a cada {0} segundos",
+    "t": "Pode [Trigger|ativar] Determinação Mortal uma vez a cada {0} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -5997,7 +6042,7 @@
     "c": [
      "1000"
     ],
-    "t": "Estágio dura {0} segundo",
+    "t": "Estágio dura {0} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -6007,7 +6052,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Estágio dura {0} segundos",
+    "t": "Estágio dura {0} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -6038,7 +6083,7 @@
     "c": [
      "1000"
     ],
-    "t": "Você sofre [Daze|desorientação] por {0} segundo ao [Critical|causar um golpe crítico] com a habilidade reforçada",
+    "t": "Você sofre [Daze|desorientação] por {0} s ao [Critical|causar um golpe crítico] com a habilidade reforçada",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -6048,7 +6093,7 @@
     "c": [
      "#"
     ],
-    "t": "Você sofre [Daze|desorientação] por {0} segundos ao [Critical|causar um golpe crítico] com a habilidade reforçada",
+    "t": "Você sofre [Daze|desorientação] por {0} s ao [Critical|causar um golpe crítico] com a habilidade reforçada",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -11169,30 +11214,6 @@
  },
  {
   "stats": [
-   "support_clustertrap_damage_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "Habilidades reforçadas causam +{0}% de dano",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "Habilidades reforçadas causam -{0}% de dano",
-    "h": [
-     "negate",
-     "1"
-    ]
-   }
-  ]
- },
- {
-  "stats": [
    "support_cold_and_fire_damage_+%_final"
   ],
   "rows": [
@@ -15113,6 +15134,44 @@
  },
  {
   "stats": [
+   "support_scattered_fragments_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Habilidades reforçadas têm +{0}% de velocidade de [Projectile|projétil]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Habilidades reforçadas têm -{0}% de velocidade de [Projectile|projétil]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_scattered_fragments_projectile_speed_+%_variation_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Cada [Fragment|fragmento] disparado por habilidades reforçadas apresenta\\nvariação aleatória na velocidade e no ângulo do [Projectile|projétil]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_scattershot_skill_speed_+%_final"
   ],
   "rows": [
@@ -16082,6 +16141,30 @@
      "#|-1"
     ],
     "t": "O [Buff|bônus] Emoção da Matança concede uma chance de [Shock|eletrificar] reduzida em {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_toxic_residue_poison_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Projectile|Projéteis] que atravessaram nuvens de gás criadas por habilidades reforçadas [Poison|envenenam] ao [Hit|atingir], com +{0}% de [BuffMagnitude|intensidade]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Projectile|Projéteis] que atravessaram nuvens de gás criadas por habilidades reforçadas [Poison|envenenam] ao [Hit|atingir], com -{0}% de [BuffMagnitude|intensidade]",
     "h": [
      "negate",
      "1"
@@ -20924,7 +21007,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Conduit can be [Hit] up to {0} times",
+    "t": "Condutor pode ser [Hit|atingido] até {0} vezes",
     "h": []
    }
   ]
@@ -24235,35 +24318,6 @@
  },
  {
   "stats": [
-   "number_of_additional_chains_when_ambushing"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "[Chain|Propaga-se] ao [Ambushing|emboscar]@{0:+d}",
-    "h": []
-   },
-   {
-    "c": [
-     "1"
-    ],
-    "t": "[Chain|Propaga-se] {0:+d} vez ao [Ambushing|emboscar]",
-    "h": []
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "[Chain|Propaga-se] {0:+d} vezes ao [Ambushing|emboscar]",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
    "number_of_additional_poison_stacks_while_dual_wielding"
   ],
   "rows": [
@@ -27051,7 +27105,7 @@
     "c": [
      "#"
     ],
-    "t": "[Hit|Atinge] inimigos ao alcance a cada {0} segundos",
+    "t": "[Hit|Atinge] inimigos ao alcance a cada {0} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -27068,7 +27122,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Inflige {0} de [Decay|Podridão] por segundo",
+    "t": "Inflige {0} de [Decay|Podridão] por s",
     "h": [
      "per_minute_to_per_second",
      "1"
@@ -27482,7 +27536,7 @@
     "c": [
      "#"
     ],
-    "t": "Dispara um raio a cada {0} segundos e quando você\\nconjura uma [Spell|magia] perto de um [Orb|orbe]",
+    "t": "Dispara um raio a cada {0} s e quando você\\nconjura uma [Spell|magia] perto de um [Orb|orbe]",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -27650,7 +27704,7 @@
     "c": [
      "#"
     ],
-    "t": "Pulsa a cada {0} segundos",
+    "t": "Pulsa a cada {0} s",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -37689,7 +37743,7 @@
     "c": [
      "#"
     ],
-    "t": "{0:+d}% ao [CriticalDamageBonus|bônus de dano crítico] com armadilhas",
+    "t": "[CriticalDamageBonus|Bônus de dano crítico] com [Trap|armadilhas] aumentado em {0}%",
     "h": []
    }
   ]
@@ -44618,6 +44672,20 @@
      "#"
     ],
     "t": "Você não pode sofrer sangramentos",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_unaffected_by_poison"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Você [Unaffected|não é afetado] por [Poison|envenenamento]",
     "h": []
    }
   ]
@@ -51918,7 +51986,7 @@
     "c": [
      "#"
     ],
-    "t": "Matar inimigos agrupados atrairá monstros do Além deste plano",
+    "t": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "h": []
    }
   ]
@@ -61115,6 +61183,27 @@
  },
  {
   "stats": [
+   "local_apply_%_damage_as_corrupted_blood_on_crit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Critical|Golpes críticos] com esta arma [Corrupting|corrompem]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Critical|Golpes críticos] com esta arma infligem [CorruptedBlood|Sangue Corrompido] ao\\n[Hit|atingir] equivalente a {0}% do dano causado",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "area_of_effect_+%_per_25_rampage_stacks"
   ],
   "rows": [
@@ -65533,6 +65622,20 @@
  },
  {
   "stats": [
+   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Habilidades detonadas por [Detonador|detonadores] causam +{0}% de dano",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
   ],
   "rows": [
@@ -65548,6 +65651,30 @@
      "#|-1"
     ],
     "t": "[Spell|Magias] que já não consomem [Charges|cargas de poder] consomem 1 [Charges|carga de poder] se capazes de causar -{0}% de dano",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ascendancy_martial_artist_rage_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% more [Rage] effect",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% less [Rage] effect",
     "h": [
      "negate",
      "1"
@@ -68258,6 +68385,20 @@
  },
  {
   "stats": [
+   "base_mana_cost_+_with_non_channelling_spells_%_maximum_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Spell|Magias] não canalizadoras custam um adicional de {0}% de seu mana máximo",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_mana_cost_efficiency_+%_of_channelling_skills"
   ],
   "rows": [
@@ -68946,6 +69087,20 @@
      "per_minute_to_per_second_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "bat_idol_drop_blood_ground_while_moving"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Drop [BloodGround|Blood Ground] while moving, dealing 25% of your\\nmaximum Life per second as [Physical] Damage",
+    "h": []
    }
   ]
  },
@@ -70351,6 +70506,30 @@
      "#|-1"
     ],
     "t": "Velocidade de conjuração reduzida em {0}% para cada [Spell|magia] diferente que você lançou nos últimos 8 segundos",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "cast_speed_+%_per_spell_echoed_recently_up_to_30%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Velocidade de conjuração aumentada em {0}% por [Spell|magia] ecoada [Recently|recentemente], até 30%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Velocidade de conjuração reduzida em {0}% por [Spell|magia] ecoada [Recently|recentemente], até 30%",
     "h": [
      "negate",
      "1"
@@ -77926,6 +78105,27 @@
  },
  {
   "stats": [
+   "empowered_spells_inflict_%_of_damage_as_corrupted_blood_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Empowered] [Spell|Spells] are [Corrupting]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Empowered] [Spell|Spells] inflict [CorruptedBlood|Corrupted Blood] on\\n[Hit] equal to {0}% of Damage Dealt",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "enable_chakras"
   ],
   "rows": [
@@ -80985,6 +81185,20 @@
  },
  {
   "stats": [
+   "gain_X_glory_on_reaching_maximum_rage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Gain a {0} [Glory] on reaching Maximum [Rage]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gain_X_glory_when_a_shade_is_created"
   ],
   "rows": [
@@ -83524,6 +83738,20 @@
      "1|#"
     ],
     "t": "Você tem [Executioner|Carrasco]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "has_hulking_form"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[HulkingForm|Hulking Form]",
     "h": []
    }
   ]
@@ -87890,7 +88118,7 @@
     "c": [
      "4"
     ],
-    "t": "[Intimidate|Intimida] inimigos por {0} s ao ser [Hit|atingido] por eles",
+    "t": "[Intimidate|Intimida] os inimigos ao ser [Hit|atingido]",
     "h": []
    },
    {
@@ -89324,6 +89552,23 @@
      "#"
     ],
     "t": "Regenera {0}% de vida máxima por segundo, se [Ignite|incendiado]",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "life_regeneration_per_minute_%_while_sprinting"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Regenerate {0}% of maximum Life per second while Sprinting",
     "h": [
      "per_minute_to_per_second",
      "1"
@@ -92651,14 +92896,14 @@
     "c": [
      "1"
     ],
-    "t": "[Impales] {0} time on [Hit] with [Slam|Slam] Skills",
+    "t": "[Impale|Impales] {0} time on [Hit] with [Slam|Slam] Skills",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Impales] {0} times on [Hit] with [Slam|Slam] Skills",
+    "t": "[Impale|Impales] {0} times on [Hit] with [Slam|Slam] Skills",
     "h": []
    }
   ]
@@ -92701,6 +92946,20 @@
      "#"
     ],
     "t": "{0:+d} à [StunThreshold|resistência-limite a atordoamento] por encaixe preenchido",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "local_tablet_cannot_be_applied_to_hunting_grounds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Cannot be applied to Hunting Grounds",
     "h": []
    }
   ]
@@ -95067,6 +95326,41 @@
  },
  {
   "stats": [
+   "map_azmeri_spirit_spawn_x_vampiric_spirits"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains a [VampiricAzmeriSpirit|Bloodbound Feeder]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} [VampiricAzmeriSpirit|Bloodbound Feeders]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_azmeri_spirit_vampiric_spirits_enabled"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "All [ExtraContent|Extra Content] in Map has a chance to be infuenced by the Sanguar",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_bestiary_monster_damage_+%_final"
   ],
   "rows": [
@@ -97005,6 +97299,20 @@
  },
  {
   "stats": [
+   "map_essence_monsters_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Essence] Monsters in Map are Bloodbound",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_expedition2_remnant_generation_has_x_lucky_rolls"
   ],
   "rows": [
@@ -98532,6 +98840,118 @@
  },
  {
   "stats": [
+   "map_monster_additional_standalone_boss-chimerawetlands"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-crowbell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Black Crow and many packs of bramble beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-greatwhiteone"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Sandstrider and many packs aquatic mutations",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mudburrowerhead"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Gorian, the Moving Earth and many packs of their brood of vermin",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mutantbird2"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Chetza, the Feathered Plague and many packs of mutated wildlife",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-quadrilla"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Zekoa, the Headcrusher and many packs of brutish quadrapeds",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-rathbreaker"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Caedron, the Hyena Lord and many packs of lesser beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-shakari"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Karash, The Dune Dweller and many packs of arachnoids",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_monster_attack_cast_and_movement_speed_+%"
   ],
   "rows": [
@@ -99671,6 +100091,27 @@
      "subtract_one",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_num_extra_vampire_shrines"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Contains an additional [Shrine|Shrine] to Romira",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Contains {} additional [Shrine|Shrines] to Romira",
+    "h": []
    }
   ]
  },
@@ -101710,6 +102151,27 @@
  },
  {
   "stats": [
+   "map_rogue_exile_spawn_x_vampiric_exiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains an additional Bloodbound [RogueExile|Rogue Exile]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} additional Bloodbound [RogueExile|Rogue Exiles]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_rogue_exiles_damage_+%"
   ],
   "rows": [
@@ -102013,6 +102475,20 @@
  },
  {
   "stats": [
+   "map_stone_circle_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[StoneSummoningCircle|Summoning Circles] are bent to the will of Romira",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_stone_circle_chance_+%"
   ],
   "rows": [
@@ -102056,6 +102532,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_strongbox_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Strongbox|Strongboxes] in Map summon Bloodbound [Rarity|Rare] monsters",
+    "h": []
    }
   ]
  },
@@ -103898,6 +104388,20 @@
  },
  {
   "stats": [
+   "map_wildwood_is_vampiric"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Crimson Wildwood",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "maps_with_powerful_bosses_additional_essence_+"
   ],
   "rows": [
@@ -105570,6 +106074,23 @@
  },
  {
   "stats": [
+   "minion_base_life_leech_from_physical_attack_damage_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Minions [LifeLeech|Leech] {0}% of [Physical] [Attack] Damage as Life",
+    "h": [
+     "divide_by_one_hundred",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_base_maximum_cold_damage_resistance_%"
   ],
   "rows": [
@@ -106043,6 +106564,20 @@
      "#"
     ],
     "t": "[Minion|Lacaios] causam acúmulo de [Stun|atordoamento] aumentado em {0}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_life_leeched_from_hits_also_leeches_x%_to_parent"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Minions [LifeLeech|Leeching] Life from their [Hit|Hits] also causes\\nyou to [LifeLeech|Leech] {0}% of that much Life",
     "h": []
    }
   ]
@@ -106820,6 +107355,30 @@
  },
  {
   "stats": [
+   "movement_speed_penalty_+%_while_performing_lightning_skills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased Movement Speed Penalty from using Lightning Skills while moving",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% reduced Movement Speed Penalty from using Lightning Skills while moving",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "movement_speed_penalty_+%_while_performing_ready_stance"
   ],
   "rows": [
@@ -107321,6 +107880,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "non_skill_base_all_damage_%_to_gain_as_fire_with_non_channelling_spells_per_100_current_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Spell|Magias] não canalizadoras [Gain|ganham] {0}% do dano como dano de [Fire|fogo] adicional por 100 de mana que você tiver no momento",
+    "h": []
    }
   ]
  },
@@ -115788,6 +116361,30 @@
  },
  {
   "stats": [
+   "trap_arming_duration_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "{0}% reduced [Trap] [DetonationTime|Detonation Time]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% increased [Trap] [DetonationTime|Detonation Time]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "trap_implicit_trap_rearm_time_override_ms"
   ],
   "rows": [
@@ -119976,7 +120573,7 @@
     "c": [
      "#"
     ],
-    "t": "Não pode usar [Charms|patuás]\\n+30% de recuperação com [Flask|frascos]",
+    "t": "Não pode usar [Charm|patuás]\\n+30% de recuperação com [Flask|frascos]",
     "h": []
    }
   ]
@@ -120652,7 +121249,7 @@
     "c": [
      "#"
     ],
-    "t": "Habilidades passivas não fundamentais em um raio médio de alcance de habilidades passivas fundamentais atribuídas podem ser atribuídas sem estarem conectadas à sua árvore",
+    "t": "Habilidades passivas não fundamentais em um raio muito grande de alcance de habilidades passivas fundamentais atribuídas podem ser atribuídas sem estarem conectadas à sua árvore",
     "h": []
    }
   ]
@@ -120709,20 +121306,6 @@
      "#"
     ],
     "t": "[Quality|Qualidade] da gema concede um efeito adicional às habilidades encaixadas",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "Habilidades detonadas por [Detonador|detonadores] causam +{0}% de dano",
     "h": []
    }
   ]
@@ -120899,7 +121482,7 @@
     "c": [
      "1"
     ],
-    "t": "Conduit of the Stormy Seas also [Trigger|Triggers] Brinerot Arc when you use a [Strike] within its radius",
+    "t": "Condutor dos Mares Revoltos também ativa [Trigger|Arco Voltaico] da Salmoura Podre ao desferir um golpe dentro de seu raio",
     "h": []
    }
   ]
@@ -122261,7 +122844,7 @@
      "!0",
      "!0"
     ],
-    "t": "• A habilidade escolhida não tem reserva e tem a [Efficiency|eficiência] de custo de [Ward|Salvaguarda Rúnica] aumentada em {0}%",
+    "t": "• A habilidade escolhida não tem reserva base e tem a [Efficiency|eficiência] de custo de [Ward|Salvaguarda Rúnica] aumentada em {0}%",
     "h": []
    }
   ]
@@ -122427,6 +123010,21 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "trap_critical_strike_multiplier_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}% ao [CriticalDamageBonus|bônus de dano crítico] com armadilhas",
+    "h": []
    }
   ],
   "item": true
@@ -131427,7 +132025,7 @@
     "c": [
      "#"
     ],
-    "t": "[Consume|Consumes] [Freeze] on [Hit] to cause an icy blast\\n[Consume|Consumes] [Ignite] on [Hit] to create a burst of embers",
+    "t": "[Consume|Consumes] [Freeze] on [Hit] to cause an icy blast\\n[Consume|Consumes] [Ignite] on [Hit] to fire [Projectile|Projectiles]",
     "h": []
    }
   ],
@@ -131499,7 +132097,7 @@
     "c": [
      "10"
     ],
-    "t": "Raio do [IgnitedGround|chão incendiado]: {0} metro",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131509,7 +132107,7 @@
     "c": [
      "#"
     ],
-    "t": "Raio do [IgnitedGround|chão incendiado]: {0} metros",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metres",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131943,6 +132541,38 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Contagion"
+  ]
+ },
+ {
+  "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Number of enemies to [Poison]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[AilmentSpread|Spreads] [Poison] to {0} enemy",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[AilmentSpread|Spreads] [Poison] to {0} enemies",
+    "h": []
    }
   ],
   "skill": [
@@ -132970,6 +133600,36 @@
   ],
   "skill": [
    "Mirage Deadeye"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Shade|Penumbra] dura {0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Shade|Penumbra] dura {0} s",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shadow Illusion"
   ]
  },
  {
@@ -134840,6 +135500,36 @@
   ],
   "skill": [
    "Despair"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[Trigger] radius is {0} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Trigger] radius is {0} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Detonate"
   ]
  },
  {
@@ -144801,37 +145491,6 @@
  },
  {
   "stats": [
-   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "Raio de [AilmentSpread|propagação] de [Poison|veneno] ao matar@{0} m",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "Cada [Poison|envenenamento] afetando os inimigos que você matar se [AilmentSpread|propaga] para um inimigo a até {0} m",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   }
-  ],
-  "skill": [
-   "Herald of Plague"
-  ]
- },
- {
-  "stats": [
    "hinder_chance_%_on_spreading_poioson"
   ],
   "rows": [
@@ -144849,6 +145508,73 @@
     ],
     "t": "{0}% de chance de [Hinder|tolher] inimigos ao propagar [Poison|veneno] a eles",
     "h": []
+   }
+  ],
+  "skill": [
+   "Herald of Plague"
+  ]
+ },
+ {
+  "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons",
+   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Poison] [AilmentSpread|Spread] radius on kill\\nNumber of enemies to [Poison]@{1}m\\n{0}",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
    }
   ],
   "skill": [
@@ -153943,6 +154669,23 @@
  },
  {
   "stats": [
+   "husk_decay_rate_increase_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Carapaças perdem +{0}% de vida a cada segundo",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
    "zombie_base_decay_rate_permyriad"
   ],
   "rows": [
@@ -153955,23 +154698,6 @@
      "divide_by_one_hundred_0dp",
      "1"
     ]
-   }
-  ],
-  "skill": [
-   "Raise Husk"
-  ]
- },
- {
-  "stats": [
-   "zombie_decay_rate_increase_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "Carapaças perdem +{0}% de vida a cada segundo",
-    "h": []
    }
   ],
   "skill": [

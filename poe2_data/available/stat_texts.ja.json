@@ -1473,6 +1473,30 @@
  },
  {
   "stats": [
+   "support_multithrow_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルのダメージが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルのダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "vicious_hex_explosion_delay_ms_maximum"
   ],
   "rows": [
@@ -3479,6 +3503,27 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_added_cooldown_count"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-1|1"
+    ],
+    "t": "クールダウン使用回数 {0:+d}回",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "クールダウン使用回数 {0:+d}回",
+    "h": []
    }
   ]
  },
@@ -11165,30 +11210,6 @@
  },
  {
   "stats": [
-   "support_clustertrap_damage_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "サポートされたスキルのダメージが{0}%上昇する",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "サポートされたスキルのダメージが{0}%低下する",
-    "h": [
-     "negate",
-     "1"
-    ]
-   }
-  ]
- },
- {
-  "stats": [
    "support_cold_and_fire_damage_+%_final"
   ],
   "rows": [
@@ -15109,6 +15130,44 @@
  },
  {
   "stats": [
+   "support_scattered_fragments_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルの[Projectile|投射物]スピードが{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルの[Projectile|投射物]スピードが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_scattered_fragments_projectile_speed_+%_variation_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "サポートされたスキルにより放たれたそれぞれの[Fragment|フラグメント]は\\nランダムな[Projectile|投射物]スピードと投射角のバリエーションを持つ",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_scattershot_skill_speed_+%_final"
   ],
   "rows": [
@@ -16078,6 +16137,30 @@
      "#|-1"
     ],
     "t": "スリルオブキルの[Buff|バフ]は[Shock|感電]付与確率{0}%減少を付与する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_toxic_residue_poison_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "サポートされたスキルによる毒の雲を通り抜けた[Projectile|投射物]は[Hit|ヒット]時に[Poison|毒]を付与し、[BuffMagnitude|強度]が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "サポートされたスキルによる毒の雲を通り抜けた[Projectile|投射物]は[Hit|ヒット]時に[Poison|毒]を付与し、[BuffMagnitude|強度]が{0}%低下する",
     "h": [
      "negate",
      "1"
@@ -24225,35 +24308,6 @@
      "#"
     ],
     "t": "[Poison|毒]状態の敵に[Hit|ヒット]を与えた後に{0:+d}回[Chain|連鎖]する",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "number_of_additional_chains_when_ambushing"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "[Ambushing|奇襲]時の[Chain|連鎖]回数@{0:+d}",
-    "h": []
-   },
-   {
-    "c": [
-     "1"
-    ],
-    "t": "[Ambushing|奇襲]時に{0:+d}回[Chain|連鎖]する",
-    "h": []
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "[Ambushing|奇襲]時に{0:+d}回[Chain|連鎖]する",
     "h": []
    }
   ]
@@ -37599,14 +37653,14 @@
     "c": [
      "1|#"
     ],
-    "t": "トラップの[Critical|クリティカルヒット率]が{0}%増加する",
+    "t": "[Trap|トラップ]の[Critical|クリティカルヒット率]が{0}%増加する",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "トラップの[Critical|クリティカルヒット率]が{0}%減少する",
+    "t": "[Trap|トラップ]の[Critical|クリティカルヒット率]が{0}%減少する",
     "h": [
      "negate",
      "1"
@@ -37685,7 +37739,7 @@
     "c": [
      "#"
     ],
-    "t": "トラップの[CriticalDamageBonus|クリティカルダメージボーナス] {0:+d}%",
+    "t": "[Trap|トラップ]の[CriticalDamageBonus|クリティカルダメージボーナス]が{0}%増加する",
     "h": []
    }
   ]
@@ -43746,7 +43800,7 @@
     "c": [
      "1|#"
     ],
-    "t": "元素耐性が{0}%増加する",
+    "t": "[ElementalDamage|元素]耐性が{0}%増加する",
     "h": []
    },
    {
@@ -44614,6 +44668,20 @@
      "#"
     ],
     "t": "出血を付与されることがなくなる",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_unaffected_by_poison"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Poison|毒]の[Unaffected|影響を受けない]",
     "h": []
    }
   ]
@@ -51914,7 +51982,7 @@
     "c": [
      "#"
     ],
-    "t": "敵どうしが近くにいる状態で同時に倒すとこの世界の外からのビヨンドからモンスターを呼び寄せる",
+    "t": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "h": []
    }
   ]
@@ -61111,6 +61179,27 @@
  },
  {
   "stats": [
+   "local_apply_%_damage_as_corrupted_blood_on_crit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "この武器による[Critical|クリティカルヒット]は[Corrupting|穢れ]を付与する",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "この武器による[Critical|クリティカルヒット]は[Hit|ヒット]時に\\n与えたダメージの{0}%と同量の[CorruptedBlood|穢れた血]を付与する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "area_of_effect_+%_per_25_rampage_stacks"
   ],
   "rows": [
@@ -65526,6 +65615,20 @@
  },
  {
   "stats": [
+   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Detonator|デトネーター]により起爆されたスキルはダメージが{0}%上昇する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
   ],
   "rows": [
@@ -65541,6 +65644,30 @@
      "#|-1"
     ],
     "t": "既に[Charges|パワーチャージ]を消費しない[Spell|スペル]は可能ならば[Charges|パワーチャージ]を消費しダメージが{0}%低下する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ascendancy_martial_artist_rage_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rage|憤怒]の効果が{0}%上昇する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Rage|憤怒]の効果が{0}%低下する",
     "h": [
      "negate",
      "1"
@@ -68251,6 +68378,20 @@
  },
  {
   "stats": [
+   "base_mana_cost_+_with_non_channelling_spells_%_maximum_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "チャネリング以外の[Spell|スペル]はプレイヤーの最大マナの{0}%を追加のコストとする",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_mana_cost_efficiency_+%_of_channelling_skills"
   ],
   "rows": [
@@ -68939,6 +69080,20 @@
      "per_minute_to_per_second_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "bat_idol_drop_blood_ground_while_moving"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "移動中に[BloodGround|流血領域]を生成し\\n毎秒プレイヤーの最大ライフの25%を[Physical|物理]ダメージとして与える",
+    "h": []
    }
   ]
  },
@@ -70344,6 +70499,30 @@
      "#|-1"
     ],
     "t": "過去8秒間にキャストした異なる種類の[Spell|スペル]の数ごとにキャストスピードが{0}%減少する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "cast_speed_+%_per_spell_echoed_recently_up_to_30%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Recently|直近]エコーした[Spell|スペル]の数ごとにキャストスピードが{0}%増加する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Recently|直近]エコーした[Spell|スペル]の数ごとにキャストスピードが{0}%減少する",
     "h": [
      "negate",
      "1"
@@ -77919,6 +78098,27 @@
  },
  {
   "stats": [
+   "empowered_spells_inflict_%_of_damage_as_corrupted_blood_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Empowered] [Spell|Spells] are [Corrupting]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Empowered] [Spell|Spells] inflict [CorruptedBlood|Corrupted Blood] on\\n[Hit] equal to {0}% of Damage Dealt",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "enable_chakras"
   ],
   "rows": [
@@ -80978,6 +81178,20 @@
  },
  {
   "stats": [
+   "gain_X_glory_on_reaching_maximum_rage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Rage|憤怒]が最大値に達した時に{0}の[Glory|グローリー]を獲得する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gain_X_glory_when_a_shade_is_created"
   ],
   "rows": [
@@ -83517,6 +83731,20 @@
      "1|#"
     ],
     "t": "[Executioner|処刑人]を持つ",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "has_hulking_form"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[HulkingForm|Hulking Form]",
     "h": []
    }
   ]
@@ -89326,6 +89554,23 @@
  },
  {
   "stats": [
+   "life_regeneration_per_minute_%_while_sprinting"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "スプリント中に毎秒最大ライフの{0}%を自動回復する",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "life_regeneration_per_minute_per_active_buff"
   ],
   "rows": [
@@ -90472,7 +90717,7 @@
     "c": [
      "#"
     ],
-    "t": "武器ダメージの{0}%の[RallyAura|ラリィ]を行う",
+    "t": "武器ダメージの{0}%の[RallyAura|鼓舞]を行う",
     "h": []
    }
   ]
@@ -92644,14 +92889,14 @@
     "c": [
      "1"
     ],
-    "t": "[Slam|スラム]スキルは[Hit|ヒット]時に[Impales|串刺し]を{0}回付与する",
+    "t": "[Slam|スラム]スキルは[Hit|ヒット]時に[Impale|串刺し]を{0}回付与する",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Slam|スラム]スキルは[Hit|ヒット]時に[Impales|串刺し]を{0}回付与する",
+    "t": "[Slam|スラム]スキルは[Hit|ヒット]時に[Impale|串刺し]を{0}回付与する",
     "h": []
    }
   ]
@@ -92694,6 +92939,20 @@
      "#"
     ],
     "t": "嵌められているソケットごとに[StunThreshold|スタン閾値] {0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "local_tablet_cannot_be_applied_to_hunting_grounds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Cannot be applied to Hunting Grounds",
     "h": []
    }
   ]
@@ -95060,6 +95319,41 @@
  },
  {
   "stats": [
+   "map_azmeri_spirit_spawn_x_vampiric_spirits"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains a [VampiricAzmeriSpirit|Bloodbound Feeder]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} [VampiricAzmeriSpirit|Bloodbound Feeders]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_azmeri_spirit_vampiric_spirits_enabled"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "All [ExtraContent|Extra Content] in Map has a chance to be infuenced by the Sanguar",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_bestiary_monster_damage_+%_final"
   ],
   "rows": [
@@ -96998,6 +97292,20 @@
  },
  {
   "stats": [
+   "map_essence_monsters_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Essence] Monsters in Map are Bloodbound",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_expedition2_remnant_generation_has_x_lucky_rolls"
   ],
   "rows": [
@@ -98525,6 +98833,118 @@
  },
  {
   "stats": [
+   "map_monster_additional_standalone_boss-chimerawetlands"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-crowbell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Black Crow and many packs of bramble beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-greatwhiteone"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Sandstrider and many packs aquatic mutations",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mudburrowerhead"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Gorian, the Moving Earth and many packs of their brood of vermin",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mutantbird2"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Chetza, the Feathered Plague and many packs of mutated wildlife",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-quadrilla"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Zekoa, the Headcrusher and many packs of brutish quadrapeds",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-rathbreaker"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Caedron, the Hyena Lord and many packs of lesser beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-shakari"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Karash, The Dune Dweller and many packs of arachnoids",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_monster_attack_cast_and_movement_speed_+%"
   ],
   "rows": [
@@ -99664,6 +100084,27 @@
      "subtract_one",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_num_extra_vampire_shrines"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Contains an additional [Shrine|Shrine] to Romira",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Contains {} additional [Shrine|Shrines] to Romira",
+    "h": []
    }
   ]
  },
@@ -101703,6 +102144,27 @@
  },
  {
   "stats": [
+   "map_rogue_exile_spawn_x_vampiric_exiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains an additional Bloodbound [RogueExile|Rogue Exile]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} additional Bloodbound [RogueExile|Rogue Exiles]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_rogue_exiles_damage_+%"
   ],
   "rows": [
@@ -102006,6 +102468,20 @@
  },
  {
   "stats": [
+   "map_stone_circle_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[StoneSummoningCircle|Summoning Circles] are bent to the will of Romira",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_stone_circle_chance_+%"
   ],
   "rows": [
@@ -102049,6 +102525,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_strongbox_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Strongbox|Strongboxes] in Map summon Bloodbound [Rarity|Rare] monsters",
+    "h": []
    }
   ]
  },
@@ -103891,6 +104381,20 @@
  },
  {
   "stats": [
+   "map_wildwood_is_vampiric"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Crimson Wildwood",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "maps_with_powerful_bosses_additional_essence_+"
   ],
   "rows": [
@@ -105563,6 +106067,23 @@
  },
  {
   "stats": [
+   "minion_base_life_leech_from_physical_attack_damage_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ミニオンは[Physical|物理][Attack|アタック]ダメージの{0}%をライフとして[LifeLeech|リーチ]する",
+    "h": [
+     "divide_by_one_hundred",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_base_maximum_cold_damage_resistance_%"
   ],
   "rows": [
@@ -106036,6 +106557,20 @@
      "#"
     ],
     "t": "[Minion|ミニオン]が引き起こす[Stun|スタン]蓄積が{0}%増加する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_life_leeched_from_hits_also_leeches_x%_to_parent"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ミニオンが[Hit|ヒット]からライフを[LifeLeech|リーチ]すると\\nプレイヤーに同量のライフの{0}%を[LifeLeech|リーチ]が起きる",
     "h": []
    }
   ]
@@ -106813,6 +107348,30 @@
  },
  {
   "stats": [
+   "movement_speed_penalty_+%_while_performing_lightning_skills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "移動中に雷スキルを使うことによる移動スピードペナルティが{0}%増加する",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "移動中に雷スキルを使うことによる移動スピードペナルティが{0}%減少する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "movement_speed_penalty_+%_while_performing_ready_stance"
   ],
   "rows": [
@@ -107314,6 +107873,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "non_skill_base_all_damage_%_to_gain_as_fire_with_non_channelling_spells_per_100_current_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "プレイヤーが現在持っているマナ100ごとにチャネリング以外の[Spell|スペル]はダメージの{0}%を追加[Fire|火]ダメージとして[Gain|獲得]する",
+    "h": []
    }
   ]
  },
@@ -109311,7 +109884,7 @@
     "c": [
      "#"
     ],
-    "t": "[Ambushing] [Hit|Hits] inflict [Poison]",
+    "t": "[Ambushing|奇襲][Hit|ヒット]は[Poison|毒]を付与する",
     "h": []
    }
   ]
@@ -110661,7 +111234,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+    "t": "4秒ごとに自動回復による毎秒のライフ回復0.5ごとに4のライフを回復する",
     "h": []
    }
   ]
@@ -115781,6 +116354,30 @@
  },
  {
   "stats": [
+   "trap_arming_duration_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "[Trap|トラップ][DetonationTime|起爆時間]が{0}%減少する",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Trap|トラップ][DetonationTime|起爆時間]が{0}%増加する",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "trap_implicit_trap_rearm_time_override_ms"
   ],
   "rows": [
@@ -120645,7 +121242,7 @@
     "c": [
      "#"
     ],
-    "t": "割り当てたキーストーンパッシブスキルの中型半径内のキーストーン以外のパッシブスキルをツリーに繋げることなく割り当てることができる",
+    "t": "割り当てられたキーストーンパッシブスキルの特大範囲内のキーストーン以外のパッシブスキルはツリーに繋げずに割り当てることができる",
     "h": []
    }
   ]
@@ -120702,20 +121299,6 @@
      "#"
     ],
     "t": "ジェムの[Quality|品質]はソケットされたスキルに追加の効果を付与する",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "[Detonator|デトネーター]により起爆されたスキルはダメージが{0}%上昇する",
     "h": []
    }
   ]
@@ -120892,7 +121475,7 @@
     "c": [
      "1"
     ],
-    "t": "Conduit of the Stormy Seas also [Trigger|Triggers] Brinerot Arc when you use a [Strike] within its radius",
+    "t": "嵐の海のコンジットはその半径内で[Strike|ストライク]を使用した時にブラインロットアークを[Trigger|トリガー]する",
     "h": []
    }
   ]
@@ -122420,6 +123003,21 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "trap_critical_strike_multiplier_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Trap|トラップ]の[CriticalDamageBonus|クリティカルダメージボーナス] {0:+d}%",
+    "h": []
    }
   ],
   "item": true
@@ -131426,7 +132024,7 @@
     "c": [
      "#"
     ],
-    "t": "[Hit|ヒット]時に[Freeze|凍結]を[Consume|消費]し、氷の爆発を引き起こす\\n[Hit|ヒット]時に[Ignite|発火]を[Consume|消費]し、残り火の爆発を引き起こす",
+    "t": "[Consume|Consumes] [Freeze] on [Hit] to cause an icy blast\\n[Consume|Consumes] [Ignite] on [Hit] to fire [Projectile|Projectiles]",
     "h": []
    }
   ],
@@ -131498,7 +132096,7 @@
     "c": [
      "10"
     ],
-    "t": "[IgnitedGround|発火領域]の半径は{0}m",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131508,7 +132106,7 @@
     "c": [
      "#"
     ],
-    "t": "[IgnitedGround|発火領域]の半径は{0}m",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metres",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131942,6 +132540,38 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Contagion"
+  ]
+ },
+ {
+  "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Poison|毒]を付与する敵の数@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "{0}体の敵に[Poison|毒]を[AilmentSpread|伝染]させる",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}体の敵に[Poison|毒]を[AilmentSpread|伝染]させる",
+    "h": []
    }
   ],
   "skill": [
@@ -132969,6 +133599,36 @@
   ],
   "skill": [
    "Mirage Deadeye"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Shade|シェード]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Shade|シェード]の持続時間は{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shadow Illusion"
   ]
  },
  {
@@ -134841,6 +135501,36 @@
   ],
   "skill": [
    "Despair"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[Trigger|トリガー]半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Trigger|トリガー]半径は{0}m",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Detonate"
   ]
  },
  {
@@ -137623,7 +138313,7 @@
      "#",
      "#"
     ],
-    "t": "[KillingBlow|Killing Blows] grant [EviscerateAdditionalStrikes|Additional Strikes]",
+    "t": "[KillingBlow|キリングブロー]は[EviscerateAdditionalStrikes|追加ストライク]を付与する",
     "h": []
    }
   ],
@@ -144812,37 +145502,6 @@
  },
  {
   "stats": [
-   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "キル時[Poison|毒][AilmentSpread|伝染]半径@{0}m",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "倒した敵に影響していた[Poison|毒]のそれぞれのスタックは{0}m以内の敵に[AilmentSpread|伝染]する",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   }
-  ],
-  "skill": [
-   "Herald of Plague"
-  ]
- },
- {
-  "stats": [
    "hinder_chance_%_on_spreading_poioson"
   ],
   "rows": [
@@ -144860,6 +145519,73 @@
     ],
     "t": "[Poison|毒]を敵に伝染させた時に{0}%の確率で敵を[Hinder|阻害]する",
     "h": []
+   }
+  ],
+  "skill": [
+   "Herald of Plague"
+  ]
+ },
+ {
+  "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons",
+   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Poison] [AilmentSpread|Spread] radius on kill\\nNumber of enemies to [Poison]@{1}m\\n{0}",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
    }
   ],
   "skill": [
@@ -153954,6 +154680,23 @@
  },
  {
   "stats": [
+   "husk_decay_rate_increase_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ハスクの失うライフは1秒ごとに{0}%上昇する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
    "zombie_base_decay_rate_permyriad"
   ],
   "rows": [
@@ -153966,23 +154709,6 @@
      "divide_by_one_hundred_0dp",
      "1"
     ]
-   }
-  ],
-  "skill": [
-   "Raise Husk"
-  ]
- },
- {
-  "stats": [
-   "zombie_decay_rate_increase_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "ハスクの失うライフは1秒ごとに{0}%上昇する",
-    "h": []
    }
   ],
   "skill": [

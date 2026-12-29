@@ -368,14 +368,14 @@
   "name": "Mark of Silas",
   "name_es": "Emblema de Silas",
   "name_pt": "Marca de Silas",
-  "name_fr": "Mark of Silas",
+  "name_fr": "Marque de Silas",
   "name_de": "Mal von Silas",
   "name_ru": "Метка Сайласа",
   "name_ja": "サイラスの印",
   "name_ko": "실라스의 징표",
   "name_th": "รอยประทับแห่งไซลัส",
   "name_zh": "賽拉斯之印",
-  "name_tr": "Mark of Silas"
+  "name_tr": "Silas'ın İşareti"
  },
  {
   "id": "lesser-jewellers-orb",
@@ -1080,16 +1080,16 @@
  {
   "id": "sanguar-resin",
   "name": "Sanguar Resin",
-  "name_es": "Cobre carmesí",
-  "name_pt": "Cobre Carmesim",
-  "name_fr": "Cuivre cramoisi",
-  "name_de": "Blutkupfer",
-  "name_ru": "Алая медь",
-  "name_ja": "クリムゾンカッパー",
-  "name_ko": "진홍 구리",
-  "name_th": "ทองแดงเลือดนก",
-  "name_zh": "腥紅銅錠",
-  "name_tr": "Sanguar Resin"
+  "name_es": "Resina de sanguar",
+  "name_pt": "Resina Sanguar",
+  "name_fr": "Résine sanguar",
+  "name_de": "Sanguarharz",
+  "name_ru": "Сангуарская смола",
+  "name_ja": "サングアの樹脂",
+  "name_ko": "혈귀 수지",
+  "name_th": "ยางไม้แซงกัวร์",
+  "name_zh": "腥紅樹脂",
+  "name_tr": "Sanguar Reçinesi"
  },
  {
   "id": "scarlet-hide",
@@ -1136,16 +1136,16 @@
  {
   "id": "sanguar-thread",
   "name": "Sanguar Thread",
-  "name_es": "Cuero carmesí",
-  "name_pt": "Couro Carmesim",
-  "name_fr": "Cuir cramoisi",
-  "name_de": "Blutleder",
-  "name_ru": "Алая кожа",
-  "name_ja": "深紅の皮",
-  "name_ko": "진홍 가죽",
-  "name_th": "หนังเลือดนก",
-  "name_zh": "腥紅皮革",
-  "name_tr": "Sanguar Thread"
+  "name_es": "Hilo de sanguar",
+  "name_pt": "Segmento Sanguar",
+  "name_fr": "Fil sanguar",
+  "name_de": "Sanguarfaden",
+  "name_ru": "Сангуарская нить",
+  "name_ja": "サングアの糸",
+  "name_ko": "혈귀 실낱",
+  "name_th": "เส้นใยแซงกัวร์",
+  "name_zh": "腥紅絲綢",
+  "name_tr": "Sanguar İpliği"
  },
  {
   "id": "vermilion-gold",
@@ -1192,16 +1192,16 @@
  {
   "id": "sanguar-oil",
   "name": "Sanguar Oil",
-  "name_es": "Plata carmesí",
-  "name_pt": "Prata Carmesim",
-  "name_fr": "Argent cramoisi",
-  "name_de": "Blutsilber",
-  "name_ru": "Алое серебро",
-  "name_ja": "深紅の銀",
-  "name_ko": "진홍 은",
-  "name_th": "เงินเลือดนก",
-  "name_zh": "腥紅銀錠",
-  "name_tr": "Sanguar Oil"
+  "name_es": "Aceite de sanguar",
+  "name_pt": "Óleo Sanguar",
+  "name_fr": "Huile sanguar",
+  "name_de": "Sanguaröl",
+  "name_ru": "Сангуарское масло",
+  "name_ja": "サングアのオイル",
+  "name_ko": "혈귀 성유",
+  "name_th": "น้ำมันแซงกัวร์",
+  "name_zh": "腥紅潤油",
+  "name_tr": "Sanguar Yağı"
  },
  {
   "id": "raw-bloodstone",
@@ -1285,7 +1285,7 @@
   "name_ko": "세비라의 혈석",
   "name_th": "ศิลาเลือดแห่งเซวิร่า",
   "name_zh": "瑟薇拉的血石",
-  "name_tr": "Bloodstone of Sevira"
+  "name_tr": "Sevira'nın Kantaşı"
  },
  {
   "id": "verisium",
@@ -3014,42 +3014,42 @@
   "name": "Ancient Rune of Extraction",
   "name_es": "Runa antigua de extracción",
   "name_pt": "Runa da Extração Antiga",
-  "name_fr": "Ancient Rune of Extraction",
+  "name_fr": "Rune antique de l'Extraction",
   "name_de": "Uralte Rune der Extraktion",
   "name_ru": "Древняя руна извлечения",
   "name_ja": "抽出の古代ルーン",
   "name_ko": "추출의 고대 룬",
   "name_th": "อักขระโบราณแห่งการสกัด",
   "name_zh": "遠古榨取符文",
-  "name_tr": "Ancient Rune of Extraction"
+  "name_tr": "Kadim Sökme Rünü"
  },
  {
   "id": "ancient-rune-of-blades",
   "name": "Ancient Rune of Blades",
   "name_es": "Runa antigua de cuchillas",
   "name_pt": "Runa de Lâminas Antiga",
-  "name_fr": "Ancient Rune of Blades",
+  "name_fr": "Rune antique des Lames",
   "name_de": "Uralte Rune der Klingen",
   "name_ru": "Древняя руна клинков",
   "name_ja": "刃の古代ルーン",
   "name_ko": "칼날의 고대 룬",
   "name_th": "อักขระโบราณแห่งคมดาบ",
   "name_zh": "遠古刀刃符文",
-  "name_tr": "Ancient Rune of Blades"
+  "name_tr": "Kadim Kılıç Rünü"
  },
  {
   "id": "ancient-rune-of-mechanism",
   "name": "Ancient Rune of Mechanism",
   "name_es": "Runa antigua de mecanismo",
   "name_pt": "Runa do Mecanismo Antiga",
-  "name_fr": "Ancient Rune of Mechanism",
+  "name_fr": "Rune antique du Mécanisme",
   "name_de": "Uralte Rune der Mechanismen",
   "name_ru": "Древняя руна механизма",
   "name_ja": "機構の古代ルーン",
   "name_ko": "기계 장치의 고대 룬",
   "name_th": "อักขระโบราณแห่งกลไก",
   "name_zh": "遠古機關符文",
-  "name_tr": "Ancient Rune of Mechanism"
+  "name_tr": "Kadim Mekanizma Rünü"
  },
  {
   "id": "masterwork-rune",
@@ -6696,7 +6696,7 @@
   "name": "Panther Idol",
   "name_es": "Ídolo de la pantera",
   "name_pt": "Ídolo da Pantera",
-  "name_fr": "Idole-panthère",
+  "name_fr": "Idole panthère",
   "name_de": "Panther-Götze",
   "name_ru": "Идол пантеры",
   "name_ja": "ヒョウのアイドル",
@@ -6710,7 +6710,7 @@
   "name": "Hawk Idol",
   "name_es": "Ídolo del halcón",
   "name_pt": "Ídolo do Falcão",
-  "name_fr": "Idole-faucon",
+  "name_fr": "Idole faucon",
   "name_de": "Adler-Götze",
   "name_ru": "Идол ястреба",
   "name_ja": "タカのアイドル",
@@ -6724,7 +6724,7 @@
   "name": "Stoat Idol",
   "name_es": "Ídolo del armiño",
   "name_pt": "Ídolo da Fuinha",
-  "name_fr": "Idole-hermine",
+  "name_fr": "Idole hermine",
   "name_de": "Hermelin-Götze",
   "name_ru": "Идол горностая",
   "name_ja": "オコジョのアイドル",
@@ -6732,6 +6732,20 @@
   "name_th": "เทวรูปสโตต",
   "name_zh": "白鼬魔偶",
   "name_tr": "Kakım İdolü"
+ },
+ {
+  "id": "bat-idol",
+  "name": "Bat Idol",
+  "name_es": "Ídolo del murciélago",
+  "name_pt": "Ídolo do Morcego",
+  "name_fr": "Idole chauve-souris",
+  "name_de": "Fledermaus-Götze",
+  "name_ru": "Идол летучей мыши",
+  "name_ja": "コウモリのアイドル",
+  "name_ko": "박쥐 우상",
+  "name_th": "เทวรูปค้างคาว",
+  "name_zh": "蝙蝠魔偶",
+  "name_tr": "Yarasa İdolü"
  },
  {
   "id": "idol-of-sirrius",
@@ -8342,6 +8356,34 @@
   "name_th": "เอสเซนส์แห่งบรีช",
   "name_zh": "裂痕精髓",
   "name_tr": "Yarık Özü"
+ },
+ {
+  "id": "essence-of-the-sanguar",
+  "name": "Essence of the Sanguar",
+  "name_es": "Esencia de los sanguar",
+  "name_pt": "Essência dos Sanguar",
+  "name_fr": "Essence des Sanguars",
+  "name_de": "Essenz der Sanguar",
+  "name_ru": "Сущность сангуарцев",
+  "name_ja": "サングアのエッセンス",
+  "name_ko": "혈귀의 정수",
+  "name_th": "เอสเซนส์แห่งแซงกัวร์",
+  "name_zh": "桑古爾精髓 ",
+  "name_tr": "Sanguar Özü"
+ },
+ {
+  "id": "bloodbound-essence",
+  "name": "Bloodbound Essence",
+  "name_es": "Esencia de vínculo sangriento",
+  "name_pt": "Essência Impelida pelo Sangue",
+  "name_fr": "Essence sangliée",
+  "name_de": "Blutgebundene Essenz",
+  "name_ru": "Клятвокровная Сущность",
+  "name_ja": "ブラッドバウンドのエッセンス",
+  "name_ko": "혈속박 정수",
+  "name_th": "เอสเซนส์กรำเลือด",
+  "name_zh": "血縛精髓",
+  "name_tr": "Kan Bağlı Öz"
  },
  {
   "id": "uncut-support-gem-1",

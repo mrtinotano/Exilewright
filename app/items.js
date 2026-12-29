@@ -299,7 +299,8 @@ export function armourItems(items = {}) {
 }
 // the shield classes (1.0 added Tower Shields, Crest Shields and Targes)
 export function isShield(cls) { return /^(Shields|Bucklers|Tower Shields|Crest Shields|Targes)$/.test(cls); }
-console.assert(D.bases.filter(b => isShield(b.class)).every(b => armourItems({ offhand: { base: b.name, implicits: [], mods: [] } }).block > 0), 'a shield without a chance to block');
+// the game's ShieldTypes leaves two Runemastered ones out (1.0.1's Deified Crest Shield, Laminate Buckler): no chance to block of their own is known
+console.assert(D.bases.filter(b => isShield(b.class) && (b.block || !b.name.startsWith('Runemastered '))).every(b => armourItems({ offhand: { base: b.name, implicits: [], mods: [] } }).block > 0), 'a shield without a chance to block');
 // Recovery per second of the flasks that apply their effect constantly (their own "applies its Effect constantly", or a
 // body armour's "Non-Unique Life Flasks apply their Effects constantly"): amount x (1 + its own increased) x quality x
 // (1 + the character's increased) x more / less, over its duration sped up by the recovery rate. Matched to the game's

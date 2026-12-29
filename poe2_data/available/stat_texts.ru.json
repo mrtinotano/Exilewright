@@ -1473,6 +1473,30 @@
  },
  {
   "stats": [
+   "support_multithrow_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Усиленные умения наносят на {0}% больше урона",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Усиленные умения наносят на {0}% меньше урона",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "vicious_hex_explosion_delay_ms_maximum"
   ],
   "rows": [
@@ -2434,7 +2458,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Усиленные умения получают [MedvedsFelling|Неистовство Медведя], если вы способны израсходовать {0}% от максимума здоровья за каждые 5 [Rage|свирепости]",
+    "t": "Усиленные умения получают [MedvedsFelling|Неистовство Медведя], если способны израсходовать {0}% от максимума здоровья за каждые 5 [Rage|свирепости]",
     "h": []
    }
   ]
@@ -2621,7 +2645,7 @@
     "c": [
      "#"
     ],
-    "t": "Supported Skills [Consume] a [Charges|Frenzy Charge] if able to cause [BuriedBlade|Buried Blades] they [Trigger] to create [ChilledGround|Chilled Ground]",
+    "t": "Усиленные умения [Consume|поглощают] [Charges|заряд ярости], если это возможно, и заставляет [Trigger|сработавшие] от них [BuriedBlade|вкопанные клинки] создавать [ChilledGround|замерзшую землю]",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -3485,6 +3509,27 @@
  },
  {
   "stats": [
+   "base_added_cooldown_count"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-1|1"
+    ],
+    "t": "{0:+d} к зарядам",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} к зарядам",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_all_ailment_duration_+%"
   ],
   "rows": [
@@ -3635,7 +3680,7 @@
     "c": [
      "1|#"
     ],
-    "t": "{0:+d}% [Surpassing] chance to [Pierce|Pierce] a target",
+    "t": "{0:+d}% к [Surpassing|превосходящему ]шансу [Pierce|пронзить] врага",
     "h": []
    }
   ]
@@ -6267,14 +6312,14 @@
     "c": [
      "1|99"
     ],
-    "t": "[Hit|Hits] with [Empowered] Skills have {0}% chance to treat Enemy Monster [ElementalDamage|Elemental] [Resistances|Resistance] values as inverted",
+    "t": "[Hit|Удары] [Empowered|улучшенными] умениями с {0}% шансом учитывают значение [Resistances|сопротивления] [ElementalDamage|стихиям] врага как противоположное",
     "h": []
    },
    {
     "c": [
      "100|#"
     ],
-    "t": "[Hit|Hits] with [Empowered] Skills treat Enemy Monster [ElementalDamage|Elemental] [Resistances|Resistance] values as inverted",
+    "t": "[Hit|Удары] [Empowered|улучшенными] умениями учитывают значение [Resistances|сопротивления] [ElementalDamage|стихиям] врага как противоположное",
     "h": []
    }
   ]
@@ -6521,14 +6566,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Наложенные вами [Poison|яды] наносят урон на {0}% быстрее",
+    "t": "Наложенный вами [Poison|яд] наносит урон на {0}% быстрее",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Наложенные вами [Poison|яды] наносят урон на {0}% медленнее",
+    "t": "Наложенный вами [Poison|яд] наносит урон на {0}% медленнее",
     "h": [
      "negate",
      "1"
@@ -7312,14 +7357,14 @@
     "c": [
      "1"
     ],
-    "t": "[IceCrystals|Ice Crystals] created by Supported Skills [Impale] on [Hit]",
+    "t": "Созданные усиленными умениями [IceCrystals|ледяные кристаллы] накладывают [Impale|Прокол] при нанесении [Hit|удара]",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[IceCrystals|Ice Crystals] created by Supported Skills [Impale] {0} times on [Hit]",
+    "t": "Созданные усиленными умениями [IceCrystals|ледяные кристаллы] накладывают [Impale|Прокол] {0} раз(-а) при нанесении [Hit|удара]",
     "h": []
    }
   ]
@@ -9433,7 +9478,7 @@
     "c": [
      "#"
     ],
-    "t": "Умения [Slam|мощных ударов], используемые вами будучи [Shapeshift|превращенным], с {0}% [Surpassing|превосходящим] шансом могут вызвать [Aftershock|остаточную волну]",
+    "t": "Умения [Slam|мощных ударов], используемые вами будучи [Shapeshift|превращенным], с {0}% [Surpassing|превосходящим] шансом могут вызвать дополнительную [Aftershock|остаточную волну]",
     "h": []
    }
   ]
@@ -9925,7 +9970,7 @@
     "c": [
      "#"
     ],
-    "t": "Умения [Slam|мощных ударов] с {0}% [Surpassing|превосходящим] шансом могут вызвать [Aftershock|остаточную волну]",
+    "t": "Умения [Slam|мощных ударов] с {0}% [Surpassing|превосходящим] шансом могут вызвать дополнительную [Aftershock|остаточную волну]",
     "h": []
    }
   ]
@@ -10705,7 +10750,7 @@
      "1|#",
      "10"
     ],
-    "t": "You and [Allies] deal {0}% more [Melee] damage with [Melee] [MartialWeapon|Weapons] per Supported [BuriedBlade|Buried Blade] within {1} metre, up to a maximum of 5 Blades",
+    "t": "Вы и [Allies|союзники] наносите на {0}% больше урона в [Melee|ближнем бою] [MartialWeapon|оружием] [Melee|ближнего боя] за каждый усиленный [BuriedBlade|вкопанный клинок] в радиусе {1} м, вплоть до 5 клинков",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -10716,7 +10761,7 @@
      "1|#",
      "#"
     ],
-    "t": "You and [Allies] deal {0}% more [Melee] damage with [Melee] [MartialWeapon|Weapons] per Supported [BuriedBlade|Buried Blade] within {1} metres, up to a maximum of 5 Blades",
+    "t": "Вы и [Allies|союзники] наносите на {0}% больше урона в [Melee|ближнем бою] [MartialWeapon|оружием] [Melee|ближнего боя] за каждый усиленный [BuriedBlade|вкопанный клинок] в радиусе {1} м, вплоть до 5 клинков",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -10865,14 +10910,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Supported Skills deal {0}% more Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "t": "Усиленные умения наносят на {0}% больше урона за каждую предыдущую [Trigger|сработавшую] [Trap|ловушку] при выходе из состояния [Stealth|скрытности]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Supported Skills deal {0}% less Damage for each previous [Trap] [Trigger|Triggered] when leaving [Stealth]",
+    "t": "Усиленные умения наносят на {0}% меньше урона за каждую предыдущую [Trigger|сработавшую] [Trap|ловушку] при выходе из состояния [Stealth|скрытности]",
     "h": [
      "negate",
      "1"
@@ -11163,30 +11208,6 @@
     ],
     "t": "Множитель урона от [Attack|атак] по врагам в радиусе 1 м@{0}%",
     "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "support_clustertrap_damage_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "Усиленные умения наносят на {0}% больше урона",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "Усиленные умения наносят на {0}% меньше урона",
-    "h": [
-     "negate",
-     "1"
-    ]
    }
   ]
  },
@@ -11894,7 +11915,7 @@
      "1|#",
      "#"
     ],
-    "t": "Supported Skills consume {0} [Corpse|Corpses] within {1} metres when entering [Stealth]",
+    "t": "Усиленные умения поглощают {0} [Corpse|трупа(-ов)] в радиусе {1} мпри переходе в состояние [Stealth|скрытности]",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -11913,7 +11934,7 @@
      "1|#",
      "1|#"
     ],
-    "t": "Supported Skills recover {0}% of maximum Life per [Corpse] consumed\\nSupported Skills recover {1}% of maximum Mana per [Corpse] consumed",
+    "t": "Усиленные умения восстанавливают {0}% от максимума здоровья за каждый поглощенный [Corpse|труп]\\nУсиленные умения восстанавливают {1}% от максимума маны за каждый поглощенный [Corpse|труп]",
     "h": []
    }
   ]
@@ -12437,14 +12458,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Усиленные умения наносят на {0}% больше урона от [ElementalDamage|стихий] за каждое\\nиспользованное умение различных [ElementalDamage|типов стихий] за последние 8 секунд",
+    "t": "Усиленные умения наносят на {0}% больше урона от [ElementalDamage|стихий] за каждое\\nза каждый отличный [ElementalDamage|тип стихий] использованных за последние 8 секунд умений",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Усиленные умения наносят на {0}% меньше урона от [ElementalDamage|стихий] за каждое\\nиспользованное умение различных [ElementalDamage|типов стихий] за последние 8 секунд",
+    "t": "Усиленные умения наносят на {0}% меньше урона от [ElementalDamage|стихий] за каждое\\nза каждый отличный [ElementalDamage|тип стихий] использованных за последние 8 секунд умений",
     "h": [
      "negate",
      "1"
@@ -13188,7 +13209,7 @@
      "1|#",
      "table_only"
     ],
-    "t": "Ice Bite grants Damage [Gain|Gained] as [Cold]@{0}%",
+    "t": "Даруемый Укусом льда [Gain|Наносимый] урон от [Cold|холода]@{0}%",
     "h": []
    }
   ]
@@ -13202,7 +13223,7 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more Ice Bite duration when [Freeze|Freezing] a [Rarity|Unique] target",
+    "t": "На {0}% больше длительности Укуса льда при [Freeze|заморозке] [Rarity|уникальной] цели",
     "h": []
    }
   ]
@@ -13216,7 +13237,7 @@
     "c": [
      "1000"
     ],
-    "t": "Ice Bite duration is {0} second",
+    "t": "Длительность Укуса льда - {0} секунда",
     "h": [
      "milliseconds_to_seconds",
      "1"
@@ -13226,7 +13247,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Ice Bite duration is {0} seconds",
+    "t": "Длительность Укуса льда - {0} секунд(-ы)",
     "h": [
      "milliseconds_to_seconds",
      "1"
@@ -15112,6 +15133,44 @@
  },
  {
   "stats": [
+   "support_scattered_fragments_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "На {0}% больше скорости [Projectile|снаряда] усиленных умений",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "На {0}% меньше скорости [Projectile|снаряда] усиленных умений",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_scattered_fragments_projectile_speed_+%_variation_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Каждый выпущенный усиленными умениями [Fragment|фрагмент] имеет\\nслучайную скорость [Projectile|снаряда] и значение угла",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_scattershot_skill_speed_+%_final"
   ],
   "rows": [
@@ -15805,7 +15864,7 @@
     "c": [
      "#"
     ],
-    "t": "Targets grant [ForgedInFlame|Forged in Flame] when [HeavyStun|Heavily Stunned] by Supported Skills, or when [Hit] by [Strike|Strikes] while [HeavyStun|Heavily Stunned] by Supported Skills\\nEach Targets can grant [ForgedInFlame|Forged in Flame] this way no more than once per different [Strike] every {0} seconds",
+    "t": "Цели даруют заряд [ForgedInFlame|Закаленого в пламени] при получении [HeavyStun|сильного оглушения] усиленными умениями, или при получении [Hit|удара] умениями [Strike|ударов] при получении [HeavyStun|сильного оглушения] усиленными умениями\\nКаждая цель может даровать заряд [ForgedInFlame|Закаленого в пламени] таким образом не чаще одного раза за каждое умение [Strike|удара] каждые {0} секунд(-ы)",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -15822,7 +15881,7 @@
     "c": [
      "1|#"
     ],
-    "t": "[Rarity|Normal] and [Rarity|Magic] targets grant {0} [ForgedInFlame|Forged in Flame]",
+    "t": "[Rarity|Обычные] и [Rarity|волшебные] цели даруют {0} [ForgedInFlame|Ковки в пламени]",
     "h": []
    }
   ]
@@ -15836,7 +15895,7 @@
     "c": [
      "1|#"
     ],
-    "t": "[Rarity|Rare] targets grant {0} [ForgedInFlame|Forged in Flame]",
+    "t": "[Rarity|Редкие] цели даруют {0} [ForgedInFlame|Ковки в пламени]",
     "h": []
    }
   ]
@@ -15850,7 +15909,7 @@
     "c": [
      "1|#"
     ],
-    "t": "[Rarity|Unique] targets grant {0} [ForgedInFlame|Forged in Flame]",
+    "t": "[Rarity|Уникальные] цели даруют {0} [ForgedInFlame|Ковки в пламени]",
     "h": []
    }
   ]
@@ -15966,7 +16025,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Враги в радиусе усиленных [Banner|знамен] {0}% [Exposure|восприимчивости к стихиям] за 1000 [Armour|брони] у игрока, вплоть до 50%",
+    "t": "Враги в радиусе размещенных вами усиленных [Banner|знамен] имеют {0}% [Exposure|восприимчивости к стихиям] за 1000 [Armour|брони] у игрока, вплоть до 50%",
     "h": []
    }
   ]
@@ -16090,6 +16149,30 @@
  },
  {
   "stats": [
+   "support_toxic_residue_poison_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Projectile|Снаряды], прошедшие через созданные усиленными умениями облака газа, [Poison|отравляют] при нанесении [Hit|удара] с на {0}% большей [BuffMagnitude|силой]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Projectile|Снаряды], прошедшие через созданные усиленными умениями облака газа, [Poison|отравляют] при нанесении [Hit|удара] с на {0}% меньшей [BuffMagnitude|силой]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_trigger_buried_blade_on_hit_%",
    "support_trigger_buried_blade_on_hit_base_minimum_interval_ms"
   ],
@@ -16099,7 +16182,7 @@
      "1|99",
      "1000"
     ],
-    "t": "Supported Skills have {0}% chance to [Trigger] Buried Blade on [Hit], no more than once every second",
+    "t": "Усиленные умения с {0}% шансом могут [Trigger|активировать] вкопанный клинок при нанесении [Hit|удара], но не чаще одного удара в секунду",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -16110,7 +16193,7 @@
      "1|99",
      "#"
     ],
-    "t": "Supported Skills have {0}% chance to [Trigger] Buried Blade on [Hit], no more than once every {1} seconds",
+    "t": "Усиленные умения с {0}% шансом могут [Trigger|активировать] вкопанный клинок при нанесении [Hit|удара], но не чаще одного удара каждые {1} секунд(-ы)",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -16121,7 +16204,7 @@
      "100|#",
      "1000"
     ],
-    "t": "Supported Skills [Trigger] Buried Blade on [Hit], no more than once every second",
+    "t": "Усиленные умения активируют [Trigger|вкопанный клинок] при нанесении [Hit|удара], но не чаще одного удара в секунду",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -16132,7 +16215,7 @@
      "100|#",
      "#"
     ],
-    "t": "Supported Skills [Trigger] Buried Blade on [Hit], no more than once every {1} seconds",
+    "t": "Усиленные умения активируют [Trigger|вкопанный клинок] при нанесении [Hit|удара], но не чаще одного удара каждые {1} секунд(-ы)",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "2"
@@ -17594,14 +17677,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Fires {0}% more [Projectile|Projectiles] while [DualWield|Dual Wielding], distributed between your weapons",
+    "t": "Выпускает на {0}% больше [Projectile|снарядов]с [DualWield|парным оружием] в руках, распределяя их между вашим оружием",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Fires {0}% less [Projectile|Projectiles] while [DualWield|Dual Wielding], distributed between your weapons",
+    "t": "Выпускает на {0}% меньше [Projectile|снарядов]с [DualWield|парным оружием] в руках, распределяя их между вашим оружием",
     "h": [
      "negate",
      "1"
@@ -20921,7 +21004,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Conduit can be [Hit] up to {0} times",
+    "t": "Проводник может получить до {0} [Hit|ударов]",
     "h": []
    }
   ]
@@ -21608,7 +21691,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Накладывает [NecroticPoison|некротический яд] на врагов внутри облпеп как при нанесении урона [Chaos|хаосом] в размере {0}% от максимума здоровья [Corpse|трупа]",
+    "t": "Накладывает [NecroticPoison|некротический яд] на врагов внутри облака как при нанесении урона [Chaos|хаосом] в размере {0}% от максимума здоровья [Corpse|трупа]",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -24232,35 +24315,6 @@
  },
  {
   "stats": [
-   "number_of_additional_chains_when_ambushing"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "Ударов по [Chain|цепи] из [Ambushing|засады]@{0:+d}",
-    "h": []
-   },
-   {
-    "c": [
-     "1"
-    ],
-    "t": "{0:+d} к ударам [Chain|по цепи] при нападении из [Ambushing|засады]",
-    "h": []
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "{0:+d} к ударам [Chain|по цепи] при нападении из [Ambushing|засады]",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
    "number_of_additional_poison_stacks_while_dual_wielding"
   ],
   "rows": [
@@ -25570,7 +25624,7 @@
     "c": [
      "2|#"
     ],
-    "t": "Tempest can be [Hit] up to {0} times",
+    "t": "Буря может получить [Hit|удар] вплоть до {0} раз",
     "h": []
    }
   ]
@@ -25584,7 +25638,7 @@
     "c": [
      "2|#"
     ],
-    "t": "[Slam|Slamming] the Tempest counts as {0} [Hit|Hits]",
+    "t": "[Slam|Мощные удары] по буре считаются {0} [Hit|ударами]",
     "h": []
    }
   ]
@@ -37686,7 +37740,7 @@
     "c": [
      "#"
     ],
-    "t": "{0:+d}% к [CriticalDamageBonus|бонусу критического урона] ловушками",
+    "t": "{0}% увеличение [CriticalDamageBonus|бонуса к критическому урону] у [Trap|ловушек]",
     "h": []
    }
   ]
@@ -39109,7 +39163,7 @@
     "c": [
      "#|-1"
     ],
-    "t": "-{0}} к [StunThreshold|порогу оглушения] за каждые 10 максимума [Ward|рунического барьера]",
+    "t": "-{0} к [StunThreshold|порогу оглушения] за каждые 10 максимума [Ward|рунического барьера]",
     "h": []
    }
   ]
@@ -44615,6 +44669,20 @@
      "#"
     ],
     "t": "На вас нельзя наложить кровотечение",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_unaffected_by_poison"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Вы [Unaffected|невосприимчивы] к [Poison|отравлению]",
     "h": []
    }
   ]
@@ -51915,7 +51983,7 @@
     "c": [
      "#"
     ],
-    "t": "Убитые близко друг к другу враги могут привлечь монстров из другого мира",
+    "t": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "h": []
    }
   ]
@@ -56736,7 +56804,7 @@
      "0",
      "1|#"
     ],
-    "t": "Убитые [Allies|союзниками] в вашем присутствии [Curse|проклятые] враги с {0}% шансом могут взорваться, нанеся четверть от их максимума здоровья в виде урона [Chaos|хаосом]",
+    "t": "Убитые [Allies|союзниками] в вашем присутствии [Curse|проклятые] враги с {1}% шансом могут взорваться, нанеся четверть от их максимума здоровья в виде урона [Chaos|хаосом]",
     "h": []
    },
    {
@@ -61112,6 +61180,27 @@
  },
  {
   "stats": [
+   "local_apply_%_damage_as_corrupted_blood_on_crit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Critical|Критические удары] этим оружием [Corrupting|оскверняют]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Critical|Критические удары] этим оружием накладывают [CorruptedBlood|оскверненную кровь]\\nпри нанесении [Hit|удара] в размере {0}% от нанесенного урона",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "area_of_effect_+%_per_25_rampage_stacks"
   ],
   "rows": [
@@ -61436,7 +61525,7 @@
     "c": [
      "#"
     ],
-    "t": "[Repeat|Repeatable] [Attack|Attacks] have {0}% chance to [Repeat] an additional time",
+    "t": "[Repeat|Повторяемые] [Attack|атаки] с {0}% шансом могут [Repeat|повториться] еще раз",
     "h": []
    }
   ]
@@ -62039,14 +62128,14 @@
     "c": [
      "1"
     ],
-    "t": "[Hit|Удары] усиленными умениями накладывают [WindBlades|Клинков ветра]: {0}",
+    "t": "[Hit|Удары] ваших песчаных дисков накладывают [WindBlades|Клинков ветра]: {0}",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "[Hit|Удары] усиленными умениями накладывают [WindBlades|Клинков ветра]: {0}",
+    "t": "[Hit|Удары] ваших песчаных дисков накладывают [WindBlades|Клинков ветра]: {0}",
     "h": []
    }
   ]
@@ -62167,7 +62256,7 @@
     "c": [
      "#"
     ],
-    "t": "Prevent {0}% of Life Loss from [Hit|Hits] per [Rage], up to a maximum of 50%, then lose\\nthat much Life over 4 seconds",
+    "t": "Предотвращает {0}% от потери здоровья от [Hit|ударов] за единицу [Rage|свирепости], вплоть до максимума в 50%,\\nзатем теряет такое же количество здоровья за 4 секунды",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -62459,14 +62548,14 @@
     "c": [
      "1|#"
     ],
-    "t": "[Invoke|Invocated] [Spell|Spells] deal {0}% more Damage",
+    "t": "[Invoke|Вызванные] [Spell|чары] наносят на {0}% больше урона",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[Invoke|Invocated] [Spell|Spells] deal {0}% less Damage",
+    "t": "[Invoke|Вызванные] [Spell|чары] наносят на {0}% меньше урона",
     "h": [
      "negate",
      "1"
@@ -62483,14 +62572,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more [Spell] Damage while wielding a [Melee] Weapon",
+    "t": "На {0}% больше урона от [Spell|чар] с оружием [Melee|ближнего боя] в руках",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less [Spell] Damage while wielding a [Melee] Weapon",
+    "t": "На {0}% меньше урона от [Spell|чар] с оружием [Melee|ближнего боя] в руках",
     "h": [
      "negate",
      "1"
@@ -62507,14 +62596,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% more [Spell] Damage with [Spell|Spells] that cost Life",
+    "t": "На {0}% больше урона от [Spell|чар] для расходующих здоровье [Spell|чар]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% less [Spell] Damage with [Spell|Spells] that cost Life",
+    "t": "На {0}% меньше урона от [Spell|чар] для расходующих здоровье [Spell|чар]",
     "h": [
      "negate",
      "1"
@@ -64155,7 +64244,7 @@
     "c": [
      "#"
     ],
-    "t": "[Deflect] [Hit|Hits] you take if you haven't [Deflect|Deflected] [Recently]",
+    "t": "[Deflect|Отклоняет] получаемые вами [Hit|удары], если [Recently|недавно] вы не [Deflect|отклоняли] удары",
     "h": []
    }
   ]
@@ -64459,7 +64548,7 @@
     "c": [
      "1000"
     ],
-    "t": "Inflict [Haunted] for {0} second on [Blind|Blinding] an enemy",
+    "t": "Накладывает [Haunted|Преследование] на {0} секунду при [Blind|ослеплении] врага",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -64469,7 +64558,7 @@
     "c": [
      "#"
     ],
-    "t": "Inflict [Haunted] for {0} seconds on [Blind|Blinding] an enemy",
+    "t": "Накладывает [Haunted|Преследование] на {0} секунд(-ы) при [Blind|ослеплении] врага",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -65527,6 +65616,20 @@
  },
  {
   "stats": [
+   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Взорванные [Detonator|детонаторами] умения наносят на {0}% больше урона",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
   ],
   "rows": [
@@ -65542,6 +65645,30 @@
      "#|-1"
     ],
     "t": "[Spell|Чары], еще не поглощавшие [Charges|заряды энергии], поглощают [Charges|заряд энергии], если это возможно, и наносят на {0}% меньше урона",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ascendancy_martial_artist_rage_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "На {0}% сильнее эффект [Rage|свирепости]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "На {0}% слабее эффект [Rage|свирепости]",
     "h": [
      "negate",
      "1"
@@ -68252,6 +68379,20 @@
  },
  {
   "stats": [
+   "base_mana_cost_+_with_non_channelling_spells_%_maximum_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Неподдерживаемые [Spell|чары] расходуют дополнительно {0}% от вашего максимума маны",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_mana_cost_efficiency_+%_of_channelling_skills"
   ],
   "rows": [
@@ -68945,6 +69086,20 @@
  },
  {
   "stats": [
+   "bat_idol_drop_blood_ground_while_moving"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Оставвляет [BloodGround|кровавую землю] при передвижении, нанося 25% от вашего\\nмаксимума здоровья в секунду в виде [Physical|физического] урона",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "blasphemy_no_reservation"
   ],
   "rows": [
@@ -69053,14 +69208,14 @@
     "c": [
      "1|#"
     ],
-    "t": "1% Increased [Blind|Blind] Effect per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "1% усиление эффекта [Blind|ослепления] за каждую единицу [Darkness|тьмы], потраченную за последние 8 секунд, вплоть до 30%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "1% Increased [Blind|Blind] Effect per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "1% усиление эффекта [Blind|ослепления] за каждую единицу [Darkness|тьмы], потраченную за последние 8 секунд, вплоть до 30%",
     "h": [
      "negate",
      "1"
@@ -70107,7 +70262,7 @@
     "c": [
      "#"
     ],
-    "t": "Cannot gain [Stealth] if [Stealth] has broken [Recently]",
+    "t": "Невозможно перейти в состояние [Stealth|скрытности], если [Recently|недавно] вы выходили из состояния [Stealth|скрытности]",
     "h": []
    }
   ]
@@ -70345,6 +70500,30 @@
      "#|-1"
     ],
     "t": "{0}% снижение скорости сотворения чар за каждые отдельные [Spell|чары], которые вы сотворяли за последние восемь секунд",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "cast_speed_+%_per_spell_echoed_recently_up_to_30%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% повышение скорости сотворения чар за каждые [Recently|недавно] отраженные [Spell|эхом] чары, вплоть до 30%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% снижение скорости сотворения чар за каждые [Recently|недавно] отраженные [Spell|эхом] чары, вплоть до 30%",
     "h": [
      "negate",
      "1"
@@ -70731,7 +70910,7 @@
     "c": [
      "#"
     ],
-    "t": "Chance to [Evasion|Evade] [Hit|Hits] is [Lucky] if [Stealth] has broken [Recently]",
+    "t": "Шанс [Evasion|уклонения] от [Hit|ударов] [Lucky|удачлив], если [Recently|недавно] вы выходили из состояния [Stealth|скрытности]",
     "h": []
    }
   ]
@@ -71178,14 +71357,14 @@
     "c": [
      "1|#"
     ],
-    "t": "1% Increased [Chaos|Chaos] Damage per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "1% увеличение урона [Chaos|хаосом] за каждую единицу [Darkness|тьмы], потраченную за последние 8 секунд, вплоть до 30%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "1% Increased [Chaos|Chaos] Damage per [Darkness|Darkness] spent in the last 8 seconds up to 30%",
+    "t": "1% увеличение урона [Chaos|хаосом] за каждую единицу [Darkness|тьмы], потраченную за последние 8 секунд, вплоть до 30%",
     "h": [
      "negate",
      "1"
@@ -72824,7 +73003,7 @@
     "c": [
      "#"
     ],
-    "t": "Каждые 3 секунды поглощает [Corpse|труп] в вашем [Presence|пприсутствмии] и дарует вам 1 заряд [Defiler|Осквернителя]",
+    "t": "Каждые 3 секунды поглощает [Corpse|труп] в вашем [Presence|присутствии] и дарует вам 1 заряд [Defiler|Осквернителя]",
     "h": []
    }
   ]
@@ -73469,14 +73648,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased [CriticalDamageBonus|Critical Damage Bonus] for each Enemy you've [Pinned] in the past 8 seconds, up to 50%",
+    "t": "{0}% увеличение [CriticalDamageBonus|бонуса к критическому урону] за каждого врага, [Pinned|пригвожденного] вами за последние 8 секунд, вплоть до 50%",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% reduced [CriticalDamageBonus|Critical Damage Bonus] for each Enemy you've [Pinned] in the past 8 seconds",
+    "t": "{0}% уменьшение [CriticalDamageBonus|бонуса к критическому урону] за каждого врага, [Pinned|пригвожденного] вами за последние 8 секунд",
     "h": [
      "negate",
      "1"
@@ -73733,7 +73912,7 @@
     "c": [
      "1"
     ],
-    "t": "The final bolt of [Crossbow] [Attack|Attacks] inflicts [Bleeding] on [Hit]",
+    "t": "Последний болт [Attack|атак] [Crossbow|самострелом] накладывает [Bleeding|кровотечение] при нанесении [Hit|удара]",
     "h": []
    }
   ]
@@ -76659,7 +76838,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger] Accelerated Growth when you [Drenched|Drench] an enemy",
+    "t": "[Trigger|Вызывает срабатывание] Ускоренного роста, когда вы накладываете [Drenched|промокание] на врага",
     "h": []
    }
   ]
@@ -76673,7 +76852,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger] Blood Nova when you use a Life Flask",
+    "t": "[Trigger|Вызывает срабатывание] Кольца крови, когда вы используете флакон здоровья",
     "h": []
    }
   ]
@@ -76687,7 +76866,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger] Bone Shrapnel when [Pinned|Pinning] an enemy",
+    "t": "[Trigger|Вызывает срабатывание] Костяной шрапнели при [Pinned|пригвождении] врага",
     "h": []
    }
   ]
@@ -76701,7 +76880,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger] Flesh Chunks on kill",
+    "t": "[Trigger|Вызывает срабатывание] Кусков плоти при убийстве",
     "h": []
    }
   ]
@@ -76715,7 +76894,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger] Ice Fragments when you [Hit] a [Frozen] enemy",
+    "t": "[Trigger|Выхывает срабатывание] Кусков льда, когда вы наносите [Hit|удар] по [Frozen|замороженному] врагу",
     "h": []
    }
   ]
@@ -76729,7 +76908,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger] Impaling Blade when you [HeavyStun|Heavy Stun] an enemy",
+    "t": "[Trigger|Вызывает срабатывание] Прокалывающего клинка когда вы накладываете [HeavyStun|сильное оглушение] на врага",
     "h": []
    }
   ]
@@ -76743,7 +76922,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger] Skittering Stone on [Slam]",
+    "t": "[Trigger|Вызывает срабатывание] Ходячего камня при нанесении [Slam|мощного удара]",
     "h": []
    }
   ]
@@ -76757,7 +76936,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger] Toxic Pustule when you [Poison] an enemy",
+    "t": "[Trigger|Вызывает срабатывание] Токсичной пустулы, когда вы [Poison|отравляете] врага",
     "h": []
    }
   ]
@@ -77041,7 +77220,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Decompose",
+    "t": "Дарует умение: Разложение",
     "h": []
    }
   ]
@@ -77055,7 +77234,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Heart of Ice",
+    "t": "Дарует умение: Ледяное сердце",
     "h": []
    }
   ]
@@ -77069,7 +77248,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Impurity",
+    "t": "Дарует умение: Спасение от хаоса",
     "h": []
    }
   ]
@@ -77083,7 +77262,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Fire",
+    "t": "Дарует умение: Спасение от огня",
     "h": []
    }
   ]
@@ -77097,7 +77276,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Ice",
+    "t": "Дарует умение: Спасение от холода",
     "h": []
    }
   ]
@@ -77111,7 +77290,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Purity of Lightning",
+    "t": "Дарует умение: Спасени от молнии",
     "h": []
    }
   ]
@@ -77125,7 +77304,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Sigil of Power",
+    "t": "Дарует умение: Печать силы",
     "h": []
    }
   ]
@@ -77139,7 +77318,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Spellslinger",
+    "t": "Дарует умение: Чароплет",
     "h": []
    }
   ]
@@ -77153,7 +77332,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Unleash",
+    "t": "Дарует умение: Высвобождение",
     "h": []
    }
   ]
@@ -77167,7 +77346,7 @@
     "c": [
      "1"
     ],
-    "t": "Grants Skill: Withering Presence",
+    "t": "Дарует умение: Истощающее присутствие",
     "h": []
    }
   ]
@@ -77913,7 +78092,28 @@
     "c": [
      "#"
     ],
-    "t": "{0}% [Surpassing|превосходящего] шанса для [Empowered|улучшенных] [Slam|мощных ударов] вызвать [Aftershock|остаточную врону]",
+    "t": "{0}% к [Surpassing|превосходящему ]шансу для [Empowered|улучшенных] [Slam|мощных ударов] вызвать [Aftershock|остаточную волну]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "empowered_spells_inflict_%_of_damage_as_corrupted_blood_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Empowered] [Spell|Spells] are [Corrupting]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Empowered] [Spell|Spells] inflict [CorruptedBlood|Corrupted Blood] on\\n[Hit] equal to {0}% of Damage Dealt",
     "h": []
    }
   ]
@@ -78761,7 +78961,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Enemies take {0}% increased Cold Damage for each time you have [Consume|Consumed] [Freeze] from them in the past 8 seconds",
+    "t": "Враги получают увеличенный на {0}% урон от холода за каждую [Consume|поглощенную] на них [Freeze|заморозку] за последние 8 секунд",
     "h": []
    }
   ]
@@ -80979,6 +81179,20 @@
  },
  {
   "stats": [
+   "gain_X_glory_on_reaching_maximum_rage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Получает {0} [Glory|славы] при достижении максимума [Rage|свирепости]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gain_X_glory_when_a_shade_is_created"
   ],
   "rows": [
@@ -82850,14 +83064,14 @@
     "c": [
      "1|#"
     ],
-    "t": "[MartialWeapon|Martial Weapons] have {0}% increased [Attributes|Attribute] Requirements",
+    "t": "[MartialWeapon|Боевое оружие] имеет {0}% увеличение требований к [Attributes|характеристикам]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[MartialWeapon|Martial Weapons] have {0}% reduced [Attributes|Attribute] Requirements",
+    "t": "[MartialWeapon|Боевое оружие] имеет {0}% уменьшение требований к [Attributes|характеристикам]",
     "h": [
      "negate",
      "1"
@@ -83140,7 +83354,7 @@
     "c": [
      "1000"
     ],
-    "t": "Ваши [Minion|приспешники] получают [UnholyMight|Нечестивое могущество] на {0} секунду при свойм [Reviving|возрождении]",
+    "t": "Ваши [Minion|приспешники] получают [UnholyMight|Нечестивое могущество] на {0} секунду при своем [Reviving|возрождении]",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -83150,7 +83364,7 @@
     "c": [
      "#"
     ],
-    "t": "Ваши [Minion|приспешники] получают [UnholyMight|Нечестивое могущество] на {0} секунд(-ы) при свойм [Reviving|возрождении]",
+    "t": "Ваши [Minion|приспешники] получают [UnholyMight|Нечестивое могущество] на {0} секунд(-ы) при своем [Reviving|возрождении]",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -83518,6 +83732,20 @@
      "1|#"
     ],
     "t": "На вас действует эффект [Executioner|Палача]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "has_hulking_form"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[HulkingForm|Hulking Form]",
     "h": []
    }
   ]
@@ -89324,6 +89552,23 @@
  },
  {
   "stats": [
+   "life_regeneration_per_minute_%_while_sprinting"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Регенерирует {0}% от максимума здоровья в секунду во время бега",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "life_regeneration_per_minute_per_active_buff"
   ],
   "rows": [
@@ -91718,7 +91963,7 @@
     "c": [
      "#"
     ],
-    "t": "Inflicts [CorruptedBlood|Corrupted Blood] equal to {0}% of [Physical] [Hit] Damage",
+    "t": "Накладывает [CorruptedBlood|Оскверненную кровь] в размере {0}% от [Physical|физического] урона от [Hit|удара]",
     "h": []
    }
   ]
@@ -92642,14 +92887,14 @@
     "c": [
      "1"
     ],
-    "t": "[Impales] {0} time on [Hit] with [Slam|Slam] Skills",
+    "t": "Накладывает [Impale|Прокол] {0} раз при нанесении [Hit|удара] [Slam|мощными] умениями",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Impales] {0} times on [Hit] with [Slam|Slam] Skills",
+    "t": "Накладывает [Impale|Прокол] {0} раз(-а) при нанесении [Hit|удара] [Slam|мощными] умениями",
     "h": []
    }
   ]
@@ -92692,6 +92937,20 @@
      "#"
     ],
     "t": "{0:+d} к [StunThreshold|порогу оглушения] за каждое заполненное гнездо",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "local_tablet_cannot_be_applied_to_hunting_grounds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Cannot be applied to Hunting Grounds",
     "h": []
    }
   ]
@@ -93520,7 +93779,7 @@
     "c": [
      "1"
     ],
-    "t": "Lunar Blessing remains active in [Bear] and [Wyvern] Forms",
+    "t": "Лунное благословение остается активным в формах [Bear|медведя] и [Wyvern|виверны]",
     "h": []
    }
   ]
@@ -95052,6 +95311,41 @@
      "#"
     ],
     "t": "В области можно найти дополнительные скопления таинственных бочек: {0}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_azmeri_spirit_spawn_x_vampiric_spirits"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains a [VampiricAzmeriSpirit|Bloodbound Feeder]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} [VampiricAzmeriSpirit|Bloodbound Feeders]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_azmeri_spirit_vampiric_spirits_enabled"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "All [ExtraContent|Extra Content] in Map has a chance to be infuenced by the Sanguar",
     "h": []
    }
   ]
@@ -96996,6 +97290,20 @@
  },
  {
   "stats": [
+   "map_essence_monsters_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Essence] Monsters in Map are Bloodbound",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_expedition2_remnant_generation_has_x_lucky_rolls"
   ],
   "rows": [
@@ -98523,6 +98831,118 @@
  },
  {
   "stats": [
+   "map_monster_additional_standalone_boss-chimerawetlands"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-crowbell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Black Crow and many packs of bramble beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-greatwhiteone"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Sandstrider and many packs aquatic mutations",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mudburrowerhead"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Gorian, the Moving Earth and many packs of their brood of vermin",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mutantbird2"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Chetza, the Feathered Plague and many packs of mutated wildlife",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-quadrilla"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Zekoa, the Headcrusher and many packs of brutish quadrapeds",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-rathbreaker"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Caedron, the Hyena Lord and many packs of lesser beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-shakari"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Karash, The Dune Dweller and many packs of arachnoids",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_monster_attack_cast_and_movement_speed_+%"
   ],
   "rows": [
@@ -99662,6 +100082,27 @@
      "subtract_one",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_num_extra_vampire_shrines"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Contains an additional [Shrine|Shrine] to Romira",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Contains {} additional [Shrine|Shrines] to Romira",
+    "h": []
    }
   ]
  },
@@ -101701,6 +102142,27 @@
  },
  {
   "stats": [
+   "map_rogue_exile_spawn_x_vampiric_exiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains an additional Bloodbound [RogueExile|Rogue Exile]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} additional Bloodbound [RogueExile|Rogue Exiles]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_rogue_exiles_damage_+%"
   ],
   "rows": [
@@ -102004,6 +102466,20 @@
  },
  {
   "stats": [
+   "map_stone_circle_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[StoneSummoningCircle|Summoning Circles] are bent to the will of Romira",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_stone_circle_chance_+%"
   ],
   "rows": [
@@ -102047,6 +102523,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_strongbox_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Strongbox|Strongboxes] in Map summon Bloodbound [Rarity|Rare] monsters",
+    "h": []
    }
   ]
  },
@@ -103889,6 +104379,20 @@
  },
  {
   "stats": [
+   "map_wildwood_is_vampiric"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Crimson Wildwood",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "maps_with_powerful_bosses_additional_essence_+"
   ],
   "rows": [
@@ -105104,14 +105608,14 @@
     "c": [
      "1|#"
     ],
-    "t": "[Melee] Skills have {0}% increased [DetonationTime|Detonation Time]",
+    "t": "Умения [Melee|ближнего боя] имеют {0}% увеличение [DetonationTime|времени детонации]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[Melee] Skills have {0}% reduced [DetonationTime|Detonation Time]",
+    "t": "Умения [Melee|ближнего боя] имеют {0}% уменьшение [DetonationTime|времени детонации]",
     "h": [
      "negate",
      "1"
@@ -105145,7 +105649,7 @@
     "c": [
      "#"
     ],
-    "t": "{0}% chance to double [Projectile|Projectiles] of [Merging] Skills",
+    "t": "{0}% шанс удвоить количество [Projectile|снарядов] умений [Merging|слияния]",
     "h": []
    }
   ]
@@ -105554,6 +106058,23 @@
     "t": "[Minion|Приспешники] имеют {0}% уменьшение [BuffMagnitude|силы] [DamagingAilments|наносящих урон состояний]",
     "h": [
      "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_base_life_leech_from_physical_attack_damage_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Приспешники [LifeLeech|похищают] {0}% [Physical|физического] урона от [Attack|атаки] в виде здоровья",
+    "h": [
+     "divide_by_one_hundred",
      "1"
     ]
    }
@@ -106034,6 +106555,20 @@
      "#"
     ],
     "t": "{0}% увеличение накопления шкалы [Stun|оглушения] [Minion|приспешниками]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_life_leeched_from_hits_also_leeches_x%_to_parent"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[LifeLeech|Похищающие] здоровье от своих [Hit|ударов] приспешники также\\nзаставляют вас [LifeLeech|похищать] {0}% от этого здоровья",
     "h": []
    }
   ]
@@ -106811,6 +107346,30 @@
  },
  {
   "stats": [
+   "movement_speed_penalty_+%_while_performing_lightning_skills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% увеличение штрафа скорости передвижения при ипользовании умений молнии во время передвижения",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% уменьшение штрафа скорости передвижения при ипользовании умений молнии во время передвижения",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "movement_speed_penalty_+%_while_performing_ready_stance"
   ],
   "rows": [
@@ -107312,6 +107871,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "non_skill_base_all_damage_%_to_gain_as_fire_with_non_channelling_spells_per_100_current_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Неподдерживаемые [Spell|чары] [Gain|наносят] {0}% от урона в виде дополнительного урона от [Fire|огня] за каждые 100 имеющейся у вас маны",
+    "h": []
    }
   ]
  },
@@ -108892,7 +109465,7 @@
     "c": [
      "1"
     ],
-    "t": "[Physical] [Spell] [Hit|Hits] inflict [Bleeding]",
+    "t": "[Hit|Удары] [Physical|физическими] [Spell|чарами] накладывают [Bleeding|кровотечение]",
     "h": []
    }
   ]
@@ -108944,14 +109517,14 @@
     "c": [
      "1"
     ],
-    "t": "[Pinned] you inflict on [Rarity|Rare] or [Rarity|Unique] targets can be [Consume|Consumed] {0:+d} time before being removed",
+    "t": "Накладываемое вами на [Rarity|редких] или [Rarity|уникальных] врагов [Pinned|пригвождение] можно [Consume|поглотить] еще {0:+d} раз до его удаления",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Pinned] you inflict on [Rarity|Rare] or [Rarity|Unique] targets can be [Consume|Consumed] {0:+d} times before being removed",
+    "t": "Накладываемое вами на [Rarity|редких] или [Rarity|уникальных] врагов [Pinned|пригвождение] можно [Consume|поглотить] еще {0:+d} раза до его удаления",
     "h": []
    }
   ]
@@ -109309,7 +109882,7 @@
     "c": [
      "#"
     ],
-    "t": "[Ambushing] [Hit|Hits] inflict [Poison]",
+    "t": "[Hit|Удары] из [Ambushing|засады] [Poison|отравляют]",
     "h": []
    }
   ]
@@ -110659,7 +111232,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+    "t": "Каждые 4 секунды восстанавливает 4 здоровья за каждые 0.5 восстановления здоровья в секунду от регенерации",
     "h": []
    }
   ]
@@ -111970,14 +112543,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased bonuses gained from [Shapeshift|Shapeshifting] forms",
+    "t": "{0}% увеличение бонусов, получаемых от форм, в которые вы [Shapeshift|превращаетесь]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% reduced bonuses gained from [Shapeshift|Shapeshifting] forms",
+    "t": "{0}% уменьшение бонусов, получаемых от форм, в которые вы [Shapeshift|превращаетесь]",
     "h": [
      "negate",
      "1"
@@ -114002,7 +114575,7 @@
     "c": [
      "#"
     ],
-    "t": "Spend an [Charges|Endurance Charge] if able when you [Slam] to [Trigger] Crater",
+    "t": "Тратит [Charges|заряд выносливости], если это возможно, когда вы наносите [Slam|мощный удар], и [Trigger|вызывает срабатывание] Кратера",
     "h": []
    }
   ]
@@ -114016,7 +114589,7 @@
     "c": [
      "#"
     ],
-    "t": "Spend a [Charges|Frenzy Charge] if able when [Hit|Hitting] an enemy to [Trigger] Buried Blade",
+    "t": "Тратит [Charges|заряд ярости], если это возможно, при нанесении [Hit|удара] по врагу для [Trigger|срабатывания] Вкопанного клинка",
     "h": []
    }
   ]
@@ -114030,7 +114603,7 @@
     "c": [
      "#"
     ],
-    "t": "Spend a [Charges|Power Charge] if able when you [Hit] an enemy to [Trigger] Moonbeams",
+    "t": "Тратит [Charges|заряд энергии], если это возможно, когда вы наносите [Hit|удар] по врагу, для [Trigger|срабатывания] Лунных лучей",
     "h": []
    }
   ]
@@ -115779,6 +116352,30 @@
  },
  {
   "stats": [
+   "trap_arming_duration_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "{0}% уменьшение [DetonationTime|времени детонации] [Trap|ловушки]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% увеличение [DetonationTime|времени детонации] [Trap|ловушки]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "trap_implicit_trap_rearm_time_override_ms"
   ],
   "rows": [
@@ -115876,7 +116473,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger] Elemental Discharge when you [Consume] [Ignite]",
+    "t": "[Trigger|Вызывает срабатывание] Разряда стихий когда вы [Consume|поглощаете] [Ignite|поджог]",
     "h": []
    }
   ]
@@ -117391,7 +117988,7 @@
     "c": [
      "1"
     ],
-    "t": "Walking Calamity remains active in [Werewolf] and [Wyvern] Forms",
+    "t": "Ходячее бедствие остается активным в формах [Wyvern|виверны] и [Werewolf|волколака]",
     "h": []
    }
   ]
@@ -118719,7 +119316,7 @@
     "c": [
      "#"
     ],
-    "t": "{0}% [Surpassing|превосходящего] шанса для используемых вами умений [Slam|мощных ударов] для [Mace|булав] вызвать [Aftershock|остаточную волну]",
+    "t": "Используемые вами умения [Slam|мощных ударов] [Mace|булавами] с {0}% [Surpassing|превосходящим] шансом могут вызвать дополнительную [Aftershock|остаточную волну]",
     "h": []
    }
   ]
@@ -118761,7 +119358,7 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% у [Surpassing|превосходящему] шансу для используемых вами умений [Slam|мощных ударов] вызвать [Aftershock|остаточную волну]",
+    "t": "{0}% к [Surpassing|превосходящему] шансу для используемых вами умений [Slam|мощных ударов] вызвать [Aftershock|остаточную волну]",
     "h": []
    }
   ]
@@ -119659,7 +120256,7 @@
     "c": [
      "#"
     ],
-    "t": "You have no [Spirit]\\nBase Maximum Nightguard is 100\\n+10 to Maximum Nightguard per Level\\nIf you would lose [EnergyShield|Energy Shield] or Life from taking Damage, [Reservation|Reserve] that much Nightguard instead if able\\nNightguard [Reservation] lasts for 5 seconds",
+    "t": "У вас нет [Spirit|духа]\\nВаш максимум Завесы ночи равен 100\\n+10 к максимуму Завесы ночи за уровень\\nЕсли вы должны были потерять здоровье или [EnergyShield|энергетический щит] из-за получения урона, вместо этого [Reservation|удерживает] такое же количество Завесы ночи\\n[Reservation|Удержание] Завесой ночи длится 5 секунд",
     "h": []
    }
   ]
@@ -120643,7 +121240,7 @@
     "c": [
      "#"
     ],
-    "t": "Неключевые пассивные умения в среднем радиусе вокруг выбранных ключевых умений могут быть выбраны без связи с остальным деревом",
+    "t": "Неключевые пассивные умения в очень большом радиусе вокруг выбранных ключевых умений могут быть выбраны без связи с остальным деревом",
     "h": []
    }
   ]
@@ -120700,20 +121297,6 @@
      "#"
     ],
     "t": "[Quality|Качество] камней дарует размещенным умениям дополнительный эффект",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "Взорванные [Detonator|детонаторами] умения наносят на {0}% больше урона",
     "h": []
    }
   ]
@@ -120890,7 +121473,7 @@
     "c": [
      "1"
     ],
-    "t": "Conduit of the Stormy Seas also [Trigger|Triggers] Brinerot Arc when you use a [Strike] within its radius",
+    "t": "Проводник штормовых морей также [Trigger|вызывает срабатывание] Цепи молний Морской гнили, когда вы используете [Strike|удар] в его радиусе",
     "h": []
    }
   ]
@@ -121094,7 +121677,7 @@
     "c": [
      "1"
     ],
-    "t": "Conduit of the Stormy Seas creates two Conduits",
+    "t": "Проводник штормовых морей создает два проводника",
     "h": []
    }
   ]
@@ -121512,14 +122095,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% increased Movement Speed Penalty while [ActiveBlocking|Blocking]",
+    "t": "{0}% повышение скорости передвижения при [ActiveBlocking|блокировании]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% reduced Movement Speed Penalty while [ActiveBlocking|Blocking]",
+    "t": "{0}% снижение скорости передвижения при [ActiveBlocking|блокировании]",
     "h": [
      "negate",
      "1"
@@ -121620,7 +122203,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Non-[NecroticPoison|Necrotic] [Poison] you inflict has {0}% chance to be re-inflicted as [NecroticPoison|Necrotic Poison] after expiring, with an unscalable duration of 16 seconds",
+    "t": "Накладываемый вами не-[NecroticPoison|некротический] [Poison|яд] с {0}% шансом может быть наложен снова в виде [NecroticPoison|некротического яда] после истечения, с не масштабируемой длительностью в 16 секунд",
     "h": []
    }
   ]
@@ -122252,7 +122835,7 @@
      "!0",
      "!0"
     ],
-    "t": "• Выбранное умение имеет {0}% увеличение [Efficiency|эффективности] расхода [Ward|рунического барьера] и не удерживает ресурсы",
+    "t": "• Выбранное умение имеет {0}% увеличение [Efficiency|эффективности] расхода [Ward|рунического барьера] и базово не удерживает ресурсы",
     "h": []
    }
   ]
@@ -122418,6 +123001,21 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "trap_critical_strike_multiplier_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}% к [CriticalDamageBonus|бонусу критического урона] ловушками",
+    "h": []
    }
   ],
   "item": true
@@ -123133,7 +123731,7 @@
     "c": [
      "10"
     ],
-    "t": "Cloud radius is {0} metre",
+    "t": "Радиус облака равен {0} м",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -123143,7 +123741,7 @@
     "c": [
      "#"
     ],
-    "t": "Cloud radius is {0} metres",
+    "t": "Радиус облака равен {0} м",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -128956,7 +129554,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "Damage reduction lingers for {0:+d} seconds after Shield is lost",
+    "t": "Уменьшение урона истекает через {0:+d} секунд(-ы) после потери щита",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -128966,7 +129564,7 @@
     "c": [
      "1000"
     ],
-    "t": "Damage reduction lingers for {0} second after Shield is lost",
+    "t": "Уменьшение урона истекает через {0} секунды после потери щита",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -128976,7 +129574,7 @@
     "c": [
      "#"
     ],
-    "t": "Damage reduction lingers for {0} seconds after Shield is lost",
+    "t": "Уменьшение урона истекает через {0} секунд(-ы) после потери щита",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -131419,7 +132017,7 @@
     "c": [
      "#"
     ],
-    "t": "[Consume|Consumes] [Freeze] on [Hit] to cause an icy blast\\n[Consume|Consumes] [Ignite] on [Hit] to create a burst of embers",
+    "t": "[Consume|Consumes] [Freeze] on [Hit] to cause an icy blast\\n[Consume|Consumes] [Ignite] on [Hit] to fire [Projectile|Projectiles]",
     "h": []
    }
   ],
@@ -131491,7 +132089,7 @@
     "c": [
      "10"
     ],
-    "t": "Радиус [IgnitedGround|подожженной земли] - {0} м",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131501,7 +132099,7 @@
     "c": [
      "#"
     ],
-    "t": "Радиус [IgnitedGround|подожженной земли] - {0} м",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metres",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131943,6 +132541,38 @@
  },
  {
   "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Количество [Poison|отравляемых] врагов@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[AilmentSpread|Распространяет] [Poison|яд] на {0} врага",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[AilmentSpread|Распространяет] [Poison|яд] на {0} врагов",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Contagion"
+  ]
+ },
+ {
+  "stats": [
    "base_skill_effect_duration"
   ],
   "rows": [
@@ -132326,7 +132956,7 @@
     "c": [
      "#"
     ],
-    "t": "Sacrifices your [Undead] [Minion|Minions] when Cast to grant [BeidatBuff|Tribute of Beidat] for {0} seconds",
+    "t": "Жертвует вашими [Minion|приспешниками]-[Undead|нежитью] при сотворении и дарует [BeidatBuff|Подношение Бейдату] на {0} секунд(-ы)",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -132962,6 +133592,36 @@
   ],
   "skill": [
    "Mirage Deadeye"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "Длительность [Shade|тени] - {0} секунда",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Длительность [Shade|тени] - {0} секунд(-ы)",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shadow Illusion"
   ]
  },
  {
@@ -134838,6 +135498,36 @@
  },
  {
   "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "Радиус [Trigger|срабатывания] - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Радиус [Trigger|срабатывания] - {0} м",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Detonate"
+  ]
+ },
+ {
+  "stats": [
    "active_skill_base_area_of_effect_radius",
    "quality_display_active_skill_base_area_of_effect_radius_is_gem"
   ],
@@ -135325,7 +136015,7 @@
     "c": [
      "#"
     ],
-    "t": "[Trigger|Triggers] Grasp of Darkness on enemies within {0} metre radius",
+    "t": "[Trigger|Вызывает срабатывание] Объятий тьмы на врагах в радиусе {0} м",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -136652,7 +137342,7 @@
     "c": [
      "1000"
     ],
-    "t": "[Buff|Buff] duration is {0} second",
+    "t": "Длительность [Buff|положительного эффекта] - {0} секунда",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -136662,7 +137352,7 @@
     "c": [
      "#"
     ],
-    "t": "[Buff|Buff] duration is {0} seconds",
+    "t": "Длительность [Buff|положительного эффекта] - {0} секунд(-ы)",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -136682,7 +137372,7 @@
     "c": [
      "#"
     ],
-    "t": "[Buff] grants {0}% increased bonuses gained from [Equipped] Amulet per Stage",
+    "t": "[Buff|Эффект] дарует {0}% увеличение бонусов, получаемых от [Equipped|надетого] амулета, за стадию",
     "h": []
    }
   ],
@@ -137616,7 +138306,7 @@
      "#",
      "#"
     ],
-    "t": "[KillingBlow|Killing Blows] grant [EviscerateAdditionalStrikes|Additional Strikes]",
+    "t": "[KillingBlow|Смертельные удары] даруют [EviscerateAdditionalStrikes|дополнительные удары]",
     "h": []
    }
   ],
@@ -140249,14 +140939,14 @@
      "#",
      "gem_quality"
     ],
-    "t": "Molten Sphere can be [Slam|Slammed] {0:+d} times",
+    "t": "Расплавленную сферу можно поразить [Slam|мощным ударом] {0:+d} раз(-а)",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Molten Sphere can be [Slam|Slammed] up to {0} times",
+    "t": "Расплавленную сферу можно поразить [Slam|мощным ударом] вплоть до {0} раз",
     "h": []
    }
   ],
@@ -141784,7 +142474,7 @@
      "#",
      "gem_quality"
     ],
-    "t": "{0}% more [Cold] Damage",
+    "t": "На {0}% больше урона от [Cold|холода]",
     "h": []
    }
   ],
@@ -144801,37 +145491,6 @@
  },
  {
   "stats": [
-   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "Радиус [AilmentSpread|распространения] [Poison|яда] при убийстве@{0} м",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "Каждый действующий на убитых вами врагов [Poison|яд] [AilmentSpread|распространяется] на врага в радиусе {0} м",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   }
-  ],
-  "skill": [
-   "Herald of Plague"
-  ]
- },
- {
-  "stats": [
    "hinder_chance_%_on_spreading_poioson"
   ],
   "rows": [
@@ -144849,6 +145508,73 @@
     ],
     "t": "{0}% шанс [Hinder|сковать] врагов при распространении [Poison|отравления] на них",
     "h": []
+   }
+  ],
+  "skill": [
+   "Herald of Plague"
+  ]
+ },
+ {
+  "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons",
+   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Poison] [AilmentSpread|Spread] radius on kill\\nNumber of enemies to [Poison]@{1}m\\n{0}",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
    }
   ],
   "skill": [
@@ -144990,14 +145716,14 @@
      "#",
      "table_only"
     ],
-    "t": "More area if 50% of [Curse] duration expired@{0}%",
+    "t": "Множитель области действия при истечении 50% длительности [Curse|проклятия]@{0}%",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "{0}% more explosion area of effect if at least 50% of\\nremoved [Curse] duration had expired",
+    "t": "На {0}% больше области действия взрыва, если истекло как\\nминимум 50% длительности удаленного [Curse|проклятия]",
     "h": []
    }
   ],
@@ -145015,14 +145741,14 @@
      "#",
      "table_only"
     ],
-    "t": "More Damage if 50% of [Curse] duration expired@{0}%",
+    "t": "Множитель урона при истечении 50% длительности [Curse|проклятия]@{0}%",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Deals {0}% more damage if at least 50% of\\nremoved [Curse] duration had expired",
+    "t": "Наносит на {0}% больше урона, если истекло как\\nминимум 50% длительности удаленного [Curse|проклятия]",
     "h": []
    }
   ],
@@ -149480,14 +150206,14 @@
     "c": [
      "1|#"
     ],
-    "t": "While [DualWield|Dual Wielding], fires twice as many [Projectile|Projectiles] distributed between your weapons, with {0}% more attack speed",
+    "t": "С [DualWield|парным оружием] в руках выпускает в два раза больше [Projectile|снарядов] с на {0}% большей скоростью атаки, распределяя их между вашим оружием",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "While [DualWield|Dual Wielding], fires twice as many [Projectile|Projectiles] distributed between your weapons, with {0}% less attack speed",
+    "t": "С [DualWield|парным оружием] в руках выпускает в два раза больше [Projectile|снарядов] с на {0}% меньшей скоростью атаки, распределяя их между вашим оружием",
     "h": [
      "negate",
      "1"
@@ -151943,7 +152669,7 @@
      "!0",
      "gem_quality"
     ],
-    "t": "{1:+d} м к радиусу взрыва при попадании в [Poison|отравленную] цель",
+    "t": "{1:+d} м к радиусу взрыва при застревании в [Poison|отравленной] цели",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -151955,7 +152681,7 @@
      "!0",
      "table_only"
     ],
-    "t": "Дополнительный базовый радиус [Poison|отравления]@{1:+d} м",
+    "t": "Дополнительный базовый радиус с [Poison|отравленной] целью@{1:+d} м",
     "h": [
      "divide_by_ten_1dp_if_required",
      "2"
@@ -151966,7 +152692,7 @@
      "10",
      "0"
     ],
-    "t": "Радиус взрыва равен {0} м",
+    "t": "Радиус взрыва - {0} м",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -151977,7 +152703,7 @@
      "#",
      "0"
     ],
-    "t": "Радиус взрыва равен {0} м",
+    "t": "Радиус взрыва - {0} м",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -151988,7 +152714,7 @@
      "10",
      "10"
     ],
-    "t": "Радиус взрыва равен {0} м, {1:+d} м при\\nпопадании в [Poison|отравленную] цель",
+    "t": "Радиус взрыва - {0} м, {1:+d} м при\\nзастревании в [Poison|отравленной] цели",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1",
@@ -152001,7 +152727,7 @@
      "#",
      "10"
     ],
-    "t": "Радиус взрыва равен {0} м, {1:+d} м при\\nпопадании в [Poison|отравленную] цель",
+    "t": "Радиус взрыва - {0} м, {1:+d} м при\\nзастревании в [Poison|отравленной] цели",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1",
@@ -152014,7 +152740,7 @@
      "10",
      "#"
     ],
-    "t": "Радиус взрыва равен {0} м, {1:+d} м при\\nпопадании в [Poison|отравленную] цель",
+    "t": "Радиус взрыва - {0} м, {1:+d} м при\\nзастревании в [Poison|отравленной] цели",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1",
@@ -152027,7 +152753,7 @@
      "#",
      "#"
     ],
-    "t": "Радиус взрыва равен {0} м, {1:+d} м при\\nпопадании в [Poison|отравленную] цель",
+    "t": "Радиус взрыва - {0} м, {1:+d} м при\\nзастревании в [Poison|отравленной] цели",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1",
@@ -153944,6 +154670,23 @@
  },
  {
   "stats": [
+   "husk_decay_rate_increase_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Оболочки теряют на {0}% больше здоровья каждую секунду",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
    "zombie_base_decay_rate_permyriad"
   ],
   "rows": [
@@ -153956,23 +154699,6 @@
      "divide_by_one_hundred_0dp",
      "1"
     ]
-   }
-  ],
-  "skill": [
-   "Raise Husk"
-  ]
- },
- {
-  "stats": [
-   "zombie_decay_rate_increase_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "Оболочки теряют на {0}% больше здоровья каждую секунду",
-    "h": []
    }
   ],
   "skill": [
@@ -157610,7 +158336,7 @@
      "#",
      "table_only"
     ],
-    "t": "Added [Lightning|Lightning] damage with [Attack|Attacks]",
+    "t": "Добавляет [Attack|атакам] урон от [Lightning|молнии]",
     "h": []
    },
    {
@@ -157618,7 +158344,7 @@
      "#",
      "#"
     ],
-    "t": "Buff grants {0} to {1} added [Attack|Attack] [Lightning|Lightning] damage",
+    "t": "Положительный эффект дарует от {0} до {1} дополнительного урона от [Lightning|молнии] [Attack|атакам]",
     "h": []
    }
   ],
@@ -158813,7 +159539,7 @@
     "c": [
      "#"
     ],
-    "t": "[InflictWeakness|Inflicts] a [Weakness] equal to {0}% of the target's maximum Life, or 16% if they are [HeavyStun|Heavy Stunned]",
+    "t": "[InflictWeakness|Накладывает] [Weakness|Уязвимость] в размере {0}% от максимума здоровья цели, или 16% при получении ими [HeavyStun|сильного оглушения]",
     "h": []
    }
   ],
@@ -158830,7 +159556,7 @@
     "c": [
      "#"
     ],
-    "t": "Applies Immune to Weakness on [Hit]\\nImmune to Weakness is removed when the target is [HeavyStun|Heavy Stunned]",
+    "t": "Накладывает иммунитет к Уязвимости при нанесении [Hit|удара]\\nИммунитет к Уязвимости удаляется, когда цель получает [HeavyStun|сильное оглушение]",
     "h": []
    }
   ],
@@ -158958,7 +159684,7 @@
      "#",
      "table_only"
     ],
-    "t": "[Physical] damage added @{0}–{1}",
+    "t": "Добавленный [Physical|физический] урон@{0}-{1}",
     "h": []
    },
    {
@@ -158966,7 +159692,7 @@
      "#",
      "#"
     ],
-    "t": "[Buff] grants {0} to {1} Added [Sword] [Attack|Attack] [Physical] damage per [Charges|Frenzy Charge] Consumed, up to your maximum [Charges|Frenzy Charges]",
+    "t": "[Buff|Положительный эффект] дарует от {0} до {1} добавленного [Physical|физического] урона [Attack|атакам] [Sword|мечами] за каждый поглощенный [Charges|заряд ярости], вплоть до вашего максимума [Charges|зарядов ярости]",
     "h": []
    }
   ],
@@ -163560,7 +164286,7 @@
     "c": [
      "#"
     ],
-    "t": "Modifiers to Cast Speed also apply to per-target vine facing interval",
+    "t": "Свойства скорости сотворения чар также влияют на интервал, с которым лозы обращаются к каждой цели",
     "h": []
    }
   ],
@@ -166598,14 +167324,14 @@
     "c": [
      "100"
     ],
-    "t": "Grisly Pyres deal unscalable [Fire] damage equal to the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "t": "Жуткие костры наносят немасштабируемый урон от [Fire|огня] в размере, равном ожидаемому оставшемуся урону от [Consume|поглощенных] [Ignite|поджогов]",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "Grisly Pyres deal unscalable [Fire] damage equal to {0}% of the highest expected remaining damage of the [Consume|Consumed] [Ignite|Ignites]",
+    "t": "Жуткие костры наносят немасштабируемый урон от [Fire|огня] в размере {0}% от ожидаемого оставшегося урона от [Consume|поглощенных] [Ignite|поджогов]",
     "h": []
    }
   ],
@@ -169998,14 +170724,14 @@
      "1|#",
      "table_only"
     ],
-    "t": "Life loss from linked [Chaos] damage@{0}%",
+    "t": "Потеря здоровья от урона [Chaos|хаосом] на связанной цели@{0}%",
     "h": []
    },
    {
     "c": [
      "1|#"
     ],
-    "t": "[Chaos] damage taken by a linked target causes other linked targets to lose Life equal to {0}% of damage taken",
+    "t": "Получаемый связанной целью урон [Chaos|хаосом] заставляет доугие связанные цели терять здоровье в размере {0}% от полученного урона",
     "h": []
    }
   ],
@@ -170025,7 +170751,7 @@
      "#|-1",
      "table_only"
     ],
-    "t": "Less life loss per target (max)@{0}% ({1}%)",
+    "t": "Делитель потери здоровья за цель (максимум)@{0}% ({1}%)",
     "h": [
      "negate",
      "1",
@@ -170038,7 +170764,7 @@
      "#|-1",
      "#|-1"
     ],
-    "t": "{0}% less life loss per linked target, up to {1}%",
+    "t": "На {0}% меньше потери здоровья за каждую связанную цель, вплоть до {1}%",
     "h": [
      "negate",
      "1",

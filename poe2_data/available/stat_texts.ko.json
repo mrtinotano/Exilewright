@@ -1473,6 +1473,30 @@
  },
  {
   "stats": [
+   "support_multithrow_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "보조 대상 스킬로 주는 피해 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "보조 대상 스킬로 주는 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "vicious_hex_explosion_delay_ms_maximum"
   ],
   "rows": [
@@ -3480,6 +3504,27 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_added_cooldown_count"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-1|1"
+    ],
+    "t": "재사용 횟수 {0:+d}회",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "재사용 횟수 {0:+d}회",
+    "h": []
    }
   ]
  },
@@ -11166,30 +11211,6 @@
  },
  {
   "stats": [
-   "support_clustertrap_damage_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "보조 대상 스킬로 주는 피해 {0}% 증폭",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "보조 대상 스킬로 주는 피해 {0}% 감폭",
-    "h": [
-     "negate",
-     "1"
-    ]
-   }
-  ]
- },
- {
-  "stats": [
    "support_cold_and_fire_damage_+%_final"
   ],
   "rows": [
@@ -15113,6 +15134,44 @@
  },
  {
   "stats": [
+   "support_scattered_fragments_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "보조 대상 스킬의 [Projectile|투사체] 속도 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "보조 대상 스킬의 [Projectile|투사체] 속도 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_scattered_fragments_projectile_speed_+%_variation_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "보조 대상 스킬이 발사하는 각 [Fragment|파편]의\\n[Projectile|투사체] 속도 및 각도가 무작위로 변동",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_scattershot_skill_speed_+%_final"
   ],
   "rows": [
@@ -16082,6 +16141,30 @@
      "#|-1"
     ],
     "t": "살인의 전율 [Buff|버프] 시 [Shock|감전] 확률 {0}% 감소",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_toxic_residue_poison_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "보조 대상 스킬로 생성된 가스 구름을 통과한 [Projectile|투사체]가 [Hit|명중] 시 {0}% 증폭된 [BuffMagnitude|강도]로 [Poison|중독] 유발",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "보조 대상 스킬로 생성된 가스 구름을 통과한 [Projectile|투사체]가 [Hit|명중] 시 {0}% 감폭된 [BuffMagnitude|강도]로 [Poison|중독] 유발",
     "h": [
      "negate",
      "1"
@@ -24224,35 +24307,6 @@
      "#"
     ],
     "t": "[Poison|중독]된 대상 [Hit|명중] 후 [Chain|연쇄]되는 횟수 {0:+d}",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "number_of_additional_chains_when_ambushing"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "[Ambushing|매복] 시 [Chain|연쇄]@{0:+d}%",
-    "h": []
-   },
-   {
-    "c": [
-     "1"
-    ],
-    "t": "[Ambushing|매복] 시 [Chain|연쇄] 횟수 {0:+d}",
-    "h": []
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "[Ambushing|매복] 시 [Chain|연쇄] 횟수 {0:+d}",
     "h": []
    }
   ]
@@ -37678,7 +37732,7 @@
     "c": [
      "#"
     ],
-    "t": "덫 사용 시 [CriticalDamageBonus|치명타 피해 보너스] {0:+d}%",
+    "t": "[Trap|덫] 사용 시 [CriticalDamageBonus|치명타 피해 보너스] {0}% 증가",
     "h": []
    }
   ]
@@ -44607,6 +44661,20 @@
      "#"
     ],
     "t": "출혈에 면역",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_unaffected_by_poison"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Poison|중독]의 [Unaffected|영향을 받지 않음]",
     "h": []
    }
   ]
@@ -51907,7 +51975,7 @@
     "c": [
      "#"
     ],
-    "t": "서로 가까이 있는 적을 처치하면 이계 몬스터를 불러옴",
+    "t": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "h": []
    }
   ]
@@ -61104,6 +61172,27 @@
  },
  {
   "stats": [
+   "local_apply_%_damage_as_corrupted_blood_on_crit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "이 무기의 [Critical|치명타 명중]이 [Corrupting|타락시킴]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "이 무기의 [Critical|치명타 명중]이 준 피해의 {0}%와 동일한\\n[CorruptedBlood|타락한 피]를 [Hit|명중] 시 유발",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "area_of_effect_+%_per_25_rampage_stacks"
   ],
   "rows": [
@@ -65519,6 +65608,20 @@
  },
  {
   "stats": [
+   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Detonator|기폭 장치]로 기폭된 스킬로 주는 피해 {0}% 증폭",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
   ],
   "rows": [
@@ -65534,6 +65637,30 @@
      "#|-1"
     ],
     "t": "원래 [Charges|권능 충전]을 소모하지 않던 [Spell|주문]이 가능하면 [Charges|권능 충전]을 소모하여 주는 피해 {0}% 감폭",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ascendancy_martial_artist_rage_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Rage|격노] 효과 {0}% 증폭",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Rage|격노] 효과 {0}% 감폭",
     "h": [
      "negate",
      "1"
@@ -68244,6 +68371,20 @@
  },
  {
   "stats": [
+   "base_mana_cost_+_with_non_channelling_spells_%_maximum_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "비-집중 유지 [Spell|주문]이 최대 마나의 {0}% 추가 소모",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_mana_cost_efficiency_+%_of_channelling_skills"
   ],
   "rows": [
@@ -68932,6 +69073,20 @@
      "per_minute_to_per_second_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "bat_idol_drop_blood_ground_while_moving"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "이동 중 [BloodGround|피의 지대]를 생성하여 1초마다\\n최대 생명력의 25%를 [Physical|물리] 피해로 줌",
+    "h": []
    }
   ]
  },
@@ -70337,6 +70492,30 @@
      "#|-1"
     ],
     "t": "최근 8초 내에 시전한 각기 다른 [Spell|주문] 하나당 시전 속도 {0}% 감소",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "cast_speed_+%_per_spell_echoed_recently_up_to_30%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Recently|최근 4초 이내] 메아리친 [Spell|주문] 하나당 시전 속도가 {0}%씩, 최대 30%까지 증가",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Recently|최근 4초 이내] 메아리친 [Spell|주문] 하나당 시전 속도가 {0}%씩, 최대 30%까지 감소",
     "h": [
      "negate",
      "1"
@@ -77912,6 +78091,27 @@
  },
  {
   "stats": [
+   "empowered_spells_inflict_%_of_damage_as_corrupted_blood_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Empowered] [Spell|Spells] are [Corrupting]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Empowered] [Spell|Spells] inflict [CorruptedBlood|Corrupted Blood] on\\n[Hit] equal to {0}% of Damage Dealt",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "enable_chakras"
   ],
   "rows": [
@@ -80971,6 +81171,20 @@
  },
  {
   "stats": [
+   "gain_X_glory_on_reaching_maximum_rage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "최대 [Rage|격노] 도달 시 [Glory|영광] {0} [Gain|획득]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gain_X_glory_when_a_shade_is_created"
   ],
   "rows": [
@@ -83510,6 +83724,20 @@
      "1|#"
     ],
     "t": "플레이어가 [Executioner|사형 집행자] 보유",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "has_hulking_form"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[HulkingForm|Hulking Form]",
     "h": []
    }
   ]
@@ -89319,6 +89547,23 @@
  },
  {
   "stats": [
+   "life_regeneration_per_minute_%_while_sprinting"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "달리는 동안 1초마다 생명력 최대치의 {0}% 재생",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "life_regeneration_per_minute_per_active_buff"
   ],
   "rows": [
@@ -92693,6 +92938,20 @@
  },
  {
   "stats": [
+   "local_tablet_cannot_be_applied_to_hunting_grounds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Cannot be applied to Hunting Grounds",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "local_tablet_make_maps_in_radius_available"
   ],
   "rows": [
@@ -95053,6 +95312,41 @@
  },
  {
   "stats": [
+   "map_azmeri_spirit_spawn_x_vampiric_spirits"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains a [VampiricAzmeriSpirit|Bloodbound Feeder]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} [VampiricAzmeriSpirit|Bloodbound Feeders]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_azmeri_spirit_vampiric_spirits_enabled"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "All [ExtraContent|Extra Content] in Map has a chance to be infuenced by the Sanguar",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_bestiary_monster_damage_+%_final"
   ],
   "rows": [
@@ -96991,6 +97285,20 @@
  },
  {
   "stats": [
+   "map_essence_monsters_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Essence] Monsters in Map are Bloodbound",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_expedition2_remnant_generation_has_x_lucky_rolls"
   ],
   "rows": [
@@ -98518,6 +98826,118 @@
  },
  {
   "stats": [
+   "map_monster_additional_standalone_boss-chimerawetlands"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-crowbell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Black Crow and many packs of bramble beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-greatwhiteone"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Sandstrider and many packs aquatic mutations",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mudburrowerhead"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Gorian, the Moving Earth and many packs of their brood of vermin",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mutantbird2"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Chetza, the Feathered Plague and many packs of mutated wildlife",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-quadrilla"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Zekoa, the Headcrusher and many packs of brutish quadrapeds",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-rathbreaker"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Caedron, the Hyena Lord and many packs of lesser beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-shakari"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Karash, The Dune Dweller and many packs of arachnoids",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_monster_attack_cast_and_movement_speed_+%"
   ],
   "rows": [
@@ -99657,6 +100077,27 @@
      "subtract_one",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_num_extra_vampire_shrines"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Contains an additional [Shrine|Shrine] to Romira",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Contains {} additional [Shrine|Shrines] to Romira",
+    "h": []
    }
   ]
  },
@@ -101696,6 +102137,27 @@
  },
  {
   "stats": [
+   "map_rogue_exile_spawn_x_vampiric_exiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains an additional Bloodbound [RogueExile|Rogue Exile]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} additional Bloodbound [RogueExile|Rogue Exiles]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_rogue_exiles_damage_+%"
   ],
   "rows": [
@@ -101999,6 +102461,20 @@
  },
  {
   "stats": [
+   "map_stone_circle_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[StoneSummoningCircle|Summoning Circles] are bent to the will of Romira",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_stone_circle_chance_+%"
   ],
   "rows": [
@@ -102042,6 +102518,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_strongbox_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Strongbox|Strongboxes] in Map summon Bloodbound [Rarity|Rare] monsters",
+    "h": []
    }
   ]
  },
@@ -103884,6 +104374,20 @@
  },
  {
   "stats": [
+   "map_wildwood_is_vampiric"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Crimson Wildwood",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "maps_with_powerful_bosses_additional_essence_+"
   ],
   "rows": [
@@ -105556,6 +106060,23 @@
  },
  {
   "stats": [
+   "minion_base_life_leech_from_physical_attack_damage_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "소환수가 [Physical|물리] [Attack|공격] 피해의 {0}%를 생명력으로 [LifeLeech|흡수]",
+    "h": [
+     "divide_by_one_hundred",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_base_maximum_cold_damage_resistance_%"
   ],
   "rows": [
@@ -106029,6 +106550,20 @@
      "#"
     ],
     "t": "[Minion|소환수]가 [Stun|기절] 축적 {0}% 증가 효과 유발",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_life_leeched_from_hits_also_leeches_x%_to_parent"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Hit|명중]에서 생명력을 [LifeLeech|흡수]하는 소환수가\\n그 생명력의 {0}%만큼 플레이어도 생명력을 [Leech|흡수]하게 함",
     "h": []
    }
   ]
@@ -106806,6 +107341,30 @@
  },
  {
   "stats": [
+   "movement_speed_penalty_+%_while_performing_lightning_skills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "이동 중 번개 스킬 사용 시 적용되는 이동 속도 페널티 {0}% 증가",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "이동 중 번개 스킬 사용 시 적용되는 이동 속도 페널티 {0}% 감소",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "movement_speed_penalty_+%_while_performing_ready_stance"
   ],
   "rows": [
@@ -107307,6 +107866,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "non_skill_base_all_damage_%_to_gain_as_fire_with_non_channelling_spells_per_100_current_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "비-집중 유지 [Spell|주문]이 플레이어가 보유한 현재 마나 100당 피해의 {0}%를 추가 [Fire|화염] 피해로 [Gain|획득]",
+    "h": []
    }
   ]
  },
@@ -109304,7 +109877,7 @@
     "c": [
      "#"
     ],
-    "t": "[Ambushing] [Hit|Hits] inflict [Poison]",
+    "t": "[Ambushing|매복] [Hit|명중]이 [Poison|중독] 유발",
     "h": []
    }
   ]
@@ -110654,7 +111227,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+    "t": "4초마다 재생으로 인한 초당 생명력 회복 0.5당 생명력 4 회복",
     "h": []
    }
   ]
@@ -115774,6 +116347,30 @@
  },
  {
   "stats": [
+   "trap_arming_duration_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "[Trap|덫] [DetonationTime|기폭 시간] {0}% 감소",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Trap|덫] [DetonationTime|기폭 시간] {0}% 증가",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "trap_implicit_trap_rearm_time_override_ms"
   ],
   "rows": [
@@ -120638,7 +121235,7 @@
     "c": [
      "#"
     ],
-    "t": "할당된 핵심노드 패시브 스킬의 중형 반경 내 비-핵심노드 패시브 스킬이 트리와 연결되지 않아도 할당 가능",
+    "t": "할당된 핵심노드 패시브 스킬의 매우 넓은 반경 내 비-핵심노드 패시브 스킬이 트리와 연결되지 않아도 할당 가능",
     "h": []
    }
   ]
@@ -120695,20 +121292,6 @@
      "#"
     ],
     "t": "젬 [Quality|퀄리티]가 장착된 스킬에 추가 효과 1개 부여",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "[Detonator|기폭 장치]로 기폭된 스킬로 주는 피해 {0}% 증폭",
     "h": []
    }
   ]
@@ -122247,7 +122830,7 @@
      "!0",
      "!0"
     ],
-    "t": "• 선택한 스킬의 [Ward|룬 수호] 소모 [Efficiency|효율] {0}% 증가, 선택한 스킬로 인한 점유 없음",
+    "t": "• 선택한 스킬의 [Ward|룬 수호] 소모 [Efficiency|효율] {0}% 증가, 선택한 스킬로 인한 기본 점유 없음",
     "h": []
    }
   ]
@@ -122413,6 +122996,21 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "trap_critical_strike_multiplier_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "덫 사용 시 [CriticalDamageBonus|치명타 피해 보너스] {0:+d}%",
+    "h": []
    }
   ],
   "item": true
@@ -131423,7 +132021,7 @@
     "c": [
      "#"
     ],
-    "t": "[Hit|명중] 시 [Freeze|동결]을 [Consume|소모]하여 얼어붙은 폭발을 일으킴\\n[Hit|명중] 시 [Ignite|점화]를 [Consume|소모]하여 잉걸불 격발을 일으킴",
+    "t": "[Consume|Consumes] [Freeze] on [Hit] to cause an icy blast\\n[Consume|Consumes] [Ignite] on [Hit] to fire [Projectile|Projectiles]",
     "h": []
    }
   ],
@@ -131495,7 +132093,7 @@
     "c": [
      "10"
     ],
-    "t": "[IgnitedGround|점화 지대] 반경 {0}미터",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131505,7 +132103,7 @@
     "c": [
      "#"
     ],
-    "t": "[IgnitedGround|점화 지대] 반경 {0}미터",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metres",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131939,6 +132537,38 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Contagion"
+  ]
+ },
+ {
+  "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "[Poison|중독]시키는 적의 수@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[Poison|중독]을 적 {0}마리에게 [AilmentSpread|확산]시킴",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Poison|중독]을 적 {0}마리에게 [AilmentSpread|확산]시킴",
+    "h": []
    }
   ],
   "skill": [
@@ -132965,6 +133595,36 @@
   ],
   "skill": [
    "Mirage Deadeye"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Shade|음영] 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Shade|음영] 지속시간 {0}초",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shadow Illusion"
   ]
  },
  {
@@ -134839,6 +135499,36 @@
   ],
   "skill": [
    "Despair"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[Trigger|발동] 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Trigger|발동] 반경 {0}미터",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Detonate"
   ]
  },
  {
@@ -137620,7 +138310,7 @@
      "#",
      "#"
     ],
-    "t": "[KillingBlow|Killing Blows] grant [EviscerateAdditionalStrikes|Additional Strikes]",
+    "t": "[KillingBlow|최후의 일격]이 [EviscerateAdditionalStrikes|추가 타격] 부여",
     "h": []
    }
   ],
@@ -144789,37 +145479,6 @@
  },
  {
   "stats": [
-   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "처치 시 [Poison|중독] [AilmentSpread|확산] 반경@{0}미터",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "플레이어가 처치하는 적에게 적용된 [Poison|중독]이 {0}미터 내의 다른 적에게 [AilmentSpread|확산]",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   }
-  ],
-  "skill": [
-   "Herald of Plague"
-  ]
- },
- {
-  "stats": [
    "hinder_chance_%_on_spreading_poioson"
   ],
   "rows": [
@@ -144837,6 +145496,73 @@
     ],
     "t": "[Poison|중독] 확산 시 {0}%의 확률로 적 [Hinder|이동 방해]",
     "h": []
+   }
+  ],
+  "skill": [
+   "Herald of Plague"
+  ]
+ },
+ {
+  "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons",
+   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Poison] [AilmentSpread|Spread] radius on kill\\nNumber of enemies to [Poison]@{1}m\\n{0}",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
    }
   ],
   "skill": [
@@ -153927,6 +154653,23 @@
  },
  {
   "stats": [
+   "husk_decay_rate_increase_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "허스크가 1초마다 상실하는 생명력 {0}% 증폭",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
    "zombie_base_decay_rate_permyriad"
   ],
   "rows": [
@@ -153939,23 +154682,6 @@
      "divide_by_one_hundred_0dp",
      "1"
     ]
-   }
-  ],
-  "skill": [
-   "Raise Husk"
-  ]
- },
- {
-  "stats": [
-   "zombie_decay_rate_increase_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "허스크가 1초마다 상실하는 생명력 {0}% 증폭",
-    "h": []
    }
   ],
   "skill": [

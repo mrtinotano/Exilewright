@@ -817,11 +817,13 @@ archon_nature = next({sid(k): x for k, x in zip(buff_defs[r['BuffDefinition']]['
 archon_time = [int(x) for x in re.findall(r'lasts (\d+) seconds', next(r['Definition'] for r in load('KeywordPopups') if r['Id'] == 'Archon'))]
 assert len(archon_time) == 2, archon_time
 # the lesser (non-damaging) Shrines' buffs, which The Hammer of Faith grants at random: their name (BuffDefinitions, in
-# every language), how long they last (Shrines) and their stats (BuffTemplates' values in the order of the definition's)
+# every language) and their stats (BuffTemplates' values in the order of the definition's). 1.0.1 took their rows off
+# Shrines, and with them how long they last: the 20 seconds they had there and the item's own text gives
 _tmpl = load('BuffTemplates')
-lesser_shrines = [{'id': r['Id'], 'duration': r['Duration'], 'name': buff_defs[t['BuffDefinition']]['Name'], **tr(load_langs('BuffDefinitions'), t['BuffDefinition']),
-                   'stats': {sid(k): x for k, x in zip(buff_defs[t['BuffDefinition']]['Stats'], t['Buff_StatValues']) if x and sid(k) != 'has_shrine_effect'}}
-                  for r in load('Shrines') if r['IsLesserShrine'] for t in [_tmpl[r['Player_ShrineBuffsKey']]]]
+lesser_shrines = [{'id': r['Id'], 'duration': 20, 'name': buff_defs[r['BuffDefinition']]['Name'], **tr(load_langs('BuffDefinitions'), r['BuffDefinition']),
+                   'stats': {sid(k): x for k, x in zip(buff_defs[r['BuffDefinition']]['Stats'], r['Buff_StatValues']) if x and sid(k) != 'has_shrine_effect'}}
+                  for r in _tmpl if r['Id'].endswith('_lesser') and buff_defs[r['BuffDefinition']]['Id'].startswith('shrine_')]
+assert len(lesser_shrines) == 6, lesser_shrines
 # the stats a gem's quality gives that are modifiers of the kind the tree, gear or a support also give (curse_effect_+%,
 # base_mana_cost_-%, slam_aftershock_chance_%): calc.js counts those with the skill's other modifiers, as a support's
 _generic = ({sid(m[f'Stat{i}']) for m in mods for i in range(1, 7) if m.get(f'Stat{i}') is not None}
@@ -1463,7 +1465,7 @@ with open(os.path.join(OUT, 'monsters.json'), 'w', encoding='utf8') as f:
             'poison_per_minute': game['PoisonHitDamagePercentPerMinute'], 'poison_duration': game['BasePoisonDuration'],
             # every other ailment rule on a monster, as GameConstants names it (chance multipliers, buildup scales, durations,
             # the harder-to-freeze / stun window after one), plus the monster's own heavy stun length and poise decay (monster.ot)
-            'game': {k: v for k, v in game.items() if re.match(r'(Shock|Ignite|MiscAilment|AilmentChance|Chill|Freeze|HeavyStun|Electrocute|Pin|BaseShock|BaseChill|BaseFlammability|CullingStrike|JaggedGround|OpeningStrike|BaseMaximumDarkness|BaseMoreDamagePerDarkness|Stealth|TrapBase|HighAlert|BaseShade|BaseMaximumNumberOfShades|BaseDarkness|ParryBase)', k) and not k.endswith('Player')},
+            'game': {k: v for k, v in game.items() if re.match(r'(Shock|Ignite|MiscAilment|AilmentChance|Chill|Freeze|HeavyStun|Electrocute|Pin|BaseShock|BaseChill|BaseFlammability|CullingStrike|JaggedGround|OpeningStrike|BaseMaximumDarkness|BaseMoreDamagePerDarkness|Stealth|TrapBase|HighAlert|BaseShade|BaseMaximumNumberOfShades|BaseDarkness|ParryBase|ReapersTouch|ElectrifiedImpaleExtraction|BatIdol)', k) and not k.endswith('Player')},
             # the same rules where the game has its own for a player hit by a monster (FreezeDurationPlayer...), without "Player"
             'player': {k[:-6]: v for k, v in game.items() if k.endswith('Player') and re.match(r'(Freeze|BaseChill|BaseShock|BaseFlammability|HeavyStun|Electrocute|Pin)', k)},
             'heavy_stun_ms': mon_stats.get('base_heavy_stun_duration_ms'), 'poise_decay_delay_ms': mon_stats.get('poise_decay_delay_ms'), 'poise_decay_per_second': mon_stats.get('poise_decay_%_per_second'),

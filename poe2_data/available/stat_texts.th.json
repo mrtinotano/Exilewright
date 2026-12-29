@@ -1473,6 +1473,30 @@
  },
  {
   "stats": [
+   "support_multithrow_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "สกิลที่เสริม สร้างความเสียหาย เพิ่มขึ้น อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "สกิลที่เสริม สร้างความเสียหาย ลดลง อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "vicious_hex_explosion_delay_ms_maximum"
   ],
   "rows": [
@@ -3479,6 +3503,27 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_added_cooldown_count"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-1|1"
+    ],
+    "t": "เก็บการใช้งานได้ {0:+d} ครั้ง",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "เก็บการใช้งานได้ {0:+d} ครั้ง",
+    "h": []
    }
   ]
  },
@@ -11165,30 +11210,6 @@
  },
  {
   "stats": [
-   "support_clustertrap_damage_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "สกิลที่เสริม สร้างความเสียหาย เพิ่มขึ้น อีก {0}%",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "สกิลที่เสริม สร้างความเสียหาย ลดลง อีก {0}%",
-    "h": [
-     "negate",
-     "1"
-    ]
-   }
-  ]
- },
- {
-  "stats": [
    "support_cold_and_fire_damage_+%_final"
   ],
   "rows": [
@@ -15109,6 +15130,44 @@
  },
  {
   "stats": [
+   "support_scattered_fragments_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "สกิลที่ใส่ มีความเร็ว[Projectile|โพรเจกไทล์] เพิ่มขึ้น อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "สกิลที่ใส่ มีความเร็ว[Projectile|โพรเจกไทล์] ลดลง อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_scattered_fragments_projectile_speed_+%_variation_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Fragment|เศษ]แต่ละเศษที่ยิงจากสกิลที่เสริม\\nมีความเร็วและมุมของ[Projectile|โพรเจกไทล์]แบบสุ่ม",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_scattershot_skill_speed_+%_final"
   ],
   "rows": [
@@ -16078,6 +16137,30 @@
      "#|-1"
     ],
     "t": "[Buff|บัฟ] Thrill of the Kill มอบม็อด: ลดโอกาสสร้างสถานะ [Shock|ช็อค] {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_toxic_residue_poison_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Projectile|โพรเจกไทล์]ที่ผ่านกลุ่มแก๊สที่จากสร้างสกิลที่เสริม สร้างสถานะ [Poison|พิษ] เมื่อ[Hit|ปะทะ] โดยมี[BuffMagnitude|จำนวนค่า] เพิ่มขึ้น อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Projectile|โพรเจกไทล์]ที่ผ่านกลุ่มแก๊สที่จากสร้างสกิลที่เสริม สร้างสถานะ [Poison|พิษ] เมื่อ[Hit|ปะทะ] โดยมี[BuffMagnitude|จำนวนค่า] ลดลง อีก {0}%",
     "h": [
      "negate",
      "1"
@@ -24223,35 +24306,6 @@
      "#"
     ],
     "t": "[Chain|ชิ่ง] {0:+d} ครั้ง หลังจากที่[Hit|ปะทะ]เป้าหมายที่ติดสถานะ [Poison|พิษ]",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "number_of_additional_chains_when_ambushing"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "จำนวนครั้งที่[Chain|ชิ่ง] เมื่อ[Ambushing|ซุ่มโจมตี]@{0:+d}",
-    "h": []
-   },
-   {
-    "c": [
-     "1"
-    ],
-    "t": "[Chain|ชิ่ง] {0:+d} ครั้ง เมื่อ[Ambushing|ซุ่มโจมตี]",
-    "h": []
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "[Chain|ชิ่ง] {0:+d} ครั้ง เมื่อ[Ambushing|ซุ่มโจมตี]",
     "h": []
    }
   ]
@@ -37683,7 +37737,7 @@
     "c": [
      "#"
     ],
-    "t": "[CriticalDamageBonus|โบนัสความเสียหายคริติคอล]ด้วย กับดัก {0:+d}%",
+    "t": "เพิ่ม[CriticalDamageBonus|โบนัสความเสียหายคริติคอล]ด้วย [Trap|กับดัก] {0}%",
     "h": []
    }
   ]
@@ -44612,6 +44666,20 @@
      "#"
     ],
     "t": "คุณไม่ติดสถานะ เลือดไหล",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_unaffected_by_poison"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "คุณ[Unaffected|ไม่ได้รับผล]จากสถานะ [Poison|พิษ]",
     "h": []
    }
   ]
@@ -51912,7 +51980,7 @@
     "c": [
      "#"
     ],
-    "t": "การสังหารศัตรูที่อยู่ใกล้กัน ดึงดูด มอนสเตอร์ต่างมิติ",
+    "t": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "h": []
    }
   ]
@@ -61109,6 +61177,27 @@
  },
  {
   "stats": [
+   "local_apply_%_damage_as_corrupted_blood_on_crit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "การ[Critical|ปะทะคริติคอล]ด้วยอาวุธนี้ ใส่[Corrupting|มลทิน]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การ[Critical|ปะทะคริติคอล]ด้วยอาวุธนี้ สร้าง[CorruptedBlood|โลหิตมลทิน] เมื่อ[Hit|ปะทะ]\\nเท่ากับ {0}% ของ ความเสียหายที่สร้าง",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "area_of_effect_+%_per_25_rampage_stacks"
   ],
   "rows": [
@@ -65524,6 +65613,20 @@
  },
  {
   "stats": [
+   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "สกิล ที่ระเบิดด้วย[Detonator|สกิลจุดระเบิด] สร้างความเสียหาย เพิ่มขึ้น อีก {0}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
   ],
   "rows": [
@@ -65539,6 +65642,30 @@
      "#|-1"
     ],
     "t": "[Spell|เวท]ที่ไม่กลืนกิน [Charges|Power Charge] ตั้งแต่แรกจะกลืนกิน [Charges|Power Charge] เพื่อสร้างความเสียหาย ลดลง อีก {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ascendancy_martial_artist_rage_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มผลของ[Rage|ความคลั่ง] อีก {0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดผลของ[Rage|ความคลั่ง] อีก {0}%",
     "h": [
      "negate",
      "1"
@@ -68249,6 +68376,20 @@
  },
  {
   "stats": [
+   "base_mana_cost_+_with_non_channelling_spells_%_maximum_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Spell|เวท]ที่ไม่ใช่แชนเนล มีค่าใช้งานมานา เพิ่มเติม เท่ากับ {0}% ของ มานาสูงสุดของคุณ",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_mana_cost_efficiency_+%_of_channelling_skills"
   ],
   "rows": [
@@ -68937,6 +69078,20 @@
      "per_minute_to_per_second_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "bat_idol_drop_blood_ground_while_moving"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ทิ้ง [BloodGround|พื้นโลหิต] ขณะเคลื่อนที่\\nเพื่อสร้างความเสียหาย [Physical|กายภาพ] เท่ากับ 25% ของ พลังชีวิตสูงสุดของคุณ",
+    "h": []
    }
   ]
  },
@@ -70342,6 +70497,30 @@
      "#|-1"
     ],
     "t": "ลดความเร็วในการร่าย {0}% ต่อจำนวน [Spell|เวท]ที่แตกต่างกัน ที่คุณร่ายใน 8 วินาทีที่ผ่านมา",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "cast_speed_+%_per_spell_echoed_recently_up_to_30%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มความเร็วในการร่าย {0}% ต่อจำนวนของ [Spell|เวท]ที่ก้องสะท้อนมา[Recently|เร็วๆ นี้] สูงสุด 30%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดความเร็วในการร่าย {0}% ต่อจำนวนของ [Spell|เวท]ที่ก้องสะท้อนมา[Recently|เร็วๆ นี้] สูงสุด 30%",
     "h": [
      "negate",
      "1"
@@ -77917,6 +78096,27 @@
  },
  {
   "stats": [
+   "empowered_spells_inflict_%_of_damage_as_corrupted_blood_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Empowered] [Spell|Spells] are [Corrupting]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Empowered] [Spell|Spells] inflict [CorruptedBlood|Corrupted Blood] on\\n[Hit] equal to {0}% of Damage Dealt",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "enable_chakras"
   ],
   "rows": [
@@ -80976,6 +81176,20 @@
  },
  {
   "stats": [
+   "gain_X_glory_on_reaching_maximum_rage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "สั่งสม[Glory|บารมี] {0} เมื่อ[Rage|ความคลั่ง]เต็ม",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gain_X_glory_when_a_shade_is_created"
   ],
   "rows": [
@@ -83515,6 +83729,20 @@
      "1|#"
     ],
     "t": "คุณมีสถานะ [Executioner|เพชฌฆาต]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "has_hulking_form"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[HulkingForm|Hulking Form]",
     "h": []
    }
   ]
@@ -89324,6 +89552,23 @@
  },
  {
   "stats": [
+   "life_regeneration_per_minute_%_while_sprinting"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ฟื้นฟูพลังชีวิต {0}% ขณะที่วิ่ง",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "life_regeneration_per_minute_per_active_buff"
   ],
   "rows": [
@@ -90798,7 +91043,7 @@
     "c": [
      "#"
     ],
-    "t": "คุณ [Lucky|โชคดี] ในการความเสียหายของการ[Hit|ปะทะ]ที่[Ambushing|ซุ่มโจมตี]",
+    "t": "คุณ [Lucky|โชคดี] ในการคำนวณความเสียหายของการ[Hit|ปะทะ]ที่[Ambushing|ซุ่มโจมตี]",
     "h": []
    }
   ]
@@ -92698,6 +92943,20 @@
  },
  {
   "stats": [
+   "local_tablet_cannot_be_applied_to_hunting_grounds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Cannot be applied to Hunting Grounds",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "local_tablet_make_maps_in_radius_available"
   ],
   "rows": [
@@ -92885,7 +93144,7 @@
     "c": [
      "#"
     ],
-    "t": "สามารถอัพพาสซีฟในรัศมีของ {} ได้ โดยไม่ต้องเชื่อมต่อกับตารางของคุณ",
+    "t": "สามารถอัพพาสซีฟในรัศมีของ {} ได้\\nโดยไม่ต้องเชื่อมต่อกับตารางของคุณ",
     "h": [
      "passive_hash",
      "1"
@@ -95058,6 +95317,41 @@
  },
  {
   "stats": [
+   "map_azmeri_spirit_spawn_x_vampiric_spirits"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains a [VampiricAzmeriSpirit|Bloodbound Feeder]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} [VampiricAzmeriSpirit|Bloodbound Feeders]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_azmeri_spirit_vampiric_spirits_enabled"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "All [ExtraContent|Extra Content] in Map has a chance to be infuenced by the Sanguar",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_bestiary_monster_damage_+%_final"
   ],
   "rows": [
@@ -96996,6 +97290,20 @@
  },
  {
   "stats": [
+   "map_essence_monsters_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Essence] Monsters in Map are Bloodbound",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_expedition2_remnant_generation_has_x_lucky_rolls"
   ],
   "rows": [
@@ -98523,6 +98831,118 @@
  },
  {
   "stats": [
+   "map_monster_additional_standalone_boss-chimerawetlands"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-crowbell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Black Crow and many packs of bramble beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-greatwhiteone"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Sandstrider and many packs aquatic mutations",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mudburrowerhead"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Gorian, the Moving Earth and many packs of their brood of vermin",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mutantbird2"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Chetza, the Feathered Plague and many packs of mutated wildlife",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-quadrilla"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Zekoa, the Headcrusher and many packs of brutish quadrapeds",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-rathbreaker"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Caedron, the Hyena Lord and many packs of lesser beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-shakari"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Karash, The Dune Dweller and many packs of arachnoids",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_monster_attack_cast_and_movement_speed_+%"
   ],
   "rows": [
@@ -99662,6 +100082,27 @@
      "subtract_one",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_num_extra_vampire_shrines"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Contains an additional [Shrine|Shrine] to Romira",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Contains {} additional [Shrine|Shrines] to Romira",
+    "h": []
    }
   ]
  },
@@ -101701,6 +102142,27 @@
  },
  {
   "stats": [
+   "map_rogue_exile_spawn_x_vampiric_exiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains an additional Bloodbound [RogueExile|Rogue Exile]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} additional Bloodbound [RogueExile|Rogue Exiles]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_rogue_exiles_damage_+%"
   ],
   "rows": [
@@ -102004,6 +102466,20 @@
  },
  {
   "stats": [
+   "map_stone_circle_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[StoneSummoningCircle|Summoning Circles] are bent to the will of Romira",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_stone_circle_chance_+%"
   ],
   "rows": [
@@ -102047,6 +102523,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_strongbox_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Strongbox|Strongboxes] in Map summon Bloodbound [Rarity|Rare] monsters",
+    "h": []
    }
   ]
  },
@@ -103889,6 +104379,20 @@
  },
  {
   "stats": [
+   "map_wildwood_is_vampiric"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Crimson Wildwood",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "maps_with_powerful_bosses_additional_essence_+"
   ],
   "rows": [
@@ -105561,6 +106065,23 @@
  },
  {
   "stats": [
+   "minion_base_life_leech_from_physical_attack_damage_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "มิเนียน [LifeLeech|ดูด]พลังชีวิต {0}% จากความเสียหาย [Attack|โจมตี] [Physical|กายภาพ]",
+    "h": [
+     "divide_by_one_hundred",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_base_maximum_cold_damage_resistance_%"
   ],
   "rows": [
@@ -106034,6 +106555,20 @@
      "#"
     ],
     "t": "[Minion|มิเนียน] สะสมค่า[Stun|สตัน] เพิ่มขึ้น {0}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_life_leeched_from_hits_also_leeches_x%_to_parent"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "มิเนียนที่ [LifeLeech|ดูด]พลังชีวิต จากการ[Hit|ปะทะ]ของมัน จะทำให้คุณ\\n[LifeLeech|ดูด] เช่นกันในสัดส่วน {0}% ของ พลังชีวิตดังกล่าว",
     "h": []
    }
   ]
@@ -106811,6 +107346,30 @@
  },
  {
   "stats": [
+   "movement_speed_penalty_+%_while_performing_lightning_skills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่มการสูญเสียความเร็วในการเคลื่อนที่ {0}% ขณะที่ใช้สกิลสายฟ้าขณะเคลื่อนที่",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "ลดการสูญเสียความเร็วในการเคลื่อนที่ {0}% ขณะที่ใช้สกิลสายฟ้าขณะเคลื่อนที่",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "movement_speed_penalty_+%_while_performing_ready_stance"
   ],
   "rows": [
@@ -107312,6 +107871,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "non_skill_base_all_damage_%_to_gain_as_fire_with_non_channelling_spells_per_100_current_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Spell|เวท]ที่ไม่ใช่แชนเนล นำความเสียหาย {0}% ไป[Gain|เสริม]เป็น [Fire|ไฟ] ต่อ 100 มานาที่คุณมี",
+    "h": []
    }
   ]
  },
@@ -109309,7 +109882,7 @@
     "c": [
      "#"
     ],
-    "t": "[Ambushing] [Hit|Hits] inflict [Poison]",
+    "t": "การ[Hit|ปะทะ]ที่[Ambushing|ซุ่มโจมตี] สร้างสถานะ [Poison|พิษ]",
     "h": []
    }
   ]
@@ -110659,7 +111232,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+    "t": "ทุก 4 วินาที เติมพลังชีวิต 4 ต่อการเติมพลังชีวิตทุก 0.5 วินาทีจากการ ฟื้นฟู",
     "h": []
    }
   ]
@@ -115779,6 +116352,30 @@
  },
  {
   "stats": [
+   "trap_arming_duration_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "ลด[DetonationTime|เวลาจุดระเบิด]ของ[Trap|กับดัก] {0}%",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "เพิ่ม[DetonationTime|เวลาจุดระเบิด]ของ[Trap|กับดัก] {0}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "trap_implicit_trap_rearm_time_override_ms"
   ],
   "rows": [
@@ -119645,7 +120242,7 @@
     "c": [
      "#"
     ],
-    "t": "สถานะ[Bleeding|เลือดไหล]ที่คุณสร้างจะ [Aggravate|เลือดไหลรุนแรง]\\nระยะเวลาพื้นฐานของสถานะ [Bleeding|เลือดไหล] กลายเป็น 1 วินาที\\nเพิ่ม[BuffMagnitude|จำนวนค่า]ของสถานะ [Bleeding|เลือดไหล] ที่คุณสร้าง อีก 50%",
+    "t": "สถานะ [Bleeding|เลือดไหล] ที่คุณสร้างจะ [Aggravate|เลือดไหลรุนแรง]\\nระยะเวลาพื้นฐานของสถานะ [Bleeding|เลือดไหล] กลายเป็น 1 วินาที\\nเพิ่ม[BuffMagnitude|จำนวนค่า]ของสถานะ [Bleeding|เลือดไหล] ที่คุณสร้าง อีก 50%",
     "h": []
    }
   ]
@@ -120643,7 +121240,7 @@
     "c": [
      "#"
     ],
-    "t": "สามารถอัพพาสซีฟที่ไม่ใช่คีย์สโตนใน รัศมีกลาง ของพาสซีฟคีย์สโตนที่อัพได้ โดยไม่ต้องเชื่อมต่อกับตารางของคุณ",
+    "t": "สามารถอัพพาสซีฟที่ไม่ใช่คีย์สโตนใน รัศมีใหญ่มาก ของพาสซีฟคีย์สโตนที่อัพได้ โดยไม่ต้องเชื่อมต่อกับตารางของคุณ",
     "h": []
    }
   ]
@@ -120700,20 +121297,6 @@
      "#"
     ],
     "t": "[Quality|ค่าคุณภาพ]ของหิน ทำให้หินสกิลที่เสริม มีผล เพิ่มเติม",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "สกิล ที่ระเบิดด้วย[Detonator|สกิลจุดระเบิด] สร้างความเสียหาย เพิ่มขึ้น อีก {0}%",
     "h": []
    }
   ]
@@ -120890,7 +121473,7 @@
     "c": [
      "1"
     ],
-    "t": "Conduit of the Stormy Seas also [Trigger|Triggers] Brinerot Arc when you use a [Strike] within its radius",
+    "t": "สื่อนำพลังแห่งทะเลพายุ [Trigger|ทริกเกอร์] สายฟ้าโค้งไบรน์ร็อทเช่นกัน เมื่อคุณใช้การ[Strike|ฟาด]ในรัศมีของมัน",
     "h": []
    }
   ]
@@ -121268,7 +121851,7 @@
     "c": [
      "#"
     ],
-    "t": "คุณมีสถานะ [Onslaught|เร่งราวี] ขณะที่มีสถานะ [Satiated|อิ่มเอิบ] เต็ม",
+    "t": "คุณมีสถานะ [Onslaught|เร่งราวี] ขณะที่มีสถานะ [Satiated|อิ่มหนำ] เต็ม",
     "h": []
    }
   ]
@@ -121282,14 +121865,14 @@
     "c": [
      "1000|#"
     ],
-    "t": "ได้รับสถานะ [Satiated|อิ่มเอิบ] 1 ระดับต่อวินาที ขณะที่ยืนอยู่บน [BloodGround|พื้นโลหิต]",
+    "t": "ได้รับสถานะ [Satiated|อิ่มหนำ] 1 ระดับต่อวินาที ขณะที่ยืนอยู่บน [BloodGround|พื้นโลหิต]",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "ได้รับสถานะ [Satiated|อิ่มเอิบ] 1 ระดับทุก {0} วินาที ขณะที่ยืนอยู่บน [BloodGround|พื้นโลหิต]",
+    "t": "ได้รับสถานะ [Satiated|อิ่มหนำ] 1 ระดับทุก {0} วินาที ขณะที่ยืนอยู่บน [BloodGround|พื้นโลหิต]",
     "h": [
      "milliseconds_to_seconds_2dp_if_required",
      "1"
@@ -122252,7 +122835,7 @@
      "!0",
      "!0"
     ],
-    "t": "• สกิลที่เลือก มี[Efficiency|ประสิทธิภาพ]การใช้งาน[Ward|วอร์ดอักขระ] เพิ่มขึ้น {0}% และไม่มีค่าสำรอง",
+    "t": "• สกิลที่เลือก มี[Efficiency|ประสิทธิภาพ]การใช้งาน[Ward|วอร์ดอักขระ] เพิ่มขึ้น {0}% และไม่มีค่าสำรองพื้นฐาน",
     "h": []
    }
   ]
@@ -122418,6 +123001,21 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "trap_critical_strike_multiplier_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[CriticalDamageBonus|โบนัสความเสียหายคริติคอล]ด้วย กับดัก {0:+d}%",
+    "h": []
    }
   ],
   "item": true
@@ -131424,7 +132022,7 @@
     "c": [
      "#"
     ],
-    "t": "[Consume|กลืนกิน]สถานะ [Freeze|แช่แข็ง] เมื่อ[Hit|ปะทะ] เพื่อสร้างระเบิดน้ำแข็ง\\n[Consume|กลืนกิน]สถานะ [Ignite|ลุกไหม้] เมื่อ[Hit|ปะทะ] เพื่อสร้างเปลวปะทุ",
+    "t": "[Consume|Consumes] [Freeze] on [Hit] to cause an icy blast\\n[Consume|Consumes] [Ignite] on [Hit] to fire [Projectile|Projectiles]",
     "h": []
    }
   ],
@@ -131496,7 +132094,7 @@
     "c": [
      "10"
     ],
-    "t": "[IgnitedGround|พื้นลุกไหม้] มีรัศมี {0} เมตร",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131506,7 +132104,7 @@
     "c": [
      "#"
     ],
-    "t": "[IgnitedGround|พื้นลุกไหม้] มีรัศมี {0} เมตร",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metres",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131940,6 +132538,38 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Contagion"
+  ]
+ },
+ {
+  "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "จำนวนของศัตรูที่ติดสถานะ [Poison|พิษ]@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "ทำให้สถานะ [Poison|พิษ] [AilmentSpread|ลาม]ไปยังศัตรู {0} ตัว",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ทำให้สถานะ [Poison|พิษ] [AilmentSpread|ลาม]ไปยังศัตรู {0} ตัว",
+    "h": []
    }
   ],
   "skill": [
@@ -132967,6 +133597,36 @@
   ],
   "skill": [
    "Mirage Deadeye"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Shade|ร่างแฝง] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Shade|ร่างแฝง] มีระยะเวลา {0} วินาที",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shadow Illusion"
   ]
  },
  {
@@ -134839,6 +135499,36 @@
   ],
   "skill": [
    "Despair"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "การ[Trigger|ทริกเกอร์] มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "การ[Trigger|ทริกเกอร์] มีรัศมี {0} เมตร",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Detonate"
   ]
  },
  {
@@ -137621,7 +138311,7 @@
      "#",
      "#"
     ],
-    "t": "[KillingBlow|Killing Blows] grant [EviscerateAdditionalStrikes|Additional Strikes]",
+    "t": "การ[KillingBlow|ลงมือสังหาร] ให้การ[EviscerateAdditionalStrikes|ฟาดเพิ่มเติม]",
     "h": []
    }
   ],
@@ -144810,37 +145500,6 @@
  },
  {
   "stats": [
-   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "รัศมีการ[AilmentSpread|ลาม]ของสถานะ [Poison|พิษ] เมื่อสังหาร@{0} ม.",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "สถานะ [Poison|พิษ] แต่ละระดับที่ส่งผลต่อศัตรูที่คุณสังหาร จะ[AilmentSpread|ลาม]ไปยังศัตรู 1 ตัวในระยะ {0} เมตร",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   }
-  ],
-  "skill": [
-   "Herald of Plague"
-  ]
- },
- {
-  "stats": [
    "hinder_chance_%_on_spreading_poioson"
   ],
   "rows": [
@@ -144858,6 +145517,73 @@
     ],
     "t": "มีโอกาสสร้างสถานะ [Hinder|ขัดขวาง] ต่อศัตรู {0}% เมื่อทำให้สถานะ [Poison|พิษ] ลามไปหามัน",
     "h": []
+   }
+  ],
+  "skill": [
+   "Herald of Plague"
+  ]
+ },
+ {
+  "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons",
+   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Poison] [AilmentSpread|Spread] radius on kill\\nNumber of enemies to [Poison]@{1}m\\n{0}",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
    }
   ],
   "skill": [
@@ -153954,6 +154680,23 @@
  },
  {
   "stats": [
+   "husk_decay_rate_increase_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ซาก สูญเสียพลังชีวิต เพิ่มขึ้น อีก {0}% ต่อวินาที",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
    "zombie_base_decay_rate_permyriad"
   ],
   "rows": [
@@ -153966,23 +154709,6 @@
      "divide_by_one_hundred_0dp",
      "1"
     ]
-   }
-  ],
-  "skill": [
-   "Raise Husk"
-  ]
- },
- {
-  "stats": [
-   "zombie_decay_rate_increase_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "ซาก สูญเสียพลังชีวิต เพิ่มขึ้น อีก {0}% ต่อวินาที",
-    "h": []
    }
   ],
   "skill": [

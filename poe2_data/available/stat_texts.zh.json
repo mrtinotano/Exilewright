@@ -1473,6 +1473,30 @@
  },
  {
   "stats": [
+   "support_multithrow_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助的技能造成{0}%更多傷害",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助的技能造成{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "vicious_hex_explosion_delay_ms_maximum"
   ],
   "rows": [
@@ -2820,14 +2844,14 @@
     "c": [
      "1"
     ],
-    "t": "有冷卻時間的非瞬發技能有{0:+d}次冷卻使用次數",
+    "t": "有冷卻時間的非立即技能有{0:+d}次冷卻使用次數",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "有冷卻時間的非瞬發技能有{0:+d}次冷卻使用次數",
+    "t": "有冷卻時間的非立即技能有{0:+d}次冷卻使用次數",
     "h": []
    }
   ]
@@ -3308,7 +3332,7 @@
     "c": [
      "#"
     ],
-    "t": "[ArmourBreak|破壞的護甲值]等同於造成的{0}%[Physical|物理傷害]",
+    "t": "[ArmourBreak|破壞]等同於{0}%造成[Physical|物理傷害]的護甲值",
     "h": []
    }
   ]
@@ -3480,6 +3504,27 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_added_cooldown_count"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-1|1"
+    ],
+    "t": "{0:+d}冷卻使用次數",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}冷卻使用次數",
+    "h": []
    }
   ]
  },
@@ -6062,7 +6107,7 @@
     "c": [
      "#"
     ],
-    "t": "你擊中造成腐化，每秒造成{0}混沌傷害，持續8秒",
+    "t": "你擊中時會施加衰敗，每秒造成{0}混沌傷害，持續8秒",
     "h": []
    }
   ]
@@ -11165,30 +11210,6 @@
  },
  {
   "stats": [
-   "support_clustertrap_damage_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "被輔助的技能造成{0}%更多傷害",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "被輔助的技能造成{0}%更少傷害",
-    "h": [
-     "negate",
-     "1"
-    ]
-   }
-  ]
- },
- {
-  "stats": [
    "support_cold_and_fire_damage_+%_final"
   ],
   "rows": [
@@ -11948,14 +11969,14 @@
     "c": [
      "1|#"
     ],
-    "t": "被輔助的技能施加{0}%更多[Decay|腐蝕]",
+    "t": "被輔助的技能施加{0}%更多[Decay|衰敗]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "被輔助的技能施加{0}%更少[Decay|腐蝕]",
+    "t": "被輔助的技能施加{0}%更少[Decay|衰敗]",
     "h": [
      "negate",
      "1"
@@ -15109,6 +15130,44 @@
  },
  {
   "stats": [
+   "support_scattered_fragments_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "被輔助的技能擁有{0}%更多[Projectile|投射物]速度",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "被輔助的技能擁有{0}%更少[Projectile|投射物]速度",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_scattered_fragments_projectile_speed_+%_variation_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "被輔助技能所發射的[Fragment|碎片]擁有\\n隨機的[Projectile|投射物]速度和角度種類",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_scattershot_skill_speed_+%_final"
   ],
   "rows": [
@@ -16078,6 +16137,30 @@
      "#|-1"
     ],
     "t": "殺戮渴望[Buff|增益]會賦予減少{0}%[Shock|感電]機率",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_toxic_residue_poison_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "穿過由被輔助技能所創造毒霧的[Projectile|投射物]會於[Hit|擊中]時施加[Poison|中毒]，且擁有{0}%更多[BuffMagnitude|幅度]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "穿過由被輔助技能所創造毒霧的[Projectile|投射物]會於[Hit|擊中]時施加[Poison|中毒]，且擁有{0}%更少[BuffMagnitude|幅度]",
     "h": [
      "negate",
      "1"
@@ -21668,14 +21751,14 @@
     "c": [
      "1|#"
     ],
-    "t": "增加{0}%每顆[Charges|暴擊球]使[CriticalDamageBonus|暴擊傷害加成]",
+    "t": "每顆[Charges|暴擊球]都會增加{0}%[CriticalDamageBonus|暴擊傷害加成]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "減少{0}%每顆[Charges|暴擊球]使[CriticalDamageBonus|暴擊傷害加成]",
+    "t": "每顆[Charges|暴擊球]都會減少{0}%[CriticalDamageBonus|暴擊傷害加成]",
     "h": [
      "negate",
      "1"
@@ -24224,35 +24307,6 @@
      "#"
     ],
     "t": "在[Hit|擊中]一名[Poison|中毒]目標後[Chain|連鎖]{0:+d}次",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "number_of_additional_chains_when_ambushing"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "[Ambushing|伏擊]時[Chain|連鎖]@{0:+d}",
-    "h": []
-   },
-   {
-    "c": [
-     "1"
-    ],
-    "t": "[Ambushing|伏擊]時[Chain|連鎖]{0:+d}次",
-    "h": []
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "[Ambushing|伏擊]時[Chain|連鎖]{0:+d}次",
     "h": []
    }
   ]
@@ -27063,7 +27117,7 @@
     "c": [
      "1|#"
     ],
-    "t": "每秒施加{0}[Decay|腐蝕]",
+    "t": "每秒施加{0}[Decay|衰敗]",
     "h": [
      "per_minute_to_per_second",
      "1"
@@ -37210,7 +37264,7 @@
     "c": [
      "#"
     ],
-    "t": "全部技能寶石等級{0:+d}",
+    "t": "全部技能等級{0:+d}",
     "h": []
    }
   ]
@@ -37684,7 +37738,7 @@
     "c": [
      "#"
     ],
-    "t": "{0:+d}%陷阱[CriticalDamageBonus|暴擊傷害加成]",
+    "t": "增加{0}%[Trap|陷阱]的[CriticalDamageBonus|暴擊傷害加成]",
     "h": []
    }
   ]
@@ -41493,7 +41547,7 @@
     "c": [
      "1|#"
     ],
-    "t": "若目標擁有腐蝕，每秒造成{0:+}[Chaos|混沌]傷害",
+    "t": "若目標擁有衰敗，每秒造成{0:+}[Chaos|混沌]傷害",
     "h": [
      "per_minute_to_per_second",
      "1"
@@ -44335,7 +44389,7 @@
     "c": [
      "1|#"
     ],
-    "t": "增加{0}%每有一顆[Charges|狂怒球]，移動速度",
+    "t": "每有一顆[Charges|狂怒球]，增加{0}%移動速度",
     "h": []
    }
   ]
@@ -44613,6 +44667,20 @@
      "#"
     ],
     "t": "流血對你沒有影響",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_unaffected_by_poison"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "你不受[Poison|中毒][Unaffected|影響]",
     "h": []
    }
   ]
@@ -49903,7 +49971,7 @@
     "c": [
      "#"
     ],
-    "t": "所承受[Cold|冰冷傷害]的{0}%視為[Fire|火焰傷害]",
+    "t": "{0}%的[Cold|冰冷傷害]承受為[Fire|火焰傷害]",
     "h": []
    }
   ]
@@ -50448,7 +50516,7 @@
     "c": [
      "#"
     ],
-    "t": "[ArmourBreak|破壞的護甲值]等同於造成的{0}%[Hit|擊中傷害]",
+    "t": "[ArmourBreak|破壞]等同於{0}%造成[Hit|擊中傷害]的護甲值",
     "h": []
    }
   ]
@@ -51913,7 +51981,7 @@
     "c": [
      "#"
     ],
-    "t": "擊殺敵人將會吸引更強大的怪物登場",
+    "t": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "h": []
    }
   ]
@@ -61110,6 +61178,27 @@
  },
  {
   "stats": [
+   "local_apply_%_damage_as_corrupted_blood_on_crit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "以此武器造成的[Critical|暴擊]為[Corrupting|腐化]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "以此武器造成的[Critical|暴擊]會於[Hit|擊中]時\\n施加等同於{0}%造成傷害的[CorruptedBlood|腐化之血]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "area_of_effect_+%_per_25_rampage_stacks"
   ],
   "rows": [
@@ -63075,14 +63164,14 @@
     "c": [
      "-1|1"
     ],
-    "t": "若你擁有至少100點貢禮，具有冷卻的非順發技能將獲得{0:+d}冷卻使用次數",
+    "t": "若你擁有至少100點貢禮，具有冷卻的非立即技能將獲得{0:+d}冷卻使用次數",
     "h": []
    },
    {
     "c": [
      "#"
     ],
-    "t": "若你擁有至少100點貢禮，具有冷卻的非順發技能將獲得{0:+d}冷卻使用次數",
+    "t": "若你擁有至少100點貢禮，具有冷卻的非立即技能將獲得{0:+d}冷卻使用次數",
     "h": []
    }
   ]
@@ -65535,6 +65624,20 @@
  },
  {
   "stats": [
+   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "由[Detonator|引爆器]所引爆的技能會造成{0}%更多傷害",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
   ],
   "rows": [
@@ -65550,6 +65653,30 @@
      "#|-1"
     ],
     "t": "原先不會消耗[Charges|暴擊球]的[Spell|法術]若允許，則會消耗一顆[Charges|暴擊球]並造成{0}%更少傷害",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ascendancy_martial_artist_rage_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}%更多[Rage|盛怒]效果",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}%更少[Rage|盛怒]效果",
     "h": [
      "negate",
      "1"
@@ -67012,14 +67139,14 @@
     "c": [
      "1|#"
     ],
-    "t": "增加{0}%每一[OvercappedBlock|超限格擋]機率使[Attack|攻擊]速度",
+    "t": "每一[OvercappedBlock|超限格擋]機率都會增加{0}%[Attack|攻擊]速度",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "減少{0}%每一[OvercappedBlock|超限格擋]機率使[Attack|攻擊]速度",
+    "t": "每一[OvercappedBlock|超限格擋]機率都會減少{0}%[Attack|攻擊]速度",
     "h": [
      "negate",
      "1"
@@ -68260,6 +68387,20 @@
  },
  {
   "stats": [
+   "base_mana_cost_+_with_non_channelling_spells_%_maximum_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "非引導[Spell|法術]額外消耗你最大魔力的{0}%",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "base_mana_cost_efficiency_+%_of_channelling_skills"
   ],
   "rows": [
@@ -68948,6 +69089,20 @@
      "per_minute_to_per_second_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "bat_idol_drop_blood_ground_while_moving"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "移動時掉落[BloodGround|鮮血地面]，每秒造成等同於\\n你25%最大生命的[Physical|物理]傷害",
+    "h": []
    }
   ]
  },
@@ -70353,6 +70508,30 @@
      "#|-1"
     ],
     "t": "過去8秒內施放的每種[Spell|法術]使你減少{0}%施法速度",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "cast_speed_+%_per_spell_echoed_recently_up_to_30%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Recently|近期]每迴響一個[Spell|法術]，即增加{0}%施法速度，最多30%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Recently|近期]每迴響一個[Spell|法術]，即減少{0}%施法速度，最多30%",
     "h": [
      "negate",
      "1"
@@ -75467,7 +75646,7 @@
     "c": [
      "#"
     ],
-    "t": "你擊中造成腐化，每秒造成700混沌傷害，持續8秒",
+    "t": "你擊中時會施加衰敗，每秒造成700混沌傷害，持續8秒",
     "h": []
    }
   ]
@@ -77922,6 +78101,27 @@
      "#"
     ],
     "t": "[Empowered|賦能][Slam|重擊]有{0}%[Surpassing|滿溢]機率造成[Aftershock|餘震]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "empowered_spells_inflict_%_of_damage_as_corrupted_blood_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Empowered] [Spell|Spells] are [Corrupting]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Empowered] [Spell|Spells] inflict [CorruptedBlood|Corrupted Blood] on\\n[Hit] equal to {0}% of Damage Dealt",
     "h": []
    }
   ]
@@ -80987,6 +81187,20 @@
  },
  {
   "stats": [
+   "gain_X_glory_on_reaching_maximum_rage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "達到最大[Rage|盛怒]時獲得{0}[Glory|榮耀]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gain_X_glory_when_a_shade_is_created"
   ],
   "rows": [
@@ -83526,6 +83740,20 @@
      "1|#"
     ],
     "t": "你擁有[Executioner|處刑者]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "has_hulking_form"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[HulkingForm|Hulking Form]",
     "h": []
    }
   ]
@@ -87210,14 +87438,14 @@
     "c": [
      "1|#"
     ],
-    "t": "增加{0}%每個[ConnectedGem|連接]的紅色[SupportGem|輔助寶石]使技能傷害",
+    "t": "每個[ConnectedGem|連接]的紅色[SupportGem|輔助寶石]都會增加{0}%技能傷害",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "減少{0}%每個[ConnectedGem|連接]的紅色[SupportGem|輔助寶石]使技能傷害",
+    "t": "每個[ConnectedGem|連接]的紅色[SupportGem|輔助寶石]都會減少{0}%技能傷害",
     "h": [
      "negate",
      "1"
@@ -87234,14 +87462,14 @@
     "c": [
      "1|#"
     ],
-    "t": "增加{0}%每個[ConnectedGem|連接]的綠色[SupportGem|輔助寶石]使技能[SkillSpeed|技能速度]",
+    "t": "每個[ConnectedGem|連接]的綠色[SupportGem|輔助寶石]都會增加{0}%[SkillSpeed|技能速度]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "減少{0}%每個[ConnectedGem|連接]的綠色[SupportGem|輔助寶石]使技能[SkillSpeed|技能速度]",
+    "t": "每個[ConnectedGem|連接]的綠色[SupportGem|輔助寶石]都會減少{0}%[SkillSpeed|技能速度]",
     "h": [
      "negate",
      "1"
@@ -87258,14 +87486,14 @@
     "c": [
      "1|#"
     ],
-    "t": "增加{0}%每個[ConnectedGem|連接]的藍色[SupportGem|輔助寶石]使技能[Critical|暴擊率]",
+    "t": "每個[ConnectedGem|連接]的藍色[SupportGem|輔助寶石]都會增加{0}%技能[Critical|暴擊率]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "減少{0}%每個[ConnectedGem|連接]的藍色[SupportGem|輔助寶石]使技能[Critical|暴擊率]",
+    "t": "每個[ConnectedGem|連接]的藍色[SupportGem|輔助寶石]都會減少{0}%技能[Critical|暴擊率]",
     "h": [
      "negate",
      "1"
@@ -89332,6 +89560,23 @@
  },
  {
   "stats": [
+   "life_regeneration_per_minute_%_while_sprinting"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "衝刺時每秒回復{0}%最大生命",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "life_regeneration_per_minute_per_active_buff"
   ],
   "rows": [
@@ -90214,14 +90459,14 @@
     "c": [
      "1|#"
     ],
-    "t": "增加{0}%每個鑲嵌的插槽使[Attributes|能力值]",
+    "t": "每個鑲嵌的插槽都會增加{0}%[Attributes|能力值]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "減少{0}%每個鑲嵌的插槽使[Attributes|能力值]",
+    "t": "每個鑲嵌的插槽都會減少{0}%[Attributes|能力值]",
     "h": [
      "negate",
      "1"
@@ -90478,7 +90723,7 @@
     "c": [
      "#"
     ],
-    "t": "[RallyAura|號召]{0}%武器傷害",
+    "t": "[RallyAura|集結]{0}%武器傷害",
     "h": []
    }
   ]
@@ -91866,14 +92111,14 @@
     "c": [
      "1|#"
     ],
-    "t": "增加{0}%每個鑲嵌的插槽使找到的[ItemRarity|物品稀有度]",
+    "t": "每個鑲嵌的插槽都會增加{0}%找到的[ItemRarity|物品稀有度]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "減少{0}%每個鑲嵌的插槽使找到的[ItemRarity|物品稀有度]",
+    "t": "每個鑲嵌的插槽都會增加{0}%找到的[ItemRarity|物品稀有度]",
     "h": [
      "negate",
      "1"
@@ -92700,6 +92945,20 @@
      "#"
     ],
     "t": "每個鑲嵌的插槽使[StunThreshold|暈眩門檻]{0:+d}",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "local_tablet_cannot_be_applied_to_hunting_grounds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Cannot be applied to Hunting Grounds",
     "h": []
    }
   ]
@@ -95066,6 +95325,41 @@
  },
  {
   "stats": [
+   "map_azmeri_spirit_spawn_x_vampiric_spirits"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains a [VampiricAzmeriSpirit|Bloodbound Feeder]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} [VampiricAzmeriSpirit|Bloodbound Feeders]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_azmeri_spirit_vampiric_spirits_enabled"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "All [ExtraContent|Extra Content] in Map has a chance to be infuenced by the Sanguar",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_bestiary_monster_damage_+%_final"
   ],
   "rows": [
@@ -97004,6 +97298,20 @@
  },
  {
   "stats": [
+   "map_essence_monsters_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Essence] Monsters in Map are Bloodbound",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_expedition2_remnant_generation_has_x_lucky_rolls"
   ],
   "rows": [
@@ -98531,6 +98839,118 @@
  },
  {
   "stats": [
+   "map_monster_additional_standalone_boss-chimerawetlands"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-crowbell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Black Crow and many packs of bramble beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-greatwhiteone"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Sandstrider and many packs aquatic mutations",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mudburrowerhead"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Gorian, the Moving Earth and many packs of their brood of vermin",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mutantbird2"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Chetza, the Feathered Plague and many packs of mutated wildlife",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-quadrilla"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Zekoa, the Headcrusher and many packs of brutish quadrapeds",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-rathbreaker"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Caedron, the Hyena Lord and many packs of lesser beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-shakari"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Karash, The Dune Dweller and many packs of arachnoids",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_monster_attack_cast_and_movement_speed_+%"
   ],
   "rows": [
@@ -98868,7 +99288,7 @@
     "c": [
      "#"
     ],
-    "t": "怪物[ArmourBreak|破壞的護甲值]等同於造成的{0}%[Physical|物理傷害]",
+    "t": "怪物[ArmourBreak|破壞]等同於{0}%造成[Physical|物理傷害]的護甲值",
     "h": []
    }
   ]
@@ -99162,7 +99582,7 @@
     "c": [
      "#"
     ],
-    "t": "怪物獲得等同於最大生命{0}%的額外最大[EnergyShield|能量護盾]",
+    "t": "怪物獲得等同於{0}%最大生命的額外最大[EnergyShield|能量護盾]",
     "h": []
    }
   ]
@@ -99670,6 +100090,27 @@
      "subtract_one",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_num_extra_vampire_shrines"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Contains an additional [Shrine|Shrine] to Romira",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Contains {} additional [Shrine|Shrines] to Romira",
+    "h": []
    }
   ]
  },
@@ -101654,14 +102095,14 @@
     "c": [
      "1|#"
     ],
-    "t": "區域中被獻祭至[ContainsRitual|祭祀神壇]的怪物，增加{0}%貢禮",
+    "t": "增加{0}%區域中被獻祭至[ContainsRitual|祭祀神壇]的怪物所賦予的貢禮",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "區域中被獻祭至[ContainsRitual|祭祀神壇]的怪物，減少{0}%貢禮",
+    "t": "減少{0}%區域中被獻祭至[ContainsRitual|祭祀神壇]的怪物所賦予的貢禮",
     "h": [
      "negate",
      "1"
@@ -101704,6 +102145,27 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_rogue_exile_spawn_x_vampiric_exiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains an additional Bloodbound [RogueExile|Rogue Exile]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} additional Bloodbound [RogueExile|Rogue Exiles]",
+    "h": []
    }
   ]
  },
@@ -102012,6 +102474,20 @@
  },
  {
   "stats": [
+   "map_stone_circle_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[StoneSummoningCircle|Summoning Circles] are bent to the will of Romira",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_stone_circle_chance_+%"
   ],
   "rows": [
@@ -102055,6 +102531,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_strongbox_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Strongbox|Strongboxes] in Map summon Bloodbound [Rarity|Rare] monsters",
+    "h": []
    }
   ]
  },
@@ -103897,6 +104387,20 @@
  },
  {
   "stats": [
+   "map_wildwood_is_vampiric"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Crimson Wildwood",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "maps_with_powerful_bosses_additional_essence_+"
   ],
   "rows": [
@@ -105569,6 +106073,23 @@
  },
  {
   "stats": [
+   "minion_base_life_leech_from_physical_attack_damage_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "召喚物[LifeLeech|偷取]等同於{0}%[Physical|物理][Attack|攻擊]傷害的生命",
+    "h": [
+     "divide_by_one_hundred",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_base_maximum_cold_damage_resistance_%"
   ],
   "rows": [
@@ -106042,6 +106563,20 @@
      "#"
     ],
     "t": "增加{0}%[Minion|召喚物]造成的[Stun|暈眩]累積",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_life_leeched_from_hits_also_leeches_x%_to_parent"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "召喚物[Hit|擊中]所[LifeLeech|偷取]的生命量同時\\n會使你[LifeLeech|偷取]等同於{0}%該數值的生命",
     "h": []
    }
   ]
@@ -106819,6 +107354,30 @@
  },
  {
   "stats": [
+   "movement_speed_penalty_+%_while_performing_lightning_skills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "增加{0}%移動時使用閃電技能的移動速度懲罰",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "減少{0}%移動時使用閃電技能的移動速度懲罰",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "movement_speed_penalty_+%_while_performing_ready_stance"
   ],
   "rows": [
@@ -107284,14 +107843,14 @@
     "c": [
      "1|#"
     ],
-    "t": "增加{0}%每10奉獻使你所施加之[NonDamagingAilments|非傷害型異常狀態]的[BuffMagnitude|幅度]",
+    "t": "每10奉獻都會增加{0}%你所施加之[NonDamagingAilments|非傷害型異常狀態]的[BuffMagnitude|幅度]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "減少{0}%每10奉獻使你所施加之[NonDamagingAilments|非傷害型異常狀態]的[BuffMagnitude|幅度]",
+    "t": "每10奉獻都會減少{0}%你所施加之[NonDamagingAilments|非傷害型異常狀態]的[BuffMagnitude|幅度]",
     "h": [
      "negate",
      "1"
@@ -107320,6 +107879,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "non_skill_base_all_damage_%_to_gain_as_fire_with_non_channelling_spells_per_100_current_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "你當下每有100魔力，非引導[Spell|法術]會[Gain|獲得]等同於{0}%傷害的額外[Fire|火焰]傷害",
+    "h": []
    }
   ]
  },
@@ -109317,7 +109890,7 @@
     "c": [
      "#"
     ],
-    "t": "[Ambushing] [Hit|Hits] inflict [Poison]",
+    "t": "[Ambushing|伏擊][Hit|擊中]會施加[Poison|中毒]",
     "h": []
    }
   ]
@@ -109916,14 +110489,14 @@
     "c": [
      "1|#"
     ],
-    "t": "增加{0}%每個[PuppetMaster|傀儡大師]層數的持續時間",
+    "t": "增加{0}%每層[PuppetMaster|傀儡大師]的持續時間",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "減少{0}%每個[PuppetMaster|傀儡大師]層數的持續時間",
+    "t": "減少{0}%每層[PuppetMaster|傀儡大師]的持續時間",
     "h": [
      "negate",
      "1"
@@ -110667,7 +111240,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+    "t": "每4秒，每秒每從生命回復恢復0.5生命，即恢復4生命",
     "h": []
    }
   ]
@@ -115787,6 +116360,30 @@
  },
  {
   "stats": [
+   "trap_arming_duration_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "減少{0}%[Trap|陷阱]的[DetonationTime|引爆時間]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "增加{0}%[Trap|陷阱]的[DetonationTime|引爆時間]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "trap_implicit_trap_rearm_time_override_ms"
   ],
   "rows": [
@@ -117184,7 +117781,7 @@
      "#",
      "#"
     ],
-    "t": "每移動一公尺獲得一個靈現靈火，上限為{1}個\\n[Attack|攻擊]時消耗所有靈現靈火以觸發靈現奔竄",
+    "t": "你每移動{0}公尺，即獲得一個靈現妖精，至多{1}\\n當你[Attack|攻擊]時，消耗所有靈現妖精以觸發靈現奔竄",
     "h": []
    }
   ]
@@ -120661,7 +121258,7 @@
     "c": [
      "#"
     ],
-    "t": "天賦樹中在已配置的關鍵天賦中型範圍內未連結的非關鍵天賦仍然可以配置",
+    "t": "天賦樹中在已配置的關鍵天賦非常大型範圍內未連結的非關鍵天賦仍然可以配置",
     "h": []
    }
   ]
@@ -120718,20 +121315,6 @@
      "#"
     ],
     "t": "寶石[Quality|品質]會賦予插槽中的技能一個額外效果",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "由[Detonator|引爆器]所引爆的技能會造成{0}%更多傷害",
     "h": []
    }
   ]
@@ -120908,7 +121491,7 @@
     "c": [
      "1"
     ],
-    "t": "Conduit of the Stormy Seas also [Trigger|Triggers] Brinerot Arc when you use a [Strike] within its radius",
+    "t": "怒海導引會在你於其範圍內使用[Strike|打擊]時[Trigger|觸發]布琳洛特電弧",
     "h": []
    }
   ]
@@ -121986,7 +122569,7 @@
      "!0",
      "1|#"
     ],
-    "t": "當你施放[Spell|法術]時，[Sacrifice|犧牲]{0}%最大能量護盾\\n犧牲完成後該[Spell|法術]造成{0}%更多傷害",
+    "t": "當你施放[Spell|法術]時，[Sacrifice|犧牲]{0}%最大能量護盾\\n犧牲完成後該[Spell|法術]造成{1}%更多傷害",
     "h": []
    },
    {
@@ -121994,7 +122577,7 @@
      "!0",
      "#|-1"
     ],
-    "t": "當你施放[Spell|法術]時，[Sacrifice|犧牲]{0}%最大能量護盾\\n犧牲完成後該[Spell|法術]造成{0}%更少傷害",
+    "t": "當你施放[Spell|法術]時，[Sacrifice|犧牲]{0}%最大能量護盾\\n犧牲完成後該[Spell|法術]造成{1}%更少傷害",
     "h": [
      "negate",
      "1"
@@ -122270,7 +122853,7 @@
      "!0",
      "!0"
     ],
-    "t": "• 選中的技能會增加{0}%[Ward|符文保護]消耗[Efficiency|效用]，且沒有保留",
+    "t": "• 選中的技能會增加{0}%[Ward|符文保護]消耗[Efficiency|效用]，且沒有基礎保留",
     "h": []
    }
   ]
@@ -122436,6 +123019,21 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "trap_critical_strike_multiplier_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}%陷阱[CriticalDamageBonus|暴擊傷害加成]",
+    "h": []
    }
   ],
   "item": true
@@ -128049,7 +128647,7 @@
     "c": [
      "1|#"
     ],
-    "t": "若目標擁有腐蝕，每秒造成{0:+}[Chaos|混沌]傷害",
+    "t": "若目標擁有衰敗，每秒造成{0:+}[Chaos|混沌]傷害",
     "h": [
      "per_minute_to_per_second",
      "1"
@@ -128069,7 +128667,7 @@
     "c": [
      "1|#"
     ],
-    "t": "每秒移除目標身上{0}層的腐蝕",
+    "t": "每秒移除目標身上{0}層的[Decay|衰敗]",
     "h": [
      "per_minute_to_per_second",
      "1"
@@ -131440,7 +132038,7 @@
     "c": [
      "#"
     ],
-    "t": "[Hit|擊中]時[Consume|消耗][Freeze|冰凍]以觸發一陣冰霜爆炸\\n[Hit|擊中]時[Consume|消耗][Ignite|點燃]以觸發一陣餘燼爆破",
+    "t": "[Consume|Consumes] [Freeze] on [Hit] to cause an icy blast\\n[Consume|Consumes] [Ignite] on [Hit] to fire [Projectile|Projectiles]",
     "h": []
    }
   ],
@@ -131512,7 +132110,7 @@
     "c": [
      "10"
     ],
-    "t": "[IgnitedGround|點燃地面]範圍為{0}公尺",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131522,7 +132120,7 @@
     "c": [
      "#"
     ],
-    "t": "[IgnitedGround|點燃地面]範圍為{0}公尺",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metres",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131956,6 +132554,38 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Contagion"
+  ]
+ },
+ {
+  "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "敵人[Poison|中毒]數@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "將[Poison|中毒][AilmentSpread|擴散]至{0}名敵人",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "將[Poison|中毒][AilmentSpread|擴散]至{0}名敵人",
+    "h": []
    }
   ],
   "skill": [
@@ -132983,6 +133613,36 @@
   ],
   "skill": [
    "Mirage Deadeye"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Shade|幽影]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Shade|幽影]持續時間為{0}秒",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shadow Illusion"
   ]
  },
  {
@@ -134855,6 +135515,36 @@
   ],
   "skill": [
    "Despair"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[Trigger|觸發]範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Trigger|觸發]範圍為{0}公尺",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Detonate"
   ]
  },
  {
@@ -137631,7 +138321,7 @@
      "#",
      "#"
     ],
-    "t": "[KillingBlow|Killing Blows] grant [EviscerateAdditionalStrikes|Additional Strikes]",
+    "t": "[KillingBlow|致命一擊]會賦予[EviscerateAdditionalStrikes|額外打擊]",
     "h": []
    }
   ],
@@ -144820,37 +145510,6 @@
  },
  {
   "stats": [
-   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "擊殺時[Poison|中毒][AilmentSpread|散播]範圍@{0}公尺",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "擊殺敵人時，每一影響的[Poison|中毒]都會[AilmentSpread|擴散]至{0}公尺範圍內的一名敵人",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   }
-  ],
-  "skill": [
-   "Herald of Plague"
-  ]
- },
- {
-  "stats": [
    "hinder_chance_%_on_spreading_poioson"
   ],
   "rows": [
@@ -144868,6 +145527,73 @@
     ],
     "t": "有{0}%機率[Hinder|阻礙][Poison|中毒]散播至敵人",
     "h": []
+   }
+  ],
+  "skill": [
+   "Herald of Plague"
+  ]
+ },
+ {
+  "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons",
+   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Poison] [AilmentSpread|Spread] radius on kill\\nNumber of enemies to [Poison]@{1}m\\n{0}",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
    }
   ],
   "skill": [
@@ -153964,6 +154690,23 @@
  },
  {
   "stats": [
+   "husk_decay_rate_increase_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "軀殼每秒失去{0}%更多生命",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
    "zombie_base_decay_rate_permyriad"
   ],
   "rows": [
@@ -153976,23 +154719,6 @@
      "divide_by_one_hundred_0dp",
      "1"
     ]
-   }
-  ],
-  "skill": [
-   "Raise Husk"
-  ]
- },
- {
-  "stats": [
-   "zombie_decay_rate_increase_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "軀殼每秒失去{0}%更多生命",
-    "h": []
    }
   ],
   "skill": [
@@ -159586,7 +160312,7 @@
     "c": [
      "1|#"
     ],
-    "t": "每秒移除目標身上{0}層的腐蝕",
+    "t": "每秒移除目標身上{0}層的[Decay|衰敗]",
     "h": [
      "per_minute_to_per_second",
      "1"

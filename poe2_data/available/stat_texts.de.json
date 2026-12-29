@@ -1473,6 +1473,30 @@
  },
  {
   "stats": [
+   "support_multithrow_damage_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Unterstützte Fertigkeiten verursachen {0}% mehr Schaden",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Unterstützte Fertigkeiten verursachen {0}% weniger Schaden",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "vicious_hex_explosion_delay_ms_maximum"
   ],
   "rows": [
@@ -3479,6 +3503,27 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_added_cooldown_count"
+  ],
+  "rows": [
+   {
+    "c": [
+     "-1|1"
+    ],
+    "t": "{0:+d} Abklingzeit-Nutzung",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d} Abklingzeit-Nutzungen",
+    "h": []
    }
   ]
  },
@@ -8713,14 +8758,14 @@
     "c": [
      "1"
     ],
-    "t": "Unterstützte Fertigkeiten verursachen {0} zusätzliches [Aftershock|Nachbeben] vor und auf jeder Seite des ursprünglichen Bereichs",
+    "t": "Unterstützte Fertigkeiten verursachen {0} zusätzliches [Aftershock|Nachbeben] vor und auf jeder Seite des primären Bereichs",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Unterstützte Fertigkeiten verursachen {0} zusätzliche [Aftershock|Nachbeben] vor und auf jeder Seite des ursprünglichen Bereichs",
+    "t": "Unterstützte Fertigkeiten verursachen {0} zusätzliche [Aftershock|Nachbeben] vor und auf jeder Seite des primären Bereichs",
     "h": []
    }
   ]
@@ -11160,30 +11205,6 @@
     ],
     "t": "Mehr [Attack|Angriffs]schaden bei Gegnern innerhalb 1m@{0}%",
     "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "support_clustertrap_damage_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "Unterstützte Fertigkeiten verursachen {0}% mehr Schaden",
-    "h": []
-   },
-   {
-    "c": [
-     "#|-1"
-    ],
-    "t": "Unterstützte Fertigkeiten verursachen {0}% weniger Schaden",
-    "h": [
-     "negate",
-     "1"
-    ]
    }
   ]
  },
@@ -15109,6 +15130,44 @@
  },
  {
   "stats": [
+   "support_scattered_fragments_projectile_speed_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Unterstützte Fertigkeiten haben {0}% mehr [Projectile|Projektil]geschwindigkeit",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "Unterstützte Fertigkeiten haben {0}% weniger [Projectile|Projektil]geschwindigkeit",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_scattered_fragments_projectile_speed_+%_variation_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Jedes [Fragment|Fragment], das von unterstützten Fertigkeiten abgefeuert wird,\\nhat zufällige [Projectile|Projektil]geschwindigkeit und Winkelausrichtung",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "support_scattershot_skill_speed_+%_final"
   ],
   "rows": [
@@ -16078,6 +16137,30 @@
      "#|-1"
     ],
     "t": "Die [Buff|Stärkung] Tötungsrausch gewährt {0}% verringerte Chance auf [Shock|Schocken]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "support_toxic_residue_poison_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[Projectile|Projektile], die Gaswolken durchquert haben, die von unterstützten Fertigkeiten erzeugt wurden, [Poison|vergiften] bei [Hit|Treffer], mit {0}% mehr [BuffMagnitude|Magnitude]",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "[Projectile|Projektile], die Gaswolken durchquert haben, die von unterstützten Fertigkeiten erzeugt wurden, [Poison|vergiften] bei [Hit|Treffer], mit {0}% weniger [BuffMagnitude|Magnitude]",
     "h": [
      "negate",
      "1"
@@ -24224,35 +24307,6 @@
      "#"
     ],
     "t": "[Chain|Verkettet sich] {0:+d} Mal, nachdem ein [Poison|vergiftetes] Ziel [Hit|getroffen] wurde",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "number_of_additional_chains_when_ambushing"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "[Chain|Verkettungen] aus dem [Ambushing|Hinterhalt]@{0:+d}",
-    "h": []
-   },
-   {
-    "c": [
-     "1"
-    ],
-    "t": "[Chain|Verkettet] sich aus dem [Ambushing|Hinterhalt] {0:+d} Mal",
-    "h": []
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "[Chain|Verkettet] sich aus dem [Ambushing|Hinterhalt] {0:+d} Mal",
     "h": []
    }
   ]
@@ -37598,14 +37652,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% erhöhte [Critical|kritische Treffer]chance mit Fallen",
+    "t": "{0}% erhöhte [Critical|kritische Treffer]chance mit [Trap|Fallen]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% verringerte [Critical|kritische Treffer]chance mit Fallen",
+    "t": "{0}% verringerte [Critical|kritische Treffer]chance mit [Trap|Fallen]",
     "h": [
      "negate",
      "1"
@@ -37684,7 +37738,7 @@
     "c": [
      "#"
     ],
-    "t": "{0:+d}% zu [CriticalDamageBonus|Bonus für kritische Treffer] mit Fallen",
+    "t": "{0}% erhöhter [CriticalDamageBonus|Bonus für kritische Treffer] mit [Trap|Fallen]",
     "h": []
    }
   ]
@@ -40135,7 +40189,7 @@
     "c": [
      "#"
     ],
-    "t": "[HeavyStun|Betäubt] Ziele mit [OpeningBlow|Erstschlägen] schwer",
+    "t": "[HeavyStun|Betäubt] Ziele mit [OpeningBlow|Eröffnungsschlägen] schwer",
     "h": []
    }
   ]
@@ -43745,7 +43799,7 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% erhöhte Elementarwiderstände",
+    "t": "{0}% erhöhte [ElementalDamage|Elementar]widerstände",
     "h": []
    },
    {
@@ -44613,6 +44667,20 @@
      "#"
     ],
     "t": "Ihr könnt nicht von Bluten betroffen werden",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_unaffected_by_poison"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Ihr seid [Unaffected|unbeeinflusst] von [Poison|Gift]",
     "h": []
    }
   ]
@@ -51913,7 +51981,7 @@
     "c": [
      "#"
     ],
-    "t": "Das Töten von dicht beieinander stehenden Gegnern kann Monster aus dem Jenseits hervorlocken",
+    "t": "Blood from slain Enemies in Map merge to summon the Sanguar",
     "h": []
    }
   ]
@@ -61110,6 +61178,27 @@
  },
  {
   "stats": [
+   "local_apply_%_damage_as_corrupted_blood_on_crit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Critical|Kritische Treffer] mit dieser Waffe sind [Corrupting|verderbend]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Critical|Kritische Treffer] mit dieser Waffe verursachen bei [Hit|Treffer]\\n[CorruptedBlood|verderbtes Blut] in Höhe von {0}% des verursachten Schadens",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "area_of_effect_+%_per_25_rampage_stacks"
   ],
   "rows": [
@@ -65525,6 +65614,20 @@
  },
  {
   "stats": [
+   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Fertigkeiten, die durch [Detonator|Detonatoren] detoniert werden, verursachen {0}% mehr Schaden",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "ascendancy_lich_spells_consume_power_charges_for_spell_damage_+%_final"
   ],
   "rows": [
@@ -65540,6 +65643,30 @@
      "#|-1"
     ],
     "t": "[Spell|Zauber], die nicht bereits [Charges|Energie-Ladungen] verbrauchen, verbrauchen wenn möglich eine [Charges|Energie-Ladung], um {0}% weniger Schaden zu verursachen",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "ascendancy_martial_artist_rage_effect_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% mehr [Rage|Rausch]wirkung",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% weniger [Rage|Rausch]wirkung",
     "h": [
      "negate",
      "1"
@@ -68192,7 +68319,7 @@
     "c": [
      "1|#"
     ],
-    "t": "[OpeningBlow|Erstschläge] [LifeLeech|rauben] {0}% des [Physical|physischen] [Attack|Angriffs]schadens als Leben",
+    "t": "[OpeningBlow|Eröffnungsschläge] [LifeLeech|rauben] {0}% des [Physical|physischen] [Attack|Angriffs]schadens als Leben",
     "h": [
      "divide_by_one_hundred",
      "1"
@@ -68245,6 +68372,20 @@
      "per_minute_to_per_second_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "base_mana_cost_+_with_non_channelling_spells_%_maximum_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Nicht kanalisierte [Spell|Zauber] kosten zusätzlich {0}% Eures maximalen Manas",
+    "h": []
    }
   ]
  },
@@ -68481,14 +68622,14 @@
     "c": [
      "1|#"
     ],
-    "t": "{0}% erhöhte Schwelle für [OpeningBlow|Erstschlag]",
+    "t": "{0}% erhöhte Schwelle für [OpeningBlow|Eröffnungsschlag]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "{0}% verringerte Schwelle für [OpeningBlow|Erstschlag]",
+    "t": "{0}% verringerte Schwelle für [OpeningBlow|Eröffnungsschlag]",
     "h": [
      "negate",
      "1"
@@ -68938,6 +69079,20 @@
      "per_minute_to_per_second_2dp_if_required",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "bat_idol_drop_blood_ground_while_moving"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Hinterlasst [BloodGround|blutigen Boden] während in Bewegung, der 25% Eures\\nmaximalen Lebens pro Sekunde als [Physical|physischen] Schaden verursacht",
+    "h": []
    }
   ]
  },
@@ -70343,6 +70498,30 @@
      "#|-1"
     ],
     "t": "{0}% verringerte Zaubergeschwindigkeit für jeden unterschiedlichen [Spell|Zauber], den Ihr in den letzten 8 Sekunden gewirkt habt",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "cast_speed_+%_per_spell_echoed_recently_up_to_30%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% erhöhte Zaubergeschwindigkeit pro [Recently|kürzlich] widergehallten [Spell|Zauber], bis zu 30%",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% verringerte Zaubergeschwindigkeit pro [Recently|kürzlich] widergehallten [Spell|Zauber], bis zu 30%",
     "h": [
      "negate",
      "1"
@@ -77918,6 +78097,27 @@
  },
  {
   "stats": [
+   "empowered_spells_inflict_%_of_damage_as_corrupted_blood_on_hit"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Empowered] [Spell|Spells] are [Corrupting]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Empowered] [Spell|Spells] inflict [CorruptedBlood|Corrupted Blood] on\\n[Hit] equal to {0}% of Damage Dealt",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "enable_chakras"
   ],
   "rows": [
@@ -80977,6 +81177,20 @@
  },
  {
   "stats": [
+   "gain_X_glory_on_reaching_maximum_rage"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Erhaltet {0} [Glory|Ruhm], wenn Ihr maximalen [Rage|Rausch] erreicht",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "gain_X_glory_when_a_shade_is_created"
   ],
   "rows": [
@@ -83516,6 +83730,20 @@
      "1|#"
     ],
     "t": "Ihr habt [Executioner|Henker]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "has_hulking_form"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[HulkingForm|Hulking Form]",
     "h": []
    }
   ]
@@ -89325,6 +89553,23 @@
  },
  {
   "stats": [
+   "life_regeneration_per_minute_%_while_sprinting"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Regeneriert {0}% des maximalen Lebens pro Sekunde während des Sprintens",
+    "h": [
+     "per_minute_to_per_second",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "life_regeneration_per_minute_per_active_buff"
   ],
   "rows": [
@@ -90301,7 +90546,7 @@
     "c": [
      "#"
     ],
-    "t": "[Freeze|Friert] Ziele mit [OpeningBlow|Erstschlägen] ein",
+    "t": "[Freeze|Friert] Ziele mit [OpeningBlow|Eröffnungsschlägen] ein, nicht mehr als einmal pro Gegner",
     "h": []
    }
   ]
@@ -92643,14 +92888,14 @@
     "c": [
      "1"
     ],
-    "t": "[Impales] {0} time on [Hit] with [Slam|Slam] Skills",
+    "t": "[Impale|Spießt] bei [Hit|Treffer] mit [Slam|Hieb]-Fertigkeiten {0} Mal auf",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "[Impales] {0} times on [Hit] with [Slam|Slam] Skills",
+    "t": "[Impale|Spießt] bei [Hit|Treffer] mit [Slam|Hieb]-Fertigkeiten {0} Mal auf",
     "h": []
    }
   ]
@@ -92693,6 +92938,20 @@
      "#"
     ],
     "t": "{0:+d} zu [StunThreshold|Betäubungsschwelle] pro belegter Fassung",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "local_tablet_cannot_be_applied_to_hunting_grounds"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Cannot be applied to Hunting Grounds",
     "h": []
    }
   ]
@@ -95059,6 +95318,41 @@
  },
  {
   "stats": [
+   "map_azmeri_spirit_spawn_x_vampiric_spirits"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains a [VampiricAzmeriSpirit|Bloodbound Feeder]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} [VampiricAzmeriSpirit|Bloodbound Feeders]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_azmeri_spirit_vampiric_spirits_enabled"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "All [ExtraContent|Extra Content] in Map has a chance to be infuenced by the Sanguar",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_bestiary_monster_damage_+%_final"
   ],
   "rows": [
@@ -96997,6 +97291,20 @@
  },
  {
   "stats": [
+   "map_essence_monsters_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Essence] Monsters in Map are Bloodbound",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_expedition2_remnant_generation_has_x_lucky_rolls"
   ],
   "rows": [
@@ -98524,6 +98832,118 @@
  },
  {
   "stats": [
+   "map_monster_additional_standalone_boss-chimerawetlands"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elements",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-crowbell"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Black Crow and many packs of bramble beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-greatwhiteone"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Sandstrider and many packs aquatic mutations",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mudburrowerhead"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Gorian, the Moving Earth and many packs of their brood of vermin",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-mutantbird2"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Chetza, the Feathered Plague and many packs of mutated wildlife",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-quadrilla"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Zekoa, the Headcrusher and many packs of brutish quadrapeds",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-rathbreaker"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Caedron, the Hyena Lord and many packs of lesser beasts",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_monster_additional_standalone_boss-shakari"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains Karash, The Dune Dweller and many packs of arachnoids",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_monster_attack_cast_and_movement_speed_+%"
   ],
   "rows": [
@@ -99663,6 +100083,27 @@
      "subtract_one",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_num_extra_vampire_shrines"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Contains an additional [Shrine|Shrine] to Romira",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Contains {} additional [Shrine|Shrines] to Romira",
+    "h": []
    }
   ]
  },
@@ -101702,6 +102143,27 @@
  },
  {
   "stats": [
+   "map_rogue_exile_spawn_x_vampiric_exiles"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1"
+    ],
+    "t": "Map contains an additional Bloodbound [RogueExile|Rogue Exile]",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains {0} additional Bloodbound [RogueExile|Rogue Exiles]",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_rogue_exiles_damage_+%"
   ],
   "rows": [
@@ -102005,6 +102467,20 @@
  },
  {
   "stats": [
+   "map_stone_circle_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[StoneSummoningCircle|Summoning Circles] are bent to the will of Romira",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "map_stone_circle_chance_+%"
   ],
   "rows": [
@@ -102048,6 +102524,20 @@
      "negate",
      "1"
     ]
+   }
+  ]
+ },
+ {
+  "stats": [
+   "map_strongbox_are_vampiric_chance_%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "100"
+    ],
+    "t": "[Strongbox|Strongboxes] in Map summon Bloodbound [Rarity|Rare] monsters",
+    "h": []
    }
   ]
  },
@@ -103890,6 +104380,20 @@
  },
  {
   "stats": [
+   "map_wildwood_is_vampiric"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Map contains The Crimson Wildwood",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "maps_with_powerful_bosses_additional_essence_+"
   ],
   "rows": [
@@ -105562,6 +106066,23 @@
  },
  {
   "stats": [
+   "minion_base_life_leech_from_physical_attack_damage_permyriad"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Kreaturen [LifeLeech|rauben] {0}% des [Physical|physischen] [Attack|Angriffs]schadens als Leben",
+    "h": [
+     "divide_by_one_hundred",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "minion_base_maximum_cold_damage_resistance_%"
   ],
   "rows": [
@@ -106035,6 +106556,20 @@
      "#"
     ],
     "t": "[Minion|Kreaturen] verursachen {0}% erhöhten [Stun|Betäubungs]aufbau",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "minion_life_leeched_from_hits_also_leeches_x%_to_parent"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Wenn Kreaturen durch ihre [Hit|Treffer] Leben [LifeLeech|rauben],\\n[LifeLeech|raubt] Ihr auch {0}% dieser Menge an Leben",
     "h": []
    }
   ]
@@ -106812,6 +107347,30 @@
  },
  {
   "stats": [
+   "movement_speed_penalty_+%_while_performing_lightning_skills"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% erhöhter Malus auf die Bewegungsgeschwindigkeit vom Benutzen von Blitz-Fertigkeiten, während Ihr in Bewegung seid",
+    "h": []
+   },
+   {
+    "c": [
+     "#|-1"
+    ],
+    "t": "{0}% verringerter Malus auf die Bewegungsgeschwindigkeit vom Benutzen von Blitz-Fertigkeiten, während Ihr in Bewegung seid",
+    "h": [
+     "negate",
+     "1"
+    ]
+   }
+  ]
+ },
+ {
+  "stats": [
    "movement_speed_penalty_+%_while_performing_ready_stance"
   ],
   "rows": [
@@ -107318,6 +107877,20 @@
  },
  {
   "stats": [
+   "non_skill_base_all_damage_%_to_gain_as_fire_with_non_channelling_spells_per_100_current_mana"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Nicht kanalisierte [Spell|Zauber] [Gain|verursachen] {0}% des Schadens als extra [Fire|Feuer]schaden für jede 100 Eures aktuellen Manas",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
    "non_unique_life_flasks_always_applied_with_no_instant_recovery_only_to_you"
   ],
   "rows": [
@@ -107423,14 +107996,14 @@
     "c": [
      "1"
     ],
-    "t": "Jede dritte [Slam|Hieb]-Fertigkeit, die Ihr selbst benutzt und keine Spalten erzeugt, erzeugt {0} zusätzliches [Aftershock|Nachbeben] vor und auf jeder Seite des ursprünglichen Bereichs",
+    "t": "Jede dritte [Slam|Hieb]-Fertigkeit, die Ihr selbst benutzt und keine Spalten erzeugt, erzeugt {0} zusätzliches [Aftershock|Nachbeben] vor und auf jeder Seite des primären Bereichs",
     "h": []
    },
    {
     "c": [
      "2|#"
     ],
-    "t": "Jede dritte [Slam|Hieb]-Fertigkeit, die Ihr selbst benutzt und keine Spalten erzeugt, erzeugt {0} zusätzliche [Aftershock|Nachbeben] vor und auf jeder Seite des ursprünglichen Bereichs",
+    "t": "Jede dritte [Slam|Hieb]-Fertigkeit, die Ihr selbst benutzt und keine Spalten erzeugt, erzeugt {0} zusätzliche [Aftershock|Nachbeben] vor und auf jeder Seite des primären Bereichs",
     "h": []
    }
   ]
@@ -107776,14 +108349,14 @@
     "c": [
      "1|#"
     ],
-    "t": "[OpeningBlow|Erstschläge] haben {0}% erhöhten [CriticalDamageBonus|Bonus für kritische Treffer]",
+    "t": "[OpeningBlow|Eröffnungsschläge] haben {0}% erhöhten [CriticalDamageBonus|Bonus für kritische Treffer]",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[OpeningBlow|Erstschläge] haben {0}% verringerten [CriticalDamageBonus|Bonus für kritische Treffer]",
+    "t": "[OpeningBlow|Eröffnungsschläge] haben {0}% verringerten [CriticalDamageBonus|Bonus für kritische Treffer]",
     "h": [
      "negate",
      "1"
@@ -107800,14 +108373,14 @@
     "c": [
      "1|#"
     ],
-    "t": "[OpeningBlow|Erstschläge] verursachen {0}% erhöhten Schaden",
+    "t": "[OpeningBlow|Eröffnungsschläge] verursachen {0}% erhöhten Schaden",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "[OpeningBlow|Erstschläge] verursachen {0}% verringerten Schaden",
+    "t": "[OpeningBlow|Eröffnungsschläge] verursachen {0}% verringerten Schaden",
     "h": [
      "negate",
      "1"
@@ -109310,7 +109883,7 @@
     "c": [
      "#"
     ],
-    "t": "[Ambushing] [Hit|Hits] inflict [Poison]",
+    "t": "[Ambushing|Hinterhältige] [Hit|Treffer] wenden [Poison|Gift] an",
     "h": []
    }
   ]
@@ -110660,7 +111233,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Every 4 seconds, Recover 4 Life for every 0.5 Life Recovery per second from Regeneration",
+    "t": "Stellt alle 4 Sekunden 4 Leben wieder her für jede 0.5 Lebenswiederherstellung pro Sekunde durch Regeneration",
     "h": []
    }
   ]
@@ -110980,14 +111553,14 @@
     "c": [
      "1|#"
     ],
-    "t": "Erhaltet {0} Leben, wenn Ihr einen [OpeningBlow|Erstschlag] verursacht",
+    "t": "Erhaltet {0} Leben, wenn Ihr einen [OpeningBlow|Eröffnungsschlag] verursacht",
     "h": []
    },
    {
     "c": [
      "#|-1"
     ],
-    "t": "Verliert {0} Leben, wenn Ihr einen [OpeningBlow|Erstschlag] verursacht",
+    "t": "Verliert {0} Leben, wenn Ihr einen [OpeningBlow|Eröffnungsschlag] verursacht",
     "h": [
      "negate",
      "1"
@@ -115774,6 +116347,30 @@
      "2|#"
     ],
     "t": "Fügt einer Karte [ContainsRitual|Ritual-Altäre] hinzu\\n{0} Nutzungen übrig",
+    "h": []
+   }
+  ]
+ },
+ {
+  "stats": [
+   "trap_arming_duration_+%"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#|1"
+    ],
+    "t": "{0}% verkürzte [Trap|Fallen]-[DetonationTime|Detonationszeit]",
+    "h": [
+     "negate",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "{0}% verlängerte [Trap|Fallen]-[DetonationTime|Detonationszeit]",
     "h": []
    }
   ]
@@ -120644,7 +121241,7 @@
     "c": [
      "#"
     ],
-    "t": "Passive (Schlüsselfertigkeiten ausgenommen) im mittleren Radius von zugewiesenen Schlüsselfertigkeiten können ohne Verbindung zum Baum zugewiesen werden",
+    "t": "Passive (Schlüsselfertigkeiten ausgenommen) in einem sehr großen Radius von zugewiesenen Schlüsselfertigkeiten können ohne Verbindung zum Baum zugewiesen werden",
     "h": []
    }
   ]
@@ -120701,20 +121298,6 @@
      "#"
     ],
     "t": "Gemmen[Quality|qualität] gewährt eingefassten Fertigkeiten einen zusätzlichen Effekt",
-    "h": []
-   }
-  ]
- },
- {
-  "stats": [
-   "ascendancy_infiltrator_damage_+%_final_if_detonated_by_detonator"
-  ],
-  "rows": [
-   {
-    "c": [
-     "1|#"
-    ],
-    "t": "Fertigkeiten, die durch [Detonator|Detonatoren] detoniert werden, verursachen {0}% mehr Schaden",
     "h": []
    }
   ]
@@ -120891,7 +121474,7 @@
     "c": [
      "1"
     ],
-    "t": "Conduit of the Stormy Seas also [Trigger|Triggers] Brinerot Arc when you use a [Strike] within its radius",
+    "t": "Leitung der Stürmischen See [Trigger|löst] auch Lichtbogen der Gischtfäulnis aus, wenn Ihr innerhalb ihres Radius einen [Strike|Schlag] benutzt",
     "h": []
    }
   ]
@@ -121870,7 +122453,7 @@
     "c": [
      "1|#"
     ],
-    "t": "Der Verbrauch von Rotklingengeschmiedet erzeugt ein Geschmiedetes Trugbild, das den [Strike|Schlag] [Echo|echot]",
+    "t": "Der Verbrauch von Rotklingengeschmiedet erzeugt ein Geschmiedetes Phantom, das den [Strike|Schlag] [Echo|echot]",
     "h": []
    }
   ]
@@ -122253,7 +122836,7 @@
      "!0",
      "!0"
     ],
-    "t": "• Ausgewählte Fertigkeit hat {0}% erhöhte [Ward|Runenschutz]kosten[Efficiency|effizienz] und keine Reservierung",
+    "t": "• Ausgewählte Fertigkeit hat {0}% erhöhte [Ward|Runenschutz]kosten[Efficiency|effizienz] und keine Basisreservierung",
     "h": []
    }
   ]
@@ -122419,6 +123002,21 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "item": true
+ },
+ {
+  "stats": [
+   "trap_critical_strike_multiplier_+"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0:+d}% zu [CriticalDamageBonus|Bonus für kritische Treffer] mit [Trap|Fallen]",
+    "h": []
    }
   ],
   "item": true
@@ -131425,7 +132023,7 @@
     "c": [
      "#"
     ],
-    "t": "[Consume|Verbraucht] bei [Hit|Treffer] [Freeze|Einfrieren], um eine Eisexplosion zu erzeugen\\n[Consume|Verbraucht] bei [Hit|Treffer] [Ignite|Entzünden], um eine Glutexplosion zu erzeugen",
+    "t": "[Consume|Consumes] [Freeze] on [Hit] to cause an icy blast\\n[Consume|Consumes] [Ignite] on [Hit] to fire [Projectile|Projectiles]",
     "h": []
    }
   ],
@@ -131497,7 +132095,7 @@
     "c": [
      "10"
     ],
-    "t": "Radius von [IgnitedGround|entzündetem Boden] beträgt {0} Meter",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metre",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131507,7 +132105,7 @@
     "c": [
      "#"
     ],
-    "t": "Radius von [IgnitedGround|entzündetem Boden] beträgt {0} Meter",
+    "t": "Explosion and [IgnitedGround|Ignited Ground] radius are {0} metres",
     "h": [
      "divide_by_ten_1dp_if_required",
      "1"
@@ -131941,6 +132539,38 @@
      "milliseconds_to_seconds_2dp_if_required",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Contagion"
+  ]
+ },
+ {
+  "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Anzahl zu [Poison|vergiftender] Gegner@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1"
+    ],
+    "t": "[AilmentSpread|Überträgt] [Poison|Gift] auf {0} Gegner",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[AilmentSpread|Überträgt] [Poison|Gift] auf {0} Gegner",
+    "h": []
    }
   ],
   "skill": [
@@ -132968,6 +133598,36 @@
   ],
   "skill": [
    "Mirage Deadeye"
+  ]
+ },
+ {
+  "stats": [
+   "skill_specific_stat_description_mode"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1000"
+    ],
+    "t": "[Shade|Schatten]dauer beträgt {0} Sekunde",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Shade|Schatten]dauer beträgt {0} Sekunden",
+    "h": [
+     "milliseconds_to_seconds_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Shadow Illusion"
   ]
  },
  {
@@ -134840,6 +135500,36 @@
   ],
   "skill": [
    "Despair"
+  ]
+ },
+ {
+  "stats": [
+   "active_skill_base_area_of_effect_radius"
+  ],
+  "rows": [
+   {
+    "c": [
+     "10"
+    ],
+    "t": "[Trigger|Auslöser]radius beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "[Trigger|Auslöser]radius beträgt {0} Meter",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Detonate"
   ]
  },
  {
@@ -137622,7 +138312,7 @@
      "#",
      "#"
     ],
-    "t": "[KillingBlow|Killing Blows] grant [EviscerateAdditionalStrikes|Additional Strikes]",
+    "t": "[KillingBlow|Tödliche Schläge] gewähren [EviscerateAdditionalStrikes|zusätzliche Schläge]",
     "h": []
    }
   ],
@@ -141247,7 +141937,7 @@
      "#",
      "table_only"
     ],
-    "t": "Ursprüngliche Impuls-[Exposure|Anfälligkeit]\\n[Exposure|Anfälligkeit] pro Impuls\\Maximale [ElementalDamage|elementare] [Exposure|Anfälligkeit] angewendet@{0}%\\n{1}%\\n{2}%",
+    "t": "Primäre Impuls-[Exposure|Anfälligkeit]\\n[Exposure|Anfälligkeit] pro Impuls\\nMaximale angewendete [ElementalDamage|elementare] [Exposure|Anfälligkeit]@{0}%\\n{1}%\\n{2}%",
     "h": []
    },
    {
@@ -141266,7 +141956,7 @@
      "#",
      "#"
     ],
-    "t": "Wendet ursprünglich {0}% [ElementalDamage|elementare] [Exposure|Anfälligkeit] und {1}% [Exposure|Anfälligkeit] pro Impuls an, bis zu einem Maximum von {2}%",
+    "t": "Wendet primär {0}% [ElementalDamage|elementare] [Exposure|Anfälligkeit] und {1}% [Exposure|Anfälligkeit] pro Impuls an, bis zu einem Maximum von {2}%",
     "h": []
    }
   ],
@@ -144811,37 +145501,6 @@
  },
  {
   "stats": [
-   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#",
-     "table_only"
-    ],
-    "t": "[Poison|Gift]-[AilmentSpread|Übertragungs]radius bei Tötung@{0}m",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   },
-   {
-    "c": [
-     "#"
-    ],
-    "t": "Jedes [Poison|Gift], das auf Gegner wirkt, die Ihr tötet, [AilmentSpread|überträgt] sich auf einen Gegner innerhalb von {0} Metern",
-    "h": [
-     "divide_by_ten_1dp_if_required",
-     "1"
-    ]
-   }
-  ],
-  "skill": [
-   "Herald of Plague"
-  ]
- },
- {
-  "stats": [
    "hinder_chance_%_on_spreading_poioson"
   ],
   "rows": [
@@ -144859,6 +145518,73 @@
     ],
     "t": "{0}% Chance, Gegner zu [Hinder|lähmen], wenn Ihr [Poison|Gift] auf sie übertragt",
     "h": []
+   }
+  ],
+  "skill": [
+   "Herald of Plague"
+  ]
+ },
+ {
+  "stats": [
+   "skill_spreads_each_poison_X_times_across_available_targets_when_spreading_poisons",
+   "herald_of_agony_poison_spread_on_kill_radius_base_magnitude_to_grant"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "#",
+     "table_only"
+    ],
+    "t": "[Poison] [AilmentSpread|Spread] radius on kill\\nNumber of enemies to [Poison]@{1}m\\n{0}",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "1",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\nan enemy within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "1"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metre",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
+   },
+   {
+    "c": [
+     "#",
+     "#"
+    ],
+    "t": "Each [Poison] affecting enemies you kill is [AilmentSpread|Spread] to\\n{0} enemies within {1} metres",
+    "h": [
+     "divide_by_ten_1dp_if_required",
+     "2"
+    ]
    }
   ],
   "skill": [
@@ -153955,6 +154681,23 @@
  },
  {
   "stats": [
+   "husk_decay_rate_increase_+%_final"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Hüllen verlieren jede Sekunde {0}% mehr Leben",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Raise Husk"
+  ]
+ },
+ {
+  "stats": [
    "zombie_base_decay_rate_permyriad"
   ],
   "rows": [
@@ -153967,23 +154710,6 @@
      "divide_by_one_hundred_0dp",
      "1"
     ]
-   }
-  ],
-  "skill": [
-   "Raise Husk"
-  ]
- },
- {
-  "stats": [
-   "zombie_decay_rate_increase_+%_final"
-  ],
-  "rows": [
-   {
-    "c": [
-     "#"
-    ],
-    "t": "Hüllen verlieren jede Sekunde {0}% mehr Leben",
-    "h": []
    }
   ],
   "skill": [

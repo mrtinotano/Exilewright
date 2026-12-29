@@ -1005,8 +1005,8 @@ console.assert((b => conquest(b).get('43939')?.over?.name === 'Domineering Comma
   items: { 'jewel:38615': { base: 'Timeless Jewel', implicits: [], mods: [{ id: 'UniqueJewelAlternateTreeInRadiusAbyssal', values: [7, 6858, 1, 1500, 1, 1, 0] }], unique: 'Undying Hate' } } }),
   'a conquered notable is what the player said the game shows, and only marked until then');
 // the passives that can be allocated without being connected (Controlled Metamorphosis' radius, From Nothing's keystone's)
-// Entwined Realities: non-keystone passives in a Medium radius of an allocated keystone, unconnected
-const ENTWINE = radiusNamed('Medium'), entwined = (b, has) => (b.ascNodes || []).some(id => N[id]?.stats?.ascendancy_disconnected_passives_can_be_allocated_around_allocated_keystones)
+// Entwined Realities: non-keystone passives in a Very Large radius of an allocated keystone, unconnected
+const ENTWINE = radiusNamed('Very Large'), entwined = (b, has) => (b.ascNodes || []).some(id => N[id]?.stats?.ascendancy_disconnected_passives_can_be_allocated_around_allocated_keystones)
   ? [...has || b.nodes].filter(k => N[k]?.type === 'keystone').flatMap(k => main.filter(id => N[id].type !== 'keystone' && !ROOTS.has(id) && Math.hypot(N[id].x - N[k].x, N[id].y - N[k].y) <= ENTWINE && mayTake(id, b))) : [];
 const freeNodes = (b, has) => new Set([...jewelsOf(b, has).filter(j => j.R?.free).flatMap(j => main.filter(id => j.in(id) && mayTake(id, b))), ...entwined(b, has)]);
 function prune(nodes, b) {         // keep only what is still connected to nodes[0], or to a start Split Personality opens

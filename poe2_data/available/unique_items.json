@@ -91,7 +91,7 @@
   "name": "Seske's Spoon",
   "name_es": "Cuchara de Seske",
   "name_pt": "Colher de Seske",
-  "name_fr": "Seske's Spoon",
+  "name_fr": "Cuillère de Seske",
   "name_de": "Seskes Löffel",
   "name_ru": "Ложка Сеске",
   "name_ja": "セスケのスプーン",
@@ -481,17 +481,6 @@
     ]
    },
    {
-    "id": "UniqueIncreasedMana12",
-    "text": "+(60—100) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      60,
-      100
-     ]
-    ]
-   },
-   {
     "id": "RingImplicitChaosResistance1",
     "text": "+(7—13)% to Chaos Resistance",
     "stats": [
@@ -510,6 +499,17 @@
       "spells_have_x%_chance_inflict_withered_on_hit",
       25,
       25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana12",
+    "text": "+(60—100) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      60,
+      100
      ]
     ]
    }
@@ -708,6 +708,17 @@
     ]
    },
    {
+    "id": "UniqueMaximumPowerChargesWand_1",
+    "text": "(-1—1) to Maximum Power Charges",
+    "stats": [
+     [
+      "max_power_charges",
+      -1,
+      1
+     ]
+    ]
+   },
+   {
     "id": "UniqueGrantsElementalPowerSkill",
     "text": "power siphon unique elemental art variation [1]visual use power charges elemental epk [1]",
     "stats": [
@@ -798,7 +809,7 @@
   "name_ko": "불사의 손아귀",
   "name_th": "Grasp of Undeath",
   "name_zh": "不死之握",
-  "name_tr": "Güçsüzleştirme Değneği",
+  "name_tr": "Hortlaklığın Kavrayışı",
   "base": "Galvanic Wand",
   "mods": [
    {
@@ -1309,17 +1320,6 @@
     ]
    },
    {
-    "id": "UniqueLocalCriticalStrikeChance3",
-    "text": "+5% to Critical Hit Chance",
-    "stats": [
-     [
-      "local_critical_strike_chance",
-      500,
-      500
-     ]
-    ]
-   },
-   {
     "id": "UniqueLocalIncreasedAttackSpeed1",
     "text": "10% increased Attack Speed",
     "stats": [
@@ -1354,6 +1354,17 @@
       "damage_+%_when_on_low_life",
       100,
       100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalCriticalStrikeChance3",
+    "text": "+5% to Critical Hit Chance",
+    "stats": [
+     [
+      "local_critical_strike_chance",
+      500,
+      500
      ]
     ]
    }
@@ -1720,28 +1731,6 @@
     ]
    },
    {
-    "id": "UniqueLocalIncreasedAccuracy1",
-    "text": "+(30—50) to Accuracy Rating",
-    "stats": [
-     [
-      "local_accuracy_rating",
-      30,
-      50
-     ]
-    ]
-   },
-   {
-    "id": "UniqueStrength2",
-    "text": "+(10—20) to Strength",
-    "stats": [
-     [
-      "additional_strength",
-      10,
-      20
-     ]
-    ]
-   },
-   {
     "id": "UniqueLocalDoubleStunDamage1",
     "text": "Causes Double Stun Buildup",
     "stats": [
@@ -1760,6 +1749,28 @@
       "local_attack_speed_+%",
       -20,
       -20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedAccuracy1",
+    "text": "+(30—50) to Accuracy Rating",
+    "stats": [
+     [
+      "local_accuracy_rating",
+      30,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStrength2",
+    "text": "+(10—20) to Strength",
+    "stats": [
+     [
+      "additional_strength",
+      10,
+      20
      ]
     ]
    }
@@ -2138,17 +2149,6 @@
     ]
    },
    {
-    "id": "UniqueLocalIncreasedAttackSpeed31",
-    "text": "(5—10)% increased Attack Speed",
-    "stats": [
-     [
-      "local_attack_speed_+%",
-      5,
-      10
-     ]
-    ]
-   },
-   {
     "id": "UniqueStrength24",
     "text": "+(15—25) to Strength",
     "stats": [
@@ -2171,6 +2171,28 @@
      [
       "maximum_added_fire_damage_to_attacks_per_25_strength",
       10,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedAttackSpeed31",
+    "text": "(5—10)% increased Attack Speed",
+    "stats": [
+     [
+      "local_attack_speed_+%",
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedAttackSpeed31",
+    "text": "(5—10)% increased Attack Speed",
+    "stats": [
+     [
+      "local_attack_speed_+%",
+      5,
       10
      ]
     ]
@@ -2455,17 +2477,6 @@
     ]
    },
    {
-    "id": "UniqueStrengthRequirements2",
-    "text": "+100 Strength Requirement",
-    "stats": [
-     [
-      "local_strength_requirement_+",
-      100,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueLocalIncreasedPhysicalDamagePercent11",
     "text": "(250—350)% increased Physical Damage",
     "stats": [
@@ -2506,6 +2517,28 @@
       "dummy_stat_display_nothing",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStrengthRequirements2",
+    "text": "+100 Strength Requirement",
+    "stats": [
+     [
+      "local_strength_requirement_+",
+      100,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStrengthRequirements2",
+    "text": "+100 Strength Requirement",
+    "stats": [
+     [
+      "local_strength_requirement_+",
+      100,
+      100
      ]
     ]
    }
@@ -2715,17 +2748,6 @@
     ]
    },
    {
-    "id": "UniqueDexterity2",
-    "text": "+(10—20) to Dexterity",
-    "stats": [
-     [
-      "additional_dexterity",
-      10,
-      20
-     ]
-    ]
-   },
-   {
     "id": "UniqueArrowSpeed1",
     "text": "(50—100)% increased Arrow Speed",
     "stats": [
@@ -2746,6 +2768,28 @@
       -40
      ]
     ]
+   },
+   {
+    "id": "UniqueDexterity2",
+    "text": "+(10—20) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity2",
+    "text": "+(10—20) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      10,
+      20
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -2764,28 +2808,6 @@
   "name_tr": "Demirbağlı",
   "base": "Warden Bow",
   "mods": [
-   {
-    "id": "UniqueMutatedVaalLocalPhysicalDamageReductionRating",
-    "text": "+(100—150) to Armour",
-    "stats": [
-     [
-      "local_base_physical_damage_reduction_rating",
-      100,
-      150
-     ]
-    ]
-   },
-   {
-    "id": "UniqueLocalIncreasedAttackSpeed31",
-    "text": "(5—10)% increased Attack Speed",
-    "stats": [
-     [
-      "local_attack_speed_+%",
-      5,
-      10
-     ]
-    ]
-   },
    {
     "id": "UniqueBlockPercent3",
     "text": "+12% to Block chance",
@@ -2832,6 +2854,50 @@
       "arrow_projectiles_return_if_they_have_pierced_a_fully_armour_broken_target",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedAttackSpeed31",
+    "text": "(5—10)% increased Attack Speed",
+    "stats": [
+     [
+      "local_attack_speed_+%",
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedPhysicalDamageReductionRating1",
+    "text": "+(100—150) to Armour",
+    "stats": [
+     [
+      "base_physical_damage_reduction_rating",
+      100,
+      150
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedAttackSpeed31",
+    "text": "(5—10)% increased Attack Speed",
+    "stats": [
+     [
+      "local_attack_speed_+%",
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedPhysicalDamageReductionRating1",
+    "text": "+(100—150) to Armour",
+    "stats": [
+     [
+      "base_physical_damage_reduction_rating",
+      100,
+      150
      ]
     ]
    }
@@ -2941,6 +3007,17 @@
     ]
    },
    {
+    "id": "UniqueLocalPhysicalDamageAddedAsEachElement1",
+    "text": "Attacks with this Weapon Gain 100% of Physical damage as extra damage of each Element",
+    "stats": [
+     [
+      "local_non_skill_physical_damage_%_to_gain_as_each_element_with_attacks_while_have_this_two_handed_hand_weapon",
+      100,
+      100
+     ]
+    ]
+   },
+   {
     "id": "UniqueManaRegeneration3",
     "text": "(30—50)% increased Mana Regeneration Rate",
     "stats": [
@@ -2952,13 +3029,13 @@
     ]
    },
    {
-    "id": "UniqueLocalPhysicalDamageAddedAsEachElement1",
-    "text": "Attacks with this Weapon Gain 100% of Physical damage as extra damage of each Element",
+    "id": "UniqueManaRegeneration3",
+    "text": "(30—50)% increased Mana Regeneration Rate",
     "stats": [
      [
-      "local_non_skill_physical_damage_%_to_gain_as_each_element_with_attacks_while_have_this_two_handed_hand_weapon",
-      100,
-      100
+      "mana_regeneration_rate_+%",
+      30,
+      50
      ]
     ]
    }
@@ -3342,17 +3419,6 @@
     ]
    },
    {
-    "id": "UniqueLocalIncreasedPhysicalDamagePercent4",
-    "text": "(80—120)% increased Physical Damage",
-    "stats": [
-     [
-      "local_physical_damage_+%",
-      80,
-      120
-     ]
-    ]
-   },
-   {
     "id": "UniqueDamageGainedAsLightning2",
     "text": "Gain (20—30)% of Damage as Extra Lightning Damage",
     "stats": [
@@ -3415,6 +3481,17 @@
       "non_damaging_ailment_effect_+%",
       30,
       50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamagePercent4",
+    "text": "(80—120)% increased Physical Damage",
+    "stats": [
+     [
+      "local_physical_damage_+%",
+      80,
+      120
      ]
     ]
    }
@@ -3674,6 +3751,17 @@
       1
      ]
     ]
+   },
+   {
+    "id": "UniquePurpleShockEffect1",
+    "text": "use unique purple shock effect [1]",
+    "stats": [
+     [
+      "use_unique_purple_shock_effect",
+      1,
+      1
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -3776,17 +3864,6 @@
     ]
    },
    {
-    "id": "UniqueIncreasedCastSpeed4",
-    "text": "(10—20)% increased Cast Speed",
-    "stats": [
-     [
-      "base_cast_speed_+%",
-      10,
-      20
-     ]
-    ]
-   },
-   {
     "id": "UniqueFreezeDamageIncrease1",
     "text": "30% increased Freeze Buildup",
     "stats": [
@@ -3805,6 +3882,17 @@
       "frozen_monsters_take_increased_damage",
       100,
       100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedCastSpeed4",
+    "text": "(10—20)% increased Cast Speed",
+    "stats": [
+     [
+      "base_cast_speed_+%",
+      10,
+      20
      ]
     ]
    }
@@ -4036,28 +4124,6 @@
     ]
    },
    {
-    "id": "UniqueIncreasedCastSpeed4",
-    "text": "(10—20)% increased Cast Speed",
-    "stats": [
-     [
-      "base_cast_speed_+%",
-      10,
-      20
-     ]
-    ]
-   },
-   {
-    "id": "UniqueIgniteChanceIncrease1",
-    "text": "100% increased Flammability Magnitude",
-    "stats": [
-     [
-      "ignite_chance_+%",
-      100,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueIgniteEffect2",
     "text": "100% increased Ignite Magnitude",
     "stats": [
@@ -4076,6 +4142,28 @@
       "ignite_proliferation_radius_15",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIgniteChanceIncrease1",
+    "text": "100% increased Flammability Magnitude",
+    "stats": [
+     [
+      "ignite_chance_+%",
+      100,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedCastSpeed4",
+    "text": "(10—20)% increased Cast Speed",
+    "stats": [
+     [
+      "base_cast_speed_+%",
+      10,
+      20
      ]
     ]
    }
@@ -4418,17 +4506,6 @@
     ]
    },
    {
-    "id": "UniqueIntelligence9",
-    "text": "+(20—30) to Intelligence",
-    "stats": [
-     [
-      "additional_intelligence",
-      20,
-      30
-     ]
-    ]
-   },
-   {
     "id": "UniqueMinionDamage2",
     "text": "Minions deal (80—120)% increased Damage",
     "stats": [
@@ -4458,6 +4535,17 @@
       "base_spirit_reservation_efficiency_+%",
       30,
       50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence9",
+    "text": "+(20—30) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      20,
+      30
      ]
     ]
    }
@@ -5114,17 +5202,6 @@
     ]
    },
    {
-    "id": "UniqueLocalNoWeaponPhysicalDamage1",
-    "text": "No Physical Damage",
-    "stats": [
-     [
-      "local_weapon_no_physical_damage",
-      1,
-      1
-     ]
-    ]
-   },
-   {
     "id": "UniqueLocalAddedFireDamage10",
     "text": "Adds (234—268) to (332—410) Fire Damage",
     "stats": [
@@ -5184,6 +5261,17 @@
      ],
      [
       "unique_oros_sacrifice_frenzy_art_variation",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalNoWeaponPhysicalDamage1",
+    "text": "No Physical Damage",
+    "stats": [
+     [
+      "local_weapon_no_physical_damage",
       1,
       1
      ]
@@ -5482,6 +5570,28 @@
   "base": "Oak Greathammer",
   "mods": [
    {
+    "id": "UniqueLifeGainedFromEnemyDeath6",
+    "text": "Gain (10—20) Life per enemy killed",
+    "stats": [
+     [
+      "base_life_gained_on_enemy_death",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAftershockChance1",
+    "text": "Slam Skills you use yourself cause an additional Aftershock",
+    "stats": [
+     [
+      "unique_hrimnors_hymn_slams_you_use_+1_aftershock",
+      100,
+      100
+     ]
+    ]
+   },
+   {
     "id": "UniqueLocalIncreasedPhysicalDamagePercent4",
     "text": "(80—120)% increased Physical Damage",
     "stats": [
@@ -5504,24 +5614,46 @@
     ]
    },
    {
-    "id": "UniqueLifeGainedFromEnemyDeath6",
-    "text": "Gain (10—20) Life per enemy killed",
+    "id": "UniqueLocalIncreasedPhysicalDamagePercent4",
+    "text": "(80—120)% increased Physical Damage",
     "stats": [
      [
-      "base_life_gained_on_enemy_death",
-      10,
-      20
+      "local_physical_damage_+%",
+      80,
+      120
      ]
     ]
    },
    {
-    "id": "UniqueAftershockChance1",
-    "text": "Slam Skills you use yourself cause an additional Aftershock",
+    "id": "AmuletImplicitStrength1",
+    "text": "+(10—15) to Strength",
     "stats": [
      [
-      "unique_hrimnors_hymn_slams_you_use_+1_aftershock",
-      100,
-      100
+      "additional_strength",
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamagePercent4",
+    "text": "(80—120)% increased Physical Damage",
+    "stats": [
+     [
+      "local_physical_damage_+%",
+      80,
+      120
+     ]
+    ]
+   },
+   {
+    "id": "AmuletImplicitStrength1",
+    "text": "+(10—15) to Strength",
+    "stats": [
+     [
+      "additional_strength",
+      10,
+      15
      ]
     ]
    }
@@ -6072,17 +6204,6 @@
     ]
    },
    {
-    "id": "UniqueIntelligence9",
-    "text": "+(20—30) to Intelligence",
-    "stats": [
-     [
-      "additional_intelligence",
-      20,
-      30
-     ]
-    ]
-   },
-   {
     "id": "UniqueLocalStunDamageIncrease2",
     "text": "Causes (150—200)% increased Stun Buildup",
     "stats": [
@@ -6101,6 +6222,28 @@
       "local_all_damage_can_chill",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence9",
+    "text": "+(20—30) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence9",
+    "text": "+(20—30) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      20,
+      30
      ]
     ]
    }
@@ -6397,28 +6540,6 @@
   "base": "Rattling Sceptre",
   "mods": [
    {
-    "id": "RingImplicitIncreasedMana1",
-    "text": "+(20—30) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      20,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueIntelligence3",
-    "text": "+(5—10) to Intelligence",
-    "stats": [
-     [
-      "additional_intelligence",
-      5,
-      10
-     ]
-    ]
-   },
-   {
     "id": "UniqueManaRegeneration1",
     "text": "(10—30)% increased Mana Regeneration Rate",
     "stats": [
@@ -6437,6 +6558,28 @@
       "non_skill_base_all_damage_%_to_gain_as_chaos_per_active_undead_minion",
       5,
       5
+     ]
+    ]
+   },
+   {
+    "id": "RingImplicitIncreasedMana1",
+    "text": "+(20—30) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence3",
+    "text": "+(5—10) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      5,
+      10
      ]
     ]
    }
@@ -6523,6 +6666,17 @@
     "stats": [
      [
       "raised_zombies_have_infinite_duration",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueSareshRaiseZombieArtVariation1",
+    "text": "unique arm of saresh zombie art variation [1]",
+    "stats": [
+     [
+      "unique_arm_of_saresh_zombie_art_variation",
       1,
       1
      ]
@@ -6784,17 +6938,6 @@
     ]
    },
    {
-    "id": "UniqueLightRadius9",
-    "text": "25% increased Light Radius",
-    "stats": [
-     [
-      "light_radius_+%",
-      25,
-      25
-     ]
-    ]
-   },
-   {
     "id": "UniqueStrength10",
     "text": "+(20—30) to Strength",
     "stats": [
@@ -6829,6 +6972,17 @@
       "has_unique_fire_shrine_effect",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightRadius9",
+    "text": "25% increased Light Radius",
+    "stats": [
+     [
+      "light_radius_+%",
+      25,
+      25
      ]
     ]
    },
@@ -6910,17 +7064,6 @@
     ]
    },
    {
-    "id": "UniqueLightRadius9",
-    "text": "25% increased Light Radius",
-    "stats": [
-     [
-      "light_radius_+%",
-      25,
-      25
-     ]
-    ]
-   },
-   {
     "id": "UniqueColdShrine1",
     "text": "Grants effect of Guided Freezing Shrine",
     "stats": [
@@ -6928,6 +7071,17 @@
       "has_unique_cold_shrine_effect",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightRadius9",
+    "text": "25% increased Light Radius",
+    "stats": [
+     [
+      "light_radius_+%",
+      25,
+      25
      ]
     ]
    },
@@ -7009,17 +7163,6 @@
     ]
    },
    {
-    "id": "UniqueLightRadius9",
-    "text": "25% increased Light Radius",
-    "stats": [
-     [
-      "light_radius_+%",
-      25,
-      25
-     ]
-    ]
-   },
-   {
     "id": "UniqueLightningShrine1",
     "text": "Grants effect of Guided Tempest Shrine",
     "stats": [
@@ -7038,6 +7181,17 @@
       "local_spirit_+%",
       -50,
       -50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightRadius9",
+    "text": "25% increased Light Radius",
+    "stats": [
+     [
+      "light_radius_+%",
+      25,
+      25
      ]
     ]
    }
@@ -7340,17 +7494,6 @@
     ]
    },
    {
-    "id": "AmuletImplicitStrength1",
-    "text": "+(10—15) to Strength",
-    "stats": [
-     [
-      "additional_strength",
-      10,
-      15
-     ]
-    ]
-   },
-   {
     "id": "UniqueAttackerTakesDamage1",
     "text": "(4—5) to (8—10) Physical Thorns damage",
     "stats": [
@@ -7363,6 +7506,17 @@
       "thorns_maximum_base_physical_damage",
       8,
       10
+     ]
+    ]
+   },
+   {
+    "id": "AmuletImplicitStrength1",
+    "text": "+(10—15) to Strength",
+    "stats": [
+     [
+      "additional_strength",
+      10,
+      15
      ]
     ]
    }
@@ -7450,28 +7604,6 @@
     ]
    },
    {
-    "id": "UniqueIgniteChanceIncrease1",
-    "text": "100% increased Flammability Magnitude",
-    "stats": [
-     [
-      "ignite_chance_+%",
-      100,
-      100
-     ]
-    ]
-   },
-   {
-    "id": "UniqueLightRadius7",
-    "text": "30% increased Light Radius",
-    "stats": [
-     [
-      "light_radius_+%",
-      30,
-      30
-     ]
-    ]
-   },
-   {
     "id": "RingImplicitFireResistance1",
     "text": "+(20—30)% to Fire Resistance",
     "stats": [
@@ -7501,6 +7633,72 @@
       "ignites_you_inflict_deal_damage_+%_faster_per_ignite_inflicted_recently_up_to_200%",
       10,
       10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIgniteChanceIncrease1",
+    "text": "100% increased Flammability Magnitude",
+    "stats": [
+     [
+      "ignite_chance_+%",
+      100,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightRadius7",
+    "text": "30% increased Light Radius",
+    "stats": [
+     [
+      "light_radius_+%",
+      30,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIgniteChanceIncrease1",
+    "text": "100% increased Flammability Magnitude",
+    "stats": [
+     [
+      "ignite_chance_+%",
+      100,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightRadius7",
+    "text": "30% increased Light Radius",
+    "stats": [
+     [
+      "light_radius_+%",
+      30,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIgniteChanceIncrease1",
+    "text": "100% increased Flammability Magnitude",
+    "stats": [
+     [
+      "ignite_chance_+%",
+      100,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightRadius7",
+    "text": "30% increased Light Radius",
+    "stats": [
+     [
+      "light_radius_+%",
+      30,
+      30
      ]
     ]
    }
@@ -7540,17 +7738,6 @@
       "local_critical_strike_chance",
       300,
       500
-     ]
-    ]
-   },
-   {
-    "id": "UniqueManaRegeneration13",
-    "text": "(25—40)% increased Mana Regeneration Rate",
-    "stats": [
-     [
-      "mana_regeneration_rate_+%",
-      25,
-      40
      ]
     ]
    },
@@ -7596,6 +7783,17 @@
       29
      ]
     ]
+   },
+   {
+    "id": "UniqueManaRegeneration13",
+    "text": "(25—40)% increased Mana Regeneration Rate",
+    "stats": [
+     [
+      "mana_regeneration_rate_+%",
+      25,
+      40
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -7631,17 +7829,6 @@
     ]
    },
    {
-    "id": "UniqueIncreasedAccuracy2",
-    "text": "+(50—100) to Accuracy Rating",
-    "stats": [
-     [
-      "accuracy_rating",
-      50,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueStunDuration1",
     "text": "(10—20)% increased Stun Duration",
     "stats": [
@@ -7671,6 +7858,28 @@
       "melee_damage_+%_vs_heavy_stunned_enemies",
       35,
       50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedAccuracy4",
+    "text": "+(50—100) to Accuracy Rating",
+    "stats": [
+     [
+      "local_accuracy_rating",
+      50,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedAccuracy4",
+    "text": "+(50—100) to Accuracy Rating",
+    "stats": [
+     [
+      "local_accuracy_rating",
+      50,
+      100
      ]
     ]
    }
@@ -8004,6 +8213,17 @@
       1
      ]
     ]
+   },
+   {
+    "id": "DealNoElementalDamageUnique__1",
+    "text": "Deal no Elemental Damage",
+    "stats": [
+     [
+      "deal_no_elemental_damage",
+      1,
+      1
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -8210,17 +8430,6 @@
     ]
    },
    {
-    "id": "UniqueLocalNoWeaponPhysicalDamage1",
-    "text": "No Physical Damage",
-    "stats": [
-     [
-      "local_weapon_no_physical_damage",
-      1,
-      1
-     ]
-    ]
-   },
-   {
     "id": "UniqueShockChanceIncrease1",
     "text": "(50—100)% increased chance to Shock",
     "stats": [
@@ -8237,6 +8446,28 @@
     "stats": [
      [
       "local_damage_roll_always_min_or_max",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalNoWeaponPhysicalDamage1",
+    "text": "No Physical Damage",
+    "stats": [
+     [
+      "local_weapon_no_physical_damage",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalNoWeaponPhysicalDamage1",
+    "text": "No Physical Damage",
+    "stats": [
+     [
+      "local_weapon_no_physical_damage",
       1,
       1
      ]
@@ -9408,17 +9639,6 @@
   "base": "Trarthan Cannon",
   "mods": [
    {
-    "id": "UniqueLocalIncreasedPhysicalDamagePercent24",
-    "text": "(300—400)% increased Physical Damage",
-    "stats": [
-     [
-      "local_physical_damage_+%",
-      300,
-      400
-     ]
-    ]
-   },
-   {
     "id": "UniqueLocalNoCriticalStrikeMultiplier1",
     "text": "Hits with this Weapon have no Critical Damage Bonus",
     "stats": [
@@ -9448,6 +9668,17 @@
       "gain_stack_of_disorderly_conduct_every_x_grenade_skills_used",
       1,
       2
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamagePercent24",
+    "text": "(300—400)% increased Physical Damage",
+    "stats": [
+     [
+      "local_physical_damage_+%",
+      300,
+      400
      ]
     ]
    }
@@ -10113,7 +10344,7 @@
   "name_ko": "잘라틀의 노여움",
   "name_th": "Zalatl's Ire",
   "name_zh": "札爾特之怒",
-  "name_tr": "Zalatl's Ire",
+  "name_tr": "Zalatl'ın Gazabı",
   "base": "Condemned Talisman",
   "mods": [
    {
@@ -10351,6 +10582,17 @@
       "skill_glory_gain_per_2_seconds",
       2,
       5
+     ]
+    ]
+   },
+   {
+    "id": "UniqueWerebearArtVariation1",
+    "text": "werebear unique art variation [1]",
+    "stats": [
+     [
+      "werebear_unique_art_variation",
+      1,
+      1
      ]
     ]
    }
@@ -11117,17 +11359,6 @@
   "base": "Ringmail Gauntlets",
   "mods": [
    {
-    "id": "UniqueIncreasedLife5",
-    "text": "+(30—50) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      30,
-      50
-     ]
-    ]
-   },
-   {
     "id": "UniqueAddedPhysicalDamage3",
     "text": "Adds (2—3) to (5—6) Physical Damage to Attacks",
     "stats": [
@@ -11172,6 +11403,28 @@
      [
       "local_armour_and_evasion_+%",
       50,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife5",
+    "text": "+(30—50) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      30,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife5",
+    "text": "+(30—50) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      30,
       50
      ]
     ]
@@ -14171,6 +14424,28 @@
     ]
    },
    {
+    "id": "UniqueCriticalMultiplier2",
+    "text": "(20—30)% increased Critical Damage Bonus",
+    "stats": [
+     [
+      "base_critical_strike_multiplier_+",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLifeGainedFromEnemyDeath12",
+    "text": "Gain (25—35) Life per enemy killed",
+    "stats": [
+     [
+      "base_life_gained_on_enemy_death",
+      25,
+      35
+     ]
+    ]
+   },
+   {
     "id": "UniqueLifeFlaskNoRecovery1",
     "text": "Flasks do not recover Life",
     "stats": [
@@ -14189,17 +14464,6 @@
       "on_kill_effects_occur_twice",
       1,
       1
-     ]
-    ]
-   },
-   {
-    "id": "UniqueCriticalMultiplier2",
-    "text": "(20—30)% increased Critical Damage Bonus",
-    "stats": [
-     [
-      "base_critical_strike_multiplier_+",
-      20,
-      30
      ]
     ]
    }
@@ -14289,17 +14553,6 @@
     ]
    },
    {
-    "id": "UniqueLocalIncreasedEnergyShieldPercent1",
-    "text": "(60—100)% increased Energy Shield",
-    "stats": [
-     [
-      "local_energy_shield_+%",
-      60,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueCriticalStrikeChance3",
     "text": "(30—40)% increased Critical Hit Chance",
     "stats": [
@@ -14339,6 +14592,28 @@
      [
       "mana_regeneration_rate_+%_if_crit_recently",
       100,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEnergyShieldPercent1",
+    "text": "(60—100)% increased Energy Shield",
+    "stats": [
+     [
+      "local_energy_shield_+%",
+      60,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEnergyShieldPercent1",
+    "text": "(60—100)% increased Energy Shield",
+    "stats": [
+     [
+      "local_energy_shield_+%",
+      60,
       100
      ]
     ]
@@ -14714,7 +14989,7 @@
     ]
    },
    {
-    "id": "UniqueMutatedVaalLifeRegenerationRatePercentage",
+    "id": "AmuletImplicitLifeRegenerationPercent1",
     "text": "Regenerate (1.5—3)% of maximum Life per second",
     "stats": [
      [
@@ -14836,6 +15111,17 @@
       "hits_against_self_have_armour_break_physical_damage_%_dealt_as_armour_break",
       40,
       60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDivineArmourBrokenVisual1",
+    "text": "armour break on self has divine visual effect [1]",
+    "stats": [
+     [
+      "armour_break_on_self_has_divine_visual_effect",
+      1,
+      1
      ]
     ]
    }
@@ -15075,17 +15361,6 @@
   "base": "Embroidered Gloves",
   "mods": [
    {
-    "id": "UniqueLocalIncreasedEnergyShieldPercent1",
-    "text": "(60—100)% increased Energy Shield",
-    "stats": [
-     [
-      "local_energy_shield_+%",
-      60,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueIncreasedMana12",
     "text": "+(60—100) to maximum Mana",
     "stats": [
@@ -15126,6 +15401,28 @@
       "elemental_penetration_can_go_down_to_override",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEnergyShieldPercent1",
+    "text": "(60—100)% increased Energy Shield",
+    "stats": [
+     [
+      "local_energy_shield_+%",
+      60,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEnergyShieldPercent1",
+    "text": "(60—100)% increased Energy Shield",
+    "stats": [
+     [
+      "local_energy_shield_+%",
+      60,
+      100
      ]
     ]
    }
@@ -15404,12 +15701,7 @@
     ]
    }
   ],
-  "unmatched": [
-   "Attacks Gain (10—20)% of Damage as Extra Physical Damage",
-   "Gain (3—5) Rage on Melee Hit",
-   "50% less Rage effect",
-   "Gain a (15—25) Glory on reaching Maximum Rage"
-  ],
+  "unmatched": [],
   "stonefist": [
    {
     "id": "HandWrapsUniqueLocalIncreasedPhysicalDamageReductionRatingPercent29",
@@ -15419,6 +15711,50 @@
       "hand_wraps_evasion_rating_and_energy_shield_+%_final",
       15,
       20
+     ]
+    ]
+   },
+   {
+    "id": "HandWrapsUniqueAddedPhysicalDamage12",
+    "text": "Attacks Gain (10—20)% of Damage as Extra Physical Damage",
+    "stats": [
+     [
+      "non_skill_base_all_damage_%_to_gain_as_physical_with_attacks",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "HandWrapsUniqueJaggedGroundOnAftershockChance1",
+    "text": "Gain (3—5) Rage on Melee Hit",
+    "stats": [
+     [
+      "gain_x_rage_on_melee_hit",
+      3,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "HandWrapsUniqueGloryGeneration1",
+    "text": "50% less Rage effect",
+    "stats": [
+     [
+      "ascendancy_martial_artist_rage_effect_+%_final",
+      -50,
+      -50
+     ]
+    ]
+   },
+   {
+    "id": "HandWrapsUniqueSkillDetonationTime1",
+    "text": "Gain a (15—25) Glory on reaching Maximum Rage",
+    "stats": [
+     [
+      "gain_X_glory_on_reaching_maximum_rage",
+      15,
+      25
      ]
     ]
    },
@@ -16411,28 +16747,6 @@
   "base": "Straw Sandals",
   "mods": [
    {
-    "id": "UniqueIntelligence3",
-    "text": "+(5—10) to Intelligence",
-    "stats": [
-     [
-      "additional_intelligence",
-      5,
-      10
-     ]
-    ]
-   },
-   {
-    "id": "BootsImplicitMovementSpeedVerisium2",
-    "text": "10% increased Movement Speed",
-    "stats": [
-     [
-      "base_movement_velocity_+%",
-      10,
-      10
-     ]
-    ]
-   },
-   {
     "id": "UniqueEnergyShieldDelay3",
     "text": "100% faster start of Energy Shield Recharge",
     "stats": [
@@ -16462,6 +16776,50 @@
       "local_energy_shield",
       20,
       30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence3",
+    "text": "+(5—10) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "BootsImplicitMovementSpeedVerisium2",
+    "text": "10% increased Movement Speed",
+    "stats": [
+     [
+      "base_movement_velocity_+%",
+      10,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence3",
+    "text": "+(5—10) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      5,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "BootsImplicitMovementSpeedVerisium2",
+    "text": "10% increased Movement Speed",
+    "stats": [
+     [
+      "base_movement_velocity_+%",
+      10,
+      10
      ]
     ]
    }
@@ -16588,17 +16946,6 @@
   "base": "Mail Sabatons",
   "mods": [
    {
-    "id": "BootsImplicitMovementSpeedVerisium2",
-    "text": "10% increased Movement Speed",
-    "stats": [
-     [
-      "base_movement_velocity_+%",
-      10,
-      10
-     ]
-    ]
-   },
-   {
     "id": "UniqueLocalIncreasedArmourAndEvasion2",
     "text": "(60—100)% increased Armour and Evasion",
     "stats": [
@@ -16639,6 +16986,28 @@
       "stun_and_ailment_threshold_+",
       30,
       50
+     ]
+    ]
+   },
+   {
+    "id": "BootsImplicitMovementSpeedVerisium2",
+    "text": "10% increased Movement Speed",
+    "stats": [
+     [
+      "base_movement_velocity_+%",
+      10,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "BootsImplicitMovementSpeedVerisium2",
+    "text": "10% increased Movement Speed",
+    "stats": [
+     [
+      "base_movement_velocity_+%",
+      10,
+      10
      ]
     ]
    }
@@ -16793,17 +17162,6 @@
     ]
    },
    {
-    "id": "UniqueIncreasedLife3",
-    "text": "+(40—60) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      40,
-      60
-     ]
-    ]
-   },
-   {
     "id": "UniqueStunThreshold7",
     "text": "+(60—80) to Stun Threshold",
     "stats": [
@@ -16838,6 +17196,28 @@
       "thorns_maximum_base_physical_damage",
       20,
       25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife3",
+    "text": "+(40—60) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      40,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife3",
+    "text": "+(40—60) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      40,
+      60
      ]
     ]
    }
@@ -16942,17 +17322,6 @@
     ]
    },
    {
-    "id": "UniqueItemFoundRarityIncrease2",
-    "text": "(10—15)% increased Rarity of Items found",
-    "stats": [
-     [
-      "base_item_found_rarity_+%",
-      10,
-      15
-     ]
-    ]
-   },
-   {
     "id": "AmuletImplicitDexterity1",
     "text": "+(10—15) to Dexterity",
     "stats": [
@@ -16984,6 +17353,28 @@
       40
      ]
     ]
+   },
+   {
+    "id": "UniqueItemFoundRarityIncrease2",
+    "text": "(10—15)% increased Rarity of Items found",
+    "stats": [
+     [
+      "base_item_found_rarity_+%",
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueItemFoundRarityIncrease2",
+    "text": "(10—15)% increased Rarity of Items found",
+    "stats": [
+     [
+      "base_item_found_rarity_+%",
+      10,
+      15
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -17010,17 +17401,6 @@
       "local_evasion_and_energy_shield_+%",
       100,
       150
-     ]
-    ]
-   },
-   {
-    "id": "UniqueIncreasedMana5",
-    "text": "+(30—50) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      30,
-      50
      ]
     ]
    },
@@ -17056,6 +17436,28 @@
       15
      ]
     ]
+   },
+   {
+    "id": "UniqueIncreasedMana5",
+    "text": "+(30—50) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      30,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana5",
+    "text": "+(30—50) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      30,
+      50
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -17086,39 +17488,6 @@
     ]
    },
    {
-    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent2",
-    "text": "(100—150)% increased Armour",
-    "stats": [
-     [
-      "local_physical_damage_reduction_rating_+%",
-      100,
-      150
-     ]
-    ]
-   },
-   {
-    "id": "UniqueIncreasedLife7",
-    "text": "+(80—100) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      80,
-      100
-     ]
-    ]
-   },
-   {
-    "id": "UniqueMovementVelocity9",
-    "text": "15% increased Movement Speed",
-    "stats": [
-     [
-      "base_movement_velocity_+%",
-      15,
-      15
-     ]
-    ]
-   },
-   {
     "id": "UniqueHazardCriticalStrikeChance1",
     "text": "(10—20)% increased Hazard Critical Hit Chance",
     "stats": [
@@ -17137,6 +17506,39 @@
       "hazard_critical_strike_multiplier_+",
       50,
       50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife7",
+    "text": "+(80—100) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      80,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent2",
+    "text": "(100—150)% increased Armour",
+    "stats": [
+     [
+      "local_physical_damage_reduction_rating_+%",
+      100,
+      150
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMovementVelocity9",
+    "text": "15% increased Movement Speed",
+    "stats": [
+     [
+      "base_movement_velocity_+%",
+      15,
+      15
      ]
     ]
    }
@@ -17198,6 +17600,17 @@
       "movement_velocity_+%_per_frenzy_charge",
       5,
       5
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightRadius1",
+    "text": "25% reduced Light Radius",
+    "stats": [
+     [
+      "light_radius_+%",
+      -25,
+      -25
      ]
     ]
    },
@@ -17478,17 +17891,6 @@
     ]
    },
    {
-    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent7",
-    "text": "(50—100)% increased Armour",
-    "stats": [
-     [
-      "local_physical_damage_reduction_rating_+%",
-      50,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueReducedLocalAttributeRequirements3",
     "text": "50% increased Attribute Requirements",
     "stats": [
@@ -17509,6 +17911,28 @@
       30
      ]
     ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent7",
+    "text": "(50—100)% increased Armour",
+    "stats": [
+     [
+      "local_physical_damage_reduction_rating_+%",
+      50,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent7",
+    "text": "(50—100)% increased Armour",
+    "stats": [
+     [
+      "local_physical_damage_reduction_rating_+%",
+      50,
+      100
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -17524,7 +17948,7 @@
   "name_ko": "우레걸음",
   "name_th": "Thunderstep",
   "name_zh": "雷霆步伐",
-  "name_tr": "Yıldırım Adımı",
+  "name_tr": "Gürleyen Adım",
   "base": "Studded Boots",
   "mods": [
    {
@@ -17745,28 +18169,6 @@
     ]
    },
    {
-    "id": "UniqueLocalIncreasedEnergyShieldPercent10",
-    "text": "(50—100)% increased Energy Shield",
-    "stats": [
-     [
-      "local_energy_shield_+%",
-      50,
-      100
-     ]
-    ]
-   },
-   {
-    "id": "UniqueIntelligence6",
-    "text": "+(10—20) to Intelligence",
-    "stats": [
-     [
-      "additional_intelligence",
-      10,
-      20
-     ]
-    ]
-   },
-   {
     "id": "UniqueCurseNoActivationDelay1",
     "text": "Curses have no Activation Delay",
     "stats": [
@@ -17796,6 +18198,50 @@
       "keystone_hex_master",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence6",
+    "text": "+(10—20) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEnergyShieldPercent10",
+    "text": "(50—100)% increased Energy Shield",
+    "stats": [
+     [
+      "local_energy_shield_+%",
+      50,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence6",
+    "text": "+(10—20) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEnergyShieldPercent10",
+    "text": "(50—100)% increased Energy Shield",
+    "stats": [
+     [
+      "local_energy_shield_+%",
+      50,
+      100
      ]
     ]
    }
@@ -18016,6 +18462,28 @@
     ]
    },
    {
+    "id": "TrapImplicitPhysicalDamagePins1",
+    "text": "Physical Damage is Pinning",
+    "stats": [
+     [
+      "base_physical_damage_can_pin",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity2",
+    "text": "+(10—20) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      10,
+      20
+     ]
+    ]
+   },
+   {
     "id": "UniqueLocalIncreasedEvasionRatingPercent2",
     "text": "(50—80)% increased Evasion Rating",
     "stats": [
@@ -18038,13 +18506,13 @@
     ]
    },
    {
-    "id": "TrapImplicitPhysicalDamagePins1",
-    "text": "Physical Damage is Pinning",
+    "id": "UniqueLocalIncreasedEvasionRatingPercent2",
+    "text": "(50—80)% increased Evasion Rating",
     "stats": [
      [
-      "base_physical_damage_can_pin",
-      1,
-      1
+      "local_evasion_rating_+%",
+      50,
+      80
      ]
     ]
    }
@@ -18286,22 +18754,22 @@
     ]
    },
    {
-    "id": "BodyArmourImplicitCannotBeLightStunned1",
-    "text": "Cannot be Light Stunned",
+    "id": "UniqueNoSlowPotency1",
+    "text": "Your speed is unaffected by Slows",
     "stats": [
      [
-      "cannot_be_light_stunned",
+      "slows_have_no_potency_on_you",
       1,
       1
      ]
     ]
    },
    {
-    "id": "UniqueNoSlowPotency1",
-    "text": "Your speed is unaffected by Slows",
+    "id": "BodyArmourImplicitCannotBeLightStunned1",
+    "text": "Cannot be Light Stunned",
     "stats": [
      [
-      "slows_have_no_potency_on_you",
+      "cannot_be_light_stunned",
       1,
       1
      ]
@@ -18324,17 +18792,6 @@
   "name_tr": "Alacakaranlık İlleti",
   "base": "Bold Sabatons",
   "mods": [
-   {
-    "id": "UniqueImpuritySkill1",
-    "text": "",
-    "stats": [
-     [
-      "dummy_stat_display_nothing",
-      1,
-      1
-     ]
-    ]
-   },
    {
     "id": "UniqueMovementVelocity31",
     "text": "(20—25)% increased Movement Speed",
@@ -18387,6 +18844,17 @@
       "chaos_damage_reduction_%_from_evasion_rating",
       40,
       50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueImpuritySkill1",
+    "text": "",
+    "stats": [
+     [
+      "dummy_stat_display_nothing",
+      1,
+      1
      ]
     ]
    }
@@ -18702,17 +19170,6 @@
     ]
    },
    {
-    "id": "UniqueIncreasedLife3",
-    "text": "+(40—60) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      40,
-      60
-     ]
-    ]
-   },
-   {
     "id": "UniqueGainRageWhenHit1",
     "text": "Gain 5 Rage when Hit by an Enemy",
     "stats": [
@@ -18752,6 +19209,28 @@
      [
       "base_life_regeneration_rate_per_minute_per_rage",
       60,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife3",
+    "text": "+(40—60) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      40,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife3",
+    "text": "+(40—60) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      40,
       60
      ]
     ]
@@ -18912,17 +19391,6 @@
   "base": "Pilgrim Vestments",
   "mods": [
    {
-    "id": "UniqueLocalIncreasedArmourAndEnergyShield5",
-    "text": "(50—100)% increased Armour and Energy Shield",
-    "stats": [
-     [
-      "local_armour_and_energy_shield_+%",
-      50,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueIncreasedSpirit1",
     "text": "+100 to Spirit",
     "stats": [
@@ -18954,6 +19422,28 @@
       1
      ]
     ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEnergyShield5",
+    "text": "(50—100)% increased Armour and Energy Shield",
+    "stats": [
+     [
+      "local_armour_and_energy_shield_+%",
+      50,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEnergyShield5",
+    "text": "(50—100)% increased Armour and Energy Shield",
+    "stats": [
+     [
+      "local_armour_and_energy_shield_+%",
+      50,
+      100
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -18978,17 +19468,6 @@
     "stats": [
      [
       "base_maximum_life",
-      60,
-      100
-     ]
-    ]
-   },
-   {
-    "id": "UniqueStunThreshold6",
-    "text": "+(60—100) to Stun Threshold",
-    "stats": [
-     [
-      "stun_threshold_+",
       60,
       100
      ]
@@ -19026,6 +19505,28 @@
       300
      ]
     ]
+   },
+   {
+    "id": "UniqueStunThreshold6",
+    "text": "+(60—100) to Stun Threshold",
+    "stats": [
+     [
+      "stun_threshold_+",
+      60,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStunThreshold6",
+    "text": "+(60—100) to Stun Threshold",
+    "stats": [
+     [
+      "stun_threshold_+",
+      60,
+      100
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -19044,17 +19545,6 @@
   "name_tr": "Kızıl Kaftan",
   "base": "Chain Mail",
   "mods": [
-   {
-    "id": "UniqueIncreasedLife7",
-    "text": "+(80—100) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      80,
-      100
-     ]
-    ]
-   },
    {
     "id": "UniqueStunThreshold4",
     "text": "+(75—150) to Stun Threshold",
@@ -19085,6 +19575,17 @@
       "receive_bleeding_chance_%_when_hit",
       25,
       25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife7",
+    "text": "+(80—100) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      80,
+      100
      ]
     ]
    }
@@ -19261,17 +19762,6 @@
   "base": "Quilted Vest",
   "mods": [
    {
-    "id": "UniqueDexterity3",
-    "text": "+(20—30) to Dexterity",
-    "stats": [
-     [
-      "additional_dexterity",
-      20,
-      30
-     ]
-    ]
-   },
-   {
     "id": "UniqueLocalIncreasedEvasionRating2",
     "text": "+(80—120) to Evasion Rating",
     "stats": [
@@ -19301,6 +19791,28 @@
       "movement_velocity_+%_when_on_full_life",
       20,
       20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity3",
+    "text": "+(20—30) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity3",
+    "text": "+(20—30) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      20,
+      30
      ]
     ]
    }
@@ -19466,17 +19978,6 @@
   "base": "Hexer's Robe",
   "mods": [
    {
-    "id": "UniqueLocalIncreasedEnergyShieldPercent1",
-    "text": "(60—100)% increased Energy Shield",
-    "stats": [
-     [
-      "local_energy_shield_+%",
-      60,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueIntelligence2",
     "text": "+(10—30) to Intelligence",
     "stats": [
@@ -19506,6 +20007,28 @@
       "base_cold_damage_resistance_%",
       10,
       20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEnergyShieldPercent1",
+    "text": "(60—100)% increased Energy Shield",
+    "stats": [
+     [
+      "local_energy_shield_+%",
+      60,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEnergyShieldPercent1",
+    "text": "(60—100)% increased Energy Shield",
+    "stats": [
+     [
+      "local_energy_shield_+%",
+      60,
+      100
      ]
     ]
    }
@@ -19545,17 +20068,6 @@
       "local_evasion_and_energy_shield_+%",
       100,
       150
-     ]
-    ]
-   },
-   {
-    "id": "UniqueDexterity2",
-    "text": "+(10—20) to Dexterity",
-    "stats": [
-     [
-      "additional_dexterity",
-      10,
-      20
      ]
     ]
    },
@@ -19607,6 +20119,28 @@
       1
      ]
     ]
+   },
+   {
+    "id": "UniqueDexterity2",
+    "text": "+(10—20) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity2",
+    "text": "+(10—20) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      10,
+      20
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -19625,17 +20159,6 @@
   "name_tr": "Höyük Sakini",
   "base": "Rogue Armour",
   "mods": [
-   {
-    "id": "UniqueLocalIncreasedArmourAndEvasion2",
-    "text": "(60—100)% increased Armour and Evasion",
-    "stats": [
-     [
-      "local_armour_and_evasion_+%",
-      60,
-      100
-     ]
-    ]
-   },
    {
     "id": "UniqueFireResist4",
     "text": "(-20—-10)% to Fire Resistance",
@@ -19677,6 +20200,28 @@
       "enemy_extra_damage_rolls_when_on_low_life",
       -1,
       -1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEvasion2",
+    "text": "(60—100)% increased Armour and Evasion",
+    "stats": [
+     [
+      "local_armour_and_evasion_+%",
+      60,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEvasion2",
+    "text": "(60—100)% increased Armour and Evasion",
+    "stats": [
+     [
+      "local_armour_and_evasion_+%",
+      60,
+      100
      ]
     ]
    }
@@ -19869,17 +20414,6 @@
     ]
    },
    {
-    "id": "UniqueIntelligence9",
-    "text": "+(20—30) to Intelligence",
-    "stats": [
-     [
-      "additional_intelligence",
-      20,
-      30
-     ]
-    ]
-   },
-   {
     "id": "UniqueColdResist7",
     "text": "+75% to Cold Resistance",
     "stats": [
@@ -19911,6 +20445,28 @@
       100
      ]
     ]
+   },
+   {
+    "id": "UniqueIntelligence9",
+    "text": "+(20—30) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence9",
+    "text": "+(20—30) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      20,
+      30
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -19937,39 +20493,6 @@
       "local_evasion_rating_+%",
       50,
       100
-     ]
-    ]
-   },
-   {
-    "id": "UniqueIncreasedMana38",
-    "text": "+(50—80) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      50,
-      80
-     ]
-    ]
-   },
-   {
-    "id": "UniqueDexterity2",
-    "text": "+(10—20) to Dexterity",
-    "stats": [
-     [
-      "additional_dexterity",
-      10,
-      20
-     ]
-    ]
-   },
-   {
-    "id": "UniqueIntelligence6",
-    "text": "+(10—20) to Intelligence",
-    "stats": [
-     [
-      "additional_intelligence",
-      10,
-      20
      ]
     ]
    },
@@ -20005,6 +20528,72 @@
       1
      ]
     ]
+   },
+   {
+    "id": "UniqueDexterity2",
+    "text": "+(10—20) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana38",
+    "text": "+(50—80) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      50,
+      80
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence6",
+    "text": "+(10—20) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity2",
+    "text": "+(10—20) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana38",
+    "text": "+(50—80) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      50,
+      80
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence6",
+    "text": "+(10—20) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      10,
+      20
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -20023,17 +20612,6 @@
   "name_tr": "Ölüm Mantosu",
   "base": "Bone Raiment",
   "mods": [
-   {
-    "id": "UniqueIncreasedLife3",
-    "text": "+(40—60) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      40,
-      60
-     ]
-    ]
-   },
    {
     "id": "UniqueIncreasedMana5",
     "text": "+(30—50) to maximum Mana",
@@ -20077,6 +20655,28 @@
       23
      ]
     ]
+   },
+   {
+    "id": "UniqueIncreasedLife3",
+    "text": "+(40—60) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      40,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife3",
+    "text": "+(40—60) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      40,
+      60
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -20103,17 +20703,6 @@
       "local_evasion_and_energy_shield_+%",
       50,
       80
-     ]
-    ]
-   },
-   {
-    "id": "UniqueLightningResist5",
-    "text": "+(30—40)% to Lightning Resistance",
-    "stats": [
-     [
-      "base_lightning_damage_resistance_%",
-      30,
-      40
      ]
     ]
    },
@@ -20158,6 +20747,39 @@
       "base_all_damage_taken_can_chill",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightningResist5",
+    "text": "+(30—40)% to Lightning Resistance",
+    "stats": [
+     [
+      "base_lightning_damage_resistance_%",
+      30,
+      40
+     ]
+    ]
+   },
+   {
+    "id": "AllDamageTakenCanChillUnique__1",
+    "text": "All Damage taken from Hits Contributes to Magnitude of Chill inflicted on you",
+    "stats": [
+     [
+      "base_all_damage_taken_can_chill",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightningResist5",
+    "text": "+(30—40)% to Lightning Resistance",
+    "stats": [
+     [
+      "base_lightning_damage_resistance_%",
+      30,
+      40
      ]
     ]
    }
@@ -20233,6 +20855,17 @@
     "stats": [
      [
       "no_life_regeneration",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "BodyArmourImplicitCannotBeLightStunned1",
+    "text": "Cannot be Light Stunned",
+    "stats": [
+     [
+      "cannot_be_light_stunned",
       1,
       1
      ]
@@ -20430,6 +21063,17 @@
       25
      ]
     ]
+   },
+   {
+    "id": "UniqueFrenzyChargeBloodCoatedArtVariation1",
+    "text": "frenzy charge blood coated art variation [1]",
+    "stats": [
+     [
+      "frenzy_charge_blood_coated_art_variation",
+      1,
+      1
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -20456,17 +21100,6 @@
       "local_energy_shield",
       100,
       150
-     ]
-    ]
-   },
-   {
-    "id": "UniqueAllResistances5",
-    "text": "+(10—20)% to all Elemental Resistances",
-    "stats": [
-     [
-      "base_resist_all_elements_%",
-      10,
-      20
      ]
     ]
    },
@@ -20500,6 +21133,17 @@
       "unique_cooldown_modifier_ms",
       -2000,
       -1000
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAllResistances5",
+    "text": "+(10—20)% to all Elemental Resistances",
+    "stats": [
+     [
+      "base_resist_all_elements_%",
+      10,
+      20
      ]
     ]
    }
@@ -20539,17 +21183,6 @@
       "gain_x_fragile_regrowth_per_second",
       1,
       1
-     ]
-    ]
-   },
-   {
-    "id": "RingImplicitColdResistance1",
-    "text": "+(20—30)% to Cold Resistance",
-    "stats": [
-     [
-      "base_cold_damage_resistance_%",
-      20,
-      30
      ]
     ]
    },
@@ -20596,6 +21229,28 @@
       50
      ]
     ]
+   },
+   {
+    "id": "RingImplicitColdResistance1",
+    "text": "+(20—30)% to Cold Resistance",
+    "stats": [
+     [
+      "base_cold_damage_resistance_%",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "RingImplicitColdResistance1",
+    "text": "+(20—30)% to Cold Resistance",
+    "stats": [
+     [
+      "base_cold_damage_resistance_%",
+      20,
+      30
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -20626,6 +21281,39 @@
     ]
    },
    {
+    "id": "UniqueAllAttributes7",
+    "text": "+(10—15) to all Attributes",
+    "stats": [
+     [
+      "additional_all_attributes",
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueManaCostEfficiency1",
+    "text": "(20—40)% increased Mana Cost Efficiency",
+    "stats": [
+     [
+      "base_mana_cost_efficiency_+%",
+      20,
+      40
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedSpirit2",
+    "text": "+50 to Spirit",
+    "stats": [
+     [
+      "base_spirit_from_equipment",
+      50,
+      50
+     ]
+    ]
+   },
+   {
     "id": "UniqueLifeRegeneration3",
     "text": "(10—15) Life Regeneration per second",
     "stats": [
@@ -20648,24 +21336,13 @@
     ]
    },
    {
-    "id": "UniqueAllAttributes7",
-    "text": "+(10—15) to all Attributes",
+    "id": "UniqueLifeRegeneration3",
+    "text": "(10—15) Life Regeneration per second",
     "stats": [
      [
-      "additional_all_attributes",
-      10,
-      15
-     ]
-    ]
-   },
-   {
-    "id": "UniqueManaCostEfficiency1",
-    "text": "(20—40)% increased Mana Cost Efficiency",
-    "stats": [
-     [
-      "base_mana_cost_efficiency_+%",
-      20,
-      40
+      "base_life_regeneration_rate_per_minute",
+      600,
+      900
      ]
     ]
    }
@@ -20687,39 +21364,6 @@
   "base": "Steel Plate",
   "mods": [
    {
-    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent7",
-    "text": "(50—100)% increased Armour",
-    "stats": [
-     [
-      "local_physical_damage_reduction_rating_+%",
-      50,
-      100
-     ]
-    ]
-   },
-   {
-    "id": "UniqueIncreasedMana7",
-    "text": "+(40—60) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      40,
-      60
-     ]
-    ]
-   },
-   {
-    "id": "UniqueStrength2",
-    "text": "+(10—20) to Strength",
-    "stats": [
-     [
-      "additional_strength",
-      10,
-      20
-     ]
-    ]
-   },
-   {
     "id": "UniquePhysicalDamagePreventedRecoup1",
     "text": "50% of Physical Damage prevented Recouped as Life",
     "stats": [
@@ -20738,6 +21382,72 @@
       "stun_threshold_+",
       60,
       80
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana7",
+    "text": "+(40—60) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      40,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent7",
+    "text": "(50—100)% increased Armour",
+    "stats": [
+     [
+      "local_physical_damage_reduction_rating_+%",
+      50,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStrength2",
+    "text": "+(10—20) to Strength",
+    "stats": [
+     [
+      "additional_strength",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana7",
+    "text": "+(40—60) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      40,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent7",
+    "text": "(50—100)% increased Armour",
+    "stats": [
+     [
+      "local_physical_damage_reduction_rating_+%",
+      50,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStrength2",
+    "text": "+(10—20) to Strength",
+    "stats": [
+     [
+      "additional_strength",
+      10,
+      20
      ]
     ]
    }
@@ -20925,17 +21635,6 @@
     ]
    },
    {
-    "id": "UniqueChaosResist1",
-    "text": "+(17—23)% to Chaos Resistance",
-    "stats": [
-     [
-      "base_chaos_damage_resistance_%",
-      17,
-      23
-     ]
-    ]
-   },
-   {
     "id": "UniqueFireResist9",
     "text": "-10% to Fire Resistance",
     "stats": [
@@ -20967,6 +21666,28 @@
       -60
      ]
     ]
+   },
+   {
+    "id": "UniqueChaosResist1",
+    "text": "+(17—23)% to Chaos Resistance",
+    "stats": [
+     [
+      "base_chaos_damage_resistance_%",
+      17,
+      23
+     ]
+    ]
+   },
+   {
+    "id": "UniqueChaosResist1",
+    "text": "+(17—23)% to Chaos Resistance",
+    "stats": [
+     [
+      "base_chaos_damage_resistance_%",
+      17,
+      23
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -20985,17 +21706,6 @@
   "name_tr": "Sıçan Kafesi",
   "base": "Scout's Vest",
   "mods": [
-   {
-    "id": "UniqueLocalIncreasedEvasionRatingPercent9",
-    "text": "(100—150)% increased Evasion Rating",
-    "stats": [
-     [
-      "local_evasion_rating_+%",
-      100,
-      150
-     ]
-    ]
-   },
    {
     "id": "UniqueIncreasedLife26",
     "text": "+300 to maximum Life",
@@ -21026,6 +21736,28 @@
       "base_fire_hit_damage_taken_%_as_physical",
       100,
       100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEvasionRatingPercent9",
+    "text": "(100—150)% increased Evasion Rating",
+    "stats": [
+     [
+      "local_evasion_rating_+%",
+      100,
+      150
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEvasionRatingPercent9",
+    "text": "(100—150)% increased Evasion Rating",
+    "stats": [
+     [
+      "local_evasion_rating_+%",
+      100,
+      150
      ]
     ]
    }
@@ -21118,6 +21850,17 @@
     "stats": [
      [
       "shocked_for_4_seconds_on_reaching_maximum_power_charges",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniquePowerChargeRedflareConduitArtVariation1",
+    "text": "power charge redflare conduit art variation [1]",
+    "stats": [
+     [
+      "power_charge_redflare_conduit_art_variation",
       1,
       1
      ]
@@ -21305,17 +22048,6 @@
   "base": "Full Plate",
   "mods": [
    {
-    "id": "BodyArmourImplicitIncreasedLife1",
-    "text": "+(60—80) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      60,
-      80
-     ]
-    ]
-   },
-   {
     "id": "UniqueAllResistances8",
     "text": "+(10—15)% to all Elemental Resistances",
     "stats": [
@@ -21372,6 +22104,28 @@
       "lose_X_endurance_charges_when_damaged_by_deflected_hit",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "BodyArmourImplicitIncreasedLife1",
+    "text": "+(60—80) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      60,
+      80
+     ]
+    ]
+   },
+   {
+    "id": "BodyArmourImplicitIncreasedLife1",
+    "text": "+(60—80) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      60,
+      80
      ]
     ]
    }
@@ -21936,6 +22690,17 @@
     ]
    },
    {
+    "id": "UniqueLightningResist30",
+    "text": "(-40—-20)% to Lightning Resistance",
+    "stats": [
+     [
+      "base_lightning_damage_resistance_%",
+      -40,
+      -20
+     ]
+    ]
+   },
+   {
     "id": "UniqueArmourAppliesToLightningDamage1",
     "text": "+100% of Armour also applies to Lightning Damage",
     "stats": [
@@ -22017,6 +22782,7 @@
    }
   ],
   "replaceable": [
+   "UniqueLightningResist30",
    "UniqueArmourAppliesToLightningDamage1",
    "UniqueNearbyEnemyLightningResistanceEqual1",
    "UniqueLightningResistNoReduction1"
@@ -22042,28 +22808,6 @@
     "stats": []
    },
    {
-    "id": "UniqueLocalIncreasedEnergyShieldPercent11",
-    "text": "(100—150)% increased Energy Shield",
-    "stats": [
-     [
-      "local_energy_shield_+%",
-      100,
-      150
-     ]
-    ]
-   },
-   {
-    "id": "UniqueIncreasedLife25",
-    "text": "+(100—150) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      100,
-      150
-     ]
-    ]
-   },
-   {
     "id": "UniqueSpellDamageLifeLeech1",
     "text": "10% of Spell Damage Leeched as Life",
     "stats": [
@@ -22082,6 +22826,28 @@
       "base_skill_gain_life_cost_%_of_mana_cost",
       100,
       100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife25",
+    "text": "+(100—150) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      100,
+      150
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEnergyShieldPercent11",
+    "text": "(100—150)% increased Energy Shield",
+    "stats": [
+     [
+      "local_energy_shield_+%",
+      100,
+      150
      ]
     ]
    }
@@ -22123,10 +22889,10 @@
    }
   ],
   "replaceable": [
-   "UniqueLocalIncreasedEnergyShieldPercent11",
-   "UniqueIncreasedLife25",
    "UniqueSpellDamageLifeLeech1",
-   "UniqueLifeCostAsManaCost1"
+   "UniqueLifeCostAsManaCost1",
+   "UniqueIncreasedLife25",
+   "UniqueLocalIncreasedEnergyShieldPercent11"
   ]
  },
  {
@@ -22413,17 +23179,6 @@
   "base": "Knight Armour",
   "mods": [
    {
-    "id": "UniqueLocalIncreasedArmourAndEvasion7",
-    "text": "(100—150)% increased Armour and Evasion",
-    "stats": [
-     [
-      "local_armour_and_evasion_+%",
-      100,
-      150
-     ]
-    ]
-   },
-   {
     "id": "UniqueIncreasedLife25",
     "text": "+(100—150) to maximum Life",
     "stats": [
@@ -22431,17 +23186,6 @@
       "base_maximum_life",
       100,
       150
-     ]
-    ]
-   },
-   {
-    "id": "UniqueChaosResist1",
-    "text": "+(17—23)% to Chaos Resistance",
-    "stats": [
-     [
-      "base_chaos_damage_resistance_%",
-      17,
-      23
      ]
     ]
    },
@@ -22466,6 +23210,28 @@
       3000
      ]
     ]
+   },
+   {
+    "id": "UniqueChaosResist1",
+    "text": "+(17—23)% to Chaos Resistance",
+    "stats": [
+     [
+      "base_chaos_damage_resistance_%",
+      17,
+      23
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEvasion7",
+    "text": "(100—150)% increased Armour and Evasion",
+    "stats": [
+     [
+      "local_armour_and_evasion_+%",
+      100,
+      150
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -22484,17 +23250,6 @@
   "name_tr": "Değişken Yıldız",
   "base": "Cleric Vestments",
   "mods": [
-   {
-    "id": "UniqueLocalIncreasedArmourAndEnergyShield7",
-    "text": "(100—150)% increased Armour and Energy Shield",
-    "stats": [
-     [
-      "local_armour_and_energy_shield_+%",
-      100,
-      150
-     ]
-    ]
-   },
    {
     "id": "UniqueEnergyShieldRechargeRate5",
     "text": "(50—100)% increased Energy Shield Recharge Rate",
@@ -22547,6 +23302,28 @@
       "armour_+%_final_vs_hits_per_1%_current_energy_shield",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEnergyShield7",
+    "text": "(100—150)% increased Armour and Energy Shield",
+    "stats": [
+     [
+      "local_armour_and_energy_shield_+%",
+      100,
+      150
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEnergyShield7",
+    "text": "(100—150)% increased Armour and Energy Shield",
+    "stats": [
+     [
+      "local_armour_and_energy_shield_+%",
+      100,
+      150
      ]
     ]
    }
@@ -22684,17 +23461,6 @@
     ]
    },
    {
-    "id": "UniqueColdResist29",
-    "text": "+(25—35)% to Cold Resistance",
-    "stats": [
-     [
-      "base_cold_damage_resistance_%",
-      25,
-      35
-     ]
-    ]
-   },
-   {
     "id": "UniqueEnergyShieldRechargeRate6",
     "text": "1000% increased Energy Shield Recharge Rate",
     "stats": [
@@ -22713,6 +23479,28 @@
       "energy_shield_recharge_delay_override_ms",
       10000,
       10000
+     ]
+    ]
+   },
+   {
+    "id": "UniqueColdResist29",
+    "text": "+(25—35)% to Cold Resistance",
+    "stats": [
+     [
+      "base_cold_damage_resistance_%",
+      25,
+      35
+     ]
+    ]
+   },
+   {
+    "id": "UniqueColdResist29",
+    "text": "+(25—35)% to Cold Resistance",
+    "stats": [
+     [
+      "base_cold_damage_resistance_%",
+      25,
+      35
      ]
     ]
    }
@@ -23016,6 +23804,17 @@
     ]
    },
    {
+    "id": "UniqueSetMovementVelocityPerEvasion1",
+    "text": "Increases Movement Speed by 25%, plus 1% per 600 Evasion Rating, up to a maximum of 75%Other Modifiers to Movement Speed except for Sprinting do not apply",
+    "stats": [
+     [
+      "movement_speed_is_only_base_+1%_per_x_evasion_rating",
+      600,
+      600
+     ]
+    ]
+   },
+   {
     "id": "UniqueLightningResist14",
     "text": "+(10—15)% to Lightning Resistance",
     "stats": [
@@ -23027,13 +23826,13 @@
     ]
    },
    {
-    "id": "UniqueSetMovementVelocityPerEvasion1",
-    "text": "Increases Movement Speed by 25%, plus 1% per 600 Evasion Rating, up to a maximum of 75%Other Modifiers to Movement Speed except for Sprinting do not apply",
+    "id": "UniqueLightningResist14",
+    "text": "+(10—15)% to Lightning Resistance",
     "stats": [
      [
-      "movement_speed_is_only_base_+1%_per_x_evasion_rating",
-      600,
-      600
+      "base_lightning_damage_resistance_%",
+      10,
+      15
      ]
     ]
    }
@@ -23088,17 +23887,6 @@
     ]
    },
    {
-    "id": "UniqueColdResist29",
-    "text": "+(25—35)% to Cold Resistance",
-    "stats": [
-     [
-      "base_cold_damage_resistance_%",
-      25,
-      35
-     ]
-    ]
-   },
-   {
     "id": "UniqueManaRegenAppliesToRecharge1",
     "text": "Increases and Reductions to Mana Regeneration Rate alsoapply to Energy Shield Recharge Rate",
     "stats": [
@@ -23117,6 +23905,28 @@
       "mana_%_to_gain_as_armour",
       30,
       50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueColdResist29",
+    "text": "+(25—35)% to Cold Resistance",
+    "stats": [
+     [
+      "base_cold_damage_resistance_%",
+      25,
+      35
+     ]
+    ]
+   },
+   {
+    "id": "UniqueColdResist29",
+    "text": "+(25—35)% to Cold Resistance",
+    "stats": [
+     [
+      "base_cold_damage_resistance_%",
+      25,
+      35
      ]
     ]
    }
@@ -23145,17 +23955,6 @@
       "local_evasion_and_energy_shield_+%",
       180,
       240
-     ]
-    ]
-   },
-   {
-    "id": "UniqueDexterity3",
-    "text": "+(20—30) to Dexterity",
-    "stats": [
-     [
-      "additional_dexterity",
-      20,
-      30
      ]
     ]
    },
@@ -23191,6 +23990,17 @@
       1
      ]
     ]
+   },
+   {
+    "id": "UniqueDexterity3",
+    "text": "+(20—30) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      20,
+      30
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -23209,17 +24019,6 @@
   "name_tr": "Kırmızı Moda",
   "base": "Gilded Vestments",
   "mods": [
-   {
-    "id": "UniqueLocalIncreasedArmourAndEnergyShield5",
-    "text": "(50—100)% increased Armour and Energy Shield",
-    "stats": [
-     [
-      "local_armour_and_energy_shield_+%",
-      50,
-      100
-     ]
-    ]
-   },
    {
     "id": "UniqueMaximumLifeIncrease4",
     "text": "(10—15)% increased maximum Life",
@@ -23250,6 +24049,28 @@
       "life_leech_can_overcap_life",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEnergyShield5",
+    "text": "(50—100)% increased Armour and Energy Shield",
+    "stats": [
+     [
+      "local_armour_and_energy_shield_+%",
+      50,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEnergyShield5",
+    "text": "(50—100)% increased Armour and Energy Shield",
+    "stats": [
+     [
+      "local_armour_and_energy_shield_+%",
+      50,
+      100
      ]
     ]
    }
@@ -23548,17 +24369,6 @@
   "base": "Plated Vestments",
   "mods": [
    {
-    "id": "UniqueLocalIncreasedArmourAndEnergyShield9",
-    "text": "(150—200)% increased Armour and Energy Shield",
-    "stats": [
-     [
-      "local_armour_and_energy_shield_+%",
-      150,
-      200
-     ]
-    ]
-   },
-   {
     "id": "UniqueMaximumManaIncrease2",
     "text": "25% reduced maximum Mana",
     "stats": [
@@ -23588,6 +24398,17 @@
       "base_chaos_damage_resistance_%",
       13,
       17
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEnergyShield9",
+    "text": "(150—200)% increased Armour and Energy Shield",
+    "stats": [
+     [
+      "local_armour_and_energy_shield_+%",
+      150,
+      200
      ]
     ]
    }
@@ -23946,6 +24767,17 @@
     "stats": [
      [
       "keystone_zealots_oath",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalNoEnergyShield1",
+    "text": "local hidden no energy shield [1]",
+    "stats": [
+     [
+      "local_hidden_no_energy_shield",
       1,
       1
      ]
@@ -24555,17 +25387,6 @@
     ]
    },
    {
-    "id": "UniqueIntelligence9",
-    "text": "+(20—30) to Intelligence",
-    "stats": [
-     [
-      "additional_intelligence",
-      20,
-      30
-     ]
-    ]
-   },
-   {
     "id": "UniqueEnergyShieldRechargeRate3",
     "text": "(30—50)% increased Energy Shield Recharge Rate",
     "stats": [
@@ -24595,6 +25416,17 @@
       "local_energy_shield_+%",
       150,
       200
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence9",
+    "text": "+(20—30) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      20,
+      30
      ]
     ]
    }
@@ -24881,17 +25713,6 @@
     ]
    },
    {
-    "id": "UniqueDexterity22UNUSED",
-    "text": "+(30—40) to Dexterity",
-    "stats": [
-     [
-      "additional_dexterity",
-      30,
-      40
-     ]
-    ]
-   },
-   {
     "id": "UniqueCanEvadeAllDamageNotHitRecently1",
     "text": "Evasion Rating is doubled if you have not been Hit Recently",
     "stats": [
@@ -24926,6 +25747,28 @@
       "chill_duration_+%",
       0,
       0
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity22UNUSED",
+    "text": "+(30—40) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      30,
+      40
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity22UNUSED",
+    "text": "+(30—40) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      30,
+      40
      ]
     ]
    }
@@ -24969,17 +25812,6 @@
     ]
    },
    {
-    "id": "UniqueChaosResist30",
-    "text": "+(23—29)% to Chaos Resistance",
-    "stats": [
-     [
-      "base_chaos_damage_resistance_%",
-      23,
-      29
-     ]
-    ]
-   },
-   {
     "id": "UniqueCursesNeverExpire1",
     "text": "Curses you inflict have infinite Duration",
     "stats": [
@@ -25009,6 +25841,28 @@
       "wither_never_expires",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueChaosResist30",
+    "text": "+(23—29)% to Chaos Resistance",
+    "stats": [
+     [
+      "base_chaos_damage_resistance_%",
+      23,
+      29
+     ]
+    ]
+   },
+   {
+    "id": "UniqueChaosResist30",
+    "text": "+(23—29)% to Chaos Resistance",
+    "stats": [
+     [
+      "base_chaos_damage_resistance_%",
+      23,
+      29
      ]
     ]
    }
@@ -25168,17 +26022,6 @@
   "base": "Rusted Greathelm",
   "mods": [
    {
-    "id": "UniqueDexterity3",
-    "text": "+(20—30) to Dexterity",
-    "stats": [
-     [
-      "additional_dexterity",
-      20,
-      30
-     ]
-    ]
-   },
-   {
     "id": "UniqueItemFoundRarityIncrease4",
     "text": "(5—15)% increased Rarity of Items found",
     "stats": [
@@ -25219,6 +26062,28 @@
       "local_base_physical_damage_reduction_rating",
       20,
       20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity3",
+    "text": "+(20—30) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity3",
+    "text": "+(20—30) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      20,
+      30
      ]
     ]
    }
@@ -25273,6 +26138,17 @@
     ]
    },
    {
+    "id": "UniqueIncreasedArmourPerRage1",
+    "text": "Every Rage also grants 1% increased Armour",
+    "stats": [
+     [
+      "armour_+%_per_rage",
+      1,
+      1
+     ]
+    ]
+   },
+   {
     "id": "UniqueRageOnHit1",
     "text": "Gain 1 Rage on Melee Hit",
     "stats": [
@@ -25284,11 +26160,11 @@
     ]
    },
    {
-    "id": "UniqueIncreasedArmourPerRage1",
-    "text": "Every Rage also grants 1% increased Armour",
+    "id": "UniqueRageOnHit1",
+    "text": "Gain 1 Rage on Melee Hit",
     "stats": [
      [
-      "armour_+%_per_rage",
+      "gain_x_rage_on_melee_hit",
       1,
       1
      ]
@@ -25578,17 +26454,6 @@
   "base": "Horned Crown",
   "mods": [
    {
-    "id": "UniqueLocalIncreasedArmourAndEnergyShield5",
-    "text": "(50—100)% increased Armour and Energy Shield",
-    "stats": [
-     [
-      "local_armour_and_energy_shield_+%",
-      50,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueIncreasedLife12",
     "text": "+100 to maximum Life",
     "stats": [
@@ -25633,6 +26498,17 @@
     ]
    },
    {
+    "id": "UniqueLocalIncreasedArmourAndEnergyShield5",
+    "text": "(50—100)% increased Armour and Energy Shield",
+    "stats": [
+     [
+      "local_armour_and_energy_shield_+%",
+      50,
+      100
+     ]
+    ]
+   },
+   {
     "id": "UniqueMovementVelocity6",
     "text": "10% reduced Movement Speed",
     "stats": [
@@ -25660,28 +26536,6 @@
   "name_tr": "Yutucu Taç",
   "base": "Wicker Tiara",
   "mods": [
-   {
-    "id": "UniqueLocalIncreasedEnergyShieldPercent1",
-    "text": "(60—100)% increased Energy Shield",
-    "stats": [
-     [
-      "local_energy_shield_+%",
-      60,
-      100
-     ]
-    ]
-   },
-   {
-    "id": "UniqueIntelligence6",
-    "text": "+(10—20) to Intelligence",
-    "stats": [
-     [
-      "additional_intelligence",
-      10,
-      20
-     ]
-    ]
-   },
    {
     "id": "UniqueChaosResist3",
     "text": "+(13—19)% to Chaos Resistance",
@@ -25714,6 +26568,50 @@
       60
      ]
     ]
+   },
+   {
+    "id": "UniqueIntelligence6",
+    "text": "+(10—20) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEnergyShieldPercent1",
+    "text": "(60—100)% increased Energy Shield",
+    "stats": [
+     [
+      "local_energy_shield_+%",
+      60,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence6",
+    "text": "+(10—20) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEnergyShieldPercent1",
+    "text": "(60—100)% increased Energy Shield",
+    "stats": [
+     [
+      "local_energy_shield_+%",
+      60,
+      100
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -25740,28 +26638,6 @@
       "spell_critical_strike_chance_+%",
       20,
       40
-     ]
-    ]
-   },
-   {
-    "id": "UniqueStrength2",
-    "text": "+(10—20) to Strength",
-    "stats": [
-     [
-      "additional_strength",
-      10,
-      20
-     ]
-    ]
-   },
-   {
-    "id": "UniqueIntelligence6",
-    "text": "+(10—20) to Intelligence",
-    "stats": [
-     [
-      "additional_intelligence",
-      10,
-      20
      ]
     ]
    },
@@ -25794,6 +26670,28 @@
       "local_energy_shield",
       10,
       15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence6",
+    "text": "+(10—20) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStrength2",
+    "text": "+(10—20) to Strength",
+    "stats": [
+     [
+      "additional_strength",
+      10,
+      20
      ]
     ]
    }
@@ -25897,6 +26795,17 @@
     "stats": [
      [
       "base_fire_damage_resistance_%",
+      0,
+      10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueColdResist13",
+    "text": "+(0—10)% to Cold Resistance",
+    "stats": [
+     [
+      "base_cold_damage_resistance_%",
       0,
       10
      ]
@@ -26019,7 +26928,7 @@
     ]
    },
    {
-    "id": "UniqueUnwaveringStance1",
+    "id": "UniqueUnwaveringStanceBuffs1",
     "text": "Unwavering Stance",
     "stats": [
      [
@@ -26037,6 +26946,17 @@
       "base_life_regeneration_rate_per_minute",
       180,
       360
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStunThreshold21",
+    "text": "+(100—160) to Stun Threshold",
+    "stats": [
+     [
+      "stun_threshold_+",
+      100,
+      160
      ]
     ]
    }
@@ -26141,17 +27061,6 @@
     ]
    },
    {
-    "id": "UniqueLocalIncreasedEvasionRatingPercent1",
-    "text": "(80—100)% increased Evasion Rating",
-    "stats": [
-     [
-      "local_evasion_rating_+%",
-      80,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueFireResist15",
     "text": "+(25—35)% to Fire Resistance",
     "stats": [
@@ -26159,17 +27068,6 @@
       "base_fire_damage_resistance_%",
       25,
       35
-     ]
-    ]
-   },
-   {
-    "id": "UniqueLightRadius7",
-    "text": "30% increased Light Radius",
-    "stats": [
-     [
-      "light_radius_+%",
-      30,
-      30
      ]
     ]
    },
@@ -26192,6 +27090,50 @@
       "base_maximum_life",
       30,
       50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightRadius7",
+    "text": "30% increased Light Radius",
+    "stats": [
+     [
+      "light_radius_+%",
+      30,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEvasionRatingPercent1",
+    "text": "(80—100)% increased Evasion Rating",
+    "stats": [
+     [
+      "local_evasion_rating_+%",
+      80,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightRadius7",
+    "text": "30% increased Light Radius",
+    "stats": [
+     [
+      "light_radius_+%",
+      30,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEvasionRatingPercent1",
+    "text": "(80—100)% increased Evasion Rating",
+    "stats": [
+     [
+      "local_evasion_rating_+%",
+      80,
+      100
      ]
     ]
    }
@@ -26218,17 +27160,6 @@
     "stats": [
      [
       "base_maximum_life",
-      30,
-      50
-     ]
-    ]
-   },
-   {
-    "id": "UniqueIncreasedMana5",
-    "text": "+(30—50) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
       30,
       50
      ]
@@ -26264,6 +27195,28 @@
       "additional_dexterity",
       10,
       20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana5",
+    "text": "+(30—50) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      30,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana5",
+    "text": "+(30—50) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      30,
+      50
      ]
     ]
    }
@@ -26357,17 +27310,6 @@
   "base": "Cultist Crown",
   "mods": [
    {
-    "id": "UniqueLocalIncreasedArmourAndEnergyShield5",
-    "text": "(50—100)% increased Armour and Energy Shield",
-    "stats": [
-     [
-      "local_armour_and_energy_shield_+%",
-      50,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueIncreasedLife13",
     "text": "+(40—80) to maximum Life",
     "stats": [
@@ -26415,6 +27357,28 @@
       25
      ]
     ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEnergyShield5",
+    "text": "(50—100)% increased Armour and Energy Shield",
+    "stats": [
+     [
+      "local_armour_and_energy_shield_+%",
+      50,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEnergyShield5",
+    "text": "(50—100)% increased Armour and Energy Shield",
+    "stats": [
+     [
+      "local_armour_and_energy_shield_+%",
+      50,
+      100
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -26434,39 +27398,6 @@
   "base": "Visored Helm",
   "mods": [
    {
-    "id": "UniqueLocalIncreasedArmourAndEvasion11",
-    "text": "(60—80)% increased Armour and Evasion",
-    "stats": [
-     [
-      "local_armour_and_evasion_+%",
-      60,
-      80
-     ]
-    ]
-   },
-   {
-    "id": "UniqueLightningResist14",
-    "text": "+(10—15)% to Lightning Resistance",
-    "stats": [
-     [
-      "base_lightning_damage_resistance_%",
-      10,
-      15
-     ]
-    ]
-   },
-   {
-    "id": "UniqueIncreasedMana5",
-    "text": "+(30—50) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      30,
-      50
-     ]
-    ]
-   },
-   {
     "id": "UniqueAccuracyUnaffectedDistance1",
     "text": "You have no Accuracy Penalty at Distance",
     "stats": [
@@ -26485,6 +27416,39 @@
       "base_maximum_life",
       30,
       50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana5",
+    "text": "+(30—50) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      30,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLightningResist14",
+    "text": "+(10—15)% to Lightning Resistance",
+    "stats": [
+     [
+      "base_lightning_damage_resistance_%",
+      10,
+      15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEvasion11",
+    "text": "(60—80)% increased Armour and Evasion",
+    "stats": [
+     [
+      "local_armour_and_evasion_+%",
+      60,
+      80
      ]
     ]
    }
@@ -26517,17 +27481,6 @@
     ]
    },
    {
-    "id": "UniqueLocalIncreasedAccuracy4",
-    "text": "+(50—100) to Accuracy Rating",
-    "stats": [
-     [
-      "local_accuracy_rating",
-      50,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueCriticalStrikeChance6",
     "text": "(15—25)% increased Critical Hit Chance",
     "stats": [
@@ -26545,6 +27498,28 @@
      [
       "aggravate_bleeding_on_attack_crit_chance_%",
       100,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedAccuracy2",
+    "text": "+(50—100) to Accuracy Rating",
+    "stats": [
+     [
+      "accuracy_rating",
+      50,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedAccuracy2",
+    "text": "+(50—100) to Accuracy Rating",
+    "stats": [
+     [
+      "accuracy_rating",
+      50,
       100
      ]
     ]
@@ -26789,17 +27764,6 @@
   "base": "Elite Greathelm",
   "mods": [
    {
-    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent1",
-    "text": "(60—100)% increased Armour",
-    "stats": [
-     [
-      "local_physical_damage_reduction_rating_+%",
-      60,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueWarcrySpeed1",
     "text": "(20—30)% increased Warcry Speed",
     "stats": [
@@ -26842,6 +27806,28 @@
       20
      ]
     ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent1",
+    "text": "(60—100)% increased Armour",
+    "stats": [
+     [
+      "local_physical_damage_reduction_rating_+%",
+      60,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent1",
+    "text": "(60—100)% increased Armour",
+    "stats": [
+     [
+      "local_physical_damage_reduction_rating_+%",
+      60,
+      100
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -26860,28 +27846,6 @@
   "name_tr": "Elementobur",
   "base": "Hunter Hood",
   "mods": [
-   {
-    "id": "UniqueLocalIncreasedEvasionRatingPercent2",
-    "text": "(50—80)% increased Evasion Rating",
-    "stats": [
-     [
-      "local_evasion_rating_+%",
-      50,
-      80
-     ]
-    ]
-   },
-   {
-    "id": "UniqueDexterity3",
-    "text": "+(20—30) to Dexterity",
-    "stats": [
-     [
-      "additional_dexterity",
-      20,
-      30
-     ]
-    ]
-   },
    {
     "id": "UniqueLifePerEquippedCharm1",
     "text": "+(30—50) to maximum Life per Charm",
@@ -26912,6 +27876,28 @@
       "charms_use_no_charges",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity3",
+    "text": "+(20—30) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      20,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedEvasionRatingPercent2",
+    "text": "(50—80)% increased Evasion Rating",
+    "stats": [
+     [
+      "local_evasion_rating_+%",
+      50,
+      80
      ]
     ]
    }
@@ -27154,17 +28140,6 @@
   "base": "Shielded Helm",
   "mods": [
    {
-    "id": "UniqueLocalIncreasedArmourAndEvasion2",
-    "text": "(60—100)% increased Armour and Evasion",
-    "stats": [
-     [
-      "local_armour_and_evasion_+%",
-      60,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueBuildDamageAgainstRareAndUnique1",
     "text": "Deal 4% increased Damage with Hits to Rare or Unique Enemies for each second they've ever been in your Presence, up to a maximum of 200%",
     "stats": [
@@ -27172,6 +28147,17 @@
       "unique_damage_+%_vs_rare_or_unique_enemy_per_second_ever_in_presence_up_to_max",
       4,
       4
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedAccuracy7",
+    "text": "+(75—125) to Accuracy Rating",
+    "stats": [
+     [
+      "accuracy_rating",
+      75,
+      125
      ]
     ]
    },
@@ -27187,6 +28173,17 @@
     ]
    },
    {
+    "id": "UniqueLocalIncreasedArmourAndEvasion2",
+    "text": "(60—100)% increased Armour and Evasion",
+    "stats": [
+     [
+      "local_armour_and_evasion_+%",
+      60,
+      100
+     ]
+    ]
+   },
+   {
     "id": "UniqueIncreasedAccuracy7",
     "text": "+(75—125) to Accuracy Rating",
     "stats": [
@@ -27194,6 +28191,28 @@
       "accuracy_rating",
       75,
       125
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLifeRegeneration3",
+    "text": "(10—15) Life Regeneration per second",
+    "stats": [
+     [
+      "base_life_regeneration_rate_per_minute",
+      600,
+      900
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEvasion2",
+    "text": "(60—100)% increased Armour and Evasion",
+    "stats": [
+     [
+      "local_armour_and_evasion_+%",
+      60,
+      100
      ]
     ]
    }
@@ -28058,17 +29077,6 @@
     ]
    },
    {
-    "id": "UniqueAllResistances5",
-    "text": "+(10—20)% to all Elemental Resistances",
-    "stats": [
-     [
-      "base_resist_all_elements_%",
-      10,
-      20
-     ]
-    ]
-   },
-   {
     "id": "UniqueFireShocks1",
     "text": "Fire Damage from Hits Contributes to Shock Chance instead of Flammability and Ignite Magnitudes",
     "stats": [
@@ -28098,6 +29106,28 @@
       "unique_lightning_damage_freezes",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAllResistances5",
+    "text": "+(10—20)% to all Elemental Resistances",
+    "stats": [
+     [
+      "base_resist_all_elements_%",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAllResistances5",
+    "text": "+(10—20)% to all Elemental Resistances",
+    "stats": [
+     [
+      "base_resist_all_elements_%",
+      10,
+      20
      ]
     ]
    }
@@ -28263,17 +29293,6 @@
     ]
    },
    {
-    "id": "UniqueLocalIncreasedArmourAndEvasion7",
-    "text": "(100—150)% increased Armour and Evasion",
-    "stats": [
-     [
-      "local_armour_and_evasion_+%",
-      100,
-      150
-     ]
-    ]
-   },
-   {
     "id": "UniqueIncreasedLife64",
     "text": "+(115—155) to maximum Life",
     "stats": [
@@ -28321,6 +29340,17 @@
       1
      ]
     ]
+   },
+   {
+    "id": "UniqueLocalIncreasedArmourAndEvasion7",
+    "text": "(100—150)% increased Armour and Evasion",
+    "stats": [
+     [
+      "local_armour_and_evasion_+%",
+      100,
+      150
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -28362,17 +29392,6 @@
     ]
    },
    {
-    "id": "UniqueDexterity22UNUSED",
-    "text": "+(30—40) to Dexterity",
-    "stats": [
-     [
-      "additional_dexterity",
-      30,
-      40
-     ]
-    ]
-   },
-   {
     "id": "UniqueEvasionRatingPercentOnLowLife1",
     "text": "150% increased Global Evasion Rating when on Low Life",
     "stats": [
@@ -28391,6 +29410,28 @@
       "companion_takes_%_damage_before_you",
       15,
       15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity22UNUSED",
+    "text": "+(30—40) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      30,
+      40
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity22UNUSED",
+    "text": "+(30—40) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      30,
+      40
      ]
     ]
    }
@@ -28588,17 +29629,6 @@
     ]
    },
    {
-    "id": "UniqueIncreasedMana12",
-    "text": "+(60—100) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      60,
-      100
-     ]
-    ]
-   },
-   {
     "id": "RingImplicitFireResistance1",
     "text": "+(20—30)% to Fire Resistance",
     "stats": [
@@ -28628,6 +29658,28 @@
       "non_skill_cold_damage_%_to_gain_as_fire_per_1%_chill_effect_on_enemy",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana12",
+    "text": "+(60—100) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      60,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana12",
+    "text": "+(60—100) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      60,
+      100
      ]
     ]
    }
@@ -28842,17 +29894,6 @@
     ]
    },
    {
-    "id": "UniqueAllResistances8",
-    "text": "+(10—15)% to all Elemental Resistances",
-    "stats": [
-     [
-      "base_resist_all_elements_%",
-      10,
-      15
-     ]
-    ]
-   },
-   {
     "id": "UniqueLightRadius23",
     "text": "50% increased Light Radius",
     "stats": [
@@ -28882,6 +29923,17 @@
       "dummy_stat_display_nothing",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAllResistances8",
+    "text": "+(10—15)% to all Elemental Resistances",
+    "stats": [
+     [
+      "base_resist_all_elements_%",
+      10,
+      15
      ]
     ]
    }
@@ -28925,6 +29977,17 @@
     ]
    },
    {
+    "id": "UniqueHasExecutioner1",
+    "text": "You have Executioner",
+    "stats": [
+     [
+      "has_executioner_buff",
+      1,
+      1
+     ]
+    ]
+   },
+   {
     "id": "UniqueIncreasedMana7",
     "text": "+(40—60) to maximum Mana",
     "stats": [
@@ -28936,13 +29999,13 @@
     ]
    },
    {
-    "id": "UniqueHasExecutioner1",
-    "text": "You have Executioner",
+    "id": "UniqueIncreasedMana7",
+    "text": "+(40—60) to maximum Mana",
     "stats": [
      [
-      "has_executioner_buff",
-      1,
-      1
+      "base_maximum_mana",
+      40,
+      60
      ]
     ]
    }
@@ -29985,28 +31048,6 @@
     ]
    },
    {
-    "id": "AmuletImplicitManaRegeneration1",
-    "text": "(20—30)% increased Mana Regeneration Rate",
-    "stats": [
-     [
-      "mana_regeneration_rate_+%",
-      20,
-      30
-     ]
-    ]
-   },
-   {
-    "id": "UniqueLightRadius9",
-    "text": "25% increased Light Radius",
-    "stats": [
-     [
-      "light_radius_+%",
-      25,
-      25
-     ]
-    ]
-   },
-   {
     "id": "UniqueLifeRegenerationNotApplied1",
     "text": "Life Recovery from Regeneration is not applied",
     "stats": [
@@ -30027,6 +31068,28 @@
       1
      ]
     ]
+   },
+   {
+    "id": "UniqueLightRadius9",
+    "text": "25% increased Light Radius",
+    "stats": [
+     [
+      "light_radius_+%",
+      25,
+      25
+     ]
+    ]
+   },
+   {
+    "id": "AmuletImplicitManaRegeneration1",
+    "text": "(20—30)% increased Mana Regeneration Rate",
+    "stats": [
+     [
+      "mana_regeneration_rate_+%",
+      20,
+      30
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -30045,28 +31108,6 @@
   "name_tr": "Uldurn'un İdolü",
   "base": "Crimson Amulet",
   "mods": [
-   {
-    "id": "BodyArmourImplicitIncreasedLife1",
-    "text": "+(60—80) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      60,
-      80
-     ]
-    ]
-   },
-   {
-    "id": "UniqueDexterity2",
-    "text": "+(10—20) to Dexterity",
-    "stats": [
-     [
-      "additional_dexterity",
-      10,
-      20
-     ]
-    ]
-   },
    {
     "id": "UniquePresenceRadius6",
     "text": "(40—20)% reduced Presence Area of Effect",
@@ -30097,6 +31138,28 @@
       "base_limit_+",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity2",
+    "text": "+(10—20) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "BodyArmourImplicitIncreasedLife1",
+    "text": "+(60—80) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      60,
+      80
      ]
     ]
    }
@@ -30212,17 +31275,6 @@
     ]
    },
    {
-    "id": "UniqueIncreasedMana5",
-    "text": "+(30—50) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      30,
-      50
-     ]
-    ]
-   },
-   {
     "id": "UniqueCriticalStrikeChance9",
     "text": "(100—200)% increased Critical Hit Chance",
     "stats": [
@@ -30234,17 +31286,6 @@
     ]
    },
    {
-    "id": "UniqueStunThreshold6",
-    "text": "+(60—100) to Stun Threshold",
-    "stats": [
-     [
-      "stun_threshold_+",
-      60,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueNoCriticalStrikeMultiplier1",
     "text": "You have no Critical Damage Bonus",
     "stats": [
@@ -30252,6 +31293,28 @@
       "no_critical_strike_multiplier",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana5",
+    "text": "+(30—50) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      30,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStunThreshold6",
+    "text": "+(60—100) to Stun Threshold",
+    "stats": [
+     [
+      "stun_threshold_+",
+      60,
+      100
      ]
     ]
    }
@@ -30306,17 +31369,6 @@
     ]
    },
    {
-    "id": "UniqueIntelligence9",
-    "text": "+(20—30) to Intelligence",
-    "stats": [
-     [
-      "additional_intelligence",
-      20,
-      30
-     ]
-    ]
-   },
-   {
     "id": "UniqueEnergyShieldRegenerationFromLife1",
     "text": "Life Regeneration is applied to Energy Shield instead",
     "stats": [
@@ -30324,6 +31376,17 @@
       "regenerate_energy_shield_instead_of_life",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence9",
+    "text": "+(20—30) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      20,
+      30
      ]
     ]
    }
@@ -30345,17 +31408,6 @@
   "base": "Amber Amulet",
   "mods": [
    {
-    "id": "UniqueIncreasedLife3",
-    "text": "+(40—60) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      40,
-      60
-     ]
-    ]
-   },
-   {
     "id": "UniqueFlaskLifeRecoveryRate5",
     "text": "(20—30)% increased Flask Life Recovery rate",
     "stats": [
@@ -30374,6 +31426,17 @@
       "generate_x_charges_for_life_flasks_per_minute",
       18,
       30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife3",
+    "text": "+(40—60) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      40,
+      60
      ]
     ]
    }
@@ -30395,13 +31458,24 @@
   "base": "Amber Amulet",
   "mods": [
    {
-    "id": "UniqueMaximumLifeIncrease3",
-    "text": "20% reduced maximum Life",
+    "id": "IncreasedDamageWhileLeechingUnique__3",
+    "text": "50% increased Damage while Leeching",
     "stats": [
      [
-      "maximum_life_+%",
-      -20,
-      -20
+      "damage_+%_while_leeching",
+      50,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLifeLeech3",
+    "text": "Leech 25% of Physical Attack Damage as Life",
+    "stats": [
+     [
+      "base_life_leech_from_physical_attack_damage_permyriad",
+      2500,
+      2500
      ]
     ]
    },
@@ -30428,24 +31502,13 @@
     ]
    },
    {
-    "id": "IncreasedDamageWhileLeechingUnique__3",
-    "text": "50% increased Damage while Leeching",
+    "id": "UniqueMaximumLifeIncrease3",
+    "text": "20% reduced maximum Life",
     "stats": [
      [
-      "damage_+%_while_leeching",
-      50,
-      50
-     ]
-    ]
-   },
-   {
-    "id": "UniqueLifeLeech3",
-    "text": "Leech 25% of Physical Attack Damage as Life",
-    "stats": [
-     [
-      "base_life_leech_from_physical_attack_damage_permyriad",
-      2500,
-      2500
+      "maximum_life_+%",
+      -20,
+      -20
      ]
     ]
    }
@@ -30466,17 +31529,6 @@
   "name_tr": "Eminadım Mührü",
   "base": "Jade Amulet",
   "mods": [
-   {
-    "id": "UniqueIncreasedLife3",
-    "text": "+(40—60) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      40,
-      60
-     ]
-    ]
-   },
    {
     "id": "UniqueDodgeRollDistance1",
     "text": "+1 metre to Dodge Roll distance",
@@ -30506,6 +31558,17 @@
      [
       "grant_agility_for_X_units_travelled_on_landing",
       60,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife3",
+    "text": "+(40—60) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      40,
       60
      ]
     ]
@@ -30722,13 +31785,13 @@
     ]
    },
    {
-    "id": "UniqueStrength2",
-    "text": "+(10—20) to Strength",
+    "id": "UniqueGainMissingLifeBeforeHit1",
+    "text": "Recover (20—30)% of Missing Life before being Hit by an Enemy",
     "stats": [
      [
-      "additional_strength",
-      10,
-      20
+      "missing_life_%_gained_as_life_before_hit",
+      20,
+      30
      ]
     ]
    },
@@ -30744,13 +31807,13 @@
     ]
    },
    {
-    "id": "UniqueGainMissingLifeBeforeHit1",
-    "text": "Recover (20—30)% of Missing Life before being Hit by an Enemy",
+    "id": "UniqueStrength2",
+    "text": "+(10—20) to Strength",
     "stats": [
      [
-      "missing_life_%_gained_as_life_before_hit",
-      20,
-      30
+      "additional_strength",
+      10,
+      20
      ]
     ]
    }
@@ -30823,6 +31886,17 @@
       "mana_%_gained_on_block",
       -10,
       -10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStoneOfLazhwarBlockEffect",
+    "text": "visual hit effect stone of lazhwar on block [1]",
+    "stats": [
+     [
+      "visual_hit_effect_stone_of_lazhwar_on_block",
+      1,
+      1
      ]
     ]
    }
@@ -31092,17 +32166,6 @@
   "base": "Bloodstone Amulet",
   "mods": [
    {
-    "id": "UniqueMovementVelocity6",
-    "text": "10% reduced Movement Speed",
-    "stats": [
-     [
-      "base_movement_velocity_+%",
-      -10,
-      -10
-     ]
-    ]
-   },
-   {
     "id": "UniqueIncreasedSkillSpeed2",
     "text": "10% reduced Skill Speed",
     "stats": [
@@ -31143,6 +32206,17 @@
       "additional_maximum_block_%",
       5,
       10
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMovementVelocity6",
+    "text": "10% reduced Movement Speed",
+    "stats": [
+     [
+      "base_movement_velocity_+%",
+      -10,
+      -10
      ]
     ]
    }
@@ -31804,17 +32878,6 @@
   "base": "Solar Amulet",
   "mods": [
    {
-    "id": "UniqueItemFoundRarityIncrease2",
-    "text": "(10—15)% increased Rarity of Items found",
-    "stats": [
-     [
-      "base_item_found_rarity_+%",
-      10,
-      15
-     ]
-    ]
-   },
-   {
     "id": "UniqueManaRegeneration7",
     "text": "(30—40)% increased Mana Regeneration Rate",
     "stats": [
@@ -31844,6 +32907,17 @@
       "fire_skill_gem_level_+",
       1,
       4
+     ]
+    ]
+   },
+   {
+    "id": "UniqueItemFoundRarityIncrease2",
+    "text": "(10—15)% increased Rarity of Items found",
+    "stats": [
+     [
+      "base_item_found_rarity_+%",
+      10,
+      15
      ]
     ]
    }
@@ -32456,17 +33530,6 @@
     ]
    },
    {
-    "id": "UniqueDexterity3",
-    "text": "+(20—30) to Dexterity",
-    "stats": [
-     [
-      "additional_dexterity",
-      20,
-      30
-     ]
-    ]
-   },
-   {
     "id": "UniqueLoreweaveIcefang2",
     "text": "All Damage taken from Hits while Poisoned Contributes to Magnitude of Chill on you",
     "stats": [
@@ -32498,6 +33561,17 @@
       35
      ]
     ]
+   },
+   {
+    "id": "UniqueDexterity3",
+    "text": "+(20—30) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      20,
+      30
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -32516,17 +33590,6 @@
   "name_tr": "Kıymetli Acı",
   "base": "Iron Ring",
   "mods": [
-   {
-    "id": "UniqueStrength10",
-    "text": "+(20—30) to Strength",
-    "stats": [
-     [
-      "additional_strength",
-      20,
-      30
-     ]
-    ]
-   },
    {
     "id": "UniqueLifeCostAsManaCost2",
     "text": "Skills Gain 10% of Mana Cost as Extra Life Cost",
@@ -32564,6 +33627,17 @@
       25
      ]
     ]
+   },
+   {
+    "id": "UniqueStrength10",
+    "text": "+(20—30) to Strength",
+    "stats": [
+     [
+      "additional_strength",
+      20,
+      30
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -32582,17 +33656,6 @@
   "name_tr": "Işık Sürüsü",
   "base": "Lazuli Ring",
   "mods": [
-   {
-    "id": "UniqueIncreasedMana7",
-    "text": "+(40—60) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      40,
-      60
-     ]
-    ]
-   },
    {
     "id": "UniqueFlaskManaRecoveryRate3",
     "text": "(20—30)% increased Flask Mana Recovery rate",
@@ -32623,6 +33686,17 @@
       "using_mana_flask_grants_%_recovery_amount_as_guard_for_4s",
       100,
       100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana7",
+    "text": "+(40—60) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      40,
+      60
      ]
     ]
    }
@@ -32771,17 +33845,6 @@
     ]
    },
    {
-    "id": "UniqueStrength10",
-    "text": "+(20—30) to Strength",
-    "stats": [
-     [
-      "additional_strength",
-      20,
-      30
-     ]
-    ]
-   },
-   {
     "id": "UniqueLoreweaveVenopuncture2",
     "text": "All Damage taken from Hits while Bleeding Contributes to Magnitude of Chill on you",
     "stats": [
@@ -32822,6 +33885,17 @@
       "base_bleeding_effect_+%",
       15,
       25
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStrength10",
+    "text": "+(20—30) to Strength",
+    "stats": [
+     [
+      "additional_strength",
+      20,
+      30
      ]
     ]
    }
@@ -33076,17 +34150,6 @@
     ]
    },
    {
-    "id": "AmuletImplicitManaRegeneration1",
-    "text": "(20—30)% increased Mana Regeneration Rate",
-    "stats": [
-     [
-      "mana_regeneration_rate_+%",
-      20,
-      30
-     ]
-    ]
-   },
-   {
     "id": "UniqueLoreweaveCracklecreep1",
     "text": "Ignites you inflict spread to other Enemies thatstay within 1.5 metres for 0.5 seconds",
     "stats": [
@@ -33094,6 +34157,17 @@
       "ignite_proliferation_radius_15",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "AmuletImplicitManaRegeneration1",
+    "text": "(20—30)% increased Mana Regeneration Rate",
+    "stats": [
+     [
+      "mana_regeneration_rate_+%",
+      20,
+      30
      ]
     ]
    }
@@ -33114,17 +34188,6 @@
   "name_tr": "Yakıcı Bağ",
   "base": "Ruby Ring",
   "mods": [
-   {
-    "id": "UniqueIncreasedLife3",
-    "text": "+(40—60) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      40,
-      60
-     ]
-    ]
-   },
    {
     "id": "UniqueColdResist22",
     "text": "(-15—-10)% to Cold Resistance",
@@ -33168,6 +34231,17 @@
       1
      ]
     ]
+   },
+   {
+    "id": "UniqueIncreasedLife3",
+    "text": "+(40—60) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      40,
+      60
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -33187,17 +34261,6 @@
   "base": "Sapphire Ring",
   "mods": [
    {
-    "id": "UniqueIncreasedMana7",
-    "text": "+(40—60) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      40,
-      60
-     ]
-    ]
-   },
-   {
     "id": "UniqueColdDamagePercent1",
     "text": "(20—30)% increased Cold Damage",
     "stats": [
@@ -33209,17 +34272,6 @@
     ]
    },
    {
-    "id": "AmuletImplicitStrength1",
-    "text": "+(10—15) to Strength",
-    "stats": [
-     [
-      "additional_strength",
-      10,
-      15
-     ]
-    ]
-   },
-   {
     "id": "UniqueLoreweavePolcirkeln1",
     "text": "Enemies Chilled by your Hits can be Shattered as though Frozen",
     "stats": [
@@ -33227,6 +34279,28 @@
       "chills_from_your_hits_cause_shattering",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana7",
+    "text": "+(40—60) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      40,
+      60
+     ]
+    ]
+   },
+   {
+    "id": "AmuletImplicitStrength1",
+    "text": "+(10—15) to Strength",
+    "stats": [
+     [
+      "additional_strength",
+      10,
+      15
      ]
     ]
    }
@@ -33359,6 +34433,17 @@
     ]
    },
    {
+    "id": "UniqueLoreweaveWhisperBrotherhood1",
+    "text": "100% of Cold Damage Converted to Lightning Damage",
+    "stats": [
+     [
+      "non_skill_base_cold_damage_%_to_convert_to_lightning",
+      100,
+      100
+     ]
+    ]
+   },
+   {
     "id": "UniqueDexterity2",
     "text": "+(10—20) to Dexterity",
     "stats": [
@@ -33377,17 +34462,6 @@
       "mana_regeneration_rate_+%",
       25,
       35
-     ]
-    ]
-   },
-   {
-    "id": "UniqueLoreweaveWhisperBrotherhood1",
-    "text": "100% of Cold Damage Converted to Lightning Damage",
-    "stats": [
-     [
-      "non_skill_base_cold_damage_%_to_convert_to_lightning",
-      100,
-      100
      ]
     ]
    }
@@ -33420,17 +34494,6 @@
     ]
    },
    {
-    "id": "UniqueManaRegeneration3",
-    "text": "(30—50)% increased Mana Regeneration Rate",
-    "stats": [
-     [
-      "mana_regeneration_rate_+%",
-      30,
-      50
-     ]
-    ]
-   },
-   {
     "id": "UniqueLoreweaveBurrower1",
     "text": "Lightning Damage of Enemies Hitting you is Unlucky",
     "stats": [
@@ -33438,6 +34501,17 @@
       "enemies_extra_damage_rolls_with_lightning_damage",
       -1,
       -1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueManaRegeneration3",
+    "text": "(30—50)% increased Mana Regeneration Rate",
+    "stats": [
+     [
+      "mana_regeneration_rate_+%",
+      30,
+      50
      ]
     ]
    }
@@ -33459,28 +34533,6 @@
   "base": "Topaz Ring",
   "mods": [
    {
-    "id": "UniqueIntelligence6",
-    "text": "+(10—20) to Intelligence",
-    "stats": [
-     [
-      "additional_intelligence",
-      10,
-      20
-     ]
-    ]
-   },
-   {
-    "id": "UniqueManaRegeneration18",
-    "text": "(25—35)% increased Mana Regeneration Rate",
-    "stats": [
-     [
-      "mana_regeneration_rate_+%",
-      25,
-      35
-     ]
-    ]
-   },
-   {
     "id": "UniqueFreezeDamageIncrease4",
     "text": "(20—30)% increased Freeze Buildup",
     "stats": [
@@ -33501,6 +34553,28 @@
       100
      ]
     ]
+   },
+   {
+    "id": "UniqueIntelligence6",
+    "text": "+(10—20) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      10,
+      20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueManaRegeneration18",
+    "text": "(25—35)% increased Mana Regeneration Rate",
+    "stats": [
+     [
+      "mana_regeneration_rate_+%",
+      25,
+      35
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -33519,17 +34593,6 @@
   "name_tr": "Yıldırım Taşı",
   "base": "Topaz Ring",
   "mods": [
-   {
-    "id": "UniqueIncreasedMana7",
-    "text": "+(40—60) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      40,
-      60
-     ]
-    ]
-   },
    {
     "id": "UniqueShockChanceIncrease2",
     "text": "(10—20)% increased chance to Shock",
@@ -33562,6 +34625,17 @@
       20
      ]
     ]
+   },
+   {
+    "id": "UniqueIncreasedMana7",
+    "text": "+(40—60) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      40,
+      60
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -33581,17 +34655,6 @@
   "base": "Amethyst Ring",
   "mods": [
    {
-    "id": "UniqueMaximumLifeIncrease3",
-    "text": "20% reduced maximum Life",
-    "stats": [
-     [
-      "maximum_life_+%",
-      -20,
-      -20
-     ]
-    ]
-   },
-   {
     "id": "UniqueAllDefences1",
     "text": "30% reduced Global Armour, Evasion and Energy Shield",
     "stats": [
@@ -33610,6 +34673,17 @@
       "non_skill_base_all_damage_%_to_gain_as_chaos",
       30,
       40
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMaximumLifeIncrease3",
+    "text": "20% reduced maximum Life",
+    "stats": [
+     [
+      "maximum_life_+%",
+      -20,
+      -20
      ]
     ]
    }
@@ -33791,13 +34865,13 @@
     ]
    },
    {
-    "id": "UniqueLoreweaveVeilpiercer3",
-    "text": "Curses you inflict can affect Hexproof Enemies",
+    "id": "UniqueHitDamageAgainstEnemiesInPresence1",
+    "text": "(20—40)% increased Damage with Hits against targets in your Presence",
     "stats": [
      [
-      "ignore_hexproof",
-      1,
-      1
+      "hit_damage_+%_against_enemies_in_presence",
+      20,
+      40
      ]
     ]
    },
@@ -33824,13 +34898,13 @@
     ]
    },
    {
-    "id": "UniqueHitDamageAgainstEnemiesInPresence1",
-    "text": "(20—40)% increased Damage with Hits against targets in your Presence",
+    "id": "UniqueLoreweaveVeilpiercer3",
+    "text": "Curses you inflict can affect Hexproof Enemies",
     "stats": [
      [
-      "hit_damage_+%_against_enemies_in_presence",
-      20,
-      40
+      "ignore_hexproof",
+      1,
+      1
      ]
     ]
    }
@@ -33935,17 +35009,6 @@
   "base": "Emerald Ring",
   "mods": [
    {
-    "id": "UniqueIncreasedAccuracy7",
-    "text": "+(75—125) to Accuracy Rating",
-    "stats": [
-     [
-      "accuracy_rating",
-      75,
-      125
-     ]
-    ]
-   },
-   {
     "id": "UniqueIncreasedEvasionRating1",
     "text": "+(75—125) to Evasion Rating",
     "stats": [
@@ -33975,6 +35038,17 @@
       "onslaught_buff_duration_on_kill_ms",
       4000,
       4000
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedAccuracy7",
+    "text": "+(75—125) to Accuracy Rating",
+    "stats": [
+     [
+      "accuracy_rating",
+      75,
+      125
      ]
     ]
    }
@@ -34079,17 +35153,6 @@
   "base": "Pearl Ring",
   "mods": [
    {
-    "id": "UniqueIncreasedMana12",
-    "text": "+(60—100) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      60,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueAlliesInPresenceGainedAsChaos1",
     "text": "Allies in your Presence Gain (15—25)% of Damage as Extra Chaos Damage",
     "stats": [
@@ -34108,6 +35171,17 @@
       "enemies_in_presence_non_skill_base_all_damage_%_to_gain_as_chaos",
       6,
       12
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana12",
+    "text": "+(60—100) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      60,
+      100
      ]
     ]
    }
@@ -34299,17 +35373,6 @@
     ]
    },
    {
-    "id": "UniqueLifeRegeneration3",
-    "text": "(10—15) Life Regeneration per second",
-    "stats": [
-     [
-      "base_life_regeneration_rate_per_minute",
-      600,
-      900
-     ]
-    ]
-   },
-   {
     "id": "UniqueManaRegeneration11",
     "text": "(20—40)% increased Mana Regeneration Rate",
     "stats": [
@@ -34339,6 +35402,17 @@
       "minion_resummon_speed_+%",
       10,
       15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLifeRegeneration3",
+    "text": "(10—15) Life Regeneration per second",
+    "stats": [
+     [
+      "base_life_regeneration_rate_per_minute",
+      600,
+      900
      ]
     ]
    }
@@ -34626,17 +35700,6 @@
     ]
    },
    {
-    "id": "UniqueAllResistances5",
-    "text": "+(10—20)% to all Elemental Resistances",
-    "stats": [
-     [
-      "base_resist_all_elements_%",
-      10,
-      20
-     ]
-    ]
-   },
-   {
     "id": "UniqueDamagePerElementalAilment1",
     "text": "(10—20)% increased Damage for each type of Elemental Ailment on Enemy",
     "stats": [
@@ -34667,6 +35730,17 @@
       50
      ]
     ]
+   },
+   {
+    "id": "UniqueAllResistances5",
+    "text": "+(10—20)% to all Elemental Resistances",
+    "stats": [
+     [
+      "base_resist_all_elements_%",
+      10,
+      20
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -34686,17 +35760,6 @@
   "base": "Gold Ring",
   "mods": [
    {
-    "id": "UniqueIncreasedMana5",
-    "text": "+(30—50) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      30,
-      50
-     ]
-    ]
-   },
-   {
     "id": "UniqueAllAttributes2",
     "text": "+(5—10) to all Attributes",
     "stats": [
@@ -34715,6 +35778,17 @@
       "gold_+%_from_enemies",
       10,
       15
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana5",
+    "text": "+(30—50) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      30,
+      50
      ]
     ]
    }
@@ -35023,6 +36097,17 @@
     ]
    },
    {
+    "id": "UniqueLoreweaveBurstingDecay1",
+    "text": "Attacks have added Physical damage equal to 3% of maximum Life",
+    "stats": [
+     [
+      "attack_added_physical_damage_%_of_maximum_life",
+      3,
+      3
+     ]
+    ]
+   },
+   {
     "id": "UniqueChaosResist1",
     "text": "+(17—23)% to Chaos Resistance",
     "stats": [
@@ -35041,17 +36126,6 @@
       "life_degeneration_%_per_minute_not_in_grace",
       300,
       300
-     ]
-    ]
-   },
-   {
-    "id": "UniqueLoreweaveBurstingDecay1",
-    "text": "Attacks have added Physical damage equal to 3% of maximum Life",
-    "stats": [
-     [
-      "attack_added_physical_damage_%_of_maximum_life",
-      3,
-      3
      ]
     ]
    }
@@ -35150,17 +36224,6 @@
   "base": "Fire Quiver",
   "mods": [
    {
-    "id": "UniqueIncreasedMana5",
-    "text": "+(30—50) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      30,
-      50
-     ]
-    ]
-   },
-   {
     "id": "UniqueIgniteChanceIncrease3",
     "text": "50% increased Flammability Magnitude",
     "stats": [
@@ -35206,6 +36269,17 @@
       "attack_maximum_added_fire_damage",
       6,
       9
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana5",
+    "text": "+(30—50) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      30,
+      50
      ]
     ]
    }
@@ -35745,17 +36819,6 @@
     ]
    },
    {
-    "id": "UniqueManaLeechLocal2",
-    "text": "Leeches (8—10)% of Physical Damage as Mana",
-    "stats": [
-     [
-      "local_mana_leech_from_physical_damage_permyriad",
-      800,
-      1000
-     ]
-    ]
-   },
-   {
     "id": "UniqueManaFlaskRecovery1",
     "text": "(80—100)% increased Mana Recovery from Flasks",
     "stats": [
@@ -35818,6 +36881,17 @@
       "dummy_stat_display_nothing",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueManaLeechLocal2",
+    "text": "Leeches (8—10)% of Physical Damage as Mana",
+    "stats": [
+     [
+      "local_mana_leech_from_physical_damage_permyriad",
+      800,
+      1000
      ]
     ]
    }
@@ -35994,17 +37068,6 @@
     ]
    },
    {
-    "id": "UniqueIncreasedMana5",
-    "text": "+(30—50) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      30,
-      50
-     ]
-    ]
-   },
-   {
     "id": "UniqueAllResistances8",
     "text": "+(10—15)% to all Elemental Resistances",
     "stats": [
@@ -36023,6 +37086,17 @@
       "gain_arcane_surge_on_mana_flask_use",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana5",
+    "text": "+(30—50) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      30,
+      50
      ]
     ]
    }
@@ -36116,17 +37190,6 @@
   "base": "Rawhide Belt",
   "mods": [
    {
-    "id": "UniqueIntelligence9",
-    "text": "+(20—30) to Intelligence",
-    "stats": [
-     [
-      "additional_intelligence",
-      20,
-      30
-     ]
-    ]
-   },
-   {
     "id": "UniqueMinionLife1",
     "text": "Minions have (20—30)% increased maximum Life",
     "stats": [
@@ -36188,6 +37251,17 @@
      [
       "generate_x_charges_for_life_flasks_per_minute",
       30,
+      30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence9",
+    "text": "+(20—30) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      20,
       30
      ]
     ]
@@ -36521,17 +37595,6 @@
   "base": "Plate Belt",
   "mods": [
    {
-    "id": "UniqueStrength10",
-    "text": "+(20—30) to Strength",
-    "stats": [
-     [
-      "additional_strength",
-      20,
-      30
-     ]
-    ]
-   },
-   {
     "id": "UniqueLifeRegeneration1",
     "text": "(10—20) Life Regeneration per second",
     "stats": [
@@ -36563,6 +37626,17 @@
       1
      ]
     ]
+   },
+   {
+    "id": "UniqueStrength10",
+    "text": "+(20—30) to Strength",
+    "stats": [
+     [
+      "additional_strength",
+      20,
+      30
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -36578,7 +37652,7 @@
   "name_ko": "솔레라이의 광휘",
   "name_th": "Solerai's Radiance",
   "name_zh": "索拉萊的輝耀",
-  "name_tr": "Solerai'nin Işıltısı",
+  "name_tr": "Solerai'ın Işıltısı",
   "base": "Plate Belt",
   "mods": [
    {
@@ -36654,17 +37728,6 @@
   "base": "Ornate Belt",
   "mods": [
    {
-    "id": "UniqueIncreasedLife7",
-    "text": "+(80—100) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      80,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueFlaskLifeRecoveryRate1",
     "text": "(30—50)% increased Flask Life Recovery rate",
     "stats": [
@@ -36694,6 +37757,17 @@
       "unique_ryslathas_coil_minimum_physical_attack_damage_+%_final",
       -30,
       -30
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife7",
+    "text": "+(80—100) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      80,
+      100
      ]
     ]
    }
@@ -37000,17 +38074,6 @@
     ]
    },
    {
-    "id": "UniqueIncreasedMana38",
-    "text": "+(50—80) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      50,
-      80
-     ]
-    ]
-   },
-   {
     "id": "UniqueFlaskLifeRecoveryRate5",
     "text": "(20—30)% increased Flask Life Recovery rate",
     "stats": [
@@ -37042,6 +38105,28 @@
       1
      ]
     ]
+   },
+   {
+    "id": "UniqueIncreasedMana38",
+    "text": "+(50—80) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      50,
+      80
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana38",
+    "text": "+(50—80) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      50,
+      80
+     ]
+    ]
    }
   ],
   "unmatched": []
@@ -37060,17 +38145,6 @@
   "name_tr": "Kelle Avcısı",
   "base": "Heavy Belt",
   "mods": [
-   {
-    "id": "UniqueIncreasedLife3",
-    "text": "+(40—60) to maximum Life",
-    "stats": [
-     [
-      "base_maximum_life",
-      40,
-      60
-     ]
-    ]
-   },
    {
     "id": "UniqueStrength2",
     "text": "+(10—20) to Strength",
@@ -37101,6 +38175,17 @@
       "gain_rare_monster_mods_on_kill_ms",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedLife3",
+    "text": "+(40—60) to maximum Life",
+    "stats": [
+     [
+      "base_maximum_life",
+      40,
+      60
      ]
     ]
    }
@@ -37544,13 +38629,13 @@
     ]
    },
    {
-    "id": "UniqueIntelligence9",
-    "text": "+(20—30) to Intelligence",
+    "id": "UniqueFlaskLifeRecoveryEnergyShield1",
+    "text": "Life Recovery from Flasks also applies to Energy Shield",
     "stats": [
      [
-      "additional_intelligence",
-      20,
-      30
+      "life_recovery_from_flasks_also_recovers_energy_shield",
+      1,
+      1
      ]
     ]
    },
@@ -37566,13 +38651,13 @@
     ]
    },
    {
-    "id": "UniqueFlaskLifeRecoveryEnergyShield1",
-    "text": "Life Recovery from Flasks also applies to Energy Shield",
+    "id": "UniqueIntelligence9",
+    "text": "+(20—30) to Intelligence",
     "stats": [
      [
-      "life_recovery_from_flasks_also_recovers_energy_shield",
-      1,
-      1
+      "additional_intelligence",
+      20,
+      30
      ]
     ]
    }
@@ -37644,17 +38729,6 @@
     ]
    },
    {
-    "id": "AmuletImplicitStrength1",
-    "text": "+(10—15) to Strength",
-    "stats": [
-     [
-      "additional_strength",
-      10,
-      15
-     ]
-    ]
-   },
-   {
     "id": "UniqueIncreasedStunThreshold1",
     "text": "20% reduced Stun Threshold",
     "stats": [
@@ -37684,6 +38758,17 @@
       "base_life_regeneration_rate_per_minute",
       180,
       300
+     ]
+    ]
+   },
+   {
+    "id": "AmuletImplicitStrength1",
+    "text": "+(10—15) to Strength",
+    "stats": [
+     [
+      "additional_strength",
+      10,
+      15
      ]
     ]
    }
@@ -37849,6 +38934,28 @@
     ]
    },
    {
+    "id": "UniqueRaiseShieldApplyExposure1",
+    "text": "Inflict Elemental Exposure to enemies 3 metres in front of youfor 4 seconds, every 0.25 seconds while Raised",
+    "stats": [
+     [
+      "unique_shield_window_of_paradise_apply_elemental_exposure_while_raised",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAllResistances8",
+    "text": "+(10—15)% to all Elemental Resistances",
+    "stats": [
+     [
+      "base_resist_all_elements_%",
+      10,
+      15
+     ]
+    ]
+   },
+   {
     "id": "UniqueIncreasedMana12",
     "text": "+(60—100) to maximum Mana",
     "stats": [
@@ -37871,13 +38978,13 @@
     ]
    },
    {
-    "id": "UniqueRaiseShieldApplyExposure1",
-    "text": "Inflict Elemental Exposure to enemies 3 metres in front of youfor 4 seconds, every 0.25 seconds while Raised",
+    "id": "UniqueIncreasedMana12",
+    "text": "+(60—100) to maximum Mana",
     "stats": [
      [
-      "unique_shield_window_of_paradise_apply_elemental_exposure_while_raised",
-      1,
-      1
+      "base_maximum_mana",
+      60,
+      100
      ]
     ]
    }
@@ -37910,17 +39017,6 @@
     ]
    },
    {
-    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent1",
-    "text": "(60—100)% increased Armour",
-    "stats": [
-     [
-      "local_physical_damage_reduction_rating_+%",
-      60,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueDoubleAccuracyRating1",
     "text": "Accuracy Rating is Doubled",
     "stats": [
@@ -37939,6 +39035,28 @@
       "poison_as_though_dealing_X_damage_on_block",
       200,
       200
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent1",
+    "text": "(60—100)% increased Armour",
+    "stats": [
+     [
+      "local_physical_damage_reduction_rating_+%",
+      60,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent1",
+    "text": "(60—100)% increased Armour",
+    "stats": [
+     [
+      "local_physical_damage_reduction_rating_+%",
+      60,
+      100
      ]
     ]
    }
@@ -37993,17 +39111,6 @@
     ]
    },
    {
-    "id": "UniqueStunThreshold9",
-    "text": "+(100—150) to Stun Threshold",
-    "stats": [
-     [
-      "stun_threshold_+",
-      100,
-      150
-     ]
-    ]
-   },
-   {
     "id": "UniqueEnemiesInPresenceMonsterPowerDoubled1",
     "text": "Enemies in your Presence have double Power",
     "stats": [
@@ -38027,6 +39134,28 @@
       "unique_shield_redblade_banner_ferocity_duration_ms",
       8000,
       8000
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStunThreshold9",
+    "text": "+(100—150) to Stun Threshold",
+    "stats": [
+     [
+      "stun_threshold_+",
+      100,
+      150
+     ]
+    ]
+   },
+   {
+    "id": "UniqueStunThreshold9",
+    "text": "+(100—150) to Stun Threshold",
+    "stats": [
+     [
+      "stun_threshold_+",
+      100,
+      150
      ]
     ]
    }
@@ -38136,17 +39265,6 @@
     ]
    },
    {
-    "id": "UniqueChaosResist30",
-    "text": "+(23—29)% to Chaos Resistance",
-    "stats": [
-     [
-      "base_chaos_damage_resistance_%",
-      23,
-      29
-     ]
-    ]
-   },
-   {
     "id": "UniqueStunThreshold12",
     "text": "+(150—200) to Stun Threshold",
     "stats": [
@@ -38165,6 +39283,28 @@
       "non_skill_all_damage_%_to_gain_as_fire_+_per_1%_attack_block_chance",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueChaosResist30",
+    "text": "+(23—29)% to Chaos Resistance",
+    "stats": [
+     [
+      "base_chaos_damage_resistance_%",
+      23,
+      29
+     ]
+    ]
+   },
+   {
+    "id": "UniqueChaosResist30",
+    "text": "+(23—29)% to Chaos Resistance",
+    "stats": [
+     [
+      "base_chaos_damage_resistance_%",
+      23,
+      29
      ]
     ]
    }
@@ -38280,17 +39420,6 @@
   "base": "Vaal Tower Shield",
   "mods": [
    {
-    "id": "UniqueLocalBlockChance6",
-    "text": "(40—60)% increased Block chance",
-    "stats": [
-     [
-      "local_block_chance_+%",
-      40,
-      60
-     ]
-    ]
-   },
-   {
     "id": "UniqueLocalIncreasedPhysicalDamageReductionRatingPercent11",
     "text": "(150—200)% increased Armour",
     "stats": [
@@ -38320,6 +39449,17 @@
       "recover_%_of_maximum_life_on_block",
       4,
       4
+     ]
+    ]
+   },
+   {
+    "id": "UniqueLocalBlockChance6",
+    "text": "(40—60)% increased Block chance",
+    "stats": [
+     [
+      "local_block_chance_+%",
+      40,
+      60
      ]
     ]
    }
@@ -38514,17 +39654,6 @@
   "base": "Thawing Charm",
   "mods": [
    {
-    "id": "UniqueFlaskChanceRechargeOnKill1",
-    "text": "(20—25)% Chance to gain a charge when you kill an enemy",
-    "stats": [
-     [
-      "local_%_chance_to_gain_flask_charge_on_kill",
-      20,
-      25
-     ]
-    ]
-   },
-   {
     "id": "UniqueCharmStartEnergyShieldRecharge1",
     "text": "Energy Shield Recharge starts on use",
     "stats": [
@@ -38532,6 +39661,17 @@
       "charm_energy_shield_recharge_starts_when_used",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueFlaskChanceRechargeOnKill1",
+    "text": "(20—25)% Chance to gain a charge when you kill an enemy",
+    "stats": [
+     [
+      "local_%_chance_to_gain_flask_charge_on_kill",
+      20,
+      25
      ]
     ]
    }
@@ -39033,33 +40173,6 @@
   "base": "Diamond",
   "mods": [
    {
-    "id": "JewelRingRadiusValuesUnique__2",
-    "text": "Only affects Passives in Medium-Large Ring",
-    "stats": [
-     [
-      "local_jewel_variable_ring_radius_value",
-      5,
-      5
-     ]
-    ]
-   },
-   {
-    "id": "JewelUniqueAllocateDisconnectedPassives",
-    "text": "Passives in Radius can be Allocated without being connected to your treelocal jewel effect base radius [800]",
-    "stats": [
-     [
-      "local_unique_jewel_nearby_disconnected_passives_can_be_allocated",
-      1,
-      1
-     ],
-     [
-      "local_jewel_effect_base_radius",
-      800,
-      800
-     ]
-    ]
-   },
-   {
     "id": "UniqueAllResistances12",
     "text": "(-20—-5)% to all Elemental Resistances",
     "stats": [
@@ -39067,6 +40180,28 @@
       "base_resist_all_elements_%",
       -20,
       -5
+     ]
+    ]
+   },
+   {
+    "id": "AllocateDisconnectedPassivesDonutUnique__1",
+    "text": "Passives in Radius can be Allocated without being connected to your tree",
+    "stats": [
+     [
+      "local_unique_jewel_nearby_disconnected_passives_can_be_allocated",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "JewelRingRadiusValuesUnique__1",
+    "text": "Only affects Passives in Very Small Ring",
+    "stats": [
+     [
+      "local_jewel_variable_ring_radius_value",
+      1,
+      8
      ]
     ]
    }
@@ -40645,12 +41780,12 @@
   "name_pt": "Exigência do Soberano Pálido",
   "name_fr": "Exigence de la Souveraine pâle",
   "name_de": "Forderung der Blassen Herrscherin",
-  "name_ru": "Pale Sovereign's Demand",
+  "name_ru": "Наказ Бледного владыки",
   "name_ja": "青白い君主の要求",
   "name_ko": "창백한 군주의 요구",
   "name_th": "Pale Sovereign's Demand",
   "name_zh": "蒼白君主的號令",
-  "name_tr": "Pale Sovereign's Demand",
+  "name_tr": "Solgun Hükümdarın Talebi",
   "base": "Diamond",
   "mods": [],
   "unmatched": []
@@ -40692,17 +41827,6 @@
     ]
    },
    {
-    "id": "UniqueIntelligence3",
-    "text": "+(5—10) to Intelligence",
-    "stats": [
-     [
-      "additional_intelligence",
-      5,
-      10
-     ]
-    ]
-   },
-   {
     "id": "UniqueEnergyShieldRechargeOnKill1",
     "text": "20% chance for Energy Shield Recharge to start when you Kill an Enemy",
     "stats": [
@@ -40710,6 +41834,17 @@
       "energy_shield_recharges_on_kill_%",
       20,
       20
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence3",
+    "text": "+(5—10) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      5,
+      10
      ]
     ]
    }
@@ -41232,8 +42367,8 @@
     ]
    },
    {
-    "id": "UniqueNonChannellingSpellLifeCost1",
-    "text": "Non-Channelling Spells cost an additional 6% of your maximum Liferathpith surge [1]",
+    "id": "UniqueNonChannellingSpellLifeCostCritAndDamagePerLife1",
+    "text": "Non-Channelling Spells cost an additional 6% of your maximum LifeNon-Channelling Skills have 1% increased Spell Critical Hit Chance per 100 maximum LifeNon-Channelling Skills deal 7% increased Spell Damage per 100 maximum Liferathpith surge [1]",
     "stats": [
      [
       "base_life_cost_+_with_non_channelling_spells_%_maximum_life",
@@ -41241,36 +42376,14 @@
       6
      ],
      [
-      "rathpith_surge",
+      "spell_critical_strike_chance_+%_per_100_max_life_with_non_channelling_skills",
       1,
       1
-     ]
-    ]
-   },
-   {
-    "id": "UniqueNonChannellingSpellCriticalChance1",
-    "text": "Non-Channelling Skills have 3% increased Spell Critical Hit Chance per 100 maximum Liferathpith surge [1]",
-    "stats": [
-     [
-      "spell_critical_strike_chance_+%_per_100_max_life_with_non_channelling_skills",
-      3,
-      3
      ],
      [
-      "rathpith_surge",
-      1,
-      1
-     ]
-    ]
-   },
-   {
-    "id": "UniqueNonChannellingSpellDamage1",
-    "text": "Non-Channelling Skills deal 6% increased Spell Damage per 100 maximum Liferathpith surge [1]",
-    "stats": [
-     [
       "spell_damage_+%_per_100_max_life_with_non_channelling_skills",
-      6,
-      6
+      7,
+      7
      ],
      [
       "rathpith_surge",
@@ -41327,7 +42440,9 @@
     ]
    }
   ],
-  "replaceable": []
+  "replaceable": [
+   "UniqueNonChannellingSpellLifeCostCritAndDamagePerLife1"
+  ]
  },
  {
   "name": "The Peacemaker's Draught",
@@ -41699,17 +42814,6 @@
     ]
    },
    {
-    "id": "UniqueAllResistances8",
-    "text": "+(10—15)% to all Elemental Resistances",
-    "stats": [
-     [
-      "base_resist_all_elements_%",
-      10,
-      15
-     ]
-    ]
-   },
-   {
     "id": "UniqueIncreasedAccuracyPercent1",
     "text": "20% increased Accuracy Rating",
     "stats": [
@@ -41744,6 +42848,17 @@
       "parry_skill_effect_duration_+%",
       100,
       100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueAllResistances8",
+    "text": "+(10—15)% to all Elemental Resistances",
+    "stats": [
+     [
+      "base_resist_all_elements_%",
+      10,
+      15
      ]
     ]
    }
@@ -41798,6 +42913,17 @@
     ]
    },
    {
+    "id": "UniqueEnfeebleOnBlockChance1",
+    "text": "Curse Enemies with Enfeeble on Block",
+    "stats": [
+     [
+      "curse_on_block_enfeeble_chance_%",
+      100,
+      100
+     ]
+    ]
+   },
+   {
     "id": "UniqueBlockChanceProjectiles1",
     "text": "100% increased Block chance against Projectiles",
     "stats": [
@@ -41809,11 +42935,11 @@
     ]
    },
    {
-    "id": "UniqueEnfeebleOnBlockChance1",
-    "text": "Curse Enemies with Enfeeble on Block",
+    "id": "UniqueBlockChanceProjectiles1",
+    "text": "100% increased Block chance against Projectiles",
     "stats": [
      [
-      "curse_on_block_enfeeble_chance_%",
+      "block_chance_+%_against_projectiles",
       100,
       100
      ]
@@ -41959,17 +43085,6 @@
     ]
    },
    {
-    "id": "UniqueMaximumColdResist2",
-    "text": "+5% to Maximum Cold Resistance",
-    "stats": [
-     [
-      "base_maximum_cold_damage_resistance_%",
-      5,
-      5
-     ]
-    ]
-   },
-   {
     "id": "UniqueColdResist15",
     "text": "+40% to Cold Resistance",
     "stats": [
@@ -42015,6 +43130,28 @@
       "thorns_maximum_base_cold_damage",
       35,
       35
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMaximumColdResist2",
+    "text": "+5% to Maximum Cold Resistance",
+    "stats": [
+     [
+      "base_maximum_cold_damage_resistance_%",
+      5,
+      5
+     ]
+    ]
+   },
+   {
+    "id": "UniqueMaximumColdResist2",
+    "text": "+5% to Maximum Cold Resistance",
+    "stats": [
+     [
+      "base_maximum_cold_damage_resistance_%",
+      5,
+      5
      ]
     ]
    }
@@ -42180,17 +43317,6 @@
     ]
    },
    {
-    "id": "UniqueIncreasedMana12",
-    "text": "+(60—100) to maximum Mana",
-    "stats": [
-     [
-      "base_maximum_mana",
-      60,
-      100
-     ]
-    ]
-   },
-   {
     "id": "UniqueIntelligence6",
     "text": "+(10—20) to Intelligence",
     "stats": [
@@ -42225,6 +43351,17 @@
       "parry_skill_effect_duration_+%",
       50,
       50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIncreasedMana12",
+    "text": "+(60—100) to maximum Mana",
+    "stats": [
+     [
+      "base_maximum_mana",
+      60,
+      100
      ]
     ]
    }
@@ -42649,6 +43786,55 @@
   "unmatched": []
  },
  {
+  "name": "Anoint in Blood",
+  "name_es": "Unción con sangre",
+  "name_pt": "Ungir com Sangue",
+  "name_fr": "Anoint in Blood",
+  "name_de": "Mit Blut gesalbt",
+  "name_ru": "Anoint in Blood",
+  "name_ja": "血の塗油",
+  "name_ko": "피의 성유",
+  "name_th": "Anoint in Blood",
+  "name_zh": "鮮血祝聖",
+  "name_tr": "Anoint in Blood",
+  "base": "Irradiated Tablet",
+  "mods": [
+   {
+    "id": "UniqueTabletConquerorsCannotBeUsedOnHuntingGroundsExplicit",
+    "text": "Cannot be applied to Hunting Grounds",
+    "stats": [
+     [
+      "tower_add_irradiated_to_X_maps",
+      0,
+      0
+     ],
+     [
+      "local_tablet_cannot_be_applied_to_hunting_grounds",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueTabletConquerorsAdditionalPacksChimerawetlands1",
+    "text": "Map contains Xilozoma, the Maw-Beast and many packs of beasts infused with the elementsmap monster additional packs for boss-chimerawetlands [15]",
+    "stats": [
+     [
+      "map_monster_additional_standalone_boss-chimerawetlands",
+      1,
+      1
+     ],
+     [
+      "map_monster_additional_packs_for_boss-chimerawetlands",
+      15,
+      15
+     ]
+    ]
+   }
+  ],
+  "unmatched": []
+ },
+ {
   "name": "Arvil's Wheel",
   "name_es": "Rueda de Arvil",
   "name_pt": "Roda de Arvil",
@@ -42779,6 +43965,17 @@
     ]
    },
    {
+    "id": "UniqueNoMovementPenaltyRaisedShield1",
+    "text": "No Movement Speed Penalty from Blocking Skills",
+    "stats": [
+     [
+      "no_movement_penalty_while_shield_is_raised",
+      1,
+      1
+     ]
+    ]
+   },
+   {
     "id": "UniqueStrength10",
     "text": "+(20—30) to Strength",
     "stats": [
@@ -42790,13 +43987,13 @@
     ]
    },
    {
-    "id": "UniqueNoMovementPenaltyRaisedShield1",
-    "text": "No Movement Speed Penalty from Blocking Skills",
+    "id": "UniqueStrength10",
+    "text": "+(20—30) to Strength",
     "stats": [
      [
-      "no_movement_penalty_while_shield_is_raised",
-      1,
-      1
+      "additional_strength",
+      20,
+      30
      ]
     ]
    }
@@ -42967,6 +44164,17 @@
     ]
    },
    {
+    "id": "UniqueLifeRegenerationRate1",
+    "text": "50% increased Life Regeneration rate",
+    "stats": [
+     [
+      "life_regeneration_rate_+%",
+      50,
+      50
+     ]
+    ]
+   },
+   {
     "id": "UniqueChaosResist1",
     "text": "+(17—23)% to Chaos Resistance",
     "stats": [
@@ -42978,13 +44186,13 @@
     ]
    },
    {
-    "id": "UniqueLifeRegenerationRate1",
-    "text": "50% increased Life Regeneration rate",
+    "id": "UniqueChaosResist1",
+    "text": "+(17—23)% to Chaos Resistance",
     "stats": [
      [
-      "life_regeneration_rate_+%",
-      50,
-      50
+      "base_chaos_damage_resistance_%",
+      17,
+      23
      ]
     ]
    }
@@ -43050,22 +44258,33 @@
     ]
    },
    {
-    "id": "UniqueCannotBlock1",
-    "text": "Cannot Block",
+    "id": "UniqueMaximumBlockToMaximumResistances1",
+    "text": "Modifiers to Maximum Block Chance instead apply to Maximum Resistances",
     "stats": [
      [
-      "cannot_block",
+      "maximum_block_modifiers_apply_to_maximum_resistances_instead",
       1,
       1
      ]
     ]
    },
    {
-    "id": "UniqueMaximumBlockToMaximumResistances1",
-    "text": "Modifiers to Maximum Block Chance instead apply to Maximum Resistances",
+    "id": "UniqueNoBlockChance1",
+    "text": "local no block chance [1]",
     "stats": [
      [
-      "maximum_block_modifiers_apply_to_maximum_resistances_instead",
+      "local_no_block_chance",
+      1,
+      1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueNoBlockChance1",
+    "text": "local no block chance [1]",
+    "stats": [
+     [
+      "local_no_block_chance",
       1,
       1
      ]
@@ -43088,6 +44307,28 @@
   "name_tr": "Ardura Arması",
   "base": "Jingling Crest Shield",
   "mods": [
+   {
+    "id": "UniqueGlobalCooldownRecovery1",
+    "text": "(30—50)% increased Cooldown Recovery Rate",
+    "stats": [
+     [
+      "base_cooldown_speed_+%",
+      30,
+      50
+     ]
+    ]
+   },
+   {
+    "id": "UniqueIntelligence6",
+    "text": "+(10—20) to Intelligence",
+    "stats": [
+     [
+      "additional_intelligence",
+      10,
+      20
+     ]
+    ]
+   },
    {
     "id": "UniqueLocalIncreasedArmourAndEnergyShield14",
     "text": "(60—100)% increased Armour and Energy Shield",
@@ -43122,11 +44363,22 @@
     ]
    },
    {
-    "id": "UniqueGlobalCooldownRecovery1",
-    "text": "(30—50)% increased Cooldown Recovery Rate",
+    "id": "UniqueLocalIncreasedArmourAndEnergyShield14",
+    "text": "(60—100)% increased Armour and Energy Shield",
     "stats": [
      [
-      "base_cooldown_speed_+%",
+      "local_armour_and_energy_shield_+%",
+      60,
+      100
+     ]
+    ]
+   },
+   {
+    "id": "UniqueManaRegeneration3",
+    "text": "(30—50)% increased Mana Regeneration Rate",
+    "stats": [
+     [
+      "mana_regeneration_rate_+%",
       30,
       50
      ]
@@ -43425,17 +44677,6 @@
     ]
    },
    {
-    "id": "UniqueDexterity3",
-    "text": "+(20—30) to Dexterity",
-    "stats": [
-     [
-      "additional_dexterity",
-      20,
-      30
-     ]
-    ]
-   },
-   {
     "id": "UniqueAllResistances5",
     "text": "+(10—20)% to all Elemental Resistances",
     "stats": [
@@ -43454,6 +44695,17 @@
       "buff_skills_spirit_reservation_efficiency_+%_per_100_maximum_life",
       1,
       1
+     ]
+    ]
+   },
+   {
+    "id": "UniqueDexterity3",
+    "text": "+(20—30) to Dexterity",
+    "stats": [
+     [
+      "additional_dexterity",
+      20,
+      30
      ]
     ]
    },

@@ -135,6 +135,7 @@ export function profile(gem, d = {}) {
     : has('Warcry') ? 'warcry'
     : has('Wall') ? 'wall'
     : has('Orb') ? 'orb'
+    : has('ThrowsTrap') ? 'zone'   // whatever its blast lets out (Concussive, Freezing, Cluster Trap's projectiles)
     : has('Grenade') ? 'grenade'
     : has('Rain', 'GroundTargetedProjectile') ? 'rain'
     : has('Travel') || has('Movement', 'Jumping') && !has('MeleeSingleTarget') ? 'travel'
@@ -201,7 +202,7 @@ export function profile(gem, d = {}) {
     repeats: has('ModifiesNextSkill') && !els.length ? (tag('dexterity') ? 'barrageable' : has('Spell') ? 'unleashable' : null) : null,
     detonator: has('Detonator') || tag('detonator'),
     detonates: has('DetonatesAfterTime'),
-    chains: has('Chains') || tag('chaining'),
+    chains: has('Chains') || tag('chaining') || !!d.levels?.[1]?.number_of_additional_chains_to_add_after_hitting_the_first_poisoned_target,   // Cobra Lash
     explodes: radius && ['projectile', 'rain', 'grenade'].includes(kind),
     fissure: has('CreatesFissure'),
     shield: has('ShieldSkill'),   // a Shield attack (Fortifying Cry's Shield Wave; 1.0's type, RequiresShield before)

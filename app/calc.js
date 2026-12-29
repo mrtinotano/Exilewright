@@ -266,6 +266,7 @@ export function gemStats(g, sum = {}, split = false) {
     for (const k in own) st[k] = own[k] + (typeof own[k] === 'number' && !(k in M) && k in (d.quality || {}) ? st[k] || 0 : 0);
   }
   // a Fragment skill (or part, a triggered one): the tree's more fragments, longer Detonation Time, area per second of it (their Freeze buildup: ailments(), by the tag)
+  for (const k of ['min', 'max']) { const o = sum[`skill_fragment_${k}_firing_distance_override`]; if (o && st.skill_fragment_max_firing_distance) st[`skill_fragment_${k}_firing_distance`] = o; }   // Scattered Fragments
   if (st.skill_fragment_max_firing_distance && st.base_skill_detonation_time) {
     st.base_skill_detonation_time *= 1 + v(sum, 'fragment_skill_detonation_time_+%') / 100; st.base_number_of_projectiles = (st.base_number_of_projectiles || 1) + v(sum, 'fragment_skills_fire_X_additional_projectiles');
     const A = v(sum, 'fragment_skill_area_of_effect_+%_per_second_of_detonation_time') * Math.floor(st.base_skill_detonation_time / 1000);
@@ -721,6 +722,7 @@ export function character(b, sum) {
     volCold: v(sum, 'volatility_physical_damage_taken_%_as_cold'),   // Dream Fragments
     molten: Math.max(0, ...['weapon', 'offhand'].map(k => statsOf((WI ||= wornItems(b, sum))?.[k])['local_%_chance_to_trigger_molten_shower_on_hit_with_this_weapon_per_25_strength'] || 0)) * Math.floor((at.str || 0) / 25),   // Brutus' Lead Sprinkler: its chance per 25 Strength (a local stat: the weapon's own, not in sum). note: either hand's, whichever hits
     furyGround: v(sum, 'unique_boots_secondary_ground_ignite_while_moving_base_fire_damage_%_of_life'),   // Birth of Fury
+    bloodTrail: !!sum.bat_idol_drop_blood_ground_while_moving,   // Bat Idol
     shockTrail: !!sum.unique_boots_secondary_ground_shock_while_moving, holyStill: !!sum.gifts_from_above_consecrated_ground_while_stationary,   // Wake of Destruction, Gifts from Above
     presAggr: !!sum.aggravate_bleeding_on_enemies_when_they_enter_your_presence, killDestroys: !!sum.enemies_explode_on_kill,   // Beetlebite; hand wraps: "Enemies killed by your Hits are destroyed"
     sparkKill: Object.values((WI ||= wornItems(b, sum)) || {}).some(it => statsOf(it).local_display_triggers_level_x_spark_on_killing_shocked_enemy_with_enemy_location_as_origin), duskVigil: Object.values((WI ||= wornItems(b, sum)) || {}).some(it => statsOf(it).local_display_triggers_level_x_ember_fusillade_on_spell_cast), widowFor: v(sum, 'reserve_life_instead_of_loss_from_damage_for_x_ms') / 1000,   // Earthbound, Widow's Reign
@@ -995,7 +997,7 @@ export function recovery(c, sum) {
     manaFirst: !!sum.hit_damage_remove_from_mana_before_life_while_mana_higher_than_life,
     curseLimit: curseLimit(sum), curseForever: !!sum.curses_never_expire,   // Lich
     parryMag: v(sum, 'parried_magnitude_+%'), parryAdd: v(sum, 'parry_duration_ms_+'), parryTime: 1 + v(sum, 'parry_skill_effect_duration_+%') / 100, debuffTime: v(sum, 'debuff_time_passed_+%'),   // the Parried debuff you inflict; how fast debuffs on you expire
-    pain: !!sum.keystone_pain_attunement, unwavering: !!sum.keystone_unwavering_stance, bulwark: !!sum.keystone_bulwark, glancing: !!sum.keystone_glancing_blows, heart: !!sum.keystone_heartstopper, equilibrium: !!sum.keystone_elemental_equilibrium, actMove: { none: !!sum.no_movement_penalty_while_shield_is_raised, inc: v(sum, 'movement_speed_penalty_+%_while_performing_action'), shield: v(sum, 'movement_speed_penalty_+%_while_raising_shield'), fire: v(sum, 'movement_speed_penalty_+%_while_performing_fire_skills'), cold: v(sum, 'movement_speed_penalty_+%_while_performing_cold_skills'), more: v(sum, 'deadeye_movement_speed_penalty_+%_final_while_performing_action') }, ancestral: !!sum.keystone_ancestral_bond, ritual: !!sum.keystone_auto_invocation, resonance: !!sum.keystone_charge_cycle, conduit: sum.keystone_conduit ? 'all' : sum.endurance_only_conduit ? 'endurance' : null,   // keystones the scene plays
+    pain: !!sum.keystone_pain_attunement, unwavering: !!sum.keystone_unwavering_stance, bulwark: !!sum.keystone_bulwark, glancing: !!sum.keystone_glancing_blows, heart: !!sum.keystone_heartstopper, equilibrium: !!sum.keystone_elemental_equilibrium, actMove: { none: !!sum.no_movement_penalty_while_shield_is_raised, inc: v(sum, 'movement_speed_penalty_+%_while_performing_action'), shield: v(sum, 'movement_speed_penalty_+%_while_raising_shield'), fire: v(sum, 'movement_speed_penalty_+%_while_performing_fire_skills'), cold: v(sum, 'movement_speed_penalty_+%_while_performing_cold_skills'), lightning: v(sum, 'movement_speed_penalty_+%_while_performing_lightning_skills'), more: v(sum, 'deadeye_movement_speed_penalty_+%_final_while_performing_action') }, ancestral: !!sum.keystone_ancestral_bond, ritual: !!sum.keystone_auto_invocation, resonance: !!sum.keystone_charge_cycle, conduit: sum.keystone_conduit ? 'all' : sum.endurance_only_conduit ? 'endurance' : null,   // keystones the scene plays
     regenWhile: REGEN_WHILE.filter(([k]) => sum[k]).map(([k, to, cv, x = 1]) => ({ to, cv, val: sum[k] * x })),
     // what a kill recovers: flat life, a share of your maximum mana, of your life when it was Poisoned, the chance for all your life
     killRecover: { life: v(sum, 'base_life_gained_on_enemy_death'), lifePct: v(sum, 'recover_%_maximum_life_on_kill'), mana: v(sum, 'recover_%_maximum_mana_on_kill', 'maximum_mana_%_gained_on_kill'), manaFlat: v(sum, 'base_mana_gained_on_enemy_death'), poisoned: v(sum, 'recover_%_maximum_life_on_killing_poisoned_enemy'),
@@ -1355,7 +1357,7 @@ const MOVE_WHILE = [['movement_speed_+%_during_flask_effect', 'FlaskEffect'], ['
 // the tree's regeneration while you are in a state: [stat, L (life % of the maximum per minute) / l (life regeneration
 // rate) / m (mana regeneration rate), the scene's condition]. note: the "recovery rate" ones count for regeneration
 // only, not flasks; not counted "per 5% missing life"
-const REGEN_WHILE = [['life_regeneration_rate_+%_while_ignited', 'l', 'Ignited'], ['life_regeneration_per_minute_%_while_ignited', 'L', 'Ignited'], ['life_regeneration_rate_+%_while_moving', 'l', 'Moving'],
+const REGEN_WHILE = [['life_regeneration_per_minute_%_while_sprinting', 'L', 'Sprinting'], ['life_regeneration_rate_+%_while_ignited', 'l', 'Ignited'], ['life_regeneration_per_minute_%_while_ignited', 'L', 'Ignited'], ['life_regeneration_rate_+%_while_moving', 'l', 'Moving'],
   ['life_regeneration_rate_+%_while_on_low_life', 'l', 'LowLife'], ['life_regeneration_rate_+%_while_stationary', 'l', 'Still'],
   ['life_regeneration_rate_+%_while_using_life_flask', 'l', 'LifeFlaskEffect'], ['life_recovery_rate_while_in_presence_of_companion_+%', 'l', 'CompanionInPresence'],
   ['life_regeneration_rate_per_minute_%_if_have_been_hit_recently', 'L', 'BeenHitRecently'], ['life_regeneration_rate_per_minute_%_if_used_life_flask_in_past_10_seconds', 'L', 'LifeFlaskPast10'],
@@ -2006,7 +2008,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
     out.cdInc = v(st, 'base_cooldown_speed_+%') + inc(sum, 'cooldown_speed_+%', tags) + mod(mods, 'INC', ['CooldownRecovery'], hit) + (GEM[g.name]?.types?.includes('CommandsMinions') ? v(sum, 'minion_command_skill_cooldown_speed_+%') : 0) + (GEM[g.name]?.types?.includes('ThrowsTrap') ? v(sum, 'placing_traps_cooldown_recovery_+%') : 0);   // its increased recovery rate (the scene adds Explosive Rhythm's)
     out.cooldown = Math.max(0, st._cooldown_ms + v(sum, 'unique_cooldown_modifier_ms')) / (1 + out.cdInc / 100) / mod(mods, 'MORE', ['CooldownRecovery'], hit);
     // Second Wind: less recovery rate, twice the uses (support_double_number_of_cooldown_uses)
-    out.uses = ((st._stored_uses || 1) + inc(sum, 'cooldown_count_+', tags) + (d.cast_time_ms ? v(sum, 'added_cooldown_count_if_not_instant') : 0) + (GEM[g.name]?.types?.includes('ThrowsTrap') ? v(sum, 'trap_skill_added_cooldown_count') : 0)) * (sp.some(n => SK.skills[n]?.flags?.includes('support_double_number_of_cooldown_uses')) ? 2 : 1);
+    out.uses = Math.max(0, (st._stored_uses || 1) + inc(sum, 'cooldown_count_+', tags) + v(sum, 'base_added_cooldown_count') /* Multitrap */ + (d.cast_time_ms ? v(sum, 'added_cooldown_count_if_not_instant') : 0) + (GEM[g.name]?.types?.includes('ThrowsTrap') ? v(sum, 'trap_skill_added_cooldown_count') : 0)) * (sp.some(n => SK.skills[n]?.flags?.includes('support_double_number_of_cooldown_uses')) ? 2 : 1);
     out.useTime = out.speed && 1 / out.speed;   // the game's "Attack time", apart from the cooldown
     if (out.speed) out.speed = Math.min(out.speed, 1000 / out.cooldown);
   }
@@ -2763,7 +2765,7 @@ function ailments(st, sum, finals, tags, flags = new Set()) {
     ailShift: (1 + (ailInc + all('elemental_ailment_chance_+%_if_youve_shapeshifted_to_animal_recently')) / 100) / (1 + ailInc / 100),
     // "increased Magnitude of Ailments you inflict" counts for each, of Damaging Ailments for ignite, poison and bleeding, of Non-Damaging ones for shock and chill
     shockEffect: scale(effI.shock, 'shock_effect_+%_final') * (1 + all('stormweaver_shock_effect_+%_final') / 100), chillEffect: scale(effI.chill, 'chill_effect_+%_final') * (1 + all('stormweaver_chill_effect_+%_final') / 100),   // Stormweaver: less
-    igniteEffect: scale(effI.ignite, /(?:ignite|(?<!non_)damaging_ailment)_effect_\+%_final$/) * FB, poisonEffect: scale(effI.poison, /(?:poison|(?<!non_)damaging_ailment)_effect_\+%_final$/) * FP,   // Shattering Spite: all three
+    igniteEffect: scale(effI.ignite, /(?:ignite|(?<!non_)damaging_ailment)_effect_\+%_final$/) * FB, poisonEffect: scale(effI.poison, /(?:(?<!residue_)poison|(?<!non_)damaging_ailment)_effect_\+%_final$/ /* Toxic Residue's: its coated projectiles' (scene.js) */) * FP,   // Shattering Spite: all three
     bleedEffect: scale(effI.bleed, /(?:bleeding|(?<!non_)damaging_ailment)_effect_\+%_final$/) * FBl * (sum.keystone_crimson_assault ? 1.5 : 1),
     bleedBase: sum.keystone_crimson_assault ? 1 : null, bleedAgg: !!(sum.keystone_crimson_assault || sum.aggravate_inflicted_bleeding),   // Crimson Assault: 50% more, a 1 second base duration, always Aggravated (Apron of Emiran: Aggravated)
     shockTime: scale(durI.shock, 'shock_duration_+%_final'),
@@ -2895,6 +2897,7 @@ function minionOf(st, sum, fin, id, at = {}, wAdd = null, key0 = null, si = 0) {
   const rec = 1 + v(ms, 'life_recovery_rate_+%') / 100;
   return { name: m.name, level, melee: tags.includes('melee') && a.attack, hits, dot, res, ail: a.ail,   // its attack's own chances (Ravenous Swarm's Poison on Hit)
     gigantic: !!ms.is_gigantic, giantRev: !!ms.gigantic_if_have_revived_recently, splash: !!ms.melee_splash, moreProj: v(ms, 'chance_to_fire_1_additional_projectile_%_with_rollover'), freezeAll: !!ms.all_damage_can_freeze, cmdSpeed: v(ms, 'command_skill_skill_speed_+%'), spell: !a.attack,   // for the scene
+    leech: a.attack ? v(ms, 'base_life_leech_from_physical_attack_damage_permyriad') / 100 : 0, leechYou: v(ms, 'life_leeched_from_hits_also_leeches_x%_to_parent'),   // Bat Idol
     regen: v(ms, 'life_regeneration_rate_per_minute_%') * rec, recoup: v(ms, 'damage_taken_goes_to_life_over_4_seconds_%') * rec,
     es: v(ms, 'maximum_life_%_to_gain_as_maximum_energy_shield'), stun: v(ms, 'hit_damage_stun_multiplier_+%'), breakPct: v(ms, 'armour_break_physical_damage_%_dealt_as_armour_break'),
     speed: Math.min(period ? speed / period : a.cooldown ? Infinity : 0, a.cooldown ? (1 + v(ms, 'base_cooldown_speed_+%') / 100) / a.cooldown : Infinity),
