@@ -1236,6 +1236,7 @@ export function initOpt(el, ctx) {
     // the passive points z has left, spent on what raises v the most
     const spend = async v => { const r = await optimizeTree({ tree: ctx.tree, b: z, cls: ctx.clsOf(z.asc), base: ctx.sumOf(z), root: ctx.rootOf(z), extra: ctx.splitRoots(z), jewels: ctx.jewels(z), f: v, points: POINTS + pointsOf(z) - spentOf(z), pref: colour(GEM[g.name]) || 'str', stop: () => me.stop, top: 80, tick: () => breath() });
       if (!me.stop) { ctx.setNodes(z, [...z.nodes, ...r.nodes]); z.attrs = { ...z.attrs, ...r.attrs }; } };
+    const MIND = 'keystone_mana_shield';
     const tune = async () => { split = splitFor(z); why.passes = [0, F(z)];
     for (let pass = 1; pass <= 3 && !me.stop; pass++) {
       veil.say(t('Going over the build again: pass {0} (max. {1})…', pass, 3));
@@ -1251,7 +1252,9 @@ export function initOpt(el, ctx) {
         const had = z.nodes; for (const id of leaves) { z.nodes = had.filter(x => x !== id); const y = f(); if (v0 - y < lv) { lv = v0 - y; low = id; } } z.nodes = had;
         if (!low) break; ctx.setNodes(z, z.nodes.filter(x => x !== low));
       }
-      await spend(x => all(z, x)); if (me.stop) return null;
+      // made tougher, never by Mind Over Matter if it had not: its mana is counted against the hits and for the skills too, and in the
+      // test the hits leave none to attack with (Whirling Blades: 5 times the toughness, died as often)
+      const mom = !guard || ctx.sumOf(z)[MIND]; await spend(x => !mom && x[MIND] ? 0 : all(z, x)); if (me.stop) return null;
       const Az = attrsOf(ctx.sumOf({ ...z, items: bare(z.items) }), z.asc);
       // a build made tougher wears finished pieces: each new one finished too, and the one it had back when that is better (without
       // it Eviscerate's new armour lost 40% to the runes and quality of the old, and all its toughness was thrown away)
@@ -1636,9 +1639,9 @@ export function initOpt(el, ctx) {
     // their Spirit and the tree over its points
     const snap = () => structuredClone([{ nodes: z.nodes, attrs: z.attrs, set1: z.set1 || [], set2: z.set2 || [], items: z.items }, z.gems.map(h => [h.supports, h.sockets]), why.split]);
     const put = S => { const [x, G, split] = structuredClone(S); Object.assign(z, x); z.gems.forEach((h, i) => { [h.supports, h.sockets] = G[i]; }); why.split = split; };
-    if (r0?.deaths >= .5 && !HERD) {
+    if (r0?.deaths >= .25 && !HERD) {
       const had = why.passes;
-      for (const G of [.25, .5]) { if (r0.deaths < .5) break;
+      for (const G of [.25, .5]) { if (r0.deaths < .25) break;
         const was = snap(); guard = G; bout = { hits: r0.hits, secs: Math.max(1, r0.boss), used: [...new Set([packer || g, slayer || g])] }; same = true; await tune(); guard = 0; same = false; if (me.stop) return null;
         const now = snap(); put(was); if (JSON.stringify(now) === JSON.stringify(was)) continue;   // found again just as it was
         const r = await duel(() => put(now), () => put(was)); if (me.stop) return null;
@@ -1667,7 +1670,7 @@ export function initOpt(el, ctx) {
     // Mind Over Matter pays the hits with the mana the skills need: a build that runs out of it in the test is tried without it, its
     // point spent again. The test tells: Eviscerate lost 115 mana a second to its boss and in 4 runs of 72 never attacked again
     // (none of 72 without it, the boss in 25 s, not 40); Whirling Blades and Ethereal Knives die far more without it
-    const MIND = 'keystone_mana_shield', mind = z.nodes.find(id => ctx.N[id]?.stats?.[MIND]);
+    const mind = z.nodes.find(id => ctx.N[id]?.stats?.[MIND]);
     if (r0?.dry && mind && ctx.N[mind].links.filter(id => z.nodes.includes(String(id))).length < 2) {
       const was = snap(); ctx.setNodes(z, z.nodes.filter(id => id !== mind)); await spend(x => x[MIND] ? 0 : all(z, x)); if (me.stop) return null;
       const now = snap(); put(was); const r = await duel(() => put(now), () => put(was)); if (me.stop) return null;
