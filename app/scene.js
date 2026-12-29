@@ -19883,16 +19883,16 @@ export function initScene(el, api) {
     { const G = [me.raised, me.parry, me.dupe, me.reprieve].find(x => time < x?.until); if (G) me.poiseHold = time + (G.S?.dmg?.stats?.active_skill_heavy_stun_decay_after_action_delay_ms || 0) / 1000; }
     if ((me.calm += dt) * 1000 > GAME.player_poise_decay_delay_ms) for (const a in me.bar) if (a !== 'stun' || !(time < me.poiseHold)) me.bar[a] = Math.max(0, me.bar[a] - GAME.player_poise_decay_per_second * dt * (a === 'stun' ? 1 + (sheet().stunDecay + (time - (me.parryAt ?? -99) <= RECENT ? sheet().stunDecayParry : 0)) / 100 : 1));   // the tree's Heavy Stun buildup emptying faster (Resolute Reprisal: if you Parried Recently)
     if ((me.tick -= dt) <= 0) {   // ignite, bleeding and poison after your resistances (bleeding ignores armour), one number per tick
-      me.tick = .5; let n = 0, chaos = 0, worst = 'fire', best = 0, bled = 0, bEl = 'physical';
-      // bleeding: its extra damage while you move, and it bypasses energy shield (keywords.json Bleeding)
+      me.tick = .5; let n = 0, chaos = 0, worst = 'fire', best = 0; const past = {};
+      // bleeding: its extra damage while you move; it and poison bypass energy shield (keywords.json Bleeding, Poison)
       for (const a in me.burn) if (me.st[a] > 0) {
         const B = me.burn[a], full = B.dps * .5 * (a === 'bleed' && time - (me.movedAt ?? -9) < .5 && !sheet().uDef?.noBleedMove ? AGGRAVATED : 1), got = playerTakes(withCharms(c), B.el, full, false);
         { const h = stats.hits['dot ' + B.el] ||= [0, 0]; h[0] += full; h[1]++; }   // what the hits leave on you, before your resistances (optimize.js toughness)
         stats.ail[a] = (stats.ail[a] || 0) + got;
-        if (a === 'bleed') { bled += got; bEl = B.el; continue; }
+        if (a !== 'ignite') { past[B.el] = (past[B.el] || 0) + got; continue; }
         n += got; if (B.el === 'chaos') chaos += got; if (got > best) { best = got; worst = B.el; }
       }
-      if (bled > 0) hurt(bled * heart(), 0, bEl, false, me.by, false, true);
+      { const p = Object.values(past).reduce((s, v) => s + v, 0); if (p > 0) { const k = heart(); hurt(p * k, (past.chaos || 0) * k, Object.keys(past).reduce((x, y) => past[y] > past[x] ? y : x), false, me.by, false, true); } }
       // Grinning Immolation: ignited after dealing a critical hit, its % of your maximum life and energy shield as fire a second
       const GI = c.grin && meIs.CritRecently() ? playerTakes(withCharms(c), 'fire', (me.maxL + me.maxE) * c.grin / 100, false) * .5 : 0;
       if (GI) { n += GI; if (GI > best) worst = 'fire'; }
