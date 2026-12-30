@@ -532,6 +532,7 @@ export function initScene(el, api) {
   // ---------- combat rules
   const maxC = c => sheet().charges?.[c] || 0;   // the build's maximum (calc.js character())
   // a charge a skill grants, with its supports' chance of one more (Charge Profusion: "when you gain a Charge")
+  const impTakes = (S, D) => 1 + (S.src ? 0 : surpass(sheet().ef.impOut || 0)) + (D.stats?.extract_up_to_X_additional_impale_stacks_on_hit || 0) + (!S.src && D.sum?.local_extract_up_to_X_additional_impale_stacks_on_hit || 0);   // the Impales a hit extracts
   const surpass = c => Math.floor(c / 100) + (Math.random() * 100 < c % 100 ? 1 : 0);   // a Surpassing chance: one for each full 100%, the rest a chance of one more
   function chargeBy(type, S) {
     if (S.sq) return sqGain(S.sq, type, S);
@@ -846,9 +847,9 @@ export function initScene(el, api) {
       const IP = A?.impale, ph = (raw.physical || 0) + (D.sum?.base_cold_damage_can_impale ? raw.cold || 0 : 0);   // (Winter's Bite: cold damage as well)
       // (Freezing Trap: its additional ones, and its Ice Fragments from the enemy as it does)
       if (D.attack && (d.impales.length || d.spImp?.length || d.elImp?.length) && !IP?.keep && !(crit && IP?.critKeep)) {
-        const had = impales(d); for (let k = 0, n = 1 + (S.src ? 0 : surpass(sheet().ef.impOut || 0)) + (D.stats?.extract_up_to_X_additional_impale_stacks_on_hit || 0) + (!S.src && D.sum?.local_extract_up_to_X_additional_impale_stacks_on_hit || 0); k < n && (d.impales.length || d.spImp?.length || d.elImp?.length); k++) { const b = Math.max(-1, ...(d.spImp || [])), el = Math.max(-1, ...(d.elImp || [])), a = Math.max(el, ...d.impales);
+        const had = impales(d); for (let k = 0, n = impTakes(S, D); k < n && (d.impales.length || d.spImp?.length || d.elImp?.length); k++) { const b = Math.max(-1, ...(d.spImp || [])), el = Math.max(-1, ...(d.elImp || [])), a = Math.max(el, ...d.impales);
           if (b > a) { d.spImp.splice(d.spImp.indexOf(b), 1); raw.chaos = (raw.chaos || 0) + b; spBlow(d, b, S); } else if (a === el) { d.elImp.splice(d.elImp.indexOf(a), 1); raw.lightning = (raw.lightning || 0) + a; elBlow(d, a, S); } else raw.physical = (raw.physical || 0) + d.impales.splice(d.impales.indexOf(a), 1)[0];
-          (me.impOut ||= []).push(time);
+          (me.impOut ||= []).push(time); o.taken?.push(b > a ? 'chaos' : a === el ? 'lightning' : 'physical');
           if (has(d, 'poison') || d.dots.some(v => /^Necrotic Poison/.test(v.name))) poisonErupt(d, Math.max(a, b), S);   // its Poison erupts (poisonErupt)   // a Spectral one: its stored damage as chaos, and its explosion
           if (JE) { me.shards.push(time + (JE.skill_buff_grants_jagged_edge_base_buff_duration_ms || 0) / 1000); me.shards.splice(0, me.shards.length - JE['skill_buff_grants_maximum_jagged_edges_+']); } }
         const IF = D.parts?.IceFragmentsFreezingTrapPlayer && partOf(S, 'IceFragmentsFreezingTrapPlayer'), out = had - impales(d), q = { x: d.pos.x, z: d.pos.z };
@@ -3118,7 +3119,8 @@ export function initScene(el, api) {
     const RP = !S?.src && S?.P?.melee && d.st.bleed > 0 && S.dmg?.sum?.['create_life_remnant_on_melee_kill_bleeding_enemy_%'];
     if (RP && Math.random() * 100 < RP) remnant({ ...S, name: 'Rip' }, around(d.pos, S.dmg.sum.rip_support_life_remnant_creation_radius / 10));
     if (Math.random() * 100 < (S?.dmg?.sum?.['create_verisium_remmant_on_kill_enemy_%'] || 0)) infRemnant('verisium', p, { dur: (S.dmg.sum.base_remnant_duration_ms || 0) / 1000 });   // Runic Extraction
-    clean(d); d.sig = ''; d.wind = null; d.life = d.es = 0;
+    const IM = [d.impales, d.spImp, d.elImp];   // they stay in the corpse (Blade Vortex takes them from it)
+    clean(d); [d.impales, d.spImp, d.elImp] = IM; d.sig = ''; d.wind = null; d.life = d.es = 0;
     f.ice.visible = f.curse.visible = f.mark.visible = f.rune.visible = f.blood.visible = f.plate.visible = false; f.sack.emissive.setRGB(0, 0, 0);
     if (frozen) {   // frozen enemies shatter: no corpse
       fx.shatter(p); f.group.visible = false; d.corpse = 0; d.back = SIM.respawn;
@@ -12939,6 +12941,48 @@ export function initScene(el, api) {
       for (const d of inside(c, R)) hit(d, S);
     });
   };
+  // Blade Vortex (its text and tooltip): once per attack time (paced) it hits one Impaled enemy within its extraction radius
+  // (note: the nearest) for a blade, or takes an Impale out of a corpse there when none is; more damage per Impale extracted
+  // at once. The blades orbit you (their orbit radius and degrees a second), each hitting an enemy it touches once a turn,
+  // until its hits are spent (fewer on normal and magic ones) or none was made for 30 s; your weapon too, without that
+  // limit, while you channel. A blade out of a Poisoned enemy Poisons (its more magnitude), a Spectral or Electrified
+  // Impale's gains chaos or lightning. note: the blades' look is the scene's
+  const BV = { steel: 0xb8bcc8, chaos: 0x7a4cff, lightning: 0x8fb4ff, poison: 0x7dbb3a, fade: 30, geo: null };
+  const bvReach = S => ((S.dmg?.stats?.active_skill_base_secondary_area_of_effect_radius || 0) + (S.dmg?.part?.blade_radius || 0)) / 10;   // to the outer edge of its blades
+  K.bvortex = S => {
+    const p = S.dmg?.part || {}, A = S.dmg?.ail, k = n => (p[n] || 0) + (S.dmg.stats[n] || 0); if (!p.blade_radius) return;
+    const V = me.bv && !me.bv.e.dead ? me.bv : bvStart(); V.S = S; V.hold = time + chanGap(S);
+    const taken = [], d = inside(pp, S.A).filter(e => impales(e)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0], c = !d && corpses(pp, S.A).find(e => impales(e));
+    const pz = (d || c) && has(d || c, 'poison');
+    if (d) hit(d, { ...S, dmg: { ...S.dmg, ail: { ...A, impale: { ...A?.impale, keep: false, critKeep: false } } } }, { taken });
+    else if (c) for (let n = impTakes(S, S.dmg); n > 0 && impales(c); n--) { const [L, el] = [[c.spImp, 'chaos'], [c.elImp, 'lightning'], [c.impales, 'physical']].find(x => x[0]?.length); L.pop(); taken.push(el); }
+    if (!taken.length) return;
+    const el = taken.find(x => x !== 'physical'), pct = el && k(el === 'chaos' ? 'blade_vortex_spectral_blades_gain_damage_%_as_chaos' : 'blade_vortex_electified_blades_gain_damage_%_as_lightning');
+    V.add({ left: k('blade_vortex_maximum_number_of_hits_per_blade'), c: el || (pz ? 'poison' : 'steel'),
+      over: { mult: 1 + (taken.length - 1) * k('blade_vortex_damage_+%_final_per_additional_impale_extracted') / 100, ...(el ? { gains: [{ el, pct }] } : {}), ...(pz ? { toxic: k('blade_vortex_poisoned_blades_have_poison_effect_+%_final') } : {}) } });
+  };
+  function bvStart() {
+    BV.geo ||= new THREE.ConeGeometry(.07, .75, 4).rotateZ(Math.PI / 2).rotateY(Math.PI / 2).scale(1, .35, 1);
+    const g = new THREE.Group(), blades = [], weapon = blade({ c: 'steel', left: Infinity, over: {} }, 0);
+    let made = time;
+    function blade(b, slot) { const m = new THREE.Mesh(BV.geo, new THREE.MeshStandardMaterial({ color: BV[b.c], emissive: BV[b.c], emissiveIntensity: b.c === 'steel' ? .1 : .7, metalness: .7, roughness: .35 })); g.add(m); return { ...b, m, slot, seen: new Map() }; }
+    const drop = b => { g.remove(b.m); b.m.material.dispose(); };
+    const V = me.bv = { hold: 0, blades, add(b) { const n = V.S.dmg.part.blade_vortex_number_of_segments; made = time; if (blades.length >= n) drop(blades.shift()); const at = new Set(blades.map(x => x.slot)); let s = 1; while (at.has(s)) s++; blades.push(blade(b, s)); } };
+    V.e = thing(g, Infinity, { tick() {
+      const S = V.S, on = time < V.hold, p = S.dmg.part; if (time - made > BV.fade) blades.splice(0).forEach(drop);
+      if (!on && !blades.length) { V.e.dead = true; return; }
+      g.position.set(pp.x, pp.y, pp.z); weapon.m.visible = on;
+      const w = p.blade_vortex_blade_rotation_degrees_per_second * Math.PI / 180, r = S.dmg.stats.active_skill_base_secondary_area_of_effect_radius / 10, R = p.blade_radius / 10, by = inside(pp, r + R);
+      for (const b of on ? [weapon, ...blades] : [...blades]) {
+        const a = time * w + b.slot * 2.4, x = Math.cos(a) * r, z = Math.sin(a) * r; b.m.position.set(x, 1 + Math.sin(b.slot * 1.7) * .25, z); b.m.rotation.y = -a;
+        for (const e of by) { if (e.dead || b.left <= 0 || time - (b.seen.get(e) ?? -9) < Math.PI / w || Math.hypot(e.pos.x - pp.x - x, e.pos.z - pp.z - z) > R + SIM.body * e.sc) continue;
+          b.seen.set(e, time);
+          if (hit(e, { ...S, ...b.over, mult: S.mult * (b.over.mult || 1) })) b.left -= ['rare', 'unique'].includes(e.stat.rarity) ? 1 : 1 + p['blade_vortex_blade_hits_vs_normal_and_magic_monsters_use_+%_durability'] / 100; }
+        if (b.left < 1e-6) { drop(b); blades.splice(blades.indexOf(b), 1); }
+      }
+    }, off: () => [weapon, ...blades].forEach(b => b.m.material.dispose()) });
+    return V;
+  }
   // Wave of Frost (WOF, above)
   K.wfrost = S => {
     const T = useTime(S), k = T / WOF.len, a0 = Math.atan2(S.dz, S.dx);
@@ -17762,7 +17806,7 @@ export function initScene(el, api) {
   // a crossbow fires its clip at its firing rate and reloads when the last bolt is gone (Ammo Conservation may keep one)
   const clips = {}, cdReady = {}, castK = {};   // castK: a use's cast time against its skill's (Spark's Cold Infusion)
   // how long between two uses of a channel still counts as one channelling (a channelled Slam's pounds: its attack time)
-  const paced = S => S.kind === 'slam' && !S.P?.stages || S.kind === 'oil' || S.kind === 'plunge' || S.name === 'Resonating Shield' || S.name === 'Cyclone';   // a channel that repeats at its attack time
+  const paced = S => S.kind === 'slam' && !S.P?.stages || S.kind === 'oil' || S.kind === 'plunge' || S.name === 'Resonating Shield' || S.name === 'Cyclone' || S.kind === 'bvortex';   // a channel that repeats at its attack time
   // Oil Barrage without a Power Charge: each use one group of its projectiles (its channelling ends after it), spat over its
   // channel start (its share of its attack time), the use as long as its displayed attack time, its upfront mana cost
   const oilUse = S => S.kind === 'oil' && S.dmg?.costUse != null && !(time < me.oilUntil) && !(charges.power > 0);
@@ -20308,18 +20352,26 @@ export function initScene(el, api) {
     const WALL = base(i)?.kind === 'wall' && base(i).P.earthen, walled = () => objs.some(o => o.segs && o.earth && o.shatter && !o.dead && o.segs.some(q => q.life > 0 && dummies.some(x => !x.dead && dist(x.pos, q.p) <= q.r + SIM.body * x.sc)));
     // Tornado Shot's tornado with the enemy in it: the build's other bow attack then, shot through it, which it copies (its text)
     const TSH = base(i)?.name === 'Tornado Shot', blown = e => objs.some(o => o.copy && !o.dead && dist(o.pos, e.pos) <= o.R);
-    const other = e => WALL ? walled() : TSH ? blown(e) : FUEL.includes(base(i).P.ground) || base(i).dmg?.stats?.base_grenade_limit ? laid(e) : e.rarity !== 'unique' || lacks(i, e) || !ready(i);
+    // one of it at a time, its duration (Tornado): while it has the enemy in it the build's other skill, as players do
+    const up = e => objs.some(o => o.name === base(i).name && !o.dead && dist(o.pos, e.pos) <= (o.R || base(i).A) + SIM.body * e.sc);
+    const other = e => WALL ? walled() : TSH ? blown(e) : base(i).P.holds ? up(e) : FUEL.includes(base(i).P.ground) || base(i).dmg?.stats?.base_grenade_limit ? laid(e) : e.rarity !== 'unique' || lacks(i, e) || !ready(i);
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
     // a build made for persistent minions (its skill stays on): you near enough for them to go for the enemy, using only their
     // Command, once one of them can. ponytail: not the Arsonist's, which blows up another of your minions
     const lead = !!base(i)?.P.toggle, CM = lead && base(i).name !== 'Skeletal Arsonist' && (api.info(base(i).g).gem?.types || []).includes('CommandableMinion');
     const commands = () => CM && !(time < me.rvAt) && objs.some(o => o.minion && !o.dead && o.ofS === base(i).name && !(time < Math.max(o.gasAt || 0, o.stormAt || 0, o.roarAt || 0, o.rimeAt || 0)));
     let t = 0, walk = 0, j = i, was = null, idle = 0, moved = false, packs = null, near = 0, nearOff = 0, spot = null; const skip = new Map();   // spot: the earthen object a Warcry goes to shatter   // near: Parry's block distance from the target, to stand within (not till nearOff once that could not be done)   // packs: when the last monster that is not its boss fell   // idle: the seconds its target has gone unhurt (out of reach at a wall's end): then another for 3 s, which moves you round; on its way to it (moved) five times as long: with 3 s it went to and fro between two far ones for a whole run
+    // what is in the air on its way to an enemy already kills it (a hit's mean each): on to the next, as players do, rather than
+    // on at it while the first flies (Essence Drain from 14 m: 5 casts at what one kills, and out of mana); not Spark's, whose sparks wander and may miss it
+    const air = new Map(), doomed = x => (air.get(x) || []).filter(u => u > t).length * (base(i).dmg?.avg || 0) >= x.life + x.es;
     for (; base(i) && t < max && dummies.some(e => !e.dead); t += d) {
-      const ok = x => !(skip.get(x) > t), e = nearest(pp, 1, ok)[0] || (was && !was[0].dead && ok(was[0]) ? was[0] : null) || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the one it is on its way to, else the nearest
+      const ok = x => !(skip.get(x) > t || air.has(x) && doomed(x)), e = nearest(pp, 1, ok)[0] || (was && !was[0].dead && ok(was[0]) ? was[0] : null) || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the one it is on its way to, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
       if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && glory(k) && !(WALL && base(k).P.shatters && !walled())) ?? (c >= 0 && base(c) && glory(c) && other(e) ? c : i); const P = base(j).P;
+        // without the Glory it needs: an attack of the build that builds it up (Walking Calamity's: one that gives Rage), as players do
+        if (P.needsGlory && !glory(j)) j = slots().findLast(k => { const B = base(k); return k !== j && B?.P.attack && !B.P.toggle && !B.P.needsGlory && B.dmg?.dps > 0 && ready(k) && (base(j).name !== 'Walking Calamity' || B.dmg.stats?.gain_x_rage_on_attack_hit > 0); }) ?? j;
+        if (P.needsImpale && ![...inside(pp, base(j).A), ...corpses(pp, base(j).A)].some(impales)) j = slots().find(k => k !== j && base(k)?.dmg?.ail?.impale?.chance > 0 && !base(k).P.toggle && ready(k)) ?? j;   // Blade Vortex: Impaled first, as players do with Whirling Blades
         if (P.needsCharges && P.spend.length && !P.spend.some(k => charges[k] > 0)) { const G = slots().filter(k => P.spend.includes(base(k)?.P.gain) && ready(k) && !(100 / base(k).dmg?.stats?.['blood_rage_surpassing_chance_%_to_gain_frenzy_charge_per_rage_consumed'] > me.rage)); j = G.find(k => !base(k).P.gainKill) ?? G[0] ?? (c >= 0 && base(c) ? c : slots().find(k => k !== i && P.spend.includes(base(k)?.P.gain) && !base(k).P.gainKill) ?? j);   // one that gains them without a kill first (a boss gave Rending Dash none), its cooldown over (Blood Rage: with the Rage for one); none can: the build's other skill
           const pa = base(j).dmg?.stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && slots().find(k => base(k)?.P.kind === 'parry');   // Engage's: from a Parried enemy only, so Parry it first
           const PS = pa != null && base(pa).dmg.stats, far = x => (x.atk?.shape === 'projectile' ? PS.base_maximum_active_block_distance_for_projectiles : PS.base_maximum_active_block_distance_for_non_projectiles) / 10 + SIM.body * (1 + x.sc);
@@ -20332,13 +20384,13 @@ export function initScene(el, api) {
         if (j === i && walled()) j = slots().find(k => k !== i && base(k)?.P.shatters && ready(k) && glory(k)) ?? j; }
       idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + (moved ? d / 5 : d) : 0; was = [e, e.life + e.es]; if (idle > (lead || rage ? 6 : 3)) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
       const S = base(j), full = fus[S.name] && objs.includes(fus[S.name].e) && fus[S.name].n >= (S.dmg?.stats?.blazing_cluster_maximum_number_of_projectiles_allowed || 1);   // Ember Fusillade's Embers all out: no more casts, each would restart their wait
-      const to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : (lead || rage) && j === i ? SIM.castRange / 2 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) - SIM.body : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity, 2 * SIM.body * e.sc / fanOf(S, sh(S).projectiles || 1)) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
+      const to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : (lead || rage) && j === i ? SIM.castRange / 2 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) - SIM.body : S.P.needsImpale ? bvReach(S) : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity, 2 * SIM.body * e.sc / fanOf(S, sh(S).projectiles || 1)) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
       // (Spark from half the range: its sparks fan out nearly all round and wander; from 14 m they cleared the packs in 119 s,
       // from 5 to 8 in 83 to 86; a fan from where two of its projectiles are no further apart than the enemy is wide, so one
       // always hits it: Ethereal Knives' from 14 m passed on both sides of it, 165 s, and 100 from 9)
       if (objs.some(o => o.plunge && o.primed && !o.dead)) { held = goal = null; tick(); continue; }   // Blade Plunge let go once primed, as a player does
       goal = dist(to, pp) > R || !shot(to) ? roundWalls(pp, { x: to.x, z: to.z }, SIM.body) : null; held = goal || full || lead && j === i && !commands() ? null : { i: j, key: null };
-      const ride = !goal && held && (me.mounted || S.name === 'Cyclone') && dist(to, pp) > R / 2; if (ride) goal = { x: to.x, z: to.z };   // mounted, or spinning, you move while you use your skills: on towards the enemy, to half its reach
+      const ride = !goal && held && (me.mounted || S.name === 'Cyclone' || S.P.needsImpale) && dist(to, pp) > R / 2; if (ride) goal = { x: to.x, z: to.z };   // mounted, or spinning, you move while you use your skills: on towards the enemy, to half its reach
       if (!(goal && !ride) && due && j !== i) last[j] = time;
       // a skill charged while held (Snipe, Flameblast): pressed, charged where it stands and released once full (at its
       // Perfect Timing: fill), as a player does; not used at once with no charge (fire). Plasma Blast once it can fire
@@ -20346,7 +20398,7 @@ export function initScene(el, api) {
       else if (held && due && S.P.stages && S.P.channel) { charge = { i: j, s: 0 }; held = { i: j, key: null }; }   // as press(), which takes a skill with a slot only (fire() any)
       // its flasks drunk as a player does (poe.ninja: every character carries a life flask), once what it lacks is what one recovers
       flasks().forEach((f, n) => { if (f && !f.always && !f.noManual && !me.drink[n] && (n ? me.maxM - me.mana : me.maxL - me.life) >= f.amount) drink(n, true); });
-      const x0 = pp.x, z0 = pp.z; tick(); moved = !!goal && Math.hypot(pp.x - x0, pp.z - z0) > 1e-3; if (moved) walk += d; if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
+      const x0 = pp.x, z0 = pp.z, sent = due && held && j === i && S.kind === 'projectile' && !S.P.wander && t + dist(e.pos, pp) / ((S.G.speed || SIM.projSpeed) * (S.dmg?.projSpeed || 1)) + .1; tick(); if (sent && cd > 0) air.set(e, [...(air.get(e) || []).filter(u => u > t), sent]); moved = !!goal && Math.hypot(pp.x - x0, pp.z - z0) > 1e-3; if (moved) walk += d; if (low) me.life = Math.min(me.life, me.maxL * (TH().lowLife / 100 || LOW));
       if (packs == null && dummies.every(e => e.dead || e.rarity === 'unique')) packs = t + d;
     }
     const leftOf = D => D.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, D.length);   // the share of their life left

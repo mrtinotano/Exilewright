@@ -128065,6 +128065,69 @@
  },
  {
   "stats": [
+   "blade_vortex_blade_rotation_degrees_per_second"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "ช่วงเวลาระหว่างการโคจรของใบมีด@{0} วิ",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "360"
+    ],
+    "t": "ใบมีด โคจรรอบตัวคุณ 1 ครั้งต่อวินาที",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "ใบมีด โคจรรอบตัวคุณ 1 ครั้งทุก {0} วินาที",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_number_of_segments"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "จำนวนใบมีดสูงสุด@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "เรียกใบมีดที่ไม่ใช่อาวุธได้สูงสุด {0} เล่ม",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
    "blade_vortex_maximum_number_of_hits_per_blade"
   ],
   "rows": [
@@ -128162,6 +128225,56 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_spectral_blades_gain_damage_%_as_chaos"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "ความเสียหายที่[Gain|เสริม]เป็น [Chaos|เคออส] ของใบมีด[SpectralImpale|เงา]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ใบมีด[SpectralImpale|เงา] นำความเสียหาย {0}% ไป[Gain|เสริม]เป็น [Chaos|เคออส]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_electified_blades_gain_damage_%_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "ความเสียหายที่[Gain|เสริม]เป็น [Lightning|สายฟ้า] ของใบมีด[ElectrifiedImpale|ไฟฟ้า]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "ใบมีด[ElectrifiedImpale|ไฟฟ้า] นำความเสียหาย {0}% ไป[Gain|เสริม]เป็น [Lightning|สายฟ้า]\\nและความเสียหาย [Lightning|สายฟ้า] ของมัน\\n[Contributes|ส่งผล]ต่อการสะสมค่า[Electrocute|ช็อตประสาท]",
+    "h": []
    }
   ],
   "skill": [

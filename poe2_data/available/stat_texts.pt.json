@@ -128070,6 +128070,69 @@
  },
  {
   "stats": [
+   "blade_vortex_blade_rotation_degrees_per_second"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Intervalo de órbita da lâmina@{0} s",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "360"
+    ],
+    "t": "Lâminas orbitam você uma vez por segundo",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Lâminas orbitam você a cada {0} s",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_number_of_segments"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "Lâminas máximas@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Máximo de {0} lâminas que não sejam armas",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
    "blade_vortex_maximum_number_of_hits_per_blade"
   ],
   "rows": [
@@ -128167,6 +128230,56 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_spectral_blades_gain_damage_%_as_chaos"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Dano [Gain|ganho] como [Chaos|caos] para lâminas [SpectralImpale|espectrais]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Lâminas [SpectralImpale|espectrais] [Gain|ganham] {0}% do dano como dano de [Chaos|caos]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_electified_blades_gain_damage_%_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Dano [Gain|ganho] como [Lightning|elétrico] para lâminas [ElectrifiedImpale|eletrificadas]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Lâminas [ElectrifiedImpale|eletrificadas] [Gain|ganham] {0}% do dano como\\ndano [Lightning|elétrico], e o dano [Lightning|elétrico] delas\\n[Contributes|contribui] para o acúmulo de [Electrocute|eletrocussão]",
+    "h": []
    }
   ],
   "skill": [

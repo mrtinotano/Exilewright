@@ -74,6 +74,7 @@ const NAMED = {
   'Ball Lightning': { ground: false },   // its ground is its Fire Infusion's Ignited Ground only (its own part, in the scene)
   'Ice Nova': { from: 'Frostbolt', ground: false },   // its ground is its Cold Infusion's Chilled Ground only (its own part, in the scene)
   'Contagion': { spread: true },
+  'Tornado': { els: ['physical'] },   // its tags' elements are the grounds' it absorbs: with them it absorbed none
   'Living Bomb': { kind: 'mark', bomb: true }, Untether: { kind: 'mark', bomb: true },
   'Flicker Strike': { dash: true },
   'Hand of Chayula': { dash: true },   // it dashes to the enemy (its base_melee_dash_range)
@@ -104,6 +105,7 @@ const NAMED = {
   'Skyfall': { kind: 'meteor' },
   'Spear of Solaris': { kind: 'solaris' },
   'Walking Calamity': { kind: 'calamity' },
+  'Blade Vortex': { kind: 'bvortex', needsImpale: true },   // its blades come from Impales it extracts and cannot inflict (scene.js K.bvortex)
   'The Stars Answer': { kind: 'calamity' },
   'Conductive Runes': { kind: 'runes' },
   'Rolling Magma': { kind: 'magma' }, Twister: { kind: 'twister' },
@@ -118,7 +120,7 @@ const NAMED = {
 export function profile(gem, d = {}) {
   const T = new Set(gem?.types || []), G = new Set(gem?.tags || []), name = gem?.name || '';
   const has = (...a) => a.some(x => T.has(x)), tag = (...a) => a.some(x => G.has(x)), N = NAMED[name] || {};
-  const els = ELEMENTS.filter(e => G.has(e));
+  const els = N.els || ELEMENTS.filter(e => G.has(e));
   const el = els.find(e => e !== 'physical') || els[0] || (tag('attack') ? 'physical' : 'arcane');
   const attack = tag('attack'), spell = tag('spell'), radius = d.radius != null, dur = d.duration_ms ? d.duration_ms / 1000 : 0;
   const channel = has('Channel'), corpse = has('TargetsDestructibleCorpses');
@@ -184,9 +186,9 @@ export function profile(gem, d = {}) {
   const breaks = stat('apply_X_armour_break_on_hit') || stat('armour_break_physical_damage_%_dealt_as_armour_break');
   const applies = [];
   if (!['curse', 'mark', 'aura', 'herald', 'meta', 'buff'].includes(kind) || N.bomb) {
-    G.has('fire') && applies.push('ignite');
-    G.has('cold') && applies.push('chill', 'freeze');
-    G.has('lightning') && applies.push('shock');
+    els.includes('fire') && applies.push('ignite');
+    els.includes('cold') && applies.push('chill', 'freeze');
+    els.includes('lightning') && applies.push('shock');
     stat('base_chance_to_poison_on_hit_%') && applies.push('poison');
     stat('base_chance_to_inflict_bleeding_%') && applies.push('bleed');
     breaks && applies.push('armour');
@@ -217,6 +219,8 @@ export function profile(gem, d = {}) {
     dotHit: has('DamageOverTime') && !has('CreatesGroundEffect'),
     empowers: has('EmpowersOtherSkill', 'ModifiesNextSkill'),
     needsCharges: has('RequiresCharges'),
+    holds: dur > 0 && !['mark', 'buff', 'pain', 'bone', 'soul'].includes(kind) && Object.entries(d.constant || {}).some(([k, v]) => v === 1 && /^(base_)?number_of_\w+_allowed$/.test(k)),   // one of it at a time, for its duration: used again it only replaces it (Tornado)
+    needsGlory: kind !== 'banner' && !!d.constant?.active_skill_requires_X_glory,
     barrageable: has('Barrageable'), unleashable: has('Unleashable') && !has('Cooldown'),   // Unleash: "Cannot Empower Skills with a Cooldown"
     triggerable: has('Triggerable') && !has('Persistent'),
     presence: has('AffectsPresence', 'Aura'),

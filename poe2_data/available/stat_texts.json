@@ -128066,6 +128066,69 @@
  },
  {
   "stats": [
+   "blade_vortex_blade_rotation_degrees_per_second"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Blade orbit interval@{0}s",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "360"
+    ],
+    "t": "Blades orbit you once per second",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Blades orbit you every {0} seconds",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_number_of_segments"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "Maximum blades@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Maximum {0} non-weapon blades",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
    "blade_vortex_maximum_number_of_hits_per_blade"
   ],
   "rows": [
@@ -128163,6 +128226,56 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_spectral_blades_gain_damage_%_as_chaos"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Damage [Gain|Gained] as [Chaos] for [SpectralImpale|Spectral] blades@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[SpectralImpale|Spectral] blades [Gain] {0}% of damage as [Chaos] damage",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_electified_blades_gain_damage_%_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Damage [Gain|Gained] as [Lightning] for [ElectrifiedImpale|Electrified] blades@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[ElectrifiedImpale|Electrified] blades [Gain] {0}% of damage as\\n[Lightning] damage, and their [Lightning]\\ndamage [Contributes] to [Electrocute|Electrocution] Buildup",
+    "h": []
    }
   ],
   "skill": [

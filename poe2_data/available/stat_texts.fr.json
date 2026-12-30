@@ -128030,6 +128030,69 @@
  },
  {
   "stats": [
+   "blade_vortex_blade_rotation_degrees_per_second"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Intervalle d'orbite des Lames@{0}s",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "360"
+    ],
+    "t": "Les Lames orbitent autour de vous une fois par seconde",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Les Lames orbitent autour toutes les {0} secondes",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_number_of_segments"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "Nombre maximal de Lames@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Maximum {0} Lames (hors armes)",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
    "blade_vortex_maximum_number_of_hits_per_blade"
   ],
   "rows": [
@@ -128127,6 +128190,56 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_spectral_blades_gain_damage_%_as_chaos"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Dégâts [Gain|Rajoutés] sous forme de Dégâts de [Chaos|Chaos] pour les Lames [SpectralImpale|Spectrales]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Lames [SpectralImpale|Spectrales] [Gain|Rajoutent] {0}% de leurs Dégâts sous forme de Dégâts de [Chaos|Chaos]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_electified_blades_gain_damage_%_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Dégâts [Gain|Rajoutés] sous forme de [Lightning|Foudre] pour les Lames [ElectrifiedImpale|Électrifiés]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Les Lames [ElectrifiedImpale|Électrifiées] [Gain|Rajoutent] {0}% de leurs Dégâts sous forme de\\nDégâts de [Lightning|Foudre], et leurs Dégâts de\\n[Lightning|Foudre] [Contributes|Contribuent] à l'Accumulation de [Electrocute|Foudroiement]",
+    "h": []
    }
   ],
   "skill": [

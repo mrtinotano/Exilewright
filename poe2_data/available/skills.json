@@ -90473,7 +90473,135 @@
    ],
    "part": {
     "blade_vortex_poisoned_blades_have_poison_effect_+%_final": 500,
-    "blade_vortex_blade_hits_vs_normal_and_magic_monsters_use_+%_durability": -85
+    "blade_vortex_blade_hits_vs_normal_and_magic_monsters_use_+%_durability": -85,
+    "blade_vortex_number_of_segments": 50,
+    "blade_vortex_blade_rotation_degrees_per_second": 540,
+    "blade_vortex_electified_blades_gain_damage_%_as_lightning": 50,
+    "blade_vortex_spectral_blades_gain_damage_%_as_chaos": 50,
+    "blade_vortex_damage_+%_final_per_additional_impale_extracted": 100,
+    "blade_radius": 7
+   },
+   "part_levels": {
+    "1": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 6
+    },
+    "2": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 6
+    },
+    "3": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 6
+    },
+    "4": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 6
+    },
+    "5": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 6
+    },
+    "6": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 6
+    },
+    "7": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 7
+    },
+    "8": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 7
+    },
+    "9": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 7
+    },
+    "10": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 7
+    },
+    "11": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 7
+    },
+    "12": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 7
+    },
+    "13": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 8
+    },
+    "14": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 8
+    },
+    "15": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 8
+    },
+    "16": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 8
+    },
+    "17": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 8
+    },
+    "18": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 8
+    },
+    "19": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 9
+    },
+    "20": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 9
+    },
+    "21": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 9
+    },
+    "22": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 9
+    },
+    "23": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 9
+    },
+    "24": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 9
+    },
+    "25": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 10
+    },
+    "26": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 10
+    },
+    "27": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 10
+    },
+    "28": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 10
+    },
+    "29": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 10
+    },
+    "30": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 10
+    },
+    "31": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 11
+    },
+    "32": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 11
+    },
+    "33": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 11
+    },
+    "34": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 11
+    },
+    "35": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 11
+    },
+    "36": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 11
+    },
+    "37": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 12
+    },
+    "38": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 12
+    },
+    "39": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 12
+    },
+    "40": {
+     "blade_vortex_maximum_number_of_hits_per_blade": 12
+    }
    },
    "meta_support": null,
    "csd": "data/statdescriptions/specific_skill_stat_descriptions/blade_vortex/statset_0.csd"
@@ -108666,206 +108794,245 @@
     "walking_calamity_meteor_frequency_+%_cap": 200,
     "walking_calamity_ignore_first_x_enemies_for_frequency_increase": 1,
     "active_skill_generates_%_of_excess_rage_gained_as_glory": 100,
-    "_base_multiplier": 0,
     "active_skill_attack_speed_+%_final": -30
    },
    "levels": {
     "1": {
+     "_base_multiplier": 6000,
      "_cost": {
       "Mana": 24
      }
     },
     "2": {
+     "_base_multiplier": 6600,
      "_cost": {
       "Mana": 28
      }
     },
     "3": {
+     "_base_multiplier": 7300,
      "_cost": {
       "Mana": 32
      }
     },
     "4": {
+     "_base_multiplier": 8000,
      "_cost": {
       "Mana": 37
      }
     },
     "5": {
+     "_base_multiplier": 8700,
      "_cost": {
       "Mana": 41
      }
     },
     "6": {
+     "_base_multiplier": 9400,
      "_cost": {
       "Mana": 46
      }
     },
     "7": {
+     "_base_multiplier": 10200,
      "_cost": {
       "Mana": 52
      }
     },
     "8": {
+     "_base_multiplier": 10900,
      "_cost": {
       "Mana": 58
      }
     },
     "9": {
+     "_base_multiplier": 11600,
      "_cost": {
       "Mana": 64
      }
     },
     "10": {
+     "_base_multiplier": 12300,
      "_cost": {
       "Mana": 70
      }
     },
     "11": {
+     "_base_multiplier": 13100,
      "_cost": {
       "Mana": 78
      }
     },
     "12": {
+     "_base_multiplier": 14000,
      "_cost": {
       "Mana": 85
      }
     },
     "13": {
+     "_base_multiplier": 14900,
      "_cost": {
       "Mana": 93
      }
     },
     "14": {
+     "_base_multiplier": 16000,
      "_cost": {
       "Mana": 102
      }
     },
     "15": {
+     "_base_multiplier": 17100,
      "_cost": {
       "Mana": 111
      }
     },
     "16": {
+     "_base_multiplier": 18300,
      "_cost": {
       "Mana": 120
      }
     },
     "17": {
+     "_base_multiplier": 19700,
      "_cost": {
       "Mana": 131
      }
     },
     "18": {
+     "_base_multiplier": 21100,
      "_cost": {
       "Mana": 142
      }
     },
     "19": {
+     "_base_multiplier": 22700,
      "_cost": {
       "Mana": 153
      }
     },
     "20": {
+     "_base_multiplier": 24500,
      "_cost": {
       "Mana": 166
      }
     },
     "21": {
+     "_base_multiplier": 26400,
      "_cost": {
       "Mana": 179
      }
     },
     "22": {
+     "_base_multiplier": 28400,
      "_cost": {
       "Mana": 193
      }
     },
     "23": {
+     "_base_multiplier": 30600,
      "_cost": {
       "Mana": 208
      }
     },
     "24": {
+     "_base_multiplier": 33000,
      "_cost": {
       "Mana": 223
      }
     },
     "25": {
+     "_base_multiplier": 35500,
      "_cost": {
       "Mana": 240
      }
     },
     "26": {
+     "_base_multiplier": 38300,
      "_cost": {
       "Mana": 258
      }
     },
     "27": {
+     "_base_multiplier": 41300,
      "_cost": {
       "Mana": 276
      }
     },
     "28": {
+     "_base_multiplier": 44400,
      "_cost": {
       "Mana": 296
      }
     },
     "29": {
+     "_base_multiplier": 47900,
      "_cost": {
       "Mana": 317
      }
     },
     "30": {
+     "_base_multiplier": 51600,
      "_cost": {
       "Mana": 340
      }
     },
     "31": {
+     "_base_multiplier": 55600,
      "_cost": {
       "Mana": 363
      }
     },
     "32": {
+     "_base_multiplier": 59900,
      "_cost": {
       "Mana": 388
      }
     },
     "33": {
+     "_base_multiplier": 64500,
      "_cost": {
       "Mana": 415
      }
     },
     "34": {
+     "_base_multiplier": 69500,
      "_cost": {
       "Mana": 443
      }
     },
     "35": {
+     "_base_multiplier": 74800,
      "_cost": {
       "Mana": 472
      }
     },
     "36": {
+     "_base_multiplier": 80600,
      "_cost": {
       "Mana": 503
      }
     },
     "37": {
+     "_base_multiplier": 86900,
      "_cost": {
       "Mana": 537
      }
     },
     "38": {
+     "_base_multiplier": 93600,
      "_cost": {
       "Mana": 572
      }
     },
     "39": {
+     "_base_multiplier": 100800,
      "_cost": {
       "Mana": 608
      }
     },
     "40": {
+     "_base_multiplier": 108600,
      "_cost": {
       "Mana": 648
      }

@@ -128061,6 +128061,69 @@
  },
  {
   "stats": [
+   "blade_vortex_blade_rotation_degrees_per_second"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Intervalo entre órbitas de los filos@{0} s",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "360"
+    ],
+    "t": "Los filos orbitan a tu alrededor una vez por segundo",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Los filos orbitan a tu alrededor cada {0} segundos",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_number_of_segments"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "Máximo de filos@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Máximo de filos que no son armas: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
    "blade_vortex_maximum_number_of_hits_per_blade"
   ],
   "rows": [
@@ -128158,6 +128221,56 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_spectral_blades_gain_damage_%_as_chaos"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Daño [Gain|ganado] como [Chaos|caos] para los filos [SpectralImpale|espectrales]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Los filos [SpectralImpale|espectrales] [Gain|ganan] el {0}% del daño como daño de [Chaos|caos]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_electified_blades_gain_damage_%_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "Daño [Gain|ganado] como [Lightning|rayo] para los filos [ElectrifiedImpale|electrificados]@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "Los filos [ElectrifiedImpale|electrificados] [Gain|ganan] el {0}% del daño como\\ndaño de [Lightning|rayo], y su daño de [Lightning|rayo]\\n[Contributes|contribuye] a la acumulación de la [Electrocute|parálisis]",
+    "h": []
    }
   ],
   "skill": [

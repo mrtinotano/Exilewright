@@ -513,7 +513,7 @@ def stat_levels(effects, sets):
             st = levels.setdefault(r['GemLevel'], {})
             st.update({sid(a): v for a, v in zip(r['AdditionalStats'], r['AdditionalStatsValues'])})
             st.update({sid(a): v for a, v in zip(r['FloatStats'], r['BaseResolvedValues'])})
-            if r['BaseMultiplier']:
+            if r['BaseMultiplier'] and not (r['BaseMultiplier'] == -10000 and len(sets) > 1):   # an idle set's 0%, not over what the skill sets off (Walking Calamity's meteors)
                 st['_base_multiplier'] = 10000 + r['BaseMultiplier']
             for col, key in (('SpellCritChance', '_spell_crit'), ('AttackCritChance', '_attack_crit')):
                 if r[col]:
@@ -667,6 +667,14 @@ for g in sorted(reversed(gems), key=lambda g: g['source'] == 'gem_cutting'):
         c = dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues']))
         if 'unique_pillar_of_flame_creation_radius' in c:
             part.update(pillar_radius=c['active_skill_base_area_of_effect_radius'], pillar_spread=c['unique_pillar_of_flame_creation_radius'], pillar_delay_ms=c.get('flame_pillar_explosion_delay_ms', c.get('base_skill_effect_duration')))
+    # Blade Vortex's blades (a part of their own without damage: the extraction's): their size, orbit, most at once, more
+    # damage per Impale and hits before they are spent, per gem level
+    for i in more_sets:
+        c = dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues']))
+        if 'blade_vortex_number_of_segments' in c:
+            part.update({k: v for k, v in c.items() if k.startswith('blade_vortex_')}, blade_radius=c['active_skill_base_area_of_effect_radius'])
+            for r in ss_lvl.get(i, []):
+                part_levels.setdefault(r['GemLevel'], {}).update({k: v for k, v in zip(map(sid, r['AdditionalStats']), r['AdditionalStatsValues']) if k.startswith('blade_vortex_')})
     # Ice Shot's shards (a part of their own without damage: the arrow's): their spread, speed and number per gem level
     for i in more_sets:
         c = dict(zip(map(sid, ss_tab[i]['ConstantStats']), ss_tab[i]['ConstantStatsValues']))

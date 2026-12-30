@@ -128062,6 +128062,69 @@
  },
  {
   "stats": [
+   "blade_vortex_blade_rotation_degrees_per_second"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Интервал вращения клинков@{0} с",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "360"
+    ],
+    "t": "Клинки вращаются вокруг вас один раз в секунду",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Клинки вращаются вокруг вас каждые {0} секунд(-ы)",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_number_of_segments"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "Максимум клинков@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Максимум не являющихся оружием клинков: {0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
    "blade_vortex_maximum_number_of_hits_per_blade"
   ],
   "rows": [
@@ -128159,6 +128222,56 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_spectral_blades_gain_damage_%_as_chaos"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[Gain|Наносимый] урон в виде урона [Chaos|хаосом] для [SpectralImpale|призрачных] клинков@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[SpectralImpale|Призрачные] клинки [Gain|наносят] {0}% от урона в виде урона [Chaos|хаосом]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_electified_blades_gain_damage_%_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[Gain|Наносимый] урон в виде урона от [Lightning|молнии] для [ElectrifiedImpale|наэлектризованных] клинков@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[ElectrifiedImpale|Наэлектризованные] клинки [Gain|наносят] {0}% от урона\\nв виде урона от [Lightning|молнии], а их урон от [Lightning|молнии]\\n[Contributes|участвует] в накоплении шкалы [Electrocute|электризации]",
+    "h": []
    }
   ],
   "skill": [

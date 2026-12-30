@@ -128055,6 +128055,69 @@
  },
  {
   "stats": [
+   "blade_vortex_blade_rotation_degrees_per_second"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "칼날 회전 간격@{0}초",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "360"
+    ],
+    "t": "칼날이 1초마다 한 번 주위를 회전함",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "칼날이 {0}초마다 한 번 주위를 회전함",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_number_of_segments"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "최대 칼날@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "비-무기 칼날 최대 {0}개",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
    "blade_vortex_maximum_number_of_hits_per_blade"
   ],
   "rows": [
@@ -128152,6 +128215,56 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_spectral_blades_gain_damage_%_as_chaos"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[SpectralImpale|영체] 칼날이 [Lightning|카오스] 피해로 [Gain|획득]하는 피해@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[SpectralImpale|영체] 칼날이 피해의 {0}%를 [Chaos|카오스] 피해로 [Gain|획득]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_electified_blades_gain_damage_%_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[ElectrifiedImpale|전기를 띤] 칼날이 [Lightning|번개] 피해로 [Gain|획득]하는 피해@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[ElectrifiedImpale|전기를 띤] 칼날이 피해의 {0}%를 [Lightning|번개] 피해로\\n[Gain|획득]하고,\\n그 [Lightning|번개] 피해가 [Electrocute|전기 처형] 축적에 [Contributes|반영]됨",
+    "h": []
    }
   ],
   "skill": [

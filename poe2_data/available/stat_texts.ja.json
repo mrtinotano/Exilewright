@@ -128067,6 +128067,69 @@
  },
  {
   "stats": [
+   "blade_vortex_blade_rotation_degrees_per_second"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "刃の軌道周回の間隔@{0}秒",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "360"
+    ],
+    "t": "1秒に一回刃がプレイヤーの周囲を周回する",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "{0}秒に一回刃がプレイヤーの周囲を周回する",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_number_of_segments"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "刃の最大数@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "武器以外の刃の最大数は{0}",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
    "blade_vortex_maximum_number_of_hits_per_blade"
   ],
   "rows": [
@@ -128164,6 +128227,56 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_spectral_blades_gain_damage_%_as_chaos"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[SpectralImpale|霊体]の刃でダメージの何%を[Chaos|混沌]ダメージとして[Gain|獲得]するか@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[SpectralImpale|霊体]の刃はダメージの{0}%を[Chaos|混沌]ダメージとして[Gain|獲得]する",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_electified_blades_gain_damage_%_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[ElectrifiedImpale|帯電]の刃でダメージの何%を[Lightning|雷]ダメージとして[Gain|獲得]するか@{0}%",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[ElectrifiedImpale|帯電]の刃はダメージの{0}%を[Lightning|雷]ダメージとして[Gain|獲得]し\\nその[Lightning|雷]ダメージは[Electrocute|麻痺]蓄積に\\n[Contributes|寄与]する",
+    "h": []
    }
   ],
   "skill": [

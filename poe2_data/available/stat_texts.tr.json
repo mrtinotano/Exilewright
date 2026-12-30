@@ -128052,6 +128052,69 @@
  },
  {
   "stats": [
+   "blade_vortex_blade_rotation_degrees_per_second"
+  ],
+  "rows": [
+   {
+    "c": [
+     "#",
+     "table_only"
+    ],
+    "t": "Bıçak yörünge aralığı@{0} sn.",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   },
+   {
+    "c": [
+     "360"
+    ],
+    "t": "Bıçaklar her saniye etrafında döner",
+    "h": []
+   },
+   {
+    "c": [
+     "#"
+    ],
+    "t": "Bıçaklar {0} saniyede bir etrafında döner",
+    "h": [
+     "degrees_per_second_to_degrees_2dp_if_required",
+     "1"
+    ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_number_of_segments"
+  ],
+  "rows": [
+   {
+    "c": [
+     "2|#",
+     "table_only"
+    ],
+    "t": "Maksimum bıçak@{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "2|#"
+    ],
+    "t": "Maksimum {0} silah dışı bıçak",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
    "blade_vortex_maximum_number_of_hits_per_blade"
   ],
   "rows": [
@@ -128149,6 +128212,56 @@
      "negate",
      "1"
     ]
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_spectral_blades_gain_damage_%_as_chaos"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[SpectralImpale|Spektral] kılıçlar için [Chaos|kaos] olarak [Gain|kazanılan] hasar@%{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[SpectralImpale|Spektral] kılıçlar hasarın %{0} kadarını [Chaos|kaos] hasarı olarak [Gain|kazanır]",
+    "h": []
+   }
+  ],
+  "skill": [
+   "Blade Vortex"
+  ]
+ },
+ {
+  "stats": [
+   "blade_vortex_electified_blades_gain_damage_%_as_lightning"
+  ],
+  "rows": [
+   {
+    "c": [
+     "1|#",
+     "table_only"
+    ],
+    "t": "[ElectrifiedImpale|Elektrikli] kılıçlar için [Lightning|yıldırım] olarak [Gain|kazanılan] hasar@%{0}",
+    "h": []
+   },
+   {
+    "c": [
+     "1|#"
+    ],
+    "t": "[ElectrifiedImpale|Elektrikli] bıçaklar hasarın %{0} kadarını\\n[Lightning|yıldırım] hasarı olarak [Gain|kazanır] ve onların [Lightning|yıldırım]\\nhasarı [Electrocute|çarpılma] birikimine [Contributes|katkı sağlar]",
+    "h": []
    }
   ],
   "skill": [
