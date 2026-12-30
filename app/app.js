@@ -388,7 +388,7 @@ const useMap = m => { setMap(m); mapSelf = mapPlayer(m); };
 useMap(sceneCfg.map);
 const simSum = () => { const s = rawSum(); for (const k in mapSelf) s[k] = (s[k] || 0) + mapSelf[k]; return s; };
 // damage of each skill of the build (calc.js), shared by the cards, the enemy panel and the scene until the build changes
-const dmgCache = new Map();
+let dmgCache = new Map(), trialKept = null;   // trialKept: the last build tested, with its sums and damage: its next runs (optview.js often) go on with them
 const skillDmg = g => { let s = dmgCache.get(g); if (!s) dmgCache.set(g, s = skill(g, { ...B(), conds: null }, rawSum())); return s; };   // the scene checks the conditions on each hit: not the planner's
 // the scene's: with the map's less Cooldown Recovery Rate of players (a more / less of its own, so the cooldown divided by it)
 const simCd = new WeakMap(), simDmg = g => { const s = skillDmg(g), k = mapSelf['map_player_cooldown_speed_+%_final']; if (!k || !s?.cooldown) return s;
@@ -425,7 +425,8 @@ function trialOf(b, i, max = 180, c = -1, alt = 0) {   // c: a skill for its pac
   const L = MAP.tiers.at(-1)?.level || 1, M = testMap(L), tier = MAP.tiers.length - 1;
   if (!M || !scene3d) return null;
   const was = sceneCfg.map, W = { tier, mods: Object.fromEntries(MAP.mods.filter(m => !m.radius && rollOf(m, tier)).map(m => [m.id, topRoll(m, tier)])) };
-  trialB = b; dmgCache.clear(); useMap(W);
+  const key = JSON.stringify(b), own = dmgCache, kept = trialKept?.key === key && trialKept;
+  trialB = b; dmgCache = kept ? kept.dmg : new Map(); trialSum = kept ? { ...kept.sum, b, items: b.items } : {}; trialKept = { key }; useMap(W);
   const set = { items: { ...b.items }, swap: b.swap && { ...b.swap }, wset: b.wset, gems: b.gems }, fight = sceneCfg.fight;   // the scene swaps weapon sets as it uses a skill of the other
   const G = b.gems[i], K = b.gems[c]; treeGems(b); i = b.gems.indexOf(G); c = K ? b.gems.indexOf(K) : -1;   // played with the skills its tree grants, as the made build has them (Scapegoat): the creator's own list has none
   sceneCfg.fight = true;
@@ -440,7 +441,7 @@ function trialOf(b, i, max = 180, c = -1, alt = 0) {   // c: a skill for its pac
     // secs, done: the seconds its packs and its boss took and the share of each done in them (optview.js often)
     return { t: r.t, secs: [r.packs ?? r.t, r.packs == null ? 0 : r.t - r.packs], done: r.packs == null ? [1 - r.left, 0] : [1, 1 - r.bossLeft], map, packs: r.packs ?? map, boss: r.packs == null ? map : map - r.packs, deaths: r.deaths * map / Math.max(r.t, 1e-9), died: r.deaths, cleared: !r.left, ail: r.ail, hits: r.hits, dry: r.dry, walk: r.walk / r.t, on: r.on, foes: { name: M.name, n: M.foes.length, level: L, tier } };
   } finally { Object.assign(b, set); if (set.swap === undefined) delete b.swap; if (set.wset === undefined) delete b.wset;   // the build as it came: its set in hand
-    sceneCfg.fight = fight; trialB = null; trialSum = {}; useMap(was); scene3d.remap(); dmgCache.clear(); }   // remap: your enemies, back before, take your map again
+    sceneCfg.fight = fight; trialKept &&= { key, dmg: dmgCache, sum: trialSum }; dmgCache = own; trialB = null; trialSum = {}; useMap(was); scene3d.remap(); dmgCache.clear(); }   // remap: your enemies, back before, take your map again
 }
 function renderSceneSkills() {
   const b = B(), sum = treeSum(), on = scene3d?.selected();
@@ -1947,7 +1948,7 @@ scene3d = initScene($('scene'), { build: B, geo, playerSpeed, still: () => scene
   chargeIcon: c => gemImg(SK.charge_icons?.[c]), infusion: e => SK.infusions?.[e] && { icon: gemImg(SK.infusions[e].icon), name: tn(SK.infusions[e]) }, revive: { icon: gemImg(SK.revive.icon), name: tn(SK.revive) }, moveIcon: gemImg(SK.move_icon), wardOrb: k => gemImg(`art/textures/interface/2d/2dart/uiimages/ingame/hud/4k/orb_ward${k}.dds`), ailmentIcon: a => gemImg(SK.ailment_icons?.[a]), archonIcon: gemImg(SK.archon_nature_icon), archon: SK.archon_nature,
   // not saved while the creator tests a build (trialOf): it put that build in the open one's undo steps, and treeGems changed
   // the skills being tested
-  swapSet: () => { swapSet(B(), B().wset === 2 ? 1 : 2); if (trialB) dmgCache.clear(); else { save(); renderSide(); } return B().wset; },
+  swapSet: () => { swapSet(B(), B().wset === 2 ? 1 : 2); if (trialB) { dmgCache.clear(); trialKept = null; } else { save(); renderSide(); } return B().wset; },
   look: sq => { const I = (sq ? B().squire?.items : B().items) || {}; return { weapon: baseOf(I.weapon)?.class, offhand: baseOf(I.offhand)?.class }; },   // what the figure holds (sq: the Squire's)
   bar: () => sceneBars[cur], setBar: v => { sceneBars[cur] = v; put(BAR_KEY, sceneBars); renderSceneSkills(); } });
 renderDungeon();

@@ -20326,6 +20326,7 @@ export function initScene(el, api) {
     fx.update(1e3);   // the particles left, those of your minions put away too: the run's come from the same empty pool (its random numbers with them)
     seed = 1; cursor.set(0, 0, 1);   // what was put away drew numbers, and the last target was left aimed at
     try {
+    fx.unseen = true;
     bot = { pos: { x: 0, z: 1 } };   // from the start: the page's panels, drawn anew at a build's first run only, put off its buffs by a frame (hudT), and it turned to your mouse
     for (const j of toggles()) { press(j); for (let k = 0; k < 150 && !tog[base(j).name]; k++) tick(); }   // on before the map: at most 5 s each
     loadDungeon(map); dungeonOn = false; [pp.x, pp.z] = map.start || [0, 0];   // not kept as yours
@@ -20335,7 +20336,7 @@ export function initScene(el, api) {
     stayDead = true;   // the dead stay dead (yours back with your dungeon)
     // a Mark: on a rare or unique enemy, again once none has it (consumed, or its enemy dead), as players mark the ones that
     // take long to kill (Freezing Mark's Freeze, its text: what one hit kills is never Frozen)
-    const last = {}, lasts = (j, e) => { const B = base(j); if (B && (api.info(B.g).gem?.tags || []).includes('mark')) return dummies.some(x => !x.dead && x.mark?.name === B.name) || !['rare', 'unique'].includes(e.stat.rarity); return B && (objs.some(o => !o.dead && o.name === B.name) || [e.curse, ...e.hexes || []].some(c => c?.name === B.name && c.s > 0) || time - (last[j] ?? -99) < Math.max(1, durOf(B))); };   // its object, its curse on the enemy, its duration
+    const last = {}, lasts = (j, e) => { const B = base(j); if (B && (api.info(B.g).gem?.tags || []).includes('mark')) return dummies.some(x => !x.dead && x.mark?.name === B.name) || !['rare', 'unique'].includes(e.stat.rarity); return B && (objs.some(o => !o.dead && (o.name === B.name || o.totemOf === B.name && dist(o.pos, e.pos) <= (B.dmg?.stats?.base_totem_range || 120) / 10)) || [e.curse, ...e.hexes || []].some(c => c?.name === B.name && c.s > 0) || time - (last[j] ?? -99) < Math.max(1, durOf(B))); };   // its object (a totem: with the enemy in its range), its curse on the enemy, its duration
     const keep = slots().filter(j => { const B = base(j), tg = B ? api.info(B.g).gem?.tags || [] : []; return j !== i && j !== c && B && !B.P.toggle && !(B.P.stages && B.P.channel) && !['parry', 'dupe'].includes(B.P.kind) && ['plant', 'duration', 'curse', 'warcry'].some(x => tg.includes(x)); });   // a Warcry too, cried once it is ready   // Parry (its duration is its stance): before a skill that gains from it only
     // off its cooldown (its uses), or an Endurance Charge to bypass a Warcry's
     // a skill that consumes a state (Snipe's Icy Blast a Freeze) on a boss without it gives way to the build's other skill,
@@ -20365,12 +20366,12 @@ export function initScene(el, api) {
     // on at it while the first flies (Essence Drain from 14 m: 5 casts at what one kills, and out of mana); not Spark's, whose sparks wander and may miss it
     const air = new Map(), doomed = x => (air.get(x) || []).filter(u => u > t).length * (base(i).dmg?.avg || 0) >= x.life + x.es;
     for (; base(i) && t < max && dummies.some(e => !e.dead); t += d) {
-      const ok = x => !(skip.get(x) > t || air.has(x) && doomed(x)), e = nearest(pp, 1, ok)[0] || (was && !was[0].dead && ok(was[0]) ? was[0] : null) || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the one it is on its way to, else the nearest
+      const ok = x => !(skip.get(x) > t || doomed(x)), e = nearest(pp, 1, ok)[0] || (was && !was[0].dead && ok(was[0]) ? was[0] : null) || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the one it is on its way to, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
       if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && glory(k) && !(WALL && base(k).P.shatters && !walled())) ?? (c >= 0 && base(c) && glory(c) && other(e) ? c : i); const P = base(j).P;
         // without the Glory it needs: an attack of the build that builds it up (Walking Calamity's: one that gives Rage), as players do
-        if (P.needsGlory && !glory(j)) j = slots().findLast(k => { const B = base(k); return k !== j && B?.P.attack && !B.P.toggle && !B.P.needsGlory && B.dmg?.dps > 0 && ready(k) && (base(j).name !== 'Walking Calamity' || B.dmg.stats?.gain_x_rage_on_attack_hit > 0); }) ?? j;
+        if (P.needsGlory && !glory(j)) j = slots().findLast(k => { const B = base(k); return k !== j && B?.P.attack && !B.P.toggle && !B.P.needsGlory && B.dmg?.dps > 0 && ready(k) && (!P.gloryRage || B.dmg.stats?.gain_x_rage_on_attack_hit > 0); }) ?? j;
         if (P.needsImpale && ![...inside(pp, base(j).A), ...corpses(pp, base(j).A)].some(impales)) j = slots().find(k => k !== j && base(k)?.dmg?.ail?.impale?.chance > 0 && !base(k).P.toggle && ready(k)) ?? j;   // Blade Vortex: Impaled first, as players do with Whirling Blades
         if (P.needsCharges && P.spend.length && !P.spend.some(k => charges[k] > 0)) { const G = slots().filter(k => P.spend.includes(base(k)?.P.gain) && ready(k) && !(100 / base(k).dmg?.stats?.['blood_rage_surpassing_chance_%_to_gain_frenzy_charge_per_rage_consumed'] > me.rage)); j = G.find(k => !base(k).P.gainKill) ?? G[0] ?? (c >= 0 && base(c) ? c : slots().find(k => k !== i && P.spend.includes(base(k)?.P.gain) && !base(k).P.gainKill) ?? j);   // one that gains them without a kill first (a boss gave Rending Dash none), its cooldown over (Blood Rage: with the Rage for one); none can: the build's other skill
           const pa = base(j).dmg?.stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && slots().find(k => base(k)?.P.kind === 'parry');   // Engage's: from a Parried enemy only, so Parry it first
@@ -20404,7 +20405,7 @@ export function initScene(el, api) {
     const leftOf = D => D.reduce((n, e) => n + (e.dead ? 0 : Math.max(0, e.life) / e.max), 0) / Math.max(1, D.length);   // the share of their life left
     return { t, packs, left: leftOf(dummies), bossLeft: leftOf(dummies.filter(e => e.rarity === 'unique')), deaths: stats.deaths, ail: stats.ail, hits: stats.hits, dry: stats.dry, walk, on: stats.on };   // dry: the uses the mana or the life did not reach
     } finally {
-      goal = held = bot = charge = null;   // charge: one the run ended in
+      fx.unseen = false; goal = held = bot = charge = null;   // charge: one the run ended in
       wipe(); cache.clear(); shC.at = -99; fresh(); time = T0; safe(reset); pp.x = at.x; pp.z = at.z; loadDungeon(D); logs.length = 0; toastT = Math.min(toastT, .01); Math.random = R0;
       for (const j of toggles()) if (on.has(base(j).name)) safe(() => press(j));   // yours on again
     }

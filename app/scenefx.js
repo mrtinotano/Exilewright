@@ -178,6 +178,7 @@ export function createFx(scene) {
 
   const fx = {
     T, emit, add, drop, flash, color, glowMat, darkMat,
+    unseen: false,   // nothing is drawn (scene.js trial): no shape made for it
     areas: false,   // the simulator's own radii and areas (outlines, warnings): the game does not draw them
     // expanding ring on the ground
     ring(p, r0, r1, c, dur = .45, o = {}) {
@@ -243,9 +244,9 @@ export function createFx(scene) {
         const k = i / n, j = i && i < n ? jitter * Math.min(1, len / 3) : 0;
         pts.push(new THREE.Vector3(a.x + (b.x - a.x) * k + rnd(-j, j), a.y + (b.y - a.y) * k + rnd(-j, j), a.z + (b.z - a.z) * k + rnd(-j, j)));
       }
-      const g = new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', jitter ? .05 : .5), n * 3, w, 5, false);
+      const g = fx.unseen ? new THREE.BufferGeometry() : new THREE.TubeGeometry(new THREE.CatmullRomCurve3(pts, false, 'catmullrom', jitter ? .05 : .5), n * 3, w, 5, false);
       const m = new THREE.Mesh(g, glowMat(c, 3.2, 1));
-      const seg = g.index.count / (n * 3);
+      const seg = (g.index?.count || 0) / (n * 3);
       const up = t => { if (o.grow) g.setDrawRange(0, Math.max(seg, Math.round(keys(o.grow, t) * n * 3) * seg)); m.material.opacity = (o.alpha ? keys(o.alpha, t) : 1 - t) * (o.flick != null && t > o.flick ? +(Math.random() < .5) : jitter ? rnd(.55, 1) : 1); };
       up(0); return add(m, dur, up, true);
     },
@@ -313,7 +314,7 @@ export function createFx(scene) {
     texts: new Map(),
     // floating damage number: numbers rarely repeat, so each one owns its texture and frees it when it ends
     num(p, str, c = '#ffffff', size = .5, big = false) {
-      if (fx.nums >= 110) return null;
+      if (fx.unseen || fx.nums >= 110) return null;
       const cv = document.createElement('canvas'), g = cv.getContext('2d'), font = 'bold 40px Georgia, serif';
       g.font = font; cv.width = Math.ceil(g.measureText(str).width) + 20; cv.height = 54;
       g.font = font; g.textBaseline = 'middle'; g.lineWidth = 7; g.strokeStyle = '#000'; g.lineJoin = 'round'; g.strokeText(str, 10, 28); g.fillStyle = c; g.fillText(str, 10, 28);

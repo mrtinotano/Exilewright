@@ -104,7 +104,7 @@ const NAMED = {
   'Ember Fusillade': { kind: 'ember' }, 'His Scattering Calamity': { kind: 'ember' },
   'Skyfall': { kind: 'meteor' },
   'Spear of Solaris': { kind: 'solaris' },
-  'Walking Calamity': { kind: 'calamity' },
+  'Walking Calamity': { kind: 'calamity', gloryRage: true },   // its Glory comes from Rage gained at its most
   'Blade Vortex': { kind: 'bvortex', needsImpale: true },   // its blades come from Impales it extracts and cannot inflict (scene.js K.bvortex)
   'The Stars Answer': { kind: 'calamity' },
   'Conductive Runes': { kind: 'runes' },
