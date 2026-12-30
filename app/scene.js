@@ -951,7 +951,7 @@ export function initScene(el, api) {
       if (D.stats?.[CORRUPT]) corrupt(d, total * D.stats[CORRUPT] / 100);   // Exsanguinate
       if (!/minion|totem/.test(S.src || '')) { leech(D, dealt, total, d); const BH = sheet().bloodHit; if (BH && dealt.physical) d.blood = (d.blood || 0) + dealt.physical * BH / 100; breakMe((dealt.physical || 0) * (sheet().ef.breakMe || 0) / 100); }
       else if (S.src === 'minionHit' && D.minion?.leech && dealt.physical) { const n = dealt.physical * D.minion.leech / 100; S.unit?.rc.push({ left: n, rate: n }); if (D.minion.leechYou) leechIn('life', n * D.minion.leechYou / 100); }   // Bat Idol: your Minions' leech, and yours of it   // Atziri's Acuity: its share of your hits' physical damage as Blood Loss
-    } else total = (d.max + d.maxEs) / 8 * m * g * shocked(d);
+    } else total = bot ? 0 : (d.max + d.maxEs) / 8 * m * g * shocked(d);   // none in the build creator's test (standIn)
     // a mark that grants a charge (Sniper's Mark) is consumed by your critical hit
     if (M?.gain && d.mark === M && crit && own) {
       d.mark = null; trigger(M.S, 'mark', d); if (M.name === "Sniper's Mark") smBreak(d); else fx.ring(d.pos, .3, 1.5, 'mark', .35);
@@ -1058,7 +1058,8 @@ export function initScene(el, api) {
     if (real && !S.src && !wasHeavy && d.st.stun > 0 && sheet().cullHeavy && cull(d, S, true)) return true;   // the tree's: a hit that Heavy Stuns has Culling Strike
     const OX = crit && !S.src && D?.sum?.daze_self_on_critical_hit_for_X_ms; if (OX) { if (!(time < me.dazed)) say(t('Daze'), 'gold'); me.dazed = time + OX / 1000; }   // Overextend: a critical hit Dazes you
     if (crit && d.st.ignite > 0 && Math.random() * 100 < (D?.sum?.['refresh_ignite_duration_on_critical_strike_chance_%'] || 0)) d.st.ignite = Math.max(d.st.ignite, d.full?.ignite ?? DUR.ignite);   // Eternal Flame III: a critical hit refreshes its Ignite
-    if (P.dotHit && !S.dmg?.parts?.SoulrendDotPlayer) dot(d, S);   // (Soulrend: its part's, on its hit)
+    const ED = S.dmg?.parts?.EssenceDrainDotPlayer && partOf(S, 'EssenceDrainDotPlayer'); if (ED) dot(d, { ...ED, mult: S.mult, P: { ...P, dur: 0 } });   // its part's, for its part's duration
+    else if (P.dotHit && !S.dmg?.parts?.SoulrendDotPlayer && !S.dmg?.parts?.TornadoShotNovaPlayer) dot(d, S);   // (Soulrend: its part's, on its hit; Tornado Shot: its tornado's)
     event('hit', d.pos, S, d); if (P.melee) event('melee_hit', d.pos, S, d); if (crit) { event('crit', d.pos, S, d); if (!S.src) { if (P.melee) expression(d, S); if (P.spell) storm(d, S, raw); } }
     return true;
   }
@@ -1144,7 +1145,21 @@ export function initScene(el, api) {
   const AIL_DOT = { ignite: ['fire', ['fire']], bleed: ['physical', ['physical']], poison: ['chaos', ['physical', 'chaos']] };
   function ailDps(d, a, raw, S) {   // Blackflame Covenant: a fire spell's Ignite deals chaos
     const [el0, from] = AIL_DOT[a], el = a === 'ignite' && (S?.dmg?.blackflame || !S?.src && sheet().igniteChaos) ? 'chaos' : a === 'bleed' && !S?.src && sheet().bleedFire ? 'fire' : el0,   /* Blackflame; Blistering Bond */ base = raw ? (a === 'poison' && S?.dmg?.ail?.poisonFrom || from).reduce((s, e) => s + (raw[e] || 0), 0) : 0, per = GAME[a + '_per_minute'];   /* Plaguefinger: all of the hit's */
-    return base > 0 && per ? { dps: defence(d, el, base * per / 6000, false), raw: base * per / 6000, sim: false, el } : { dps: (d.max + d.maxEs) * SIM.dot / 8, sim: true, el };
+    return base > 0 && per ? { dps: defence(d, el, base * per / 6000, false), raw: base * per / 6000, sim: false, el } : { dps: standIn(d), sim: true, el };
+  }
+  // no damage known: the scene's value, a share of its life; none in the build creator's test, whose builds it made faster
+  const standIn = d => bot ? 0 : (d.max + d.maxEs) * SIM.dot / 8;
+  // the damage a ground's ailment comes from: its own (raw), else the average hit of the skill or part that laid it
+  function groundHit(S) {
+    if (S?.raw) return S.raw;
+    const H = Object.entries(S?.dmg?.hits || {}); return H.length ? Object.fromEntries(H.map(([e, [lo, hi]]) => [e, (lo + hi) / 2 * (S.mult ?? 1)])) : null;
+  }
+  console.assert(groundHit({ mult: 2, dmg: { hits: { fire: [10, 30] } } }).fire === 40 && groundHit({ raw: { fire: 5 }, dmg: { hits: { fire: [1, 1] } } }).fire === 5 && groundHit(null) === null, 'groundHit');
+  // a gas cloud's Necrotic Poison: one from gas clouds at a time (keywords.json NecroticPoison), the strongest
+  function gasPoison(d, S) {
+    const v = ailDps(d, 'poison', groundHit(S), S), w = d.dots.find(o => o.name === 'Necrotic Poison gas' && o.s > 0); v.dps *= S?.dmg?.ail?.poisonEffect || 1;
+    if (d.dead || d.imm.poison > 0 || w && w.dps > v.dps) return;
+    d.dots = d.dots.filter(o => o !== w); d.dots.push({ s: DUR.poison * (S?.dmg?.ail?.poisonTime || 1), name: 'Necrotic Poison gas', label: termOf('NecroticPoison'), S, el: 'chaos', dps: v.dps, sim: v.sim });
   }
   // o (from afflict): the game's duration, magnitude (shock, chill) and effect (damaging ailments) of this one;
   // without it (minions, grounds, skills without damage data) freeze and armour break take the scene's hit counts
@@ -1789,7 +1804,7 @@ export function initScene(el, api) {
   // damage over time of the skill itself (Contagion, Essence Drain...): its value per second from the game data, after resistances
   function dotOf(d, S) {
     const list = S.dmg && !APPROX.has(S.src) ? Object.entries(S.dmg.dot) : [];
-    if (!list.length) return { dps: (d.max + d.maxEs) * SIM.dot / 8, sim: true, el: S.el };
+    if (!list.length) return { dps: standIn(d), sim: true, el: S.el };
     let dps = 0, el = list[0][0], best = 0;
     for (const [e, v] of list) { const got = defence(d, e, v * S.mult, false); dps += got; if (got > best) { best = got; el = e; } }
     return { dps, sim: Math.abs(S.mult - 1) > .001, el };
@@ -3499,11 +3514,10 @@ export function initScene(el, api) {
   // a gas cloud set off (by fire or a Detonator touching it, or an Ignited enemy in it: Gas Arrow's text)
   function gasBoom(g, label) {
     g.dead = true; say(t('{0}: the gas cloud explodes', label), 'fire');
-    // Decompose's: its explosion part after its delay, and its permillage of the corpse's life as chaos damage
-    const gx = Object.keys(g.S.dmg?.parts || {}).find(k => /(GasExplosion|CorpseCloudExplosion)Player$/.test(k)), X = g.boomX || gx && partOf(g.S, gx), gs = g.S.dmg?.stats || {}, n = (g.corpse || 0) * (gs.corpse_explosion_monster_life_permillage_chaos || 0) / 1000;
+    // Decompose's: its explosion part after its delay (its share of the corpse's life is its Poison's: its stat's text)
+    const gx = Object.keys(g.S.dmg?.parts || {}).find(k => /(GasExplosion|CorpseCloudExplosion)Player$/.test(k)), X = g.boomX || gx && partOf(g.S, gx), gs = g.S.dmg?.stats || {};
     later(X ? (gs.explosion_delay_ms || 0) / 1000 : .08, () => {
       gasIgnite(g, g.r); area(g, g.r, X ? { ...X, mult: g.S.mult, src: 'cloud' } : { ...g.S, els: ['fire'], el: 'fire', ail: ['ignite'], src: 'ground' });
-      lifeBlast(g, g.r, g.S, 'chaos', n);
     });
   }
   // Bleeding Concoction's flask (MiscProjectileMod BleedingConcoctionProjectile: ascendancy_classes/pathfinder flask_blood_proj,
@@ -9952,7 +9966,7 @@ export function initScene(el, api) {
         const W = TW && o.consume && objs.find(w => w.whirl && !w.dead && dist(w.c, p) <= w.R() + R); if (W) cur = o.consume(W, p, o, cur);
         if (S.P.absorbs) { const A = absorb(cur, p, R), TG = ts['twister_gain_%_elemental_damage_of_corresponding_type']; if (A !== cur) { if (TN) took.push(A.from); cur = TG ? gainAs(cur, A.got, TG) : A; } }
         // Tornado: the absorbed surfaces' debuffs on the enemies inside it (its description), as the ground gives them
-        if (TN && took.length && (gt -= dt) <= 0) { gt = .5; for (const gr of took) for (const d of inside(p, R)) inflict(d, GAIL[gr.type], gr.S || S, 1, gr.S?.raw); }
+        if (TN && took.length && (gt -= dt) <= 0) { gt = .5; for (const gr of took) for (const d of inside(p, R)) gr.type === 'gas' ? gasPoison(d, gr.S || S) : inflict(d, GAIL[gr.type], gr.S || S, 1, groundHit(gr.S)); }
         if (pull && (pt -= dt) <= 0) { pt = ts.tornado_pull_interval_ms / 1000; for (const d of inside(p, R)) { d.pos.x += (p.x - d.pos.x) * pull / 100; d.pos.z += (p.z - d.pos.z) * pull / 100; } }
         if (DOT) {
           const ph = ts.base_physical_damage_to_deal_per_minute, scale = ph ? (S.dmg.dot.physical || 0) / (ph / 60) : 1, P = { ...cur.P, dur: .25 };
@@ -12400,7 +12414,9 @@ export function initScene(el, api) {
       if (P.ground === 'gas') gasBurst(c, R); else fx.ring(c, .2, R, S.el, .45);
       // its ground grows its % a second up to its most (Decompose); a cloud made of a corpse keeps that monster's life
       const zs = S.dmg?.stats || {}, gr = zs['active_skill_ground_effect_radius_+%_final_per_second'];
-      if (P.ground) { ground(P.ground, c, R, dur, S, gr && { per: gr, max: zs['active_skill_ground_effect_radius_+%_final_per_second_max'] }).corpse = c.life; area(c, R, S, { mult: .5 }); return; }
+      if (P.ground) { const g = ground(P.ground, c, R, dur, S, gr && { per: gr, max: zs['active_skill_ground_effect_radius_+%_final_per_second_max'] });
+        const CL = zs.corpse_explosion_monster_life_permillage_chaos; if (CL && c.life) g.S = { ...S, raw: { chaos: c.life * CL / 1000 } };   // Decompose: its Poison from its share of the corpse's life
+        area(c, R, S, { mult: .5 }); return; }
       const VA = S.name === 'Vine Arrow', dec = VA ? vaGround(c) : fx.decal(c, R, P.plant ? 'cracks' : 'rune', S.el, { a: .55, spin: P.plant ? 0 : .3 }); let tk = 0;
       if (P.plant) limit(o => o.plant && o.name === S.name, S.dmg?.stats?.number_of_vine_arrow_pod_allowed, S);
       limit(o => o.name === S.name && !o.plant, S.dmg?.stats?.number_of_poison_cloud_allowed, S);   // Decompose: up to its most
@@ -20177,7 +20193,7 @@ export function initScene(el, api) {
       if (g.type === 'oasis') for (const o of objs) if (o.plant && !o.overgrown && dist(o.c, g) <= g.r) overgrow(o);   // Navira's Oasis: the plants in it Overgrown
       if ((g.type === 'oil' || g.oil) && g.S) { const sl = !g.oil && g.S.dmg?.stats?.['skill_base_oil_movement_speed_+%_final_to_apply']; if (sl) standSlow(OIL_GROUND, g, g.r, sl * slowK(g.S), .6); for (const d of inside(g, g.r)) expo(d, ELEM, expoMag(g.S), .6); }   // Oil Ground (keywords.json): Slowed and Exposed while in it, one debuff however many patches (BuffDefinitions ground_oil)
       const a = GAIL[g.type]; if (!a) continue;
-      for (const d of dummies) if (!d.dead && inSight(g, d.pos) && dist(d.pos, g) <= g.r + SIM.body * d.sc) inflict(d, a, g.S, 1, g.S?.raw);   // raw: a ground with a damage of its own (Burning Inscription)
+      for (const d of dummies) if (!d.dead && inSight(g, d.pos) && dist(d.pos, g) <= g.r + SIM.body * d.sc) g.type === 'gas' ? gasPoison(d, g.S) : inflict(d, a, g.S, 1, groundHit(g.S), a === 'ignite' && g.S && !g.S.raw ? { eff: g.S.dmg?.ail?.igniteEffect || 1 } : null);   // raw: a ground with a damage of its own (Burning Inscription)
     }
     vitals(dt); tickHazards(dt);
     for (const c in charges) if (charges[c] && time - (chargeAt[c] ?? time) > CHARGE_TIME * (sheet().chargeTime?.[c] || 1)) { charges[c] = 0; if (c === 'power') me.powerLost = time; }   // with the build's charge duration
@@ -20315,12 +20331,13 @@ export function initScene(el, api) {
         spot = wc != null && objs.filter(o => o.earth && o.shatter && !o.dead && !o.segs && dummies.some(x => !x.dead && o.near(x.pos) <= o.reach + SIM.body * x.sc)).sort((a, b) => a.near(pp) - b.near(pp))[0] || null; if (spot) j = wc;
         if (j === i && walled()) j = slots().find(k => k !== i && base(k)?.P.shatters && ready(k) && glory(k)) ?? j; }
       idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + (moved ? d / 5 : d) : 0; was = [e, e.life + e.es]; if (idle > (lead || rage ? 6 : 3)) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
-      const S = base(j), to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : (lead || rage) && j === i ? SIM.castRange / 2 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) - SIM.body : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity, 2 * SIM.body * e.sc / fanOf(S, sh(S).projectiles || 1)) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
+      const S = base(j), full = fus[S.name] && objs.includes(fus[S.name].e) && fus[S.name].n >= (S.dmg?.stats?.blazing_cluster_maximum_number_of_projectiles_allowed || 1);   // Ember Fusillade's Embers all out: no more casts, each would restart their wait
+      const to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : (lead || rage) && j === i ? SIM.castRange / 2 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) - SIM.body : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity, 2 * SIM.body * e.sc / fanOf(S, sh(S).projectiles || 1)) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
       // (Spark from half the range: its sparks fan out nearly all round and wander; from 14 m they cleared the packs in 119 s,
       // from 5 to 8 in 83 to 86; a fan from where two of its projectiles are no further apart than the enemy is wide, so one
       // always hits it: Ethereal Knives' from 14 m passed on both sides of it, 165 s, and 100 from 9)
       if (objs.some(o => o.plunge && o.primed && !o.dead)) { held = goal = null; tick(); continue; }   // Blade Plunge let go once primed, as a player does
-      goal = dist(to, pp) > R || !shot(to) ? roundWalls(pp, { x: to.x, z: to.z }, SIM.body) : null; held = goal || lead && j === i && !commands() ? null : { i: j, key: null };
+      goal = dist(to, pp) > R || !shot(to) ? roundWalls(pp, { x: to.x, z: to.z }, SIM.body) : null; held = goal || full || lead && j === i && !commands() ? null : { i: j, key: null };
       const ride = !goal && held && (me.mounted || S.name === 'Cyclone') && dist(to, pp) > R / 2; if (ride) goal = { x: to.x, z: to.z };   // mounted, or spinning, you move while you use your skills: on towards the enemy, to half its reach
       if (!(goal && !ride) && due && j !== i) last[j] = time;
       // a skill charged while held (Snipe, Flameblast): pressed, charged where it stands and released once full (at its
