@@ -1,9 +1,11 @@
-# The website (site/) on GitHub Pages, published on every push to main that changes it
+# The website (site/) on GitHub Pages, published on every push to main that changes it, and every 6 hours for the count of downloads
 name: Website
 on:
   push:
     branches: [main]
     paths: ['site/**', '.github/workflows/pages.yml']
+  schedule:
+    - cron: '17 */6 * * *'
   workflow_dispatch:
 permissions:
   contents: read
@@ -25,6 +27,15 @@ jobs:
         with:
           persist-credentials: false
           sparse-checkout: site
+      # GitHub forgets the downloads of a deleted release: the file in the repo keeps them, the published one adds those of the releases still up
+      - name: Count the downloads
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[].assets[].download_count] | add // 0')
+          jq --argjson n "$n" '.message = ((.message | tonumber) + $n | tostring)' site/downloads.json > downloads.json
+          mv downloads.json site/downloads.json
+          cat site/downloads.json
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:
           path: site
