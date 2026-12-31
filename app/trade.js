@@ -259,6 +259,15 @@ function sameAs(r) {
       ...!unique && !r.sanctified && !r.corrupted && { sanctified: { option: 'false' } } },
     equipment_filters: { ...r.corrupted && r.sockets && { rune_sockets: { min: r.sockets } } } };
 }
+// The site turns down a search with too many filters ("Query is too complex", and each one counts, not only the
+// modifiers: 2026-12-31): a line is asked once (explicitOnly), all of them as "and", which it takes more of than a
+// count, and a search it still turns down goes without its misc filters, checked on the listings read instead (notAlike)
+const lineStats = (lines, k, value) => [{ ...k < lines.length || lines.some(l => l.ids.length > 1) ? { type: 'count', value: { min: k } } : { type: 'and' },
+  filters: lines.flatMap((l, i) => { const v = value(l, i); return l.ids.map(id => ({ id, ...v && { value: v } })); }) }];
+console.assert(JSON.stringify(lineStats([{ ids: ['a'] }, { ids: ['b'] }], 2, () => null)) === '[{"type":"and","filters":[{"id":"a"},{"id":"b"}]}]'
+  && lineStats([{ ids: ['a'] }, { ids: ['b'] }], 1, () => null)[0].value.min === 1 && lineStats([{ ids: ['a', 'b'] }], 1, () => null)[0].type === 'count', 'lineStats');
+const tooMany = e => e instanceof TradeError && /too complex/i.test(e.message);
+const notAlike = (also, it) => (also.corrupted && it.corrupted) || (also.mirrored && (it.mirrored || it.duplicated)) || (also.sanctified && it.sanctified);
 // r: parseItem's (its item, rarity, corrupted...)
 // ---------- the trade site's bulk exchange: a stackable item, as Exiled Exchange 2 prices it
 const BULK = await fetch('poe2_data/available/bulk.json').then(r => r.ok ? r.json() : []).catch(() => []);
@@ -378,7 +387,7 @@ export async function priceOf({ league, r, text = '', state = 'available', near 
   const unknown = (r.missed || []).map(l => ({ text: l, ids: byWords(l), value: +(l.match(/[+-]?\d+(\.\d+)?/)?.[0] || 0) })).filter(l => l.ids.length);
   const lines = [...unknown, ...priceLines(item).filter(l => l.varies && !(l.local && Object.keys(props).length))
     .map(l => ({ ...l, ids: idsOf(l) }))]
-    .filter(l => l.ids.length).slice(0, 8), n = lines.length;
+    .map(l => ({ ...l, ids: explicitOnly(l.ids) })).filter(l => l.ids.length).slice(0, 8), n = lines.length;
   // a rare weapon or armour whose damage or defence is asked: any base of its kind, as Exiled Exchange 2 asks (the
   // base gives nothing more than those); a ring, amulet or belt keeps its base, whose own line is not asked
   const cat = !item.unique && Object.keys(props).length && CATEGORY[classOf(item)];
@@ -387,11 +396,14 @@ export async function priceOf({ league, r, text = '', state = 'available', near 
   const filters = { ...group('type_filters', { ...also.type_filters, ...cat && { category: { option: cat } } }),
     ...group('equipment_filters', { ...also.equipment_filters, ...Object.fromEntries(Object.entries(props).map(([k, v]) => [k, range(v, near)])) }),
     ...group('misc_filters', also.misc_filters), ...ONE };
-  // at least k of its lines, each as normal, crafted, fractured or desecrated (an item has one of them), line i
+  // at least k of its lines, each of any kind (normal, crafted, fractured or desecrated: explicitOnly), line i
   // at most pct(i) % under its number. Cheapest first
-  const search = (k, pct) => call('search?league=' + encodeURIComponent(league), { query: { ...query, filters,
-    stats: k ? [{ type: 'count', value: { min: k }, filters: lines.flatMap((l, i) => l.ids.map(id => ({ id, ...range(l.value, pct(i)) && { value: range(l.value, pct(i)) } }))) }] : [] },
+  const ask = (k, pct) => call('search?league=' + encodeURIComponent(league), { query: { ...query, filters,
+    stats: k ? lineStats(lines, k, (l, i) => range(l.value, pct(i))) : [] },
     sort: { price: 'asc' } }, deep ? 65 : 8);   // a thorough search waits its turn
+  const search = (k, pct) => ask(k, pct).catch(e => {
+    if (!tooMany(e) || !filters.misc_filters) throw e;
+    delete filters.misc_filters; return ask(k, pct); });
   // all of them within the %; nothing, and `deep` (Settings): one line at a time, its % alone raised 5 by 5 up to WIDE,
   // then every line at the % it found something with. Still nothing: any one line left out. Then there is none.
   // Fewer searches (the site lets a few through at a time): all of them at WIDE first (nothing even so: no line alone
@@ -411,7 +423,7 @@ export async function priceOf({ league, r, text = '', state = 'available', near 
   // number and wording) can be many times dearer: never one of the prices shown. note: only those, as every rare alike
   // has some other line, and which other ones raise a price this much is no table's
   const ours = new Set([...priceLines(item).map(l => l.hash ? String(l.hash) : l.en && desecrated(l.en)?.split('_').pop()), ...unknown.flatMap(l => l.ids.map(id => id.split('_').pop()))].filter(Boolean));
-  const more = it => ['explicitMods', 'fracturedMods', 'craftedMods', 'desecratedMods'].flatMap(k => it?.[k] || [])
+  const more = it => notAlike(also.misc_filters, it || {}) || ['explicitMods', 'fracturedMods', 'craftedMods', 'desecratedMods'].flatMap(k => it?.[k] || [])
     .some(m => m.hash && !ours.has(/(\d+)$/.exec(m.hash)?.[1]) && /\bto Level of\b/i.test(m.description || ''));
   const sided = n || Object.keys(props).length;
   // what the cheapest alike ones ask (as Exiled Exchange 2 lists them): no range worked out of them
@@ -441,7 +453,7 @@ async function asLines(lines) {
   const { idsOf, byWords } = await statIndex();
   const asked = lines.map(l => ({ ...l, ids: explicitOnly([...new Set([...idsOf(l), ...l.en ? byWords(l.en) : []])]) })).filter(l => l.ids.length);
   return { left: lines.length - asked.length, n: asked.length,
-    stats: asked.length ? [{ type: 'count', value: { min: asked.length }, filters: asked.flatMap(l => l.ids.map(id => ({ id, ...l.value > 0 && { value: { min: Math.round(l.value * 100) / 100 } } }))) }] : [] };
+    stats: asked.length ? lineStats(asked, asked.length, l => l.value > 0 && { min: Math.round(l.value * 100) / 100 }) : [] };
 }
 // the site's explicit stat finds crafted, fractured and desecrated modifiers too (a 'not explicit' search with any of
 // them finds none): asked as well, a count counts the line twice
@@ -461,7 +473,7 @@ const DEAREST = { price: 'desc' };
 // A rare has at most 6 modifiers, so asking for all of them is asking for a twin of it (2 gloves of a whole league had
 // one's 6 lines, none as high). Nothing found: at least one fewer of them, then two, never under 2 (fewer -> those counts)
 const fewer = n => [n - 1, n - 2].filter(k => k >= 2);
-const atLeast = (stats, k) => [{ ...stats[0], value: { min: k } }];
+const atLeast = (stats, k) => [{ ...stats[0], type: 'count', value: { min: k } }];
 console.assert(JSON.stringify(fewer(6)) === '[5,4]' && fewer(2).length === 0, 'fewer');
 const lineKey = l => l.hash ?? 'd:' + l.en;
 const READ = 30;   // listings read per kind of item: 3 fetches of 10 (the site lets 50 fetches through in 5 minutes)
