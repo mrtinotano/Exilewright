@@ -1264,6 +1264,7 @@
  "Ride it: use {0} again once it is out, and shoot on the move. The test does not count the Heavy Stun from being hit while mounted: the game's tables do not say how much.": "Bin: çıktıktan sonra {0} yeteneğini tekrar kullan ve hareket ederken ateş et. Test, binerken aldığın vuruşların Ağır Sersemletmesini saymaz: oyunun tabloları ne kadar olduğunu söylemiyor.",
  "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "Düşmanlara {0} at, sonra {1} becerisini hortumunun içinden geçir: hortum atışları kopyalar.",
  "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "Yapı o testte ölüyordu, bu yüzden pasifleri ve ekipmanı sağlamlığa daha çok ağırlık verilerek yeniden seçildi: artık daha az ölüyor.",
+ "Its passives and gear were chosen again for {0} and {1} together, as that test uses both.": "O test ikisini de kullandığı için pasifleri ve ekipmanı {0} ve {1} için birlikte yeniden seçildi.",
  "Companion limit": "Yoldaş sınırı",
  "You already have as many Companions as you can have at once: in the game this one cannot be on, and the planner counts nothing of it.": "Aynı anda sahip olabileceğin kadar Yoldaşın zaten var: oyunda bu açık olamaz ve planlayıcı ondan hiçbir şey saymaz.",
  "Grants {0} Passive Skill Point": "{0} Pasif Yetenek Puanı Kazandırır",

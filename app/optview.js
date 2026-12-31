@@ -12,9 +12,10 @@ import { BINDABLE, BEASTS, uniqueBeast } from './enemies.js';
 import { SLOTS, baseOf, classOf, slotClasses, slotOpen, flaskOf, flaskLabel, wear, priceLines, affixLines, uniqueLines, modsOf, unmet, radiusOf, newItem, drawnMods, uniqueName, pickSkill, itemImg, JEWEL_UNIQUES, formsOf, basesFor, rollable, statsOf, isShield, offhandFits, itemNeeds, haveFor, uniquesFor, flaskRecovery, SOCKETABLES, gearStats, grantedSkills } from './items.js';
 import { diff, impactHtml, impactList } from './impact.js';
 import { stored, put, ask } from './settings.js';
-import { SIM, profile } from './skillfx.js';
+import { SIM, profile as profileOf } from './skillfx.js';
 import { CATEGORY, SEARCH_SLOTS, STATUS, CURRENCY, MONEY, wanted, withIds, findGear, findLike, findBetter, leagues, weighted, siteQuery, listingQuery } from './trade.js';
 
+const profile = x => profileOf(x, SK.skills[x?.name]);   // with the skill's data: without it nothing its numbers say was known (Tornado held up, Walking Calamity's Glory)
 const KEY = 'poe2opt';
 const img = p => p ? 'poe2_data/available/img/' + p.toLowerCase().replace(/\.dds$/, '.webp') : '';
 const ATTR = { str: ['Strength', '#c44'], dex: ['Dexterity', '#4a4'], int: ['Intelligence', '#48c'] };
@@ -1449,28 +1450,31 @@ export function initOpt(el, ctx) {
     // the test alternating the two (poe.ninja, 5,617 Oil Grenade Gemlings: 92% with Incendiary Shot, the 5th of 7 by damage);
     // for a Shield Wall, of those that shatter it (scene.js walled)
     // ponytail: set I's weapon only; its mana is the test's to run out of; the Warcry with no supports
+    // several skills picked: one of the others picked, whatever the test says, on the packs or on the boss (Tornado and Comet: Bonestorm
+    // was taken for the packs and Comet never cast). Not one kept up (Contagion), which the test uses anyway
+    const mine = HERD ? [] : D.slice(1).filter(h => !['plant', 'duration', 'curse', 'warcry'].some(k => (GEM[h.name]?.tags || []).includes(k)));
     const packSkill = async () => {
       const sum = ctx.sumOf(z), hasCry = z.gems.some(y => GEM[y.name]?.types?.includes('Warcry'));
       const cryFor = h => hasCry || !SK.skills[h.name]?.parts?.EarthshatterSpikePlayer ? [] : [SKILLS.filter(x => x.types?.includes('Warcry') && usable(z, x.name))
         .map(x => { const c = fitted(z, gemOf(x.name), sum); z.gems.push(c); const v = dps(z, h); z.gems.pop(); return [c, v]; }).sort((p, q) => q[1] - p[1])[0]?.[0]].filter(Boolean);
       const fuel = ['gas', 'oil'], lit = x => { const X = profile(x); return WALL ? X.shatters : TSH ? X.attack && X.kind === 'projectile' && !X.ground : HOLD ? !X.holds && !X.toggle && !X.needsGlory && !X.needsCharges : !fuel.includes(P0.ground) || !fuel.includes(X.ground) && (X.detonator || X.els.includes('fire')); };
-      const C = SKILLS.filter(x => (TSH || HOLD || (x.tags || []).includes('area')) && lit(x) && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
+      const C = mine.length ? mine.map(h => [h, 0, cryFor(h)]) : SKILLS.filter(x => (TSH || HOLD || (x.tags || []).includes('area')) && lit(x) && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
         .map(x => { const h = fitted(z, gemOf(x.name), sum), w = cryFor(h); z.gems.push(...w); const v = dps(z, h); z.gems.splice(z.gems.length - w.length); return [h, v, w]; })
         .filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1]).slice(0, TRIED);
       let top = null;
       for (const [h, , w] of C) {
-        z.gems.push(...w, h); await supportsFor(z, h, me); if (me.stop) return;
-        packer = h; const r = often(trialRun(), x => may(x, top?.r || r0)); packer = null; z.gems.splice(z.gems.length - 1 - w.length); if (better(r, top?.r || r0)) top = { h, r, w };
+        const more = [...w, ...mine.length ? [] : [h]]; z.gems.push(...more); if (!mine.length) await supportsFor(z, h, me); if (me.stop) return;
+        const must = mine.length && !top; packer = h; const r = often(trialRun(), x => must || may(x, top?.r || r0)); packer = null; z.gems.splice(z.gems.length - more.length); if (r && must || better(r, top?.r || r0)) top = { h, r, w, more };
         await breath(); if (me.stop) return;
       }
-      if (top) { z.gems.push(...top.w, top.h); packer = top.h; r0 = top.r; why.clear = top.h.name; why.cry = top.w[0]?.name; }
+      if (top) { z.gems.push(...top.more); packer = top.h; r0 = top.r; why.clear = top.h.name; why.cry = top.w[0]?.name; }
     };
     // a source that deals nothing (Sniper's Mark) leaves nothing to hit with between charges, and lost to Engage by that alone
     // (9% of the test map against 60%, and with Perforate for the packs it clears it): both judged with their skill for the packs
     if (idle) {
       await packSkill(); if (me.stop) return null;
       const had = { gems: z.gems, packer, r0, clear: why.clear, cry: why.cry };
-      z.gems = [...z.gems.filter(h => h !== packer && h.name !== why.cry && !why.gains.includes(h.name)), idle.h]; packer = null; why.clear = why.cry = null; r0 = idle.r;
+      z.gems = [...z.gems.filter(h => (h !== packer || mine.includes(h)) && h.name !== why.cry && !why.gains.includes(h.name)), idle.h]; packer = null; why.clear = why.cry = null; r0 = idle.r;
       await packSkill(); if (me.stop) return null;
       if (packer && better(r0, had.r0)) why.gains = [idle.h.name]; else { z.gems = had.gems; packer = had.packer; r0 = had.r0; why.clear = had.clear; why.cry = had.cry; }
     }
@@ -1479,6 +1483,10 @@ export function initOpt(el, ctx) {
     // and that of one held up (HOLD: Tornado), which only its duration's end asks for again; and a Tornado Shot's: alone it is one hit, its tornado copies the arrows of another attack; and one whose packs outlast the
     // test (Eviscerate: every choice before its skill for the packs was made between maps of 1,600 s, none of them cleared)
     if (r0 && (WALL || TSH || HOLD || !far(r0) && !packer && !HERD)) await packSkill(); if (me.stop) return null;
+    // one held up leaves the hands to that other skill for its whole duration: the build made again for the two of them. Made for
+    // Tornado alone (damage over time: no Critical Hits, no damage gained by hits) its Bonestorm dealt 71,000 a second and it died
+    // 3 times a run, a third of the maps not cleared; made with a spell that hits, 361,000, no death and all of them
+    if (HOLD && packer && gs.length === 1) return surprise(me, veil, { ...want, names: [g.name, packer.name], both: true });
     // the test ran out of mana: the cost first, as every test after it would be lost to it (the Ice Shot Deadeye's, dry and
     // dying 6 times a run, tried Freezing Mark and Herald of Ice to no avail; Lifetap then halved its time and deaths)
     if (r0?.dry) await swapSupports(true); if (me.stop) return null;
@@ -1590,7 +1598,7 @@ export function initOpt(el, ctx) {
     // a totem and need nothing to be used, those that deal the most (TRIED), each with its supports, used in the test whenever it is
     // not up (scene.js trial: keep), the fastest kept the same way
     for (let k = 0; r0 && !HERD && k < 2; k++) {
-      const sum = ctx.sumOf(z), C = SKILLS.filter(x => { const X = profile(x), T = x.tags || []; return (T.includes('totem') || (T.includes('duration') || T.includes('plant')) && X.els.some(e => P0.els.includes(e))) && !T.includes('warcry') && !T.includes('curse') && !T.includes('mark') && !X.toggle && !X.holds && !X.needsGlory && !X.needsCharges && !X.needsImpale && !(X.stages && X.channel) && !z.gems.some(y => y.name === x.name) && usable(z, x.name); })
+      const sum = ctx.sumOf(z), C = SKILLS.filter(x => { const X = profile(x), T = x.tags || []; return (T.includes('totem') || (T.includes('duration') || T.includes('plant')) && X.els.some(e => P0.els.includes(e))) && !['warcry', 'curse', 'mark'].some(k => T.includes(k)) && !X.toggle && !X.needsGlory && !X.needsCharges && !X.needsImpale && !(X.stages && X.channel) && !z.gems.some(y => y.name === x.name) && usable(z, x.name); })
         .map(x => { const h = fitted(z, gemOf(x.name), sum); return [h, dps(z, h)]; }).sort((p, q) => q[1] - p[1]).slice(0, TRIED);
       let top = null;
       for (const [h] of C) {
@@ -1609,17 +1617,17 @@ export function initOpt(el, ctx) {
     // Grenade was left with Explosive Grenade for the packs and Plasma Blast for the boss). ponytail: set I's weapon only;
     // its mana is the test's to run out of
     if (r0 && !me.stop && !HERD) {
-      const had = { gems: z.gems, packer }; if (packer) { z.gems = z.gems.filter(h => h !== packer && h.name !== why.cry); packer = null; }
+      const had = { gems: z.gems, packer }; if (packer) { z.gems = z.gems.filter(h => (h !== packer || mine.includes(h)) && h.name !== why.cry); packer = null; }
       const sum = ctx.sumOf(z), v0 = dps(z, { ...g, supports: [] });
-      const C = SKILLS.filter(x => !x.types?.includes('Warcry') && !x.tags?.includes('shapeshift') && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
+      const C = mine.length ? mine.map(h => [h]) : SKILLS.filter(x => !x.types?.includes('Warcry') && !x.tags?.includes('shapeshift') && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
         .map(x => { const h = fitted(z, gemOf(x.name), sum); return [h, dps(z, h)]; }).filter(([, v]) => v > v0).sort((p, q) => q[1] - p[1]).slice(0, TRIED);
       let top = null;
       for (const [h] of C) {
-        z.gems.push(h); await supportsFor(z, h, me); if (me.stop) return null;
-        slayer = h; const r = often(trialRun(), x => may(x, top?.r || r0)); slayer = null; z.gems.pop(); if (better(r, top?.r || r0)) top = { h, r };
+        if (!mine.length) { z.gems.push(h); await supportsFor(z, h, me); if (me.stop) return null; }
+        slayer = h; const r = often(trialRun(), x => may(x, top?.r || r0)); slayer = null; if (!mine.length) z.gems.pop(); if (better(r, top?.r || r0)) top = { h, r };
         await breath(); if (me.stop) return null;
       }
-      if (top) { z.gems.push(top.h); slayer = top.h; r0 = top.r; why.slayer = top.h.name; why.clear = why.cry = null; }
+      if (top) { if (!mine.length) z.gems.push(top.h); slayer = top.h; r0 = top.r; why.slayer = top.h.name; why.clear = why.cry = null; }
       else { z.gems = had.gems; packer = had.packer; }
     }
     for (const [n] of r0 ? [...why.buffs] : []) {
@@ -1756,13 +1764,13 @@ export function initOpt(el, ctx) {
     z.name = `${names.join(' + ')} · ${tn(asc)}`;
     const held = [...new Set(D.flatMap(h => statesOf(z, sum, h)))];
     z.conds = { ...Object.fromEntries(held.map(k => [k, true])), ...z.conds };
-    z.notes = explain(z, { ...why, gs, D, g, F, pick, dry, held });
+    z.notes = explain(z, { ...why, gs, D, both: want?.both && gs[1].name, g, F, pick, dry, held });
     for (const h of z.gems) { delete h.sub; delete h.all; }
     return z;
   }
   // what the build creator made and why, in the build's notes: how it plays, and each choice with the numbers it was made
   // by (the planner's: damage × toughness, Balanced, as the searches weigh it)
-  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, cry = null, slayer = null, dropped = [], gains = null, charms = [], tough = false, herd: beside = [], ragers: raging = null }) {
+  function explain(z, { weapons, ascs, buffs, curses = [], partners = [], metas = [], passes, split, gs, D, g, F, pick, dry, held = [], trial = null, clear = null, cry = null, slayer = null, dropped = [], gains = null, charms = [], tough = false, both = '', herd: beside = [], ragers: raging = null }) {
     const sum = ctx.sumOf(z), asc = ctx.ascs.find(a => a.name === z.asc), cls = tn(asc.class_names) || asc.class, name = n => tn(GEM[n] || ctx.N[n] || baseOf({ base: n })) || n;
     const now = F(z), lost = y => now > 0 ? (now - F({ ...z, ...y })) / now : 0;   // what the build loses without something
     const pc = x => fmt(x * 100, Math.abs(x) < .01 ? 1 : 0) + '%', N = id => tn(ctx.N[id]), list = L => L.join(', ');
@@ -1814,6 +1822,7 @@ export function initOpt(el, ctx) {
       if (cry) P.push(t('Use {0} near the earthen pillars of {1} to shatter them.', name(cry), name(clear)));
       if (charms.length) P.push(t('Charms: {0}, against what cost it the most life in that test.', list(charms)));
       if (dropped.length) P.push(t('Left out after that test (it clears as fast without, with fewer buttons): {0}.', list(dropped.map(name))));
+      if (both) P.push(t('Its passives and gear were chosen again for {0} and {1} together, as that test uses both.', name(g.name), name(both)));
       if (tough) P.push(t('It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.'));
       if (r.runs > 1) P.push(t('Its seconds: the mean of {0} tests on other random numbers.', r.runs));
       if (r.died) P.push(r.runs > 1 ? t('It died {0} times in those {1} tests: its defences do not hold up on the hardest maps.', r.died * r.runs, r.runs) : t('It died {0} times in that test: its defences do not hold up on the hardest maps.', r.died));

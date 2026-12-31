@@ -1264,6 +1264,7 @@
  "Ride it: use {0} again once it is out, and shoot on the move. The test does not count the Heavy Stun from being hit while mounted: the game's tables do not say how much.": "Móntalo: usa {0} otra vez cuando haya salido y dispara en movimiento. La prueba no cuenta el Aturdimiento total por los golpes recibidos montado: las tablas del juego no dicen cuánto es.",
  "Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.": "Dispara {0} a los enemigos y luego {1} a través de su tornado, que copia los proyectiles.",
  "It died in that test, so its passives and gear were chosen again with more weight on toughness: it dies less now.": "Moría en esa prueba, así que sus pasivas y su equipo se eligieron otra vez dando más peso al aguante: ahora muere menos.",
+ "Its passives and gear were chosen again for {0} and {1} together, as that test uses both.": "Sus pasivas y su equipo se eligieron otra vez para {0} y {1} a la vez, porque esa prueba usa las dos.",
  "Companion limit": "Límite de compañeros",
  "You already have as many Companions as you can have at once: in the game this one cannot be on, and the planner counts nothing of it.": "Ya tienes todos los compañeros que puedes tener a la vez: en el juego este no puede estar activo, y el planificador no cuenta nada de él.",
  "Grants {0} Passive Skill Point": "Otorga {0} punto de habilidades pasivas",
