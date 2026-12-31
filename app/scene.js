@@ -20353,8 +20353,8 @@ export function initScene(el, api) {
     const WALL = base(i)?.kind === 'wall' && base(i).P.earthen, walled = () => objs.some(o => o.segs && o.earth && o.shatter && !o.dead && o.segs.some(q => q.life > 0 && dummies.some(x => !x.dead && dist(x.pos, q.p) <= q.r + SIM.body * x.sc)));
     // Tornado Shot's tornado with the enemy in it: the build's other bow attack then, shot through it, which it copies (its text)
     const TSH = base(i)?.name === 'Tornado Shot', blown = e => objs.some(o => o.copy && !o.dead && dist(o.pos, e.pos) <= o.R);
-    // one of it at a time, its duration (Tornado): while it has the enemy in it the build's other skill, as players do
-    const up = e => objs.some(o => o.name === base(i).name && !o.dead && dist(o.pos, e.pos) <= (o.R || base(i).A) + SIM.body * e.sc);
+    // one of it at a time, its duration (Tornado): while it has the enemy in it, or on it (Contagion), the build's other skill, as players do
+    const up = (e, k = i) => e.dots.some(o => o.name === base(k).name) || objs.some(o => o.name === base(k).name && !o.dead && dist(o.pos, e.pos) <= (o.R || base(k).A) + SIM.body * e.sc);
     const other = e => WALL ? walled() : TSH ? blown(e) : base(i).P.holds ? up(e) : FUEL.includes(base(i).P.ground) || base(i).dmg?.stats?.base_grenade_limit ? laid(e) : e.rarity !== 'unique' || lacks(i, e) || !ready(i);
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
     // a build made for persistent minions (its skill stays on): you near enough for them to go for the enemy, using only their
@@ -20369,7 +20369,7 @@ export function initScene(el, api) {
       const ok = x => !(skip.get(x) > t || doomed(x)), e = nearest(pp, 1, ok)[0] || (was && !was[0].dead && ok(was[0]) ? was[0] : null) || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the one it is on its way to, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
-      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && glory(k) && !(WALL && base(k).P.shatters && !walled())) ?? (c >= 0 && base(c) && glory(c) && other(e) ? c : i); const P = base(j).P;
+      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && glory(k) && !(WALL && base(k).P.shatters && !walled())) ?? (c >= 0 && base(c) && glory(c) && other(e) && !(base(c).P.holds && up(e, c)) ? c : i); const P = base(j).P;
         // without the Glory it needs: an attack of the build that builds it up (Walking Calamity's: one that gives Rage), as players do
         if (P.needsGlory && !glory(j)) j = slots().findLast(k => { const B = base(k); return k !== j && B?.P.attack && !B.P.toggle && !B.P.needsGlory && B.dmg?.dps > 0 && ready(k) && (!P.gloryRage || B.dmg.stats?.gain_x_rage_on_attack_hit > 0); }) ?? j;
         if (P.needsImpale && ![...inside(pp, base(j).A), ...corpses(pp, base(j).A)].some(impales)) j = slots().find(k => k !== j && base(k)?.dmg?.ail?.impale?.chance > 0 && !base(k).P.toggle && ready(k)) ?? j;   // Blade Vortex: Impaled first, as players do with Whirling Blades

@@ -1473,8 +1473,10 @@ export function initOpt(el, ctx) {
     // for a Shield Wall, of those that shatter it (scene.js walled)
     // ponytail: set I's weapon only; its mana is the test's to run out of; the Warcry with no supports
     // several skills picked: one of the others picked, whatever the test says, on the packs or on the boss (Tornado and Comet: Bonestorm
-    // was taken for the packs and Comet never cast). Not one kept up (Contagion), which the test uses anyway
-    const mine = HERD ? [] : D.slice(1).filter(h => !['plant', 'duration', 'curse', 'warcry'].some(k => (GEM[h.name]?.tags || []).includes(k)));
+    // was taken for the packs and Comet never cast). Not one kept up (Contagion), which the test uses anyway; but the one a held skill
+    // was paired with is tried so first (Essence Drain, a duration too: Bonestorm took its place beside Contagion, .4 deaths a run, not
+    // none), and left kept up if that is no better (Ember Fusillade beside Orb of Storms)
+    const staysUp = h => ['plant', 'duration', 'curse', 'warcry'].some(k => (GEM[h.name]?.tags || []).includes(k)); let mine = HERD ? [] : D.slice(1).filter(h => want?.both || !staysUp(h));
     const packSkill = async () => {
       const sum = ctx.sumOf(z), hasCry = z.gems.some(y => GEM[y.name]?.types?.includes('Warcry'));
       const cryFor = h => hasCry || !SK.skills[h.name]?.parts?.EarthshatterSpikePlayer ? [] : [SKILLS.filter(x => x.types?.includes('Warcry') && usable(z, x.name))
@@ -1486,7 +1488,7 @@ export function initOpt(el, ctx) {
       let top = null;
       for (const [h, , w] of C) {
         const more = [...w, ...mine.length ? [] : [h]]; z.gems.push(...more); if (!mine.length) await supportsFor(z, h, me); if (me.stop) return;
-        const must = mine.length && !top; packer = h; const r = often(trialRun(), x => must || may(x, top?.r || r0)); packer = null; z.gems.splice(z.gems.length - more.length); if (r && must || better(r, top?.r || r0)) top = { h, r, w, more };
+        const must = mine.length && !top && !staysUp(h); packer = h; const r = often(trialRun(), x => must || may(x, top?.r || r0)); packer = null; z.gems.splice(z.gems.length - more.length); if (r && must || better(r, top?.r || r0)) top = { h, r, w, more };
         await breath(); if (me.stop) return;
       }
       if (top) { z.gems.push(...top.more); packer = top.h; r0 = top.r; why.clear = top.h.name; why.cry = top.w[0]?.name; }
@@ -1505,6 +1507,7 @@ export function initOpt(el, ctx) {
     // and that of one held up (HOLD: Tornado), which only its duration's end asks for again; and a Tornado Shot's: alone it is one hit, its tornado copies the arrows of another attack; and one whose packs outlast the
     // test (Eviscerate: every choice before its skill for the packs was made between maps of 1,600 s, none of them cleared)
     if (r0 && (WALL || TSH || HOLD || SLOW || !far(r0) && !packer && !HERD)) await packSkill(); if (me.stop) return null;
+    if (r0 && !packer && mine.some(staysUp)) { mine = []; await packSkill(); if (me.stop) return null; }
     // one held up leaves the hands to that other skill for its whole duration: the build made again for the two of them. Made for
     // Tornado alone (damage over time: no Critical Hits, no damage gained by hits) its Bonestorm dealt 71,000 a second and it died
     // 3 times a run, a third of the maps not cleared; made with a spell that hits, 361,000, no death and all of them

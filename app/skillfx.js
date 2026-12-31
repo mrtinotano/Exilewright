@@ -73,7 +73,7 @@ const NAMED = {
   'Spark': { count: 4, wander: true },
   'Ball Lightning': { ground: false },   // its ground is its Fire Infusion's Ignited Ground only (its own part, in the scene)
   'Ice Nova': { from: 'Frostbolt', ground: false },   // its ground is its Cold Infusion's Chilled Ground only (its own part, in the scene)
-  'Contagion': { spread: true },
+  'Contagion': { spread: true, holds: true },   // one of it on an enemy: again it only starts over, so another skill meanwhile, as players do (Essence Drain)
   'Tornado': { els: ['physical'] },   // its tags' elements are the grounds' it absorbs: with them it absorbed none
   'Living Bomb': { kind: 'mark', bomb: true }, Untether: { kind: 'mark', bomb: true },
   'Flicker Strike': { dash: true },
@@ -219,7 +219,7 @@ export function profile(gem, d = {}) {
     dotHit: has('DamageOverTime') && !has('CreatesGroundEffect'),
     empowers: has('EmpowersOtherSkill', 'ModifiesNextSkill'),
     needsCharges: has('RequiresCharges'),
-    holds: dur > 0 && !['mark', 'buff', 'pain', 'bone', 'soul'].includes(kind) && Object.entries(d.constant || {}).some(([k, v]) => v === 1 && /^(base_)?number_of_\w+_allowed$/.test(k)),   // one of it at a time, for its duration: used again it only replaces it (Tornado)
+    holds: dur > 0 && !['mark', 'buff', 'pain', 'bone', 'soul'].includes(kind) && Object.entries(d.constant || {}).some(([k, v]) => v === 1 && /^(base_)?number_of_\w+_allowed$|_maximum_number_of_(orbs|spheres)$/.test(k)),   // one of it at a time, for its duration: used again it only replaces it (Tornado, Orb of Storms, Solar Orb)
     needsGlory: kind !== 'banner' && !!d.constant?.active_skill_requires_X_glory,
     barrageable: has('Barrageable'), unleashable: has('Unleashable') && !has('Cooldown'),   // Unleash: "Cannot Empower Skills with a Cooldown"
     triggerable: has('Triggerable') && !has('Persistent'),
