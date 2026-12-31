@@ -11,6 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><img src="https://img.shields.io/github/v/release/mrtinotano/Exilewright?style=flat-square&label=version&color=d8b46a" alt="최신 버전"></a>
+  <img src="https://img.shields.io/github/downloads/mrtinotano/Exilewright/total?style=flat-square&label=downloads&color=4a4a4a" alt="다운로드 수">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a4a4a?style=flat-square" alt="Windows 및 macOS">
   <img src="https://img.shields.io/badge/languages-11-4a4a4a?style=flat-square" alt="11개 언어">
   <a href="../LICENSE"><img src="https://img.shields.io/github/license/mrtinotano/Exilewright?style=flat-square&color=4a4a4a" alt="MIT 라이선스"></a>
