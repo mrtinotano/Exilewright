@@ -11,7 +11,7 @@
 
 <p align="center">
   <a href="https://github.com/mrtinotano/Exilewright/releases/latest"><img src="https://img.shields.io/github/v/release/mrtinotano/Exilewright?style=flat-square&label=version&color=d8b46a" alt="Última versión"></a>
-  <img src="https://img.shields.io/github/downloads/mrtinotano/Exilewright/total?style=flat-square&label=downloads&color=4a4a4a" alt="Descargas">
+  <img src="https://img.shields.io/endpoint?url=https%3A%2F%2Fmrtinotano.github.io%2FExilewright%2Fdownloads.json&style=flat-square" alt="Descargas">
   <img src="https://img.shields.io/badge/platform-Windows%20%7C%20macOS-4a4a4a?style=flat-square" alt="Windows y macOS">
   <img src="https://img.shields.io/badge/languages-11-4a4a4a?style=flat-square" alt="Once idiomas">
   <a href="../LICENSE"><img src="https://img.shields.io/github/license/mrtinotano/Exilewright?style=flat-square&color=4a4a4a" alt="Licencia MIT"></a>
