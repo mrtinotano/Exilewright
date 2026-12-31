@@ -225,9 +225,12 @@ const spikeShare = (s, b) => { const cd = Math.min(...b.gems.filter(h => GEM[h.n
 // [{ key, tab, s, w (its share of the uses), on (the states it needs, if any) }]
 export const perUse = (g, s, b) => subsOf(g, s).filter(y => y.s.dps != null && !y.s.noUse).flatMap(y => PER_USE.has(y.key) ? [{ ...y, w: 1 }]
   : y.key === 'EarthshatterSpikePlayer' ? (b?.gems || []).some(h => GEM[h.name]?.types?.includes('Warcry')) ? [{ ...y, w: spikeShare(s, b) }] : []
+  : y.key === 'EngageShockwavePlayer' ? b?.items?.weapon?.unique === 'Greentusk' ? [{ ...y, w: 1 }] : []   // Engage's explosion on a Parried enemy: every hit's with Greentusk in the main hand (its text)
   : y.key === 'SnipeExplosionPlayer' ? [{ ...y, w: 1 - (b?.conds?.['enemy:Frozen'] ? Math.min(1, 1 / (s.speed || 1)) : 0) }]   // Snipe's on Perfect Timing, each use (players time it, as the scene's); its Icy Blast in its place on a Frozen enemy (PART_STATE)
   : y.key === 'EarthquakeAftershockPlayer' ? [{ ...y, w: Math.min(1, (s.stats.base_number_of_earthquakes_allowed || 1) / ((s.shape?.detonate || s.stats.base_skill_detonation_time / 1000) * (s.speed || 1))) }]
   : PART_STATE[y.key]?.some(k => b?.conds?.['enemy:' + STATE_COND[k]]) ? [{ ...y, w: Math.min(1, 1 / (s.speed || 1)), on: PART_STATE[y.key] }] : []);
+console.assert((n => n('Greentusk') === 1 && n() === 0)(unique => { const b = { gems: [], items: { weapon: { base: 'Sanctuary Sword', unique, implicits: [], mods: [] } } }, g = { name: 'Engage', level: 20, supports: [] };
+  return perUse(g, skill(g, b, {}), b).length; }), "perUse: Engage's explosion on every hit with Greentusk in hand");
 // what the enemy takes more from the Shock the build keeps on it, as the Simulator's takes(): the game's base magnitude
 // by the build's shock effect, for the time the skill's own hits keep it Shocked (calc.js ailUptime), all the time when
 // the Conditions say the enemy is Shocked (another skill of the build shocks it)
