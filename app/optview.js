@@ -873,7 +873,10 @@ export function initOpt(el, ctx) {
     // what a partner (viaSet) causes; with set II, a fresh sum (calc.js keeps set II's sum by the one given)
     const causedVia = (z, sum, V) => { const y = V.sw ? { ...z, swap: V.sw } : z; return causedBy(y, V.sw ? ctx.sumOf(y) : sum, V.h); };
     // a partner of set II taken: the skills of the weapons in hand used with set I (the game's "Used with weapon set")
-    const takeSet = (z, P) => { if (!P.sw) return; z.swap = P.sw; for (const h of z.gems) if (!h.wset && SK.skills[h.name]?.weapons?.length) h.wset = 1; };
+    // every skill but the persistent ones: a spell with no set of its own was cast with what the last one had left in hand (Tornado
+    // with the crossbow of set II's Oil Grenade, none of its staff's damage)
+    const setsOf = z => { if (z.swap) for (const h of z.gems) if (!h.wset && !(GEM[h.name]?.types || []).includes('Persistent')) h.wset = 1; };
+    const takeSet = (z, P) => { if (!P.sw) return; z.swap = P.sw; setsOf(z); };
     const pick = want?.pick || '';
     let cands;
     if (pick) cands = ctx.ascs.filter(a => pick.startsWith('class:') ? a.class === pick.slice(6) : a.name === pick);
@@ -1315,7 +1318,7 @@ export function initOpt(el, ctx) {
     // best and the test cannot (Spark's for the boss: Lightning Warp, Snap, Flameblast; Comet, 61% of its players' and 7th, killed
     // it in 11 s, not 60). One that is no use costs one run
     const TRIED = 8;
-    let n = 0, packer = null, slayer = null; const N = 1 + els.length + D.filter(h => h.supports.length).length * 3 + 2 * TRIED + why.buffs.length * 4 + why.partners.length;   // the most tests it runs, shown as it goes
+    let n = 0, packer = null, slayer = null; const N = 1 + els.length + D.filter(h => h.supports.length).length * 3 + 4 * TRIED + why.buffs.length * 4 + why.partners.length;   // the most tests it runs, shown as it goes
     // a run that did not clear the test map in its time loses to one that did (Escape Shot for the Gas Arrow Infiltrator's
     // packs: an eighth of it cleared, so no death), and one that never got to the boss to one that did: its seconds have no
     // boss in them (Eviscerate with Engage, 60% of the packs: 291 s, against 583 with Sniper's Mark, all of them in 93 s and
@@ -1324,7 +1327,7 @@ export function initOpt(el, ctx) {
     // deaths are noise at that size (the Gas Arrow Infiltrator died 2 to 7 times in the same test, and Lifetap, which halved
     // its time, lost to it by half a death), and a build that hardly attacks does not die (the Spark Stormweaver, Lifetap
     // taking its last life at each cast: no death in 320 s, against 2 in 130 without it)
-    const DEATH = .6, trialRun = (alt = 0) => { const r = play(z, z.gems.indexOf(slayer || g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(slayer ? packer || g : packer), alt); veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, slow = r => pace(r) / DEATH ** r.deaths, far = r => r.cleared ? 2 : r.done[0] >= 1 ? 1 : 0, better = (r, o) => r?.map > 0 && (far(r) !== far(o) ? far(r) > far(o) : slow(r) < slow(o) * .97),
+    const DEATH = .6, trialRun = (alt = 0) => { setsOf(z); const r = play(z, z.gems.indexOf(slayer || g), r0 && !r0.deaths ? Math.min(180, r0.map * 1.5) : 180, z.gems.indexOf(slayer ? packer || g : packer), alt); veil.say(`${t('Testing the build on the Simulator\'s test map…')} ${++n}/${Math.max(n, N)}`); return r; }, slow = r => pace(r) / DEATH ** r.deaths, far = r => r.cleared ? 2 : r.done[0] >= 1 ? 1 : 0, better = (r, o) => r?.map > 0 && (far(r) !== far(o) ? far(r) > far(o) : slow(r) < slow(o) * .97),
       // whether r's runs so far leave it a chance to be better than o: its deaths lean on o's, by four runs' worth, and it may be
       // behind by the luck of so few (a third after one run, 6% after 11). One ahead goes on too: what leads by a run or two is not yet
       // better (Whirling Blades took Blade of Night for its packs by one run without a death: 1.4 a run by 72, and 64 s, not 27). One run with a death in it lost to luck Boneshatter's
@@ -1362,11 +1365,11 @@ export function initOpt(el, ctx) {
       const s = !G.toggle && !G.needsGlory && x.name !== g.name && usable(z, x.name) && skill(gemOf(x.name), z, sum0);
       return !!s && (P0.needsImpale ? s.ail?.impale?.chance > 0 : G.attack && s.dps > 0 && (!P0.gloryRage || s.stats?.gain_x_rage_on_attack_hit > 0)); };
     if (r0 && (P0.needsImpale || P0.needsGlory || P0.needsCharges && P0.spend.length) && !z.gems.some(h => feeds(GEM[h.name]))) {
-      const sum = ctx.sumOf(z), C = SKILLS.filter(x => feeds(x) && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
-        .map(x => { const h = fitted(z, gemOf(x.name), sum); return [h, dps(z, h)]; }).sort((p, q) => q[1] - p[1]).slice(0, 3);
+      const C = SKILLS.filter(x => feeds(x) && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
+        .map(x => { const h = fitted(z, gemOf(x.name), sum0); return [h, dps(z, h)]; }).sort((p, q) => q[1] - p[1]).slice(0, 3);
       let top = null; const PA = Object.values(GEM).find(x => x.types?.includes('ActiveBlock') && profile(x).kind === 'parry' && usable(z, x.name));
       for (const [h, v] of C) {
-        const pa = PA && skill(h, z, sum).stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && !z.gems.some(y => profile(GEM[y.name]).kind === 'parry') ? [gemOf(PA.name)] : [];
+        const pa = PA && skill(h, z, sum0).stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && !z.gems.some(y => profile(GEM[y.name]).kind === 'parry') ? [gemOf(PA.name)] : [];
         z.gems.push(h, ...pa); await supportsFor(z, h, me); if (me.stop) return null;
         const r = often(trialRun(), x => !top || may(x, top.r)); z.gems.splice(-1 - pa.length); if (r && !v) idle = { h, r }; if (r && (!top || better(r, top.r))) top = { h, pa, r };
         await breath(); if (me.stop) return null;
@@ -1581,6 +1584,22 @@ export function initOpt(el, ctx) {
         if (better(r, top?.r || r0)) top = { c, r }; await breath(); if (me.stop) return null;
       }
       if (top) { z.gems.push(top.c); r0 = top.r; swaps.push(['', top.c.name]); }
+    }
+    // skills kept up beside it, two at most, as players do (poe.ninja, Essence Drain: 78% with Dark Effigy, most with Contagion; with
+    // both it went from 90 s and .9 deaths to 70 and none): of those that last (a totem, a duration), deal damage of its kinds or are
+    // a totem and need nothing to be used, those that deal the most (TRIED), each with its supports, used in the test whenever it is
+    // not up (scene.js trial: keep), the fastest kept the same way
+    for (let k = 0; r0 && !HERD && k < 2; k++) {
+      const sum = ctx.sumOf(z), C = SKILLS.filter(x => { const X = profile(x), T = x.tags || []; return (T.includes('totem') || (T.includes('duration') || T.includes('plant')) && X.els.some(e => P0.els.includes(e))) && !T.includes('warcry') && !T.includes('curse') && !T.includes('mark') && !X.toggle && !X.holds && !X.needsGlory && !X.needsCharges && !X.needsImpale && !(X.stages && X.channel) && !z.gems.some(y => y.name === x.name) && usable(z, x.name); })
+        .map(x => { const h = fitted(z, gemOf(x.name), sum); return [h, dps(z, h)]; }).sort((p, q) => q[1] - p[1]).slice(0, TRIED);
+      let top = null;
+      for (const [h] of C) {
+        z.gems.push(h); await supportsFor(z, h, me); if (me.stop) return null;
+        const r = often(trialRun(), x => may(x, top?.r || r0)); z.gems.pop(); if (better(r, top?.r || r0)) top = { h, r };
+        await breath(); if (me.stop) return null;
+      }
+      if (!top) break;
+      z.gems.push(top.h); r0 = top.r; swaps.push(['', top.h.name]);
     }
     if (r0 && !me.stop && !packer && !HERD) await packSkill(); if (me.stop) return null;   // (persistent minions: the player's hands go to the Offerings and Commands)
     // a skill for the bosses, as players pair one with the skill for the packs (poe.ninja, 10,263 Ice Shot characters: 90%

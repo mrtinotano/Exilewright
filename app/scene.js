@@ -9971,10 +9971,10 @@ export function initScene(el, api) {
         if (TN && took.length && (gt -= dt) <= 0) { gt = .5; for (const gr of took) for (const d of inside(p, R)) gr.type === 'gas' ? gasPoison(d, gr.S || S) : inflict(d, GAIL[gr.type], gr.S || S, 1, groundHit(gr.S)); }
         if (pull && (pt -= dt) <= 0) { pt = ts.tornado_pull_interval_ms / 1000; for (const d of inside(p, R)) { d.pos.x += (p.x - d.pos.x) * pull / 100; d.pos.z += (p.z - d.pos.z) * pull / 100; } }
         if (DOT) {
-          const ph = ts.base_physical_damage_to_deal_per_minute, scale = ph ? (S.dmg.dot.physical || 0) / (ph / 60) : 1, P = { ...cur.P, dur: .25 };
+          const P = { ...cur.P, dur: .25 };
           for (const d of inside(p, R)) {
             dot(d, { ...cur, P });
-            for (const el of cur.els) if (!S.els.includes(el)) dot(d, { ...cur, P, name: cur.name + el, els: [el], dmg: { ...cur.dmg, dot: { [el]: ts.active_skill_base_elemental_damage_to_deal_per_minute / 60 * scale } } });
+            for (const el of cur.els) if (!S.els.includes(el) && S.dmg.dotTook?.[el]) dot(d, { ...cur, P, name: cur.name + el, els: [el], dmg: { ...cur.dmg, dot: { [el]: S.dmg.dotTook[el] } } });
           }
         }
         if (TN && (pl -= dt) <= 0) { pl = 1; tornPull(p, R); }

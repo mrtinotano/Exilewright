@@ -1887,6 +1887,8 @@ export function skill(g, b, treeGear, foeOnly = false) {
   // Avatar of Fire: 75% of every other type converted to fire, and no non-fire damage dealt; Blackflame Covenant: a fire
   // spell's fire converted to chaos, which counts for its Ignite (a chaos one)
   const avatar = !!sum.keystone_avatar_of_fire, blackflame = !!sum.keystone_fire_spells_become_chaos_spells && spell && own.includes('fire');
+  // the types it deals none of, hits and damage over time alike: a support's (Pure Brutality), Avatar of Fire's, Splinter of Lorrata's
+  const noneOf = t => mods.some(m => m[0] === 'DealNo' + cap(t)) || avatar && t !== 'fire' || !!sum.deal_no_elemental_damage && ['fire', 'cold', 'lightning'].includes(t);
   if (avatar) for (const t of DMG) if (t !== 'fire') base[t] = base[t].map((x, i) => (base.fire[i] += x * .75, x * .25));
   if (blackflame) { base.chaos = base.chaos.map((x, i) => x + base.fire[i]); base.fire = [0, 0]; }
   out.blackflame = blackflame;
@@ -1907,7 +1909,7 @@ export function skill(g, b, treeGear, foeOnly = false) {
   for (const t of DMG) {
     const extra = mod(mods, 'BASE', ['DamageGainAs' + cap(t)], hit) / 100;
     const gains = Object.entries(SRC).map(([src, ts]) => [gain(src, t), ts]), from = [0, 1].map(i => gains.reduce((x, [n, ts]) => x + n / 100 * ts.reduce((y, u) => y + pre[u][i], 0), 0));
-    base[t] = mods.some(m => m[0] === 'DealNo' + cap(t)) || avatar && t !== 'fire' ? [0, 0] : [base[t][0] + all[0] * extra + from[0], (base[t][1] + all[1] * extra + from[1]) * mod(mods, 'MORE', [`Max${cap(t)}Damage`], hit)];
+    base[t] = noneOf(t) ? [0, 0] : [base[t][0] + all[0] * extra + from[0], (base[t][1] + all[1] * extra + from[1]) * mod(mods, 'MORE', [`Max${cap(t)}Damage`], hit)];
   }
   // a totem's grenade: "increased Grenade Damage" does not count (the game's window, 16/11: the same 4311-9885 without
   // two Grenade Damage nodes; Volatile Grenades' fuse is not in it either), the grenade cooldown ones do (10.99 s)
@@ -1944,14 +1946,16 @@ export function skill(g, b, treeGear, foeOnly = false) {
     (1 + (out.lifeCost > 0 ? v(sum, 'abyss_mod_spell_damage_+%_final_with_spells_that_cost_life') : 0) / 100)
     * (1 + (tags.includes('invocation') ? v(sum, 'abyss_mod_damage_+%_final_with_invocated_spells') : 0) / 100)
     * (1 + (isMelee(b.items?.weapon) ? v(sum, 'abyss_mod_spell_damage_+%_final_while_wielding_melee_weapon') : 0) / 100));
-  const noEl = !!sum.deal_no_elemental_damage;   // Splinter of Lorrata
   for (const t of DMG) {
-    const [lo, hi] = noEl && ['fire', 'cold', 'lightning'].includes(t) ? [0, 0] : base[t];
+    const [lo, hi] = base[t];
     const RC = t === 'lightning' && sum['witch_passive_maximum_lightning_damage_+%_final'] ? [1, 1 + sum['witch_passive_maximum_lightning_damage_+%_final'] / 100] : attack && t === 'physical' ? [v(sum, 'unique_ryslathas_coil_minimum_physical_attack_damage_+%_final'), v(sum, 'unique_ryslathas_coil_maximum_physical_attack_damage_+%_final')].map(x => 1 + x / 100) : [1, 1];   // Ryslatha's Coil: more maximum, less minimum physical attack damage
     if (hi) out.hits[t] = [Math.round(lo * mult * scale(t) * RC[0]), Math.round(hi * mult * scale(t) * RC[1])];
     // damage over time of the skill itself (Contagion, burning ground...), per second
     const perMin = st[`base_${t}_damage_to_deal_per_minute`];
-    if (perMin) out.dot[t] = perMin / 60 * scale(t, true);
+    if (perMin && !noneOf(t)) out.dot[t] = perMin / 60 * scale(t, true);
+    // and of an element it takes from the ground it absorbs (Tornado): by that element's own modifiers
+    const took = st.active_skill_base_elemental_damage_to_deal_per_minute;
+    if (took && ['fire', 'cold', 'lightning'].includes(t) && !noneOf(t)) (out.dotTook ||= {})[t] = took / 60 * scale(t, true);
   }
   out.addK = Object.fromEntries(DMG.map(t => [t, mult * scale(t)]));   // what a hit of the skill makes of its base damage of a type (the scene's added base damage: Jagged Edge's shards)
   // Ignite of a hit with fire damage: GameConstants' share of it per second, for its base duration. note: no
