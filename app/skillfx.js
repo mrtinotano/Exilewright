@@ -74,6 +74,7 @@ const NAMED = {
   'Ball Lightning': { ground: false },   // its ground is its Fire Infusion's Ignited Ground only (its own part, in the scene)
   'Ice Nova': { from: 'Frostbolt', ground: false },   // its ground is its Cold Infusion's Chilled Ground only (its own part, in the scene)
   'Contagion': { spread: true, holds: true },   // one of it on an enemy: again it only starts over, so another skill meanwhile, as players do (Essence Drain)
+  'Toxic Growth': { holds: true },   // its Pustules wait for another skill's Poison, which makes them burst sooner and harder, as players do (poe.ninja: 97% with Poisonburst Arrow)
   'Tornado': { els: ['physical'] },   // its tags' elements are the grounds' it absorbs: with them it absorbed none
   // a seed bursts from the damage other skills deal; planted again on the same enemy it starts over, so another skill meanwhile
   'Living Bomb': { kind: 'mark', bomb: true, holds: true }, Untether: { kind: 'mark', bomb: true, holds: true },

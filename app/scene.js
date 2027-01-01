@@ -512,7 +512,8 @@ export function initScene(el, api) {
   }
   const usedPast = (s, ok) => new Set(used.filter(u => ok(u) && time - u.t <= s).map(u => u.name)).size;   // how many different skills of a kind you used in the past s seconds
   const blades = () => objs.filter(o => o.bb && !o.dead && dist(o.pos, pp) <= sheet().overgrow.r && inSight(pp, o.pos)).length;   // the Buried Blades in your Presence
-  const inside = (c, R) => dummies.filter(d => !d.dead && dist(d.pos, c) <= R + SIM.body * d.sc && inSight(c, d.pos));
+  // note: its 1 cm: a melee skill's step ends just at its reach (meleeStep), and by the rounding of it Charged Slash missed a boss that stood still for a minute
+  const inside = (c, R) => dummies.filter(d => !d.dead && dist(d.pos, c) <= R + SIM.body * d.sc + .01 && inSight(c, d.pos));
 
   const has = (d, s) => s === 'curse' ? !!d.curse : s === 'mark' ? !!d.mark
     : s === 'immobilised' ? time < d.neuroUp || ['freeze', 'stun', 'electrocute', 'pin'].some(k => d.st[k] > 0) : d.st[s] > 0;
@@ -20357,10 +20358,11 @@ export function initScene(el, api) {
     const TSH = base(i)?.name === 'Tornado Shot', blown = e => objs.some(o => o.copy && !o.dead && dist(o.pos, e.pos) <= o.R);
     // one of it at a time, its duration (Tornado): while it has the enemy in it, or on it (Contagion), the build's other skill, as players do
     const up = (e, k = i) => e.mark?.name === base(k).name || e.dots.some(o => o.name === base(k).name) || objs.some(o => o.name === base(k).name && !o.dead && dist(o.pos, e.pos) <= (o.R || base(k).A) + SIM.body * e.sc);
-    const other = e => WALL ? walled() : TSH ? blown(e) : base(i).P.holds ? up(e) : FUEL.includes(base(i).P.ground) || base(i).dmg?.stats?.base_grenade_limit ? laid(e) : e.rarity !== 'unique' || lacks(i, e) || !ready(i);
-    // what bursts around you (Ice Nova, Flameblast at its most stages) or leaves you in a cone (Incinerate): from within its
+    // Lightning Warp only finishes what is under the Culling Strike threshold: until then the other skill
+    const other = e => base(i).kind === 'lwarp' ? !underCull(e, base(i)) : WALL ? walled() : TSH ? blown(e) : base(i).P.holds ? up(e) : FUEL.includes(base(i).P.ground) || base(i).dmg?.stats?.base_grenade_limit ? laid(e) : e.rarity !== 'unique' || lacks(i, e) || !ready(i);
+    // what bursts around you (Ice Nova, Flameblast at its most stages) or leaves you in a cone (Incinerate, Unearth, Flame Breath): from within its
     // area of the enemy. From 14 m Flameblast never hit a boss that keeps its distance
-    const fromYou = S => ['nova', 'cone'].includes(S.kind) && !astral(S) && stageR(S.P.stages && S.P.channel ? { ...S, stage: 1 } : S) * .9;
+    const fromYou = S => ['nova', 'cone', 'unearth', 'breath'].includes(S.kind) && !astral(S) && stageR(S.P.stages && S.P.channel ? { ...S, stage: 1 } : S) * .9;
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
     // a build made for persistent minions (its skill stays on): you near enough for them to go for the enemy, using only their
     // Command, once one of them can. ponytail: not the Arsonist's, which blows up another of your minions

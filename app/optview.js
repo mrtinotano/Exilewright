@@ -818,7 +818,7 @@ export function initOpt(el, ctx) {
     // the skills, and the weapon of their kinds that deals damage to the most of them, the most (on a class start: no tree yet)
     let gs = null, shields = null, weapon = null, D = [];
     ailKeep = null; stateMemo.clear(); blockedAil = new Set();
-    const why = { weapons: [], ascs: [], buffs: [], curses: [], partners: [], metas: [], herd: want?.herd };   // what each choice was made from, for explain()
+    const why = { weapons: [], ascs: [], buffs: [], curses: [], partners: [], metas: [], herd: want?.herd, gains: want?.gains && [want.gains] };   // what each choice was made from, for explain()
     const tries = want ? [want.names] : [...SKILLS, ...HERDS].map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(x => [x[1].name]);
     for (const names of tries) {
       const A = names.map(armsFor).filter(Boolean); if (!A.length) continue;
@@ -840,8 +840,9 @@ export function initOpt(el, ctx) {
     const RS = D.find(h => h.name === RAGE), HERD = !!RS || D.some(h => manyOf(h) || isPack(h.name));   // made for persistent minions
     // Ravenous Swarm, one at a time and beside other minions in its players' builds (43% with Pain Offering, 38% Skeletal Warriors, 36%
     // Storm Mages): with the persistent minion that deals the most per Spirit from the start. Alone, a spell for the packs and the
-    // gear for minions, it cleared none of the maps; with Skeletal Storm Mages, all of them in 57 s and no death
-    if (!HERD && gs.length === 1 && gs[0].name === 'Ravenous Swarm') { const z = { ...ctx.blank(), level: LEVEL, items: armed(weapon, shields) };
+    // gear for minions, it cleared none of the maps; with Skeletal Storm Mages, all of them in 57 s and no death. And one whose
+    // minions come from corpses (Unearth, Raise Zombie), which a boss leaves none of: Unearth killed it in none of 72 maps
+    if (!HERD && gs.length === 1 && (gs[0].name === 'Ravenous Swarm' || ['CreatesMinion', 'TargetsDestructibleCorpses'].every(k => GEM[gs[0].name].types?.includes(k)))) { const z = { ...ctx.blank(), level: LEVEL, items: armed(weapon, shields) };
       const M = HERDS.filter(manyOf).map(x => { const h = gemOf(x.name), y = { ...z, gems: [h] }; return [(dps(y, h) || 0) / (reservation(h, {}, y) || Infinity), x.name]; }).sort((p, q) => q[0] - p[0])[0];
       return surprise(me, veil, { ...want, names: [gs[0].name, M[1]], herd: [M[1]] }); }
     // Raging Spirits: with the fire spell that keeps the most of them up, of those picked if there is one, else of all
@@ -1380,7 +1381,7 @@ export function initOpt(el, ctx) {
     const P0 = profile(GEM[g.name]), WALL = P0.kind === 'wall' && P0.earthen, TSH = g.name === 'Tornado Shot', HOLD = P0.holds && !TSH;   // WALL: a Shield Wall
     // used once every 5 s or more (Shroud, Toxic Domain, the Warcries): the hands are the other skill's for most of the fight, as with
     // one held up. Shroud alone, whose hit the game calls minor, cleared 65% of the maps, a boss in 89 s
-    const { _cooldown_ms: every = 0, _stored_uses: uses = 1 } = SK.skills[g.name]?.constant || {}, SLOW = !HERD && !WALL && every / (uses || 1) >= 5000;
+    const { _cooldown_ms: every = 0, _stored_uses: uses = 1 } = SK.skills[g.name]?.constant || {}, SLOW = !HERD && !WALL && (every / (uses || 1) >= 5000 || P0.kind === 'lwarp');   // and Lightning Warp, which only finishes the nearly dead
     let idle = null;
     // Blade Vortex the same: its blades come from Impales, which it cannot inflict (Whirling Blades: with none it never cleared the test map);
     // and one that needs Glory: an attack that builds it up (Walking Calamity's comes from Rage gained at its most: Maul)
@@ -1398,6 +1399,8 @@ export function initOpt(el, ctx) {
         await breath(); if (me.stop) return null;
       }
       if (top) { z.gems.push(top.h, ...top.pa); r0 = top.r; why.gains = [top.h.name, top.pa[0]?.name]; }
+      // the Glory's source is what hits most of the time: the build made again for the two (Rain of Steel's, made for it alone, died 1.8 times a run)
+      if (top && P0.needsGlory && gs.length === 1) return surprise(me, veil, { ...want, names: [g.name, top.h.name], gains: top.h.name });
       if (top?.h === idle?.h) idle = null;
     }
     // the test ran out of mana with Mind Over Matter, which pays part of the damage taken with it and which Balanced counts as
@@ -1421,7 +1424,7 @@ export function initOpt(el, ctx) {
     // only for one that pays or lowers its cost, and the cheapest one in the place of each other support too (Lifetap for the
     // Lightning Arrow Deadeye's least, Concentrated Area, lost; for its Close Combat II it cleared the packs in 72 s, not 102)
     const swapSupports = async dryOnly => {
-      for (const h of !r0 ? [] : dryOnly && packer ? new Set([...D, packer]) : D) {
+      for (const h of !r0 ? [] : dryOnly ? new Set([...D, packer, slayer].filter(Boolean)) : D) {
         const sum = ctx.sumOf(z), v0 = balOf(z, sum, h), d0 = dryOf(z).length; if (!h.supports.length || !(v0 > 0)) continue;
         // not one that pays or lowers its cost (Lifetap, the least of the Ice Shot Deadeye's by Balanced: each support tried in
         // its place ran dry and lost)
@@ -1476,7 +1479,7 @@ export function initOpt(el, ctx) {
     // was taken for the packs and Comet never cast). Not one kept up (Contagion), which the test uses anyway; but the one a held skill
     // was paired with is tried so first (Essence Drain, a duration too: Bonestorm took its place beside Contagion, .4 deaths a run, not
     // none), and left kept up if that is no better (Ember Fusillade beside Orb of Storms)
-    const staysUp = h => ['plant', 'duration', 'curse', 'warcry'].some(k => (GEM[h.name]?.tags || []).includes(k)); let mine = HERD ? [] : D.slice(1).filter(h => want?.both || !staysUp(h));
+    const staysUp = h => ['plant', 'duration', 'curse', 'warcry'].some(k => (GEM[h.name]?.tags || []).includes(k)); let mine = HERD ? [] : D.slice(1).filter(h => h.name !== want?.gains && (want?.both || !staysUp(h)));
     const packSkill = async () => {
       const sum = ctx.sumOf(z), hasCry = z.gems.some(y => GEM[y.name]?.types?.includes('Warcry'));
       const cryFor = h => hasCry || !SK.skills[h.name]?.parts?.EarthshatterSpikePlayer ? [] : [SKILLS.filter(x => x.types?.includes('Warcry') && usable(z, x.name))
@@ -1704,7 +1707,7 @@ export function initOpt(el, ctx) {
     // their Spirit and the tree over its points
     const snap = () => structuredClone([{ nodes: z.nodes, attrs: z.attrs, set1: z.set1 || [], set2: z.set2 || [], items: z.items }, z.gems.map(h => [h.supports, h.sockets]), why.split]);
     const put = S => { const [x, G, split] = structuredClone(S); Object.assign(z, x); z.gems.forEach((h, i) => { [h.supports, h.sockets] = G[i]; }); why.split = split; };
-    if (r0?.deaths >= .25 && !HERD) {
+    if (r0?.deaths >= .25) {
       const had = why.passes;
       for (const G of [.25, .5]) { if (r0.deaths < .25) break;
         const was = snap(); guard = G; bout = { hits: r0.hits, secs: Math.max(1, r0.boss), used: [...new Set([packer || g, slayer || g])] }; same = true; await tune(); guard = 0; same = false; if (me.stop) return null;
@@ -1749,7 +1752,7 @@ export function initOpt(el, ctx) {
     // wears too, picked before the build was whole; then life in the rings for the prefix Balanced misses the least (not mana,
     // which it does not count: without it Eviscerate stopped attacking and its boss lived). Eviscerate, the mean of 24: 4.2
     // deaths a run, 2.9 with the charm, 1.9 with all
-    if (r0?.deaths >= .5 && !HERD) {
+    if (r0?.deaths >= .5) {
       const put = (slot, it) => { z.items = { ...z.items, [slot]: it }; }, top = (L, v) => L.map(x => [x, v(x)]).sort((p, q) => q[1] - p[1])[0]?.[0];
       const swap = (it, from, m) => ({ ...it, mods: it.mods.map(x => x.id === from ? { id: m.id, values: [...m.values] } : x) }), line = (it, m) => modsOf({ item: { base: it.base, mods: it.mods.filter(x => x.id === m.id) }, missed: [] }).at(-1);
       const was = z.items, CH = charmsBy(r0).filter(c => c.name !== was.charm1?.base).slice(0, 2); let best = null;
@@ -1778,7 +1781,7 @@ export function initOpt(el, ctx) {
     // worse. The calculation does not tell them apart and neither is best for all (72 runs with each: Whirling Blades .49 deaths
     // and .26, Ethereal Knives .28 and .15, Gas Arrow .06 and .33). Last: made with it from the start every choice after it
     // changed, some for worse
-    const F1 = z.items.flask1, IN = r0?.deaths > 0 && !HERD && F1?.mods?.some(m => /^FlaskIncreasedRecoveryAmount/.test(m.id)) && !flaskOf(F1, ctx.sumOf(z)).always && rollable(F1.base).filter(m => /^FlaskPartialInstantRecovery/.test(m.id)).at(-1);
+    const F1 = z.items.flask1, IN = r0?.deaths > 0 && F1?.mods?.some(m => /^FlaskIncreasedRecoveryAmount/.test(m.id)) && !flaskOf(F1, ctx.sumOf(z)).always && rollable(F1.base).filter(m => /^FlaskPartialInstantRecovery/.test(m.id)).at(-1);
     if (IN) {
       r0 = often(r0, () => true, 24); await breath(); const was = z.items;
       z.items = { ...was, flask1: { ...F1, mods: F1.mods.map(m => /^FlaskIncreasedRecoveryAmount/.test(m.id) ? { id: IN.id, values: [...IN.values] } : m) } };
@@ -1794,7 +1797,7 @@ export function initOpt(el, ctx) {
     z.name = `${names.join(' + ')} · ${tn(asc)}`;
     const held = [...new Set(D.flatMap(h => statesOf(z, sum, h)))];
     z.conds = { ...Object.fromEntries(held.map(k => [k, true])), ...z.conds };
-    z.notes = explain(z, { ...why, gs, D, both: want?.both && gs[1].name, g, F, pick, dry, held });
+    z.notes = explain(z, { ...why, gs, D, both: (want?.both || want?.gains) && gs[1].name, g, F, pick, dry, held });
     for (const h of z.gems) { delete h.sub; delete h.all; }
     return z;
   }
@@ -1847,6 +1850,7 @@ export function initOpt(el, ctx) {
       if (wall?.length) P.push(t('Raise {0} on the enemies, then shatter it with {1}: its segments explode.', name(g.name), list(wall)));
       if (clear && !slayer && ['gas', 'oil'].includes(PG.ground)) P.push(t('Alternate {0} and {1}, which sets it alight: the build clears the test map faster.', name(g.name), name(clear)));
       else if (clear && !slayer && g.name === 'Tornado Shot') P.push(t('Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.', name(g.name), name(clear)));
+      else if (clear && !slayer && PG.kind === 'lwarp') P.push(t('Wear the enemies down with {0}, then finish them with {1}.', name(clear), name(g.name)));
       else if (clear && !slayer && PG.holds) P.push(t('Keep {0} on the enemies and use {1} meanwhile.', name(g.name), name(clear)));
       else if (slayer || clear && !wall?.length) P.push(t('Use {0} on the packs and {1} on the bosses: the build clears the test map faster.', name(clear || g.name), name(slayer || g.name)));
       if (cry) P.push(t('Use {0} near the earthen pillars of {1} to shatter them.', name(cry), name(clear)));
