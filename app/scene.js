@@ -443,11 +443,13 @@ export function initScene(el, api) {
     const t = ((a.x - p.x) * sz - (a.z - p.z) * sx) / d, u = ((a.x - p.x) * rz - (a.z - p.z) * rx) / d; return t >= 0 && t <= 1 && u >= 0 && u <= 1 ? t : null; };
   // the way round your walls for a body of radius r: past the end of the first wall in the way that makes the shorter way.
   // note: the scene's; how monsters find their way is not in the game's files
-  function roundWalls(p, to, r) {
+  function roundWalls(p, to, r, n = 3) {   // n: how many walls one after another
     let W = null, bt = 1; for (const w of walls) { const t = crossAt(p, to, w.a, w.b); if (t != null && t < bt) { bt = t; W = w; } }
     if (!W) return to;
     const ux = W.b.x - W.a.x, uz = W.b.z - W.a.z, l = Math.hypot(ux, uz) || 1, e = r + W.w, ends = [{ x: W.a.x - ux / l * e, z: W.a.z - uz / l * e }, { x: W.b.x + ux / l * e, z: W.b.z + uz / l * e }];
-    return ends.reduce((m, q) => dist(p, q) + dist(q, to) < dist(p, m) + dist(m, to) ? q : m);
+    const open = ends.filter(q => Math.hypot(q.x, q.z) <= ROOM && !wallAt(q, r));   // an end past the room's edge or in another wall cannot be reached: you pushed on towards it for good
+    const q = (open.length ? open : ends).reduce((m, q) => dist(p, q) + dist(q, to) < dist(p, m) + dist(m, to) ? q : m);
+    return n > 1 ? roundWalls(p, q, r, n - 1) : q;   // another wall on the way to that end: round it first (you went to and fro at the corner of one)
   }
   const round2 = v => Math.round(v * 100) / 100;
   function keepDungeon() {
@@ -20354,8 +20356,11 @@ export function initScene(el, api) {
     // Tornado Shot's tornado with the enemy in it: the build's other bow attack then, shot through it, which it copies (its text)
     const TSH = base(i)?.name === 'Tornado Shot', blown = e => objs.some(o => o.copy && !o.dead && dist(o.pos, e.pos) <= o.R);
     // one of it at a time, its duration (Tornado): while it has the enemy in it, or on it (Contagion), the build's other skill, as players do
-    const up = (e, k = i) => e.dots.some(o => o.name === base(k).name) || objs.some(o => o.name === base(k).name && !o.dead && dist(o.pos, e.pos) <= (o.R || base(k).A) + SIM.body * e.sc);
+    const up = (e, k = i) => e.mark?.name === base(k).name || e.dots.some(o => o.name === base(k).name) || objs.some(o => o.name === base(k).name && !o.dead && dist(o.pos, e.pos) <= (o.R || base(k).A) + SIM.body * e.sc);
     const other = e => WALL ? walled() : TSH ? blown(e) : base(i).P.holds ? up(e) : FUEL.includes(base(i).P.ground) || base(i).dmg?.stats?.base_grenade_limit ? laid(e) : e.rarity !== 'unique' || lacks(i, e) || !ready(i);
+    // what bursts around you (Ice Nova, Flameblast at its most stages) or leaves you in a cone (Incinerate): from within its
+    // area of the enemy. From 14 m Flameblast never hit a boss that keeps its distance
+    const fromYou = S => ['nova', 'cone'].includes(S.kind) && !astral(S) && stageR(S.P.stages && S.P.channel ? { ...S, stage: 1 } : S) * .9;
     const shot = p => { const n = Math.ceil(dist(pp, p) / .5); for (let k = 1; k < n; k++) if (wallAt({ x: pp.x + (p.x - pp.x) * k / n, z: pp.z + (p.z - pp.z) * k / n }, .3)) return false; return true; };   // no wall's thickness on the way (inSight is its line)
     // a build made for persistent minions (its skill stays on): you near enough for them to go for the enemy, using only their
     // Command, once one of them can. ponytail: not the Arsonist's, which blows up another of your minions
@@ -20385,7 +20390,7 @@ export function initScene(el, api) {
         if (j === i && walled()) j = slots().find(k => k !== i && base(k)?.P.shatters && ready(k) && glory(k)) ?? j; }
       idle = was && was[0] === e && e.life + e.es >= was[1] ? idle + (moved ? d / 5 : d) : 0; was = [e, e.life + e.es]; if (idle > (lead || rage ? 6 : 3)) { skip.set(e, t + 3); idle = 0; } if (near && idle > 1.5) nearOff = t + 3;
       const S = base(j), full = fus[S.name] && objs.includes(fus[S.name].e) && fus[S.name].n >= (S.dmg?.stats?.blazing_cluster_maximum_number_of_projectiles_allowed || 1);   // Ember Fusillade's Embers all out: no more casts, each would restart their wait
-      const to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : (lead || rage) && j === i ? SIM.castRange / 2 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) - SIM.body : S.P.needsImpale ? bvReach(S) : S.P.wander ? SIM.castRange / 2 : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity, 2 * SIM.body * e.sc / fanOf(S, sh(S).projectiles || 1)) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
+      const to = spot && j !== i ? spot.pos : e.pos, R = to !== e.pos ? S.A * .9 : (lead || rage) && j === i ? SIM.castRange / 2 : ['parry', 'dupe'].includes(S.P.kind) ? Infinity : Math.min((S.P.melee || S.kind === 'slam' ? strikeR(S) - SIM.body : S.P.needsImpale ? bvReach(S) : S.P.wander ? SIM.castRange / 2 : fromYou(S) ? fromYou(S) : S.kind === 'projectile' ? Math.min(SIM.castRange, projR(S), sh(S).dash || Infinity, 2 * SIM.body * e.sc / fanOf(S, sh(S).projectiles || 1)) : S.kind === 'grenade' ? SIM.throwRange : SIM.castRange) + SIM.body * e.sc, t >= nearOff && near || Infinity);   // to its body's edge, as hits reach (inside); Parry: readied where you stand, within its block distance of the enemy
       // (Spark from half the range: its sparks fan out nearly all round and wander; from 14 m they cleared the packs in 119 s,
       // from 5 to 8 in 83 to 86; a fan from where two of its projectiles are no further apart than the enemy is wide, so one
       // always hits it: Ethereal Knives' from 14 m passed on both sides of it, 165 s, and 100 from 9)

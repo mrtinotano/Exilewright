@@ -75,7 +75,8 @@ const NAMED = {
   'Ice Nova': { from: 'Frostbolt', ground: false },   // its ground is its Cold Infusion's Chilled Ground only (its own part, in the scene)
   'Contagion': { spread: true, holds: true },   // one of it on an enemy: again it only starts over, so another skill meanwhile, as players do (Essence Drain)
   'Tornado': { els: ['physical'] },   // its tags' elements are the grounds' it absorbs: with them it absorbed none
-  'Living Bomb': { kind: 'mark', bomb: true }, Untether: { kind: 'mark', bomb: true },
+  // a seed bursts from the damage other skills deal; planted again on the same enemy it starts over, so another skill meanwhile
+  'Living Bomb': { kind: 'mark', bomb: true, holds: true }, Untether: { kind: 'mark', bomb: true, holds: true },
   'Flicker Strike': { dash: true },
   'Hand of Chayula': { dash: true },   // it dashes to the enemy (its base_melee_dash_range)
   'Siphoning Strike': { dash: true },   // it dashes to the enemy (its base_melee_dash_range); a Shocked one's Shock consumed for its shockwave (scene.js sisWave)
