@@ -32,7 +32,9 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          n=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[].assets[].download_count] | add // 0')
+          # a release's installers go out under two names: the one people download, counted, and the one the app's
+          # updater takes (serve.py UPDATE), not counted. One without the first (up to 0.146): all it has
+          n=$(gh api "repos/$GITHUB_REPOSITORY/releases?per_page=100" --jq '[.[].assets | (map(select(.name | test("^Exilewright-(Windows\\.exe|Mac\\.dmg)$"))) | select(length > 0)) // . | .[].download_count] | add // 0')
           jq --argjson n "$n" '.message = ((.message | tonumber) + $n | tostring)' site/downloads.json > downloads.json
           mv downloads.json site/downloads.json
           cat site/downloads.json
