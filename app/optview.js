@@ -1421,7 +1421,7 @@ export function initOpt(el, ctx) {
     // only for one that pays or lowers its cost, and the cheapest one in the place of each other support too (Lifetap for the
     // Lightning Arrow Deadeye's least, Concentrated Area, lost; for its Close Combat II it cleared the packs in 72 s, not 102)
     const swapSupports = async dryOnly => {
-      for (const h of r0 ? D : []) {
+      for (const h of !r0 ? [] : dryOnly && packer ? new Set([...D, packer]) : D) {
         const sum = ctx.sumOf(z), v0 = balOf(z, sum, h), d0 = dryOf(z).length; if (!h.supports.length || !(v0 > 0)) continue;
         // not one that pays or lowers its cost (Lifetap, the least of the Ice Shot Deadeye's by Balanced: each support tried in
         // its place ran dry and lost)
@@ -1636,7 +1636,7 @@ export function initOpt(el, ctx) {
       if (!top) break;
       z.gems.push(top.h); r0 = top.r; swaps.push(['', top.h.name]);
     }
-    if (r0 && !me.stop && !packer && !HERD) await packSkill(); if (me.stop) return null;   // (persistent minions: the player's hands go to the Offerings and Commands)
+    if (r0 && !me.stop && !packer && !HERD) { await packSkill(); if (packer && r0.dry) await swapSupports(true); } if (me.stop) return null;   // (persistent minions: the player's hands go to the Offerings and Commands); its cost too (Viper's Bite beside Viper Strike: 45 uses a map without the mana)
     // a skill for the bosses, as players pair one with the skill for the packs (poe.ninja, 10,263 Ice Shot characters: 90%
     // with Snipe): of the skills the weapon in hand can use that deal more to one enemy than g with no supports, those that
     // deal the most (TRIED), each with its supports, used in the test on the boss (g on the rest), kept the same way. Instead of the
@@ -1732,6 +1732,9 @@ export function initOpt(el, ctx) {
       const r = dry ? null : await duel(() => { z.gems = mine; }, () => { z.gems = was; }); if (me.stop) return null;
       if (r) { z.gems = mine; r0 = r; for (const s of u.swaps) swaps.splice(swaps.indexOf(s), 1); why.buffs = [...why.buffs.filter(x => !u.now.includes(x[0])), ...u.buff ? [u.buff] : []]; }
       else for (const e of undo) if (e.now.includes(u.out?.name)) { e.now = e.now.flatMap(n => n === u.out.name ? u.now : [n]); e.swaps.push(...u.swaps); } }
+    // still out of mana a time or more a map: the cost once more, now that the tree and the gear are settled (Viper's Bite beside
+    // Viper Strike: each swap lost before the toughness, and then one took its deaths from .38 a run to .22)
+    if (r0?.dry >= 1) await swapSupports(true); if (me.stop) return null;
     // Mind Over Matter pays the hits with the mana the skills need: a build that runs out of it in the test is tried without it, its
     // point spent again. The test tells: Eviscerate lost 115 mana a second to its boss and in 4 runs of 72 never attacked again
     // (none of 72 without it, the boss in 25 s, not 40); Whirling Blades and Ethereal Knives die far more without it
