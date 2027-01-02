@@ -1381,14 +1381,15 @@ export function initOpt(el, ctx) {
     const P0 = profile(GEM[g.name]), WALL = P0.kind === 'wall' && P0.earthen, TSH = g.name === 'Tornado Shot', HOLD = P0.holds && !TSH;   // WALL: a Shield Wall
     // used once every 5 s or more (Shroud, Toxic Domain, the Warcries): the hands are the other skill's for most of the fight, as with
     // one held up. Shroud alone, whose hit the game calls minor, cleared 65% of the maps, a boss in 89 s
-    const { _cooldown_ms: every = 0, _stored_uses: uses = 1 } = SK.skills[g.name]?.constant || {}, SLOW = !HERD && !WALL && (every / (uses || 1) >= 5000 || P0.kind === 'lwarp');   // and Lightning Warp, which only finishes the nearly dead
+    const { _cooldown_ms: every = 0, _stored_uses: uses = 1 } = SK.skills[g.name]?.constant || {}, SLOW = !HERD && !WALL && (every / (uses || 1) >= 5000 || P0.kind === 'lwarp' || P0.needsCorpse);   // and Lightning Warp, which only finishes the nearly dead, and what is used on a corpse (Detonate Dead: a boss leaves none, 68 s and 4 deaths a run)
     let idle = null;
     // Blade Vortex the same: its blades come from Impales, which it cannot inflict (Whirling Blades: with none it never cleared the test map);
-    // and one that needs Glory: an attack that builds it up (Walking Calamity's comes from Rage gained at its most: Maul)
-    const sum0 = ctx.sumOf(z), feeds = x => { const G = profile(x); if (!P0.needsImpale && !P0.needsGlory) return P0.spend.includes(G.gain) && !G.gainKill;
+    // and one that needs Glory: an attack that builds it up (Walking Calamity's comes from Rage gained at its most: Maul); or Combo
+    // (Tempest Bell): a Strike, not one that stays its duration or cools down (Frozen Locus, with Martial Master: the boss in 90 to 124 s in a run of ten)
+    const sum0 = ctx.sumOf(z), feeds = x => { const G = profile(x); if (!P0.needsImpale && !P0.needsGlory && !P0.needsCombo) return P0.spend.includes(G.gain) && !G.gainKill;
       const s = !G.toggle && !G.needsGlory && x.name !== g.name && usable(z, x.name) && skill(gemOf(x.name), z, sum0);
-      return !!s && (P0.needsImpale ? s.ail?.impale?.chance > 0 : G.attack && s.dps > 0 && (!P0.gloryRage || s.stats?.gain_x_rage_on_attack_hit > 0)); };
-    if (r0 && (P0.needsImpale || P0.needsGlory || P0.needsCharges && P0.spend.length) && !z.gems.some(h => feeds(GEM[h.name]))) {
+      return !!s && (P0.needsImpale ? s.ail?.impale?.chance > 0 : P0.needsCombo ? s.combo?.strike && !s.combo.need && !G.holds && !s.cooldown && s.dps > 0 : G.attack && s.dps > 0 && (!P0.gloryRage || s.stats?.gain_x_rage_on_attack_hit > 0)); };
+    if (r0 && (P0.needsImpale || P0.needsGlory || P0.needsCombo || P0.needsCharges && P0.spend.length) && !z.gems.some(h => feeds(GEM[h.name]))) {
       const C = SKILLS.filter(x => feeds(x) && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
         .map(x => { const h = fitted(z, gemOf(x.name), sum0); return [h, dps(z, h)]; }).sort((p, q) => q[1] - p[1]).slice(0, 3);
       let top = null; const PA = Object.values(GEM).find(x => x.types?.includes('ActiveBlock') && profile(x).kind === 'parry' && usable(z, x.name));
@@ -1399,8 +1400,8 @@ export function initOpt(el, ctx) {
         await breath(); if (me.stop) return null;
       }
       if (top) { z.gems.push(top.h, ...top.pa); r0 = top.r; why.gains = [top.h.name, top.pa[0]?.name]; }
-      // the Glory's source is what hits most of the time: the build made again for the two (Rain of Steel's, made for it alone, died 1.8 times a run)
-      if (top && P0.needsGlory && gs.length === 1) return surprise(me, veil, { ...want, names: [g.name, top.h.name], gains: top.h.name });
+      // the Glory's or the Combo's source is what hits most of the time: the build made again for the two (Rain of Steel's, made for it alone, died 1.8 times a run)
+      if (top && (P0.needsGlory || P0.needsCombo) && gs.length === 1) return surprise(me, veil, { ...want, names: [g.name, top.h.name], gains: top.h.name });
       if (top?.h === idle?.h) idle = null;
     }
     // the test ran out of mana with Mind Over Matter, which pays part of the damage taken with it and which Balanced counts as
@@ -1484,7 +1485,7 @@ export function initOpt(el, ctx) {
       const sum = ctx.sumOf(z), hasCry = z.gems.some(y => GEM[y.name]?.types?.includes('Warcry'));
       const cryFor = h => hasCry || !SK.skills[h.name]?.parts?.EarthshatterSpikePlayer ? [] : [SKILLS.filter(x => x.types?.includes('Warcry') && usable(z, x.name))
         .map(x => { const c = fitted(z, gemOf(x.name), sum); z.gems.push(c); const v = dps(z, h); z.gems.pop(); return [c, v]; }).sort((p, q) => q[1] - p[1])[0]?.[0]].filter(Boolean);
-      const fuel = ['gas', 'oil'], lit = x => { const X = profile(x); return WALL ? X.shatters : TSH ? X.attack && X.kind === 'projectile' && !X.ground : HOLD || SLOW ? !X.holds && !X.toggle && !X.needsGlory && !X.needsCharges : !fuel.includes(P0.ground) || !fuel.includes(X.ground) && (X.detonator || X.els.includes('fire')); };
+      const fuel = ['gas', 'oil'], lit = x => { const X = profile(x); return WALL ? X.shatters : TSH ? X.attack && X.kind === 'projectile' && !X.ground : HOLD || SLOW ? !X.holds && !X.needsCorpse && !X.toggle && !X.needsGlory && !X.needsCharges : !fuel.includes(P0.ground) || !fuel.includes(X.ground) && (X.detonator || X.els.includes('fire')); };
       const C = mine.length ? mine.map(h => [h, 0, cryFor(h)]) : SKILLS.filter(x => (TSH || HOLD || SLOW || (x.tags || []).includes('area')) && lit(x) && !z.gems.some(y => y.name === x.name) && usable(z, x.name))
         .map(x => { const h = fitted(z, gemOf(x.name), sum), w = cryFor(h); z.gems.push(...w); const v = dps(z, h); z.gems.splice(z.gems.length - w.length); return [h, v, w]; })
         .filter(([, v]) => v > 0).sort((p, q) => q[1] - p[1]).slice(0, TRIED);
@@ -1766,10 +1767,13 @@ export function initOpt(el, ctx) {
         z.items = keep; if (M) { put(s, swap(it, M.id, L)); now.push([line(it, M), line(z.items[s], L)]); } }
       const on = z.items; z.items = mine; const r = now.length ? await duel(() => { z.items = on; }, () => { z.items = mine; }) : null; if (me.stop) return null;
       if (r) { z.items = on; r0 = r; swaps.push(...now); } }
+    // what the calculation prefers, kept unless 24 runs with it come out worse than 24 without
+    const unless = async (on, off) => { const all = () => true; r0 = often(r0, all, 24); await breath(); on(); const r = often(trialRun(), all, 24); await breath(); if (r && !better(met(r0), met(r))) r0 = r; else off(); };
     // whole: the attribute passives nothing hangs from, their points spent again on what raises Balanced the most, unless their
     // attributes are what a weapon, a gem or its supports need, or what they buy is worth less
     const over = () => { const A = forGems(ctx.sumOf(z), z.asc), n = {}; for (const h of z.gems) for (const s of h.supports || []) { const c = GEM[s] && colour(GEM[s]); if (c) n[c] = (n[c] || 0) + 1; }
       return Object.entries(n).reduce((t, [k, x]) => t + Math.max(0, x - Math.floor((A[k] || 0) / SK.support_capacity_per_attribute)), 0); };
+    const made = snap();
     for (let k = 0; k < 6 && !me.stop; k++) {
       const was = snap(), v0 = f(), o0 = over(), e0 = resLack(z), d0 = dryOf(z).length, fits = () => lack(z) <= 0 && roomOf(z) >= 0 && resLack(z) <= e0 && dryOf(z).length <= d0 && over() <= o0;
       for (let id; (id = loose(new Set([ctx.rootOf(z), ...z.set1 || [], ...z.set2 || [], ...kept0])).find(x => ctx.N[x].type === 'attribute'));) { const had = snap(); ctx.setNodes(z, z.nodes.filter(x => x !== id)); if (!fits()) { put(had); kept0.add(id); } }
@@ -1777,16 +1781,14 @@ export function initOpt(el, ctx) {
       await spend(x => !was[0].nodes.includes(mind) && x[MIND] ? 0 : all(z, x)); if (me.stop) return null;
       if (!(fits() && above(f(), v0))) { put(was); break; }
     }
-    // one that dies at all: a life flask that recovers part at once instead of more in all, kept unless 24 runs with it come out
-    // worse. The calculation does not tell them apart and neither is best for all (72 runs with each: Whirling Blades .49 deaths
+    // tested too (the Skeletal Reaver Infernalist's four points: its boss in 20 s, not 10, and .7 deaths a run, not none)
+    const spent = snap(); if (r0 && JSON.stringify(spent) !== JSON.stringify(made)) { put(made); await unless(() => put(spent), () => put(made)); if (me.stop) return null; }
+    // one that dies at all: a life flask that recovers part at once instead of more in all. The calculation does not tell them apart and neither is best for all (72 runs with each: Whirling Blades .49 deaths
     // and .26, Ethereal Knives .28 and .15, Gas Arrow .06 and .33). Last: made with it from the start every choice after it
     // changed, some for worse
     const F1 = z.items.flask1, IN = r0?.deaths > 0 && F1?.mods?.some(m => /^FlaskIncreasedRecoveryAmount/.test(m.id)) && !flaskOf(F1, ctx.sumOf(z)).always && rollable(F1.base).filter(m => /^FlaskPartialInstantRecovery/.test(m.id)).at(-1);
     if (IN) {
-      r0 = often(r0, () => true, 24); await breath(); const was = z.items;
-      z.items = { ...was, flask1: { ...F1, mods: F1.mods.map(m => /^FlaskIncreasedRecoveryAmount/.test(m.id) ? { id: IN.id, values: [...IN.values] } : m) } };
-      const r = often(trialRun(), () => true, 24); await breath(); if (me.stop) return null;
-      if (r && !better(met(r0), met(r))) r0 = r; else z.items = was; }
+      const was = z.items; await unless(() => { z.items = { ...was, flask1: { ...F1, mods: F1.mods.map(m => /^FlaskIncreasedRecoveryAmount/.test(m.id) ? { id: IN.id, values: [...IN.values] } : m) } }; }, () => { z.items = was; }); if (me.stop) return null; }
     why.trial = r0 && { r: r0, swaps, free };
     why.ragers = rager && [rager, ragers(z, ctx.sumOf(z))]; fill(z, crowd()); herding = false;   // made: its minions in whole numbers
     // the mana has to last: one whose regeneration and leech still do not cover a skill's cost is not kept by Surprise me!
@@ -1844,12 +1846,14 @@ export function initOpt(el, ctx) {
       const PG = profile(GEM[g.name]);
       if (gains && PG.needsImpale) P.push(t('Use {0} on the enemies first: {1} makes its blades from the Impales it leaves.', name(gains[0]), name(g.name)));
       else if (gains && PG.needsGlory) P.push(t('Use {0} to build up the Glory {1} needs.', name(gains[0]), name(g.name)));
+      else if (gains && PG.needsCombo) P.push(t('Use {0} to build up the Combo {1} needs.', name(gains[0]), name(g.name)));
       else if (gains) { const k = profile(GEM[gains[0]]).gain, c = chargeName(k[0].toUpperCase() + k.slice(1));
         P.push(gains[1] ? t('Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.', name(gains[1]), name(gains[0]), c, name(g.name)) : t('Use {0} to gain the {1} {2} needs.', name(gains[0]), c, name(g.name))); }
       const wall = PG.kind === 'wall' && PG.earthen && z.gems.filter(h => profile(GEM[h.name]).shatters).map(h => name(h.name));   // what shatters its Shield Wall
       if (wall?.length) P.push(t('Raise {0} on the enemies, then shatter it with {1}: its segments explode.', name(g.name), list(wall)));
       if (clear && !slayer && ['gas', 'oil'].includes(PG.ground)) P.push(t('Alternate {0} and {1}, which sets it alight: the build clears the test map faster.', name(g.name), name(clear)));
       else if (clear && !slayer && g.name === 'Tornado Shot') P.push(t('Fire {0} at the enemies, then shoot {1} through its Tornado, which copies the projectiles.', name(g.name), name(clear)));
+      else if (clear && !slayer && PG.needsCorpse) P.push(t('Use {0} on the enemies and {1} on their corpses.', name(clear), name(g.name)));
       else if (clear && !slayer && PG.kind === 'lwarp') P.push(t('Wear the enemies down with {0}, then finish them with {1}.', name(clear), name(g.name)));
       else if (clear && !slayer && PG.holds) P.push(t('Keep {0} on the enemies and use {1} meanwhile.', name(g.name), name(clear)));
       else if (slayer || clear && !wall?.length) P.push(t('Use {0} on the packs and {1} on the bosses: the build clears the test map faster.', name(clear || g.name), name(slayer || g.name)));

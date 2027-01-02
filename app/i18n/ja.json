@@ -1247,6 +1247,8 @@
  "Use {0} to gain the {1} {2} needs.": "{2}に必要な{1}を得るために{0}を使用してください。",
  "Keep {0} on the enemies and use {1} meanwhile.": "{0}を敵の上に維持し、その間に{1}を使用してください。",
  "Wear the enemies down with {0}, then finish them with {1}.": "{0}で敵を削り、その後{1}でとどめを刺してください。",
+ "Use {0} to build up the Combo {1} needs.": "{1}に必要なコンボを溜めるために{0}を使用してください。",
+ "Use {0} on the enemies and {1} on their corpses.": "敵には{0}を、その死体には{1}を使用してください。",
  "Use {0} to build up the Glory {1} needs.": "{1}に必要なグローリーを溜めるために{0}を使用してください。",
  "Use {0} on the enemies first: {1} makes its blades from the Impales it leaves.": "まず敵に{0}を使用してください。{1}は、それが残した串刺しから刃を作り出します。",
  "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "敵に{0}を使い、その敵に{1}を使って、{3}に必要な{2}を得てください。",

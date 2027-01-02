@@ -1247,6 +1247,8 @@
  "Use {0} to gain the {1} {2} needs.": "{2} için gereken {1} kazanmak üzere {0} kullan.",
  "Keep {0} on the enemies and use {1} meanwhile.": "{0} düşmanların üzerinde kalsın, bu sırada {1} kullan.",
  "Wear the enemies down with {0}, then finish them with {1}.": "Düşmanları {0} ile yıprat, ardından {1} ile işlerini bitir.",
+ "Use {0} to build up the Combo {1} needs.": "{1} için gereken komboyu biriktirmek üzere {0} kullan.",
+ "Use {0} on the enemies and {1} on their corpses.": "{0} becerisini düşmanlara, {1} becerisini onların cesetlerine kullan.",
  "Use {0} to build up the Glory {1} needs.": "{1} için gereken Görkemi biriktirmek üzere {0} kullan.",
  "Use {0} on the enemies first: {1} makes its blades from the Impales it leaves.": "Önce düşmanlara {0} kullan: {1}, bıçaklarını onun bıraktığı Saplanmalardan oluşturur.",
  "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "{3} için gereken {2} kazanmak üzere bir düşmana {0}, ardından ona {1} kullan.",

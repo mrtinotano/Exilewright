@@ -1247,6 +1247,8 @@
  "Use {0} to gain the {1} {2} needs.": "使用 {0} 來獲得 {2} 所需的{1}。",
  "Keep {0} on the enemies and use {1} meanwhile.": "讓 {0} 持續覆蓋敵人，同時使用 {1}。",
  "Wear the enemies down with {0}, then finish them with {1}.": "先用 {0} 削弱敵人，再用 {1} 終結他們。",
+ "Use {0} to build up the Combo {1} needs.": "使用 {0} 來累積 {1} 所需的連擊。",
+ "Use {0} on the enemies and {1} on their corpses.": "對敵人使用 {0}，對牠們的屍體使用 {1}。",
  "Use {0} to build up the Glory {1} needs.": "使用 {0} 來累積 {1} 所需的榮耀。",
  "Use {0} on the enemies first: {1} makes its blades from the Impales it leaves.": "先對敵人使用 {0}：{1} 會以其留下的穿刺製造飛刃。",
  "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "對敵人使用 {0}，再對它使用 {1}，來獲得 {3} 所需的{2}。",

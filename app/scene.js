@@ -20348,6 +20348,8 @@ export function initScene(el, api) {
     const lacks = (k, e) => (api.info(base(k).g).gem?.types || []).some(x => CONSUMES[x] && !has(e, CONSUMES[x]));
     const ready = k => { const B = base(k); return !B?.dmg?.cooldown || (cdReady[B.name] || []).filter(at => at > time).length < (B.dmg.uses ?? 1) || B.kind === 'warcry' && charges.endurance > 0; };
     const glory = k => !((me.glory[base(k).name] || 0) < gloryNeed(base(k)));   // the Glory it needs (Sandblast): without it the other skill, which builds it up
+    const combo = k => !(base(k).dmg?.combo?.need > comboNow()), able = k => glory(k) && combo(k);   // and the Combo (Tempest Bell)
+    const fed = (k, e) => !base(k).P.needsCorpse || !!corpseAt(e.pos, Math.max(base(k).A, SIM.snap));   // and the corpse, near enough to the enemy (Detonate Dead)
     // its gas or oil under the target, or its uses spent: the build's other skill then, which sets it alight (Oil Grenade, then
     // Incendiary Shot), as players alternate them
     const FUEL = ['gas', 'oil'], laid = e => !ready(i) || FUEL.includes(base(i).P.ground) && grounds.some(g => !g.dead && (FUEL.includes(g.type) || g.oil) && g.S?.name === base(i).name && dist(g, e.pos) <= g.r) || objs.some(o => o.planned === base(i).name && !o.dead && dist(o.pos, e.pos) <= base(i).A);
@@ -20376,9 +20378,11 @@ export function initScene(el, api) {
       const ok = x => !(skip.get(x) > t || doomed(x)), e = nearest(pp, 1, ok)[0] || (was && !was[0].dead && ok(was[0]) ? was[0] : null) || dummies.filter(x => !x.dead && ok(x)).sort((a, b) => dist(a.pos, pp) - dist(b.pos, pp))[0] || dummies.find(x => !x.dead);   // the nearest in sight, else the one it is on its way to, else the nearest
       bot = e;
       const due = cd - d * slowed() <= 0;   // step uses the held skill this frame
-      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && glory(k) && !(WALL && base(k).P.shatters && !walled())) ?? (c >= 0 && base(c) && glory(c) && other(e) && !(base(c).P.holds && up(e, c)) ? c : i); const P = base(j).P;
+      if (due) { near = 0; spot = null; j = keep.find(k => !lasts(k, e) && ready(k) && able(k) && fed(k, e) && !(WALL && base(k).P.shatters && !walled())) ?? (c >= 0 && base(c) && able(c) && (base(i).P.needsCorpse ? !fed(i, e) : other(e)) && !(base(c).P.holds && up(e, c)) ? c : i); const P = base(j).P;
         // without the Glory it needs: an attack of the build that builds it up (Walking Calamity's: one that gives Rage), as players do
         if (P.needsGlory && !glory(j)) j = slots().findLast(k => { const B = base(k); return k !== j && B?.P.attack && !B.P.toggle && !B.P.needsGlory && B.dmg?.dps > 0 && ready(k) && (!P.gloryRage || B.dmg.stats?.gain_x_rage_on_attack_hit > 0); }) ?? j;
+        // without the Combo it needs: of what builds it up (a Strike; any attack with Martial Master), the one that deals the most
+        if (!combo(j)) j = slots().filter(k => { const B = base(k); return B?.dmg?.combo?.strike && !B.dmg.combo.need && !B.P.toggle && able(k) && ready(k) && !(B.P.holds && up(e, k)); }).sort((a, b) => base(b).dmg.dps - base(a).dmg.dps)[0] ?? j;
         if (P.needsImpale && ![...inside(pp, base(j).A), ...corpses(pp, base(j).A)].some(impales)) j = slots().find(k => k !== j && base(k)?.dmg?.ail?.impale?.chance > 0 && !base(k).P.toggle && ready(k)) ?? j;   // Blade Vortex: Impaled first, as players do with Whirling Blades
         if (P.needsCharges && P.spend.length && !P.spend.some(k => charges[k] > 0)) { const G = slots().filter(k => P.spend.includes(base(k)?.P.gain) && ready(k) && !(100 / base(k).dmg?.stats?.['blood_rage_surpassing_chance_%_to_gain_frenzy_charge_per_rage_consumed'] > me.rage)); j = G.find(k => !base(k).P.gainKill) ?? G[0] ?? (c >= 0 && base(c) ? c : slots().find(k => k !== i && P.spend.includes(base(k)?.P.gain) && !base(k).P.gainKill) ?? j);   // one that gains them without a kill first (a boss gave Rending Dash none), its cooldown over (Blood Rage: with the Rage for one); none can: the build's other skill
           const pa = base(j).dmg?.stats?.consume_parry_debuff_on_hit_to_gain_X_frenzy_charges && slots().find(k => base(k)?.P.kind === 'parry');   // Engage's: from a Parried enemy only, so Parry it first

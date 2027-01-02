@@ -1247,6 +1247,8 @@
  "Use {0} to gain the {1} {2} needs.": "{2}에 필요한 {1}을(를) 얻으려면 {0}을(를) 사용하세요.",
  "Keep {0} on the enemies and use {1} meanwhile.": "적에게 {0}을(를) 유지하면서 그동안 {1}을(를) 사용하세요.",
  "Wear the enemies down with {0}, then finish them with {1}.": "{0}(으)로 적의 생명력을 깎은 다음 {1}(으)로 마무리하세요.",
+ "Use {0} to build up the Combo {1} needs.": "{1}에 필요한 연계를 쌓으려면 {0}을(를) 사용하세요.",
+ "Use {0} on the enemies and {1} on their corpses.": "적에게는 {0}을(를), 그 시신에는 {1}을(를) 사용하세요.",
  "Use {0} to build up the Glory {1} needs.": "{1}에 필요한 영광을 쌓으려면 {0}을(를) 사용하세요.",
  "Use {0} on the enemies first: {1} makes its blades from the Impales it leaves.": "먼저 적에게 {0}을(를) 사용하세요. {1}은(는) 그 스킬이 남긴 꿰뚫기로 칼날을 만듭니다.",
  "Use {0} on an enemy, then {1} on it, to gain the {2} {3} needs.": "적에게 {0}을(를) 사용한 뒤 그 적에게 {1}을(를) 사용해 {3}에 필요한 {2}을(를) 얻으세요.",
